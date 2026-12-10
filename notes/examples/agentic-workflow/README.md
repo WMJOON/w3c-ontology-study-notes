@@ -1,4 +1,4 @@
-# 에이전틱 워크플로우와 PROV-O 오류 전파 (`agentic-workflow/`)
+# 2. 에이전틱 워크플로우와 PROV-O 오류 전파 (`agentic-workflow/`)
 
 > **상위 안내:** [실습 예제 안내](../README.md) · **관련 본문:** [3장. 공통 의미와 개별 사실](../../concepts/03-0-공통_의미와_개별_사실.md) · [4장. 관계형 추론의 동작](../../concepts/04-0-관계형_추론의_동작.md) · [6장b. 조사 출처와 이력 관리](../../concepts/06-2-조사_출처와_이력_관리하기.md) · [V8. PROV-O 표준 어휘](../../standard-vocabularies/08-PROV-O-출처와_이력_관리.md)
 
