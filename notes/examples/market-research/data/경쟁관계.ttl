@@ -1,0 +1,5 @@
+@prefix ex: <https://example.org/market#> .
+
+ex:A a ex:Competitor ; ex:competesWith ex:B, ex:C .
+ex:B a ex:Competitor .
+ex:C a ex:Competitor .

@@ -1,0 +1,28 @@
+# 질문: 기록된 기업 간 경쟁 관계의 밀도는?
+# 예시 데이터: ../data/경쟁관계.ttl
+
+PREFIX ex: <https://example.org/market#>
+
+SELECT ?companyCount ?edgeCount
+       (IF(?companyCount > 1,
+           (2.0 * ?edgeCount) / (?companyCount * (?companyCount - 1)),
+           0.0) AS ?density)
+WHERE {
+  {
+    SELECT (COUNT(DISTINCT ?company) AS ?companyCount)
+    WHERE { ?company a ex:Competitor . }
+  }
+  {
+    SELECT (COUNT(*) AS ?edgeCount)
+    WHERE {
+      {
+        SELECT DISTINCT ?a ?b
+        WHERE {
+          ?a a ex:Competitor ; ex:competesWith ?b .
+          ?b a ex:Competitor .
+          FILTER(STR(?a) < STR(?b))
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+---
+title: V13. 문서의 발행과 변경 기록 — DCMI
+module: V13
+parent: "../../docs/04-목차.md"
+prev: "12-GUIDE-표준_어휘_재사용.md"
+next: "14-OWL-Time-시점과_기간_다루기.md"
+estimated_time: 8분
+status: draft
+updated: 2026-12-09
+---
+
+# V13. 문서의 발행과 변경 기록
+
+> **소요 시간:** 약 8분 · [이전: 표준 어휘 재사용](12-GUIDE-표준_어휘_재사용.md) · [다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)
+
+## 언제 필요할까?
+
+시장조사에서 보고서를 확인했다고 하자. 이때 보고서 **자체가 언제 발행되고 변경됐는지** 기록하고 싶을 수 있다. `DCMI`의 `Dublin Core Metadata Terms`는 자료를 설명하는 데 쓸 수 있는 어휘를 제공한다. [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+
+| 표기 | 영문명 | 한글 설명 | 살펴볼 질문 |
+|---|---|---|---|
+| `dcterms:created` | Date Created | 생성일 | 자료는 언제 만들어졌는가? |
+| `dcterms:issued` | Date Issued | 발행일 | 자료는 언제 공식 발행됐는가? |
+| `dcterms:modified` | Date Modified | 수정일 | 자료는 언제 변경됐는가? |
+| `dcterms:title` | Title | 제목 | 자료의 이름은 무엇인가? |
+| `dcterms:creator` | Creator | 작성자 | 자료 작성에 주된 책임이 있는 주체는 누구인가? |
+
+생성일·발행일·수정일은 서로 다를 수 있다. 실제로 확인한 시점만 기록하고, 발행일이 없다고 생성일로 대신하지 않는다.
+
+## 가상의 자료에 발행일 적기
+
+```turtle
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix source: <https://example.org/source/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+source:Report1 dcterms:title "제품 출시 보고서"@ko ;
+    dcterms:issued "2026-01-12"^^xsd:date ;
+    dcterms:modified "2026-01-15"^^xsd:date .
+```
+
+보고서의 발행일과 수정일을 각각 기록했다. `source:` IRI와 날짜는 설명을 위한 가상 예시다. 실제 자료의 공개 출처로 사용하려면 주소에 접근해 발행일과 내용을 직접 확인해야 한다.
+
+## PROV-O, OWL-Time과 무엇이 다를까?
+
+| 질문 | 우선 살펴볼 어휘 | 관점 |
+|---|---|---|
+| 보고서는 언제 발행됐나? | `dcterms:issued` | 자료 자체의 메타데이터 |
+| 우리 조사는 언제 시작하고 끝났나? | `prov:startedAtTime`, `prov:endedAtTime` | 조사 활동의 이력 |
+| 요금제 유효기간과 프로모션 기간은 어떻게 연결되는가? | `time:Interval`, 기간 관계 어휘 | 시점·기간과 그 관계 |
+
+세 어휘는 함께 사용할 수 있다. 자료의 발행일을 조사 활동의 시각이나 사건 발생일과 자동으로 동일하게 보지는 않는다. [W3C PROV-O](https://www.w3.org/TR/prov-o/), [W3C OWL-Time](https://www.w3.org/TR/owl-time/)
+
+**확인해 보기:** 1월 10일 발생한 제품 출시를 1월 12일 발행된 보고서에서 2월 1일 읽었다면 `dcterms:issued`로 적을 날짜는?
+
+**답 확인:** 보고서의 공식 발행일인 **1월 12일**이다. 사건 발생일과 우리 관측일은 각각 별도로 기록한다.
+
+[다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)

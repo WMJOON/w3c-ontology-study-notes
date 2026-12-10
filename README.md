@@ -1,10 +1,10 @@
-# W3C 온톨로지 기초 필기노트 (`v0.1`)
+# W3C 온톨로지 기초 필기노트 (`v0.2`)
 
 **비개발 직군(기획·PM·리서치·운영·도메인 담당자)**이 코드를 직접 작성하지 않더라도, **W3C 표준 기반 온톨로지(RDF · RDFS · OWL · SHACL · SPARQL)**의 핵심 원리를 이해하고 개발팀·AI 에이전트와 같은 언어로 소통·검토할 수 있도록 정리한 공개 학습 노트(`w3c-ontology-study-notes`)입니다.
 
-> **안내 (`v0.1`):** 직접 공부하며 정리하고 공유하기 위해 작성한 노트여서 아직 부족하거나 보완이 필요한 부분이 많습니다. 오탈자·표현 개선·오류 제보나 의견이 있다면 편하게 알려 주세요.
+> **안내 (`v0.2`):** 직접 공부하며 정리하고 공유하기 위해 작성한 노트여서 아직 부족하거나 보완이 필요한 부분이 많습니다. 오탈자·표현 개선·오류 제보나 의견이 있다면 편하게 알려 주세요.
 >
-> **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/)
+> **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/) · **변경 이력:** [CHANGELOG](docs/CHANGELOG.md)
 
 ---
 
@@ -29,9 +29,11 @@
 
 ---
 
-## 목차 (`notes/concepts/`)
+## 목차
 
-> `v0.1`에서는 **Part 1(온톨로지 기초: 개념·검증·추론·실무 설계)** 문서를 먼저 공개합니다.
+> **Part 1 (`notes/concepts/`)**에서 온톨로지의 핵심 원리와 실무 설계 기준을 익히고, **실습 예제 (`notes/examples/`)**에서 가상 시장조사 데이터와 쿼리를 직접 확인한 뒤, **Part 2 (`notes/standard-vocabularies/`)**에서 실무 문서 검토에 필요한 W3C 표준 어휘를 레퍼런스로 꺼내 볼 수 있습니다.
+
+### Part 1. 온톨로지 기초 (`notes/concepts/`)
 
 | 장 | 모듈 | 제목 | 다루는 내용 |
 |---|---|---|---|
@@ -39,7 +41,7 @@
 | **2장** | M2 | [온톨로지의 뼈대](notes/concepts/02-0-온톨로지의_뼈대.md) | 주어·술어·목적어(트리플), Turtle 읽기 기초, 분류와 개체 |
 | | M2a | [빠진 가격 정보 확인](notes/concepts/02-1-빠진_가격정보_확인.md) | 필수값 누락 검사(SHACL)와 “미확인” vs “무료” 구분 |
 | | M2b | [값의 종류 구분하기](notes/concepts/02-2-값의_종류_구분하기.md) | 가격·인원·주소·날짜 등 값의 자료형(XSD) 이해 |
-| **3장** | M3 | [공통 의미와 개별 사실 나누기](notes/concepts/03-0-공통_의미와_개별_사실.md) | 공통 규칙(`TBox`)과 개별 사실(`ABox`), 폴더 구성, 정본 관리 팁 |
+| **3장** | M3 | [공통 의미와 개별 사실 나누기](notes/concepts/03-0-공통_의미와_개별_사실.md) | 공통 분류(`TBox`)·관계 규칙(`RBox`)·개별 사실(`ABox`), 폴더 구성, 정본 관리 팁 |
 | | M3a | [정본 TTL과 테이블(CSV·XLSX) 변환](notes/concepts/03-1-정본_TTL과_테이블_변환.md) | 검증된 그래프 데이터를 엑셀·CSV 표로 펼치는 원리와 오차 방지 |
 | | M3b | [실무에서 사용하는 도구와 라이브러리](notes/concepts/03-2-실무_도구와_라이브러리.md) | 검증·추론·조회·그래프 DB(Neo4j 등) 도구 지도 한눈에 보기 |
 | **4장** | M4 | [관계형 추론의 동작](notes/concepts/04-0-관계형_추론의_동작.md) | 계층·대칭·전이·역관계·배타·관계 연쇄 규칙에서 결론이 따라오는 원리 |
@@ -56,6 +58,38 @@
 | | M7b | [발행·관측·사건 시점 구분하기](notes/concepts/07-2-발행_관측_사건_시점_구분.md) | 자료 발행일·조사 시점·사건 발생일 구분하기 |
 | | M7c | [출처 재관측과 평가 이력](notes/concepts/07-3-출처_재관측과_평가_이력.md) | 같은 출처를 다시 조사할 때의 평가 이력 남기기 |
 | **부록** | — | [용어 사전 및 참고 자료](notes/concepts/appendix-용어사전_참고자료.md) | 실무 표현 ↔ 온톨로지 용어 대조표, W3C 참고 문서 |
+
+### 실습 예제 (`notes/examples/`)
+
+Part 1의 가상 경쟁사 시장조사 사례에서 사용하는 RDF 데이터(`.ttl`)와 SPARQL 조회 쿼리(`.rq`) 모음입니다.
+
+| 폴더 / 파일 | 내용 |
+|---|---|
+| [실습 예제 안내](notes/examples/README.md) | 데이터(`data/`)와 쿼리(`queries/`) 구성 및 관련 장 안내 |
+| [시장조사 데이터 (`data/`)](notes/examples/market-research/data/요금제.ttl) | `요금제.ttl`, `경쟁관계.ttl` — 가상 시장조사 `ABox` 예제 |
+| [시장조사 쿼리 (`queries/`)](notes/examples/market-research/queries/01-요금제_가격.rq) | 요금제 가격·자료형·미확인 가격·평균 가격·경쟁 밀도 조회 쿼리 5종 |
+
+### Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`)
+
+실무 `.ttl`·질의문·검증 문서를 리뷰할 때 자주 반복되는 핵심 표준 어휘와 경계·함정을 정리한 레퍼런스입니다.
+
+| 번호 | 모듈 | 제목 | 다루는 내용 |
+|---|---|---|---|
+| **지도** | V0 | [표준 어휘 지도](notes/standard-vocabularies/00-INDEX-표준_어휘_지도.md) | 표준 어휘 스택 전체 지도와 역할 분담 한눈에 보기 |
+| **01** | V1 | [RDF — 그래프 데이터 표현](notes/standard-vocabularies/01-RDF-그래프_데이터_표현.md) | 트리플·IRI·리터럴·`rdf:type` 등 바닥 데이터 모델 핵심 어휘 |
+| **02** | V2 | [RDFS — 분류와 관계 계층](notes/standard-vocabularies/02-RDFS-분류와_관계_계층.md) | `subClassOf`·`subPropertyOf`·`domain`/`range`·라벨과 설명 |
+| **03** | V3 | [OWL — 공리와 추론](notes/standard-vocabularies/03-OWL-공리와_추론.md) | 클래스·속성 공리(대칭·전이·역관계·배타·연쇄)와 추론 경계 |
+| **04** | V4 | [XSD — 값의 자료형](notes/standard-vocabularies/04-XSD-값의_자료형.md) | 숫자·문자열·날짜·불리언 등 리터럴 자료형과 표기 주의점 |
+| **05** | V5 | [SPARQL — 정보 조회](notes/standard-vocabularies/05-SPARQL-정보_조회.md) | `SELECT`·`OPTIONAL`·`FILTER`·집계 등 그래프 조회 핵심 패턴 |
+| **06** | V6 | [SHACL — 데이터 검증](notes/standard-vocabularies/06-SHACL-데이터_검증.md) | `NodeShape`·`PropertyShape`·필수값/자료형/허용값 품질 게이트 |
+| **07** | V7 | [SKOS — 개념과 용어 관리](notes/standard-vocabularies/07-SKOS-개념과_용어_관리.md) | `Concept`·`prefLabel`/`altLabel`·`broader`/`narrower` 용어집 설계 |
+| **08** | V8 | [PROV-O — 출처와 이력 관리](notes/standard-vocabularies/08-PROV-O-출처와_이력_관리.md) | `Entity`·`Activity`·`Agent`로 조사 출처·담당자·생성 이력 남기기 |
+| **09** | V9 | [ORG — 조직과 소속 관리](notes/standard-vocabularies/09-ORG-조직과_소속_관리.md) | 조직·부서·구성원·역할·소속 기간 표현 표준 어휘 |
+| **10** | V10 | [ODRL — 이용 정책 표현](notes/standard-vocabularies/10-ODRL-이용_정책_표현.md) | 허용(`Permission`)·금지(`Prohibition`)·의무(`Duty`) 정책 모델링 |
+| **11** | V11 | [WAC — 리소스 접근 관리](notes/standard-vocabularies/11-WAC-리소스_접근_관리.md) | 읽기·쓰기·제어 권한(`Authorization`)과 접근 제어 규칙 |
+| **12** | V12 | [GUIDE — 표준 어휘 재사용](notes/standard-vocabularies/12-GUIDE-표준_어휘_재사용.md) | 기존 표준 어휘 탐색·재사용 기준과 자체 어휘와의 조합 원칙 |
+| **13** | V13 | [DCMI — 문서의 발행과 변경 기록](notes/standard-vocabularies/13-DCMI-문서의_발행과_변경_기록.md) | `dcterms:created`·`issued`·`modified`·`publisher` 등 문서 메타데이터 |
+| **14** | V14 | [OWL-Time — 시점과 기간 다루기](notes/standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md) | 시점(`Instant`)·기간(`Interval`)과 시간 전후 관계 표현 |
 
 ---
 

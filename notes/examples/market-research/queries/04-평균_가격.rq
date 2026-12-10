@@ -1,0 +1,12 @@
+# 질문: 확인된 원화 월 가격의 산술평균은?
+# 예시 데이터: ../data/요금제.ttl
+
+PREFIX ex: <https://example.org/market#>
+
+SELECT (COUNT(?price) AS ?priceCount) (AVG(?price) AS ?averagePrice)
+WHERE {
+  ?plan a ex:Plan ;
+        ex:monthlyPrice ?price ;
+        ex:currency "KRW" .
+  FILTER(isNumeric(?price))
+}

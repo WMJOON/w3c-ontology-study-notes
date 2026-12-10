@@ -1,0 +1,10 @@
+@prefix ex: <https://example.org/market#> .
+
+ex:A ex:offers ex:TeamBoard .
+ex:TeamBoard ex:hasPlan ex:Basic, ex:Team .
+ex:Basic a ex:Plan ; ex:monthlyPrice 10000 ; ex:currency "KRW" .
+ex:Team a ex:Plan ; ex:monthlyPrice 30000 ; ex:currency "KRW" .
+
+ex:B ex:offers ex:Workspace .
+ex:Workspace ex:hasPlan ex:BPlan .
+ex:BPlan a ex:Plan .

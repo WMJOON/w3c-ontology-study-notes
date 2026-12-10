@@ -1,0 +1,10 @@
+# 질문: 가격이 미확인인 요금제를 포함해 조회하면?
+# 예시 데이터: ../data/요금제.ttl
+
+PREFIX ex: <https://example.org/market#>
+
+SELECT ?plan ?price
+WHERE {
+  ?plan a ex:Plan .
+  OPTIONAL { ?plan ex:monthlyPrice ?price . }
+}

@@ -1,0 +1,10 @@
+# 질문: 팀보드의 요금제와 가격은?
+# 예시 데이터: ../data/요금제.ttl
+
+PREFIX ex: <https://example.org/market#>
+
+SELECT ?plan ?price
+WHERE {
+  ex:TeamBoard ex:hasPlan ?plan .
+  ?plan ex:monthlyPrice ?price .
+}

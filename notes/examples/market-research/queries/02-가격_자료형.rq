@@ -1,0 +1,10 @@
+# 질문: 가격 값의 자료형은?
+# 예시 데이터: ../data/요금제.ttl
+
+PREFIX ex: <https://example.org/market#>
+
+SELECT ?plan ?price (DATATYPE(?price) AS ?priceType)
+WHERE {
+  ex:TeamBoard ex:hasPlan ?plan .
+  ?plan ex:monthlyPrice ?price .
+}
