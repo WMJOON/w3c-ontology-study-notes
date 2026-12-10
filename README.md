@@ -61,14 +61,12 @@
 
 ### 실습 예제 (`notes/examples/`)
 
-Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이전틱 워크플로우의 오류 전파·총 리스크를 계산하는 실전 사례(CWA + Provenance) 모음입니다.
+Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이전틱 워크플로우의 오류 전파·총 리스크를 계산하는 실전 사례(CWA + Provenance) 모음입니다. ([전체 안내](notes/examples/README.md))
 
-| 폴더 / 파일 | 내용 |
-|---|---|
-| [실습 예제 안내](notes/examples/README.md) | 시장조사(`market-research/`) · 에이전틱 워크플로우(`agentic-workflow/`) 전체 안내 |
-| [시장조사 데이터 (`data/`)](notes/examples/market-research/data/요금제.ttl) | `요금제.ttl`, `경쟁관계.ttl` — 가상 시장조사 `ABox` 예제 (OWA) |
-| [시장조사 쿼리 (`queries/`)](notes/examples/market-research/queries/01-요금제_가격.rq) | 요금제 가격·자료형·미확인 가격·평균 가격·경쟁 밀도 조회 쿼리 5종 |
-| [에이전틱 워크플로우 안내 (`agentic-workflow/`)](notes/examples/agentic-workflow/README.md) | `P-Plan` + `PROV-O` 4종 세트(`ontology/`, `data/`, `shapes/`, `queries/`) + 계산식별 해설 `docs/` 4편 (CWA + Provenance) |
+| 번호 | 예제 | 다루는 내용 |
+|---|---|---|
+| **1** | [시장조사 예제 (`market-research/`)](notes/examples/market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
+| **2** | [에이전틱 워크플로우 예제 (`agentic-workflow/`)](notes/examples/agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크 계산식 `docs/` 4편 (CWA + Provenance) |
 
 ### Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`)
 
