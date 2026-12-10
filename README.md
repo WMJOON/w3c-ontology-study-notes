@@ -65,8 +65,8 @@ Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이�
 
 | 번호 | 예제 | 다루는 내용 |
 |---|---|---|
-| **1** | [시장조사 예제 (`market-research/`)](notes/examples/market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
-| **2** | [에이전틱 워크플로우 예제 (`agentic-workflow/`)](notes/examples/agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크 계산식 `docs/` 4편 (CWA + Provenance) |
+| **1** | [시장조사 예제 (`01-market-research/`)](notes/examples/01-market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
+| **2** | [에이전틱 워크플로우 예제 (`02-agentic-workflow/`)](notes/examples/02-agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크 계산식 `docs/` 4편 (CWA + Provenance) |
 
 ### Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`)
 

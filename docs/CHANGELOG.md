@@ -9,14 +9,14 @@
 ## [v0.3] - 2026-12-10
 
 ### Added
-- **실전 실습 예제 `examples/agentic-workflow/` (공개 저장소 `notes/examples/agentic-workflow/`) 신설**
-  - **이유:** 기존 시장조사 예제(`market-research/`, OWA)와 대조되는 **CWA + Provenance(출처·이력)** 실전 사례를 추가해, AI 에이전트와 사람이 협업하는 워크플로우에서 앞단 산출물의 오류·의미 편향(Semantic Bias)이 어떻게 후속 판단 편향(Decision Bias)으로 전파되고 리스크를 키우는지 직접 확인·검증할 수 있도록 하기 위함입니다.
+- **실전 실습 예제 `examples/02-agentic-workflow/` (공개 저장소 `notes/examples/02-agentic-workflow/`) 신설**
+  - **이유:** 기존 시장조사 예제(`01-market-research/`, OWA)와 대조되는 **CWA + Provenance(출처·이력)** 실전 사례를 추가해, AI 에이전트와 사람이 협업하는 워크플로우에서 앞단 산출물의 오류·의미 편향(Semantic Bias)이 어떻게 후속 판단 편향(Decision Bias)으로 전파되고 리스크를 키우는지 직접 확인·검증할 수 있도록 하기 위함입니다.
   - **구성 (실무 4종 세트 + 계산식별 `docs/` 4편):**
-    - `ontology/` ([workflow-tbox.ttl](../notes/examples/agentic-workflow/ontology/workflow-tbox.ttl)): `P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층) 기반 클래스 계층, 배타 공리, 역관계(`owl:inverseOf`)·관계 연쇄(`owl:propertyChainAxiom`)·전이 공리(`wf:impacts`), 단계별 리소스 속성(`wf:effortHours`, `wf:computeCostUSD`)
-    - `data/` ([workflow.ttl](../notes/examples/agentic-workflow/data/workflow.ttl), [artifacts.ttl](../notes/examples/agentic-workflow/data/artifacts.ttl)): Workflow A(병렬 리서치·비교 보고서) → Workflow B(사업 기획안·경영진 승인) → Workflow C(사업 실행·성과 모니터링) 3단 워크플로우와 10개 산출물 계보
-    - `shapes/` ([workflow-shapes.ttl](../notes/examples/agentic-workflow/shapes/workflow-shapes.ttl)): 설계–실행 연결(`p-plan:correspondsToStep`·`correspondsToVariable`), 검증 기준(`wf:criteria`), 담당 주체(`prov:wasAssociatedWith`) 누락을 차단하는 SHACL 규칙
+    - `ontology/` ([workflow-tbox.ttl](../notes/examples/02-agentic-workflow/ontology/workflow-tbox.ttl)): `P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층) 기반 클래스 계층, 배타 공리, 역관계(`owl:inverseOf`)·관계 연쇄(`owl:propertyChainAxiom`)·전이 공리(`wf:impacts`), 단계별 리소스 속성(`wf:effortHours`, `wf:computeCostUSD`)
+    - `data/` ([workflow.ttl](../notes/examples/02-agentic-workflow/data/workflow.ttl), [artifacts.ttl](../notes/examples/02-agentic-workflow/data/artifacts.ttl)): Workflow A(병렬 리서치·비교 보고서) → Workflow B(사업 기획안·경영진 승인) → Workflow C(사업 실행·성과 모니터링) 3단 워크플로우와 10개 산출물 계보
+    - `shapes/` ([workflow-shapes.ttl](../notes/examples/02-agentic-workflow/shapes/workflow-shapes.ttl)): 설계–실행 연결(`p-plan:correspondsToStep`·`correspondsToVariable`), 검증 기준(`wf:criteria`), 담당 주체(`prov:wasAssociatedWith`) 누락을 차단하는 SHACL 규칙
     - `queries/`: 오류 전파 범위(`01`), 원인 역추적(`02`), HITL 사람 승인 경로(`03`), OWL 2 RL 추론 전(0건)·후(6건) 대조(`04`), 재실행·후속 승인 단계 합산 총 리스크 산출(`05` — 8단계 · 17.5시간 · \$24.5)
-    - `docs/`: [01-워크플로우와_산출물_흐름.md](../notes/examples/agentic-workflow/docs/01-워크플로우와_산출물_흐름.md) · [02-오류전파_계산.md](../notes/examples/agentic-workflow/docs/02-오류전파_계산.md) · [03-총_리스크_계산.md](../notes/examples/agentic-workflow/docs/03-총_리스크_계산.md) · [04-검증_결과와_시스템_승격.md](../notes/examples/agentic-workflow/docs/04-검증_결과와_시스템_승격.md)
+    - `docs/`: [01-워크플로우와_산출물_흐름.md](../notes/examples/02-agentic-workflow/docs/01-워크플로우와_산출물_흐름.md) · [02-오류전파_계산.md](../notes/examples/02-agentic-workflow/docs/02-오류전파_계산.md) · [03-총_리스크_계산.md](../notes/examples/02-agentic-workflow/docs/03-총_리스크_계산.md) · [04-검증_결과와_시스템_승격.md](../notes/examples/02-agentic-workflow/docs/04-검증_결과와_시스템_승격.md)
   - **설계 배경:** 작성자가 운영 중인 [Multi-Swarm Orchestrator (MSO)](https://github.com/WMJOON/multi-swarm-orchestrator) 스킬셋의 3계층(작업 흐름 · 산출물 공급망 · 작업 기억) 중 앞의 2계층을 학습용으로 축약해 옮겼습니다.
 
 ---

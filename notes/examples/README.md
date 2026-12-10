@@ -10,5 +10,5 @@ Part 1(온톨로지 기초)과 Part 2(표준 어휘)의 개념을 실제 `Turtle
 
 | 번호 | 예제 | 성격 | 핵심 내용 | 바로가기 |
 |---|---|---|---|---|
-| **1** | **시장조사 예제** (`market-research/`) | OWA (열린 세계) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 가격·미확인·평균·경쟁 밀도 `SPARQL` 쿼리 5종 | [1. 시장조사 예제](market-research/README.md) |
-| **2** | **에이전틱 워크플로우 예제** (`agentic-workflow/`) | CWA + Provenance | `P-Plan` + W3C `PROV-O` 기반 3단 워크플로우(리서치→기획→실행), 산출물 오류 전파·총 리스크 계산, `SHACL`·`OWL 2 RL` 검증 | [2. 에이전틱 워크플로우 예제](agentic-workflow/README.md) |
+| **1** | **시장조사 예제** (`01-market-research/`) | OWA (열린 세계) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 가격·미확인·평균·경쟁 밀도 `SPARQL` 쿼리 5종 | [1. 시장조사 예제](01-market-research/README.md) |
+| **2** | **에이전틱 워크플로우 예제** (`02-agentic-workflow/`) | CWA + Provenance | `P-Plan` + W3C `PROV-O` 기반 3단 워크플로우(리서치→기획→실행), 산출물 오류 전파·총 리스크 계산, `SHACL`·`OWL 2 RL` 검증 | [2. 에이전틱 워크플로우 예제](02-agentic-workflow/README.md) |

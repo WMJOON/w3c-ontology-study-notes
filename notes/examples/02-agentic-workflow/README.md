@@ -1,10 +1,10 @@
-# 2. 에이전틱 워크플로우와 PROV-O 오류 전파 (`agentic-workflow/`)
+# 2. 에이전틱 워크플로우와 PROV-O 오류 전파 (`02-agentic-workflow/`)
 
 > **상위 안내:** [실습 예제 안내](../README.md) · **관련 본문:** [3장. 공통 의미와 개별 사실](../../concepts/03-0-공통_의미와_개별_사실.md) · [4장. 관계형 추론의 동작](../../concepts/04-0-관계형_추론의_동작.md) · [6장b. 조사 출처와 이력 관리](../../concepts/06-2-조사_출처와_이력_관리하기.md) · [V8. PROV-O 표준 어휘](../../standard-vocabularies/08-PROV-O-출처와_이력_관리.md)
 
 AI 에이전트와 사람이 함께 산출물을 만들고 검증하는 **에이전틱 워크플로우(Agentic Workflow)**를 **`P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층)** 중심으로 설계·검증하는 실습 예제입니다. [**Multi-Swarm Orchestrator (MSO)**](https://github.com/WMJOON/multi-swarm-orchestrator) 스킬셋의 세 핵심 계층(작업 흐름 · 산출물 공급망 · 작업 기억) 가운데 **작업 흐름(Workflow)**과 **산출물 공급망(Artifact Stream)** 두 가지만 학습용으로 축약해 옮겼습니다.
 
-기존 [시장조사 예제](../market-research/)가 외부 사실을 기록하는 **OWA(열린 세계)** 예제라면, 이 예제는 워크플로우의 누락을 검증하고 산출물 간 **오류 전파(Error Propagation)와 총 리스크**를 계산하는 **CWA(닫힌 세계) + Provenance** 예제입니다.
+기존 [시장조사 예제](../01-market-research/)가 외부 사실을 기록하는 **OWA(열린 세계)** 예제라면, 이 예제는 워크플로우의 누락을 검증하고 산출물 간 **오류 전파(Error Propagation)와 총 리스크**를 계산하는 **CWA(닫힌 세계) + Provenance** 예제입니다.
 
 Agentic Workflow를 포함한 AI System 전반에서는 **평가(Evaluation)와 최적화(Optimization)가 반복(Loop)해서 발생한다**고 생각합니다. 또한 앞단 **산출물의 의미 편향(Semantic Bias)이 후속 단계의 판단 편향(Decision Bias)을 야기한다**고 보기 때문에, **출처에 대한 검증과 산출물의 신뢰도 추적**이 무엇보다 중요합니다. 이 예제는 그러한 견해를 온톨로지로 기술해 보았고, 실제 운영([MSO](https://github.com/WMJOON/multi-swarm-orchestrator))에도 적용해 보고 있는 구조를 정리한 것입니다.
 
