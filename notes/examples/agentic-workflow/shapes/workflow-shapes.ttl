@@ -1,0 +1,64 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix wf:     <https://mso.dev/ontology/workflow#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# 에이전틱 워크플로우 SHACL 검증 규칙 (CWA — 설계 완결성·출처 누락 방지)
+# =============================================================================
+
+# 1. 설계 층: 모든 검증 단계(Eval)는 입력 슬롯(p-plan:hasInputVar)과 기준(wf:criteria)이 필수다.
+wf:EvalStepShape a sh:NodeShape ;
+    sh:targetClass wf:Eval ;
+    sh:property [
+        sh:path p-plan:hasInputVar ;
+        sh:class p-plan:Variable ;
+        sh:minCount 1 ;
+        sh:message "검증 단계(wf:Eval)는 최소 1개 이상의 입력 산출물 슬롯(p-plan:hasInputVar)을 선언해야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path wf:criteria ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "검증 단계(wf:Eval)에는 평가 기준(wf:criteria)이 명시되어야 합니다."@ko ;
+    ] .
+
+# 2. 실행 층: 모든 산출물(Artifact)은 저장 위치(locator), 유형, 대응 슬롯이 있어야 한다.
+wf:ArtifactShape a sh:NodeShape ;
+    sh:targetClass wf:Artifact ;
+    sh:property [
+        sh:path wf:locator ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "산출물(wf:Artifact)에는 저장 위치(wf:locator)가 정확히 1개 있어야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path wf:artifactType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "산출물(wf:Artifact)에는 유형(wf:artifactType)이 있어야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path p-plan:correspondsToVariable ;
+        sh:class p-plan:Variable ;
+        sh:minCount 1 ;
+        sh:message "산출물(wf:Artifact)은 설계도의 슬롯(p-plan:Variable)과 연결되어야 합니다."@ko ;
+    ] .
+
+# 3. 실행 층: 모든 실행 기록(ExecutionRun)에는 대응 설계 단계와 담당 주체가 필수다.
+wf:ExecutionRunShape a sh:NodeShape ;
+    sh:targetClass wf:ExecutionRun ;
+    sh:property [
+        sh:path p-plan:correspondsToStep ;
+        sh:class p-plan:Step ;
+        sh:minCount 1 ;
+        sh:message "실행 기록(wf:ExecutionRun)은 설계된 단계(p-plan:Step)와 연결되어야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:class prov:Agent ;
+        sh:minCount 1 ;
+        sh:message "실행 기록(wf:ExecutionRun)에는 담당 주체(prov:wasAssociatedWith)가 최소 1명 연결되어야 합니다."@ko ;
+    ] .

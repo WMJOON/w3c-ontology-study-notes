@@ -1,0 +1,19 @@
+# 질문: OWL RBox 추론(역관계 · 관계 연쇄 · 전이 공리)을 실행한 뒤,
+#       wf:impacts 한 줄로 오류 전파 범위를 조회하면 무엇이 나오는가?
+# 주의: 추론기(owlrl 등)를 실행하기 전에는 결과가 0건이다.
+#       TBox/RBox(workflow-tbox.ttl) + ABox(workflow.ttl, artifacts.ttl)를
+#       함께 추론한 그래프에서 실행해야 한다.
+
+PREFIX wf:   <https://mso.dev/ontology/workflow#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sourceLabel ?affectedLabel ?locator
+WHERE {
+  ?source wf:hasDefect true ;
+          rdfs:label ?sourceLabel ;
+          wf:impacts ?affected .
+
+  ?affected rdfs:label ?affectedLabel ;
+            wf:locator ?locator .
+}
+ORDER BY ?affectedLabel

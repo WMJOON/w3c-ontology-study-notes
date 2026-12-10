@@ -1,8 +1,8 @@
-# W3C 온톨로지 기초 필기노트 (`v0.2`)
+# W3C 온톨로지 기초 필기노트 (`v0.3`)
 
 **비개발 직군(기획·PM·리서치·운영·도메인 담당자)**이 코드를 직접 작성하지 않더라도, **W3C 표준 기반 온톨로지(RDF · RDFS · OWL · SHACL · SPARQL)**의 핵심 원리를 이해하고 개발팀·AI 에이전트와 같은 언어로 소통·검토할 수 있도록 정리한 공개 학습 노트(`w3c-ontology-study-notes`)입니다.
 
-> **안내 (`v0.2`):** 직접 공부하며 정리하고 공유하기 위해 작성한 노트여서 아직 부족하거나 보완이 필요한 부분이 많습니다. 오탈자·표현 개선·오류 제보나 의견이 있다면 편하게 알려 주세요.
+> **안내 (`v0.3`):** 직접 공부하며 정리하고 공유하기 위해 작성한 노트여서 아직 부족하거나 보완이 필요한 부분이 많습니다. 오탈자·표현 개선·오류 제보나 의견이 있다면 편하게 알려 주세요.
 >
 > **작성자 LinkedIn:** [무준 우 (LinkedIn)](https://www.linkedin.com/in/%EB%AC%B4%EC%A4%80-%EC%9A%B0-b5737a239/) · **변경 이력:** [CHANGELOG](docs/CHANGELOG.md)
 
@@ -31,7 +31,7 @@
 
 ## 목차
 
-> **Part 1 (`notes/concepts/`)**에서 온톨로지의 핵심 원리와 실무 설계 기준을 익히고, **실습 예제 (`notes/examples/`)**에서 가상 시장조사 데이터와 쿼리를 직접 확인한 뒤, **Part 2 (`notes/standard-vocabularies/`)**에서 실무 문서 검토에 필요한 W3C 표준 어휘를 레퍼런스로 꺼내 볼 수 있습니다.
+> **Part 1 (`notes/concepts/`)**에서 온톨로지의 핵심 원리와 실무 설계 기준을 익히고, **실습 예제 (`notes/examples/`)**에서 시장조사(OWA)·에이전틱 워크플로우(CWA + Provenance) 데이터와 쿼리를 직접 확인한 뒤, **Part 2 (`notes/standard-vocabularies/`)**에서 실무 문서 검토에 필요한 W3C 표준 어휘를 레퍼런스로 꺼내 볼 수 있습니다.
 
 ### Part 1. 온톨로지 기초 (`notes/concepts/`)
 
@@ -61,13 +61,14 @@
 
 ### 실습 예제 (`notes/examples/`)
 
-Part 1의 가상 경쟁사 시장조사 사례에서 사용하는 RDF 데이터(`.ttl`)와 SPARQL 조회 쿼리(`.rq`) 모음입니다.
+Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이전틱 워크플로우의 오류 전파·총 리스크를 계산하는 실전 사례(CWA + Provenance) 모음입니다.
 
 | 폴더 / 파일 | 내용 |
 |---|---|
-| [실습 예제 안내](notes/examples/README.md) | 데이터(`data/`)와 쿼리(`queries/`) 구성 및 관련 장 안내 |
-| [시장조사 데이터 (`data/`)](notes/examples/market-research/data/요금제.ttl) | `요금제.ttl`, `경쟁관계.ttl` — 가상 시장조사 `ABox` 예제 |
+| [실습 예제 안내](notes/examples/README.md) | 시장조사(`market-research/`) · 에이전틱 워크플로우(`agentic-workflow/`) 전체 안내 |
+| [시장조사 데이터 (`data/`)](notes/examples/market-research/data/요금제.ttl) | `요금제.ttl`, `경쟁관계.ttl` — 가상 시장조사 `ABox` 예제 (OWA) |
 | [시장조사 쿼리 (`queries/`)](notes/examples/market-research/queries/01-요금제_가격.rq) | 요금제 가격·자료형·미확인 가격·평균 가격·경쟁 밀도 조회 쿼리 5종 |
+| [에이전틱 워크플로우 안내 (`agentic-workflow/`)](notes/examples/agentic-workflow/README.md) | `P-Plan` + `PROV-O` 4종 세트(`ontology/`, `data/`, `shapes/`, `queries/`) + 계산식별 해설 `docs/` 4편 (CWA + Provenance) |
 
 ### Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`)
 

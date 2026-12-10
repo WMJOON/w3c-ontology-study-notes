@@ -1,0 +1,23 @@
+# 질문: 최종 비교 보고서(ex:ComparisonReport)에 오류가 발견되었을 때,
+#       이 보고서가 의존한 모든 상류 산출물과 생성 주체(Agent)는 누구인가?
+# 예시 데이터: ../data/workflow.ttl + ../data/artifacts.ttl
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX wf:   <https://mso.dev/ontology/workflow#>
+PREFIX ex:   <https://example.org/agentic-workflow#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?upstreamLabel ?defectFlag ?generatedByLabel ?agentLabel
+WHERE {
+  ex:ComparisonReport prov:wasDerivedFrom+ ?upstream .
+  ?upstream rdfs:label ?upstreamLabel .
+
+  OPTIONAL { ?upstream wf:hasDefect ?defectFlag . }
+  OPTIONAL {
+    ?upstream prov:wasGeneratedBy ?activity .
+    ?activity rdfs:label ?generatedByLabel ;
+              prov:wasAssociatedWith ?agent .
+    ?agent rdfs:label ?agentLabel .
+  }
+}
+ORDER BY ?upstreamLabel

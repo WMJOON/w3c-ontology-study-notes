@@ -1,0 +1,175 @@
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix wf:     <https://mso.dev/ontology/workflow#> .
+@prefix ex:     <https://example.org/agentic-workflow#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# 1. 워크플로우 A 설계도 (경쟁사 비교 보고서 제작 — P-Plan)
+#    1단계 병렬 리서치 → 2단계 비교 보고서 초안 → 3단계 자동 검증(Eval) → 4단계 PM 승인(HITL)
+# =============================================================================
+
+ex:PricingReportPlan a p-plan:Plan ;
+    rdfs:label "경쟁사 비교 보고서 제작 워크플로우"@ko .
+
+# ─── 실행 주체 (prov:Agent) ──────────────────────────────────────────────────
+
+ex:ResearchAgent a wf:ModelAgent ;
+    rdfs:label "리서치 에이전트 (병렬 수집·취합)"@ko .
+
+ex:WriterAgent a wf:ModelAgent ;
+    rdfs:label "보고서 작성 에이전트"@ko .
+
+ex:ValidationEngine a wf:SystemAgent ;
+    rdfs:label "SHACL·인용 자동 검증기"@ko .
+
+ex:ProductManager a wf:HumanAgent ;
+    rdfs:label "담당 PM (사람 승인자)"@ko .
+
+# ─── 설계상 입출력 슬롯 (p-plan:Variable) ─────────────────────────────────────
+
+ex:RawPriceAVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "A사 가격 원자료 슬롯"@ko .
+
+ex:RawPriceBVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "B사 가격 원자료 슬롯"@ko .
+
+ex:NormalizedPriceVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "정규화 통합 요금제 슬롯"@ko .
+
+ex:PolicyGuideVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "작성 기준서 슬롯"@ko .
+
+ex:ComparisonReportVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "비교 보고서 슬롯"@ko .
+
+ex:VerificationLogVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:PricingReportPlan ;
+    rdfs:label "검증 리포트 슬롯"@ko .
+
+# ─── 설계된 단계 (Workflow A) ────────────────────────────────────────────────
+
+ex:CollectPricingStep a wf:Task ;
+    p-plan:isStepOfPlan ex:PricingReportPlan ;
+    rdfs:label "1단계: 경쟁사 병렬 리서치"@ko ;
+    wf:assignedRole ex:ResearchAgent ;
+    wf:effortHours 1.5 ;
+    wf:computeCostUSD 4.0 ;
+    p-plan:hasInputVar ex:RawPriceAVar, ex:RawPriceBVar ;
+    p-plan:hasOutputVar ex:NormalizedPriceVar .
+
+ex:DraftReportStep a wf:Task ;
+    p-plan:isStepOfPlan ex:PricingReportPlan ;
+    p-plan:isPrecededBy ex:CollectPricingStep ;
+    rdfs:label "2단계: 비교 보고서 초안 작성"@ko ;
+    wf:assignedRole ex:WriterAgent ;
+    wf:effortHours 2.0 ;
+    wf:computeCostUSD 6.0 ;
+    p-plan:hasInputVar ex:NormalizedPriceVar, ex:PolicyGuideVar ;
+    p-plan:hasOutputVar ex:ComparisonReportVar .
+
+ex:VerifyReportStep a wf:Eval ;
+    p-plan:isStepOfPlan ex:PricingReportPlan ;
+    p-plan:isPrecededBy ex:DraftReportStep ;
+    rdfs:label "3단계: 출처·수치 자동 검증"@ko ;
+    wf:assignedRole ex:ValidationEngine ;
+    wf:effortHours 0.5 ;
+    wf:computeCostUSD 0.5 ;
+    wf:criteria "모든 가격 수치에 원천 출처가 연결되어 있고 필수값이 누락되지 않을 것" ;
+    p-plan:hasInputVar ex:ComparisonReportVar ;
+    p-plan:hasOutputVar ex:VerificationLogVar ;
+    wf:escalatesTo ex:HumanReviewStep .
+
+ex:HumanReviewStep a wf:Decision ;
+    p-plan:isStepOfPlan ex:PricingReportPlan ;
+    p-plan:isPrecededBy ex:VerifyReportStep ;
+    rdfs:label "4단계: 담당자 검토 및 승인 (HITL)"@ko ;
+    wf:assignedRole ex:ProductManager ;
+    wf:effortHours 1.5 ;
+    wf:computeCostUSD 0.0 ;
+    p-plan:hasInputVar ex:VerificationLogVar .
+
+# =============================================================================
+# 2. 워크플로우 B 설계도 (사업 기획안 작성 — 보고서 인계)
+# =============================================================================
+
+ex:BusinessProposalPlan a p-plan:Plan ;
+    rdfs:label "사업 기획안 작성 워크플로우"@ko .
+
+ex:StrategyAgent a wf:ModelAgent ;
+    rdfs:label "사업기획 에이전트"@ko .
+
+ex:Executive a wf:HumanAgent ;
+    rdfs:label "경영진 (최종 승인자)"@ko .
+
+ex:InternalTargetVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:BusinessProposalPlan ;
+    rdfs:label "내부 매출 목표 슬롯"@ko .
+
+ex:BusinessProposalVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:BusinessProposalPlan ;
+    rdfs:label "사업 기획안 슬롯"@ko .
+
+ex:DraftProposalStep a wf:Task ;
+    p-plan:isStepOfPlan ex:BusinessProposalPlan ;
+    rdfs:label "B-1: 사업 기획안 초안 작성"@ko ;
+    wf:assignedRole ex:StrategyAgent ;
+    wf:effortHours 3.0 ;
+    wf:computeCostUSD 8.0 ;
+    p-plan:hasInputVar ex:ComparisonReportVar, ex:InternalTargetVar ;
+    p-plan:hasOutputVar ex:BusinessProposalVar .
+
+ex:ExecReviewStep a wf:Decision ;
+    p-plan:isStepOfPlan ex:BusinessProposalPlan ;
+    p-plan:isPrecededBy ex:DraftProposalStep ;
+    rdfs:label "B-2: 경영진 검토 및 승인 (HITL)"@ko ;
+    wf:assignedRole ex:Executive ;
+    wf:effortHours 2.0 ;
+    wf:computeCostUSD 0.0 ;
+    p-plan:hasInputVar ex:BusinessProposalVar .
+
+# =============================================================================
+# 3. 워크플로우 C 설계도 (사업 실행 — 승인 후 실행·모니터링)
+# =============================================================================
+
+ex:BusinessExecutionPlan a p-plan:Plan ;
+    rdfs:label "사업 실행 워크플로우"@ko .
+
+ex:OpsAgent a wf:ModelAgent ;
+    rdfs:label "실행·운영 에이전트"@ko .
+
+ex:MetricsEngine a wf:SystemAgent ;
+    rdfs:label "성과 모니터링 시스템"@ko .
+
+ex:LaunchPlanVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:BusinessExecutionPlan ;
+    rdfs:label "론칭 실행안 슬롯"@ko .
+
+ex:LaunchMetricsVar a p-plan:Variable ;
+    p-plan:isVariableOfPlan ex:BusinessExecutionPlan ;
+    rdfs:label "론칭 성과 리포트 슬롯"@ko .
+
+ex:ExecuteLaunchStep a wf:Task ;
+    p-plan:isStepOfPlan ex:BusinessExecutionPlan ;
+    rdfs:label "C-1: 론칭 실행안 수립 및 반영"@ko ;
+    wf:assignedRole ex:OpsAgent ;
+    wf:effortHours 6.0 ;
+    wf:computeCostUSD 5.0 ;
+    p-plan:hasInputVar ex:BusinessProposalVar ;
+    p-plan:hasOutputVar ex:LaunchPlanVar .
+
+ex:MonitorLaunchStep a wf:Eval ;
+    p-plan:isStepOfPlan ex:BusinessExecutionPlan ;
+    p-plan:isPrecededBy ex:ExecuteLaunchStep ;
+    rdfs:label "C-2: 실행 성과 모니터링"@ko ;
+    wf:assignedRole ex:MetricsEngine ;
+    wf:effortHours 1.0 ;
+    wf:computeCostUSD 1.0 ;
+    wf:criteria "신규 요금제 전환율 및 매출 목표 대비 달성률을 주간 단위로 점검할 것" ;
+    p-plan:hasInputVar ex:LaunchPlanVar ;
+    p-plan:hasOutputVar ex:LaunchMetricsVar .

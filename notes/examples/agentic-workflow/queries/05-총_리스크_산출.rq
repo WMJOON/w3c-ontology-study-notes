@@ -1,0 +1,30 @@
+# 질문: 원천 산출물 오류(wf:hasDefect true)로 인해 다시 실행해야 하는 단계와
+#       그 뒤를 이어 다시 거쳐야 하는 후속·승인 단계(p-plan:isPrecededBy+)까지 합산한
+#       총 리스크(영향 단계 수 · 총 소요 시간 · 총 실행 비용)는 얼마인가?
+# 예시 데이터: ../data/workflow.ttl + ../data/artifacts.ttl
+
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+PREFIX wf:     <https://mso.dev/ontology/workflow#>
+
+SELECT (COUNT(?step) AS ?affectedStepCount)
+       (SUM(?hours) AS ?totalEffortHours)
+       (SUM(?cost) AS ?totalComputeCostUSD)
+WHERE {
+  # 중복 집계를 막기 위해 영향 받는 단계(?step)를 먼저 DISTINCT로 모은다
+  {
+    SELECT DISTINCT ?step
+    WHERE {
+      ?source wf:hasDefect true .
+      ?affected prov:wasDerivedFrom+ ?source ;
+                prov:wasGeneratedBy ?run .
+      ?run p-plan:correspondsToStep ?rerunStep .
+
+      # 이미 실행되어 재작업이 필요한 단계(?rerunStep) 자체 +
+      # 그 뒤에 매달려 다시 거쳐야 하는 후속·승인 단계(p-plan:isPrecededBy*)
+      ?step p-plan:isPrecededBy* ?rerunStep .
+    }
+  }
+  ?step wf:effortHours ?hours ;
+        wf:computeCostUSD ?cost .
+}

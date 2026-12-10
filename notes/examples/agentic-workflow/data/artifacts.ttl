@@ -1,0 +1,134 @@
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix wf:     <https://mso.dev/ontology/workflow#> .
+@prefix ex:     <https://example.org/agentic-workflow#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# 실제 실행 기록과 산출물 계보 (Provenance 층 — W3C PROV-O)
+#
+# 오류 전파 시나리오 (A사 원자료에만 오류 발견):
+#   Workflow A: RawPriceA(hasDefect=true) + RawPriceB(false) → NormalizedPrices
+#               → ComparisonReport (+ VerificationLog)
+#   Workflow B: ComparisonReport + InternalTarget(false) → BusinessProposal
+#   Workflow C: BusinessProposal → LaunchPlan → LaunchMetrics
+# =============================================================================
+
+# ─── 1. Workflow A 실행 및 산출물 ────────────────────────────────────────────
+
+ex:RawPriceA a wf:Artifact ;
+    rdfs:label "A사 가격 원자료 (수집본)"@ko ;
+    p-plan:correspondsToVariable ex:RawPriceAVar ;
+    wf:artifactType "raw-evidence" ;
+    wf:locator "evidence/raw/company-a-pricing.md" ;
+    wf:hasDefect true .
+
+ex:RawPriceB a wf:Artifact ;
+    rdfs:label "B사 가격 원자료 (수집본)"@ko ;
+    p-plan:correspondsToVariable ex:RawPriceBVar ;
+    wf:artifactType "raw-evidence" ;
+    wf:locator "evidence/raw/company-b-pricing.md" ;
+    wf:hasDefect false .
+
+ex:PolicyGuide a wf:Artifact ;
+    rdfs:label "사내 보고서 작성 기준서"@ko ;
+    p-plan:correspondsToVariable ex:PolicyGuideVar ;
+    wf:artifactType "policy" ;
+    wf:locator "docs/report-policy.md" ;
+    wf:hasDefect false .
+
+ex:Run1_Collect a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 경쟁사 병렬 리서치"@ko ;
+    p-plan:correspondsToStep ex:CollectPricingStep ;
+    prov:wasAssociatedWith ex:ResearchAgent ;
+    prov:used ex:RawPriceA, ex:RawPriceB .
+
+ex:NormalizedPrices a wf:Artifact ;
+    rdfs:label "정규화된 통합 요금제 표"@ko ;
+    p-plan:correspondsToVariable ex:NormalizedPriceVar ;
+    wf:artifactType "dataset" ;
+    wf:locator "data/normalized-prices.ttl" ;
+    prov:wasGeneratedBy ex:Run1_Collect ;
+    prov:wasDerivedFrom ex:RawPriceA, ex:RawPriceB .
+
+ex:Run1_Draft a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 보고서 초안 작성"@ko ;
+    p-plan:correspondsToStep ex:DraftReportStep ;
+    prov:wasAssociatedWith ex:WriterAgent ;
+    prov:used ex:NormalizedPrices, ex:PolicyGuide .
+
+ex:ComparisonReport a wf:Artifact ;
+    rdfs:label "경쟁사 비교 보고서 초안"@ko ;
+    p-plan:correspondsToVariable ex:ComparisonReportVar ;
+    wf:artifactType "report" ;
+    wf:locator "outputs/comparison-report.md" ;
+    prov:wasGeneratedBy ex:Run1_Draft ;
+    prov:wasDerivedFrom ex:NormalizedPrices, ex:PolicyGuide .
+
+ex:Run1_Verify a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 자동 검증"@ko ;
+    p-plan:correspondsToStep ex:VerifyReportStep ;
+    prov:wasAssociatedWith ex:ValidationEngine ;
+    prov:used ex:ComparisonReport .
+
+ex:VerificationLog a wf:Artifact ;
+    rdfs:label "자동 검증 리포트"@ko ;
+    p-plan:correspondsToVariable ex:VerificationLogVar ;
+    wf:artifactType "eval-report" ;
+    wf:locator "outputs/verification-log.json" ;
+    prov:wasGeneratedBy ex:Run1_Verify ;
+    prov:wasDerivedFrom ex:ComparisonReport .
+
+# ─── 2. Workflow B 실행 및 산출물 (사업 기획안 작성) ──────────────────────────
+
+ex:InternalTarget a wf:Artifact ;
+    rdfs:label "내부 매출 목표서"@ko ;
+    p-plan:correspondsToVariable ex:InternalTargetVar ;
+    wf:artifactType "policy" ;
+    wf:locator "docs/internal-target.md" ;
+    wf:hasDefect false .
+
+ex:Run1_DraftProposal a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 사업 기획안 초안 작성"@ko ;
+    p-plan:correspondsToStep ex:DraftProposalStep ;
+    prov:wasAssociatedWith ex:StrategyAgent ;
+    prov:used ex:ComparisonReport, ex:InternalTarget .
+
+ex:BusinessProposal a wf:Artifact ;
+    rdfs:label "신규 사업 기획안 초안"@ko ;
+    p-plan:correspondsToVariable ex:BusinessProposalVar ;
+    wf:artifactType "proposal" ;
+    wf:locator "outputs/business-proposal.md" ;
+    prov:wasGeneratedBy ex:Run1_DraftProposal ;
+    prov:wasDerivedFrom ex:ComparisonReport, ex:InternalTarget .
+
+# ─── 3. Workflow C 실행 및 산출물 (사업 실행 · 모니터링) ───────────────────────
+
+ex:Run1_ExecuteLaunch a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 론칭 실행안 수립 및 반영"@ko ;
+    p-plan:correspondsToStep ex:ExecuteLaunchStep ;
+    prov:wasAssociatedWith ex:OpsAgent ;
+    prov:used ex:BusinessProposal .
+
+ex:LaunchPlan a wf:Artifact ;
+    rdfs:label "요금제·론칭 실행안"@ko ;
+    p-plan:correspondsToVariable ex:LaunchPlanVar ;
+    wf:artifactType "execution-plan" ;
+    wf:locator "outputs/launch-plan.md" ;
+    prov:wasGeneratedBy ex:Run1_ExecuteLaunch ;
+    prov:wasDerivedFrom ex:BusinessProposal .
+
+ex:Run1_MonitorLaunch a wf:ExecutionRun ;
+    rdfs:label "실행 #1 — 실행 성과 모니터링"@ko ;
+    p-plan:correspondsToStep ex:MonitorLaunchStep ;
+    prov:wasAssociatedWith ex:MetricsEngine ;
+    prov:used ex:LaunchPlan .
+
+ex:LaunchMetrics a wf:Artifact ;
+    rdfs:label "론칭 성과 리포트"@ko ;
+    p-plan:correspondsToVariable ex:LaunchMetricsVar ;
+    wf:artifactType "eval-report" ;
+    wf:locator "outputs/launch-metrics.json" ;
+    prov:wasGeneratedBy ex:Run1_MonitorLaunch ;
+    prov:wasDerivedFrom ex:LaunchPlan .

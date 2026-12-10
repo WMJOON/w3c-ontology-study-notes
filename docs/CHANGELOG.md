@@ -1,8 +1,23 @@
 # 변경 이력 (CHANGELOG)
 
-> **목차:** [전체 목차 (README)](../README.md) · **릴리즈:** [GitHub Releases](https://github.com/WMJOON/w3c-ontology-study-notes/releases)
+> **목차:** [전체 목차 (README)](../README.md) · **공개 저장소 릴리즈:** [GitHub Releases](https://github.com/WMJOON/w3c-ontology-study-notes/releases)
 
-이 문서는 **W3C 온톨로지 기초 필기노트 (`w3c-ontology-study-notes`)** 공개 저장소의 주요 변경 사항을 버전별로 기록합니다. 모든 항목은 **변경 내용**과 **변경 이유**를 함께 남깁니다.
+이 문서는 **W3C 온톨로지 기초 필기노트 (`w3c-ontology-study-notes`)** 공개 저장소(`published/`)의 주요 변경 사항을 버전별로 기록합니다. 모든 항목은 **변경 내용**과 **변경 이유**를 함께 남깁니다.
+
+---
+
+## [v0.3] - 2026-12-10
+
+### Added
+- **실전 실습 예제 `examples/agentic-workflow/` (공개 저장소 `notes/examples/agentic-workflow/`) 신설**
+  - **이유:** 기존 시장조사 예제(`market-research/`, OWA)와 대조되는 **CWA + Provenance(출처·이력)** 실전 사례를 추가해, AI 에이전트와 사람이 협업하는 워크플로우에서 앞단 산출물의 오류·의미 편향(Semantic Bias)이 어떻게 후속 판단 편향(Decision Bias)으로 전파되고 리스크를 키우는지 직접 확인·검증할 수 있도록 하기 위함입니다.
+  - **구성 (실무 4종 세트 + 계산식별 `docs/` 4편):**
+    - `ontology/` ([workflow-tbox.ttl](../notes/examples/agentic-workflow/ontology/workflow-tbox.ttl)): `P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층) 기반 클래스 계층, 배타 공리, 역관계(`owl:inverseOf`)·관계 연쇄(`owl:propertyChainAxiom`)·전이 공리(`wf:impacts`), 단계별 리소스 속성(`wf:effortHours`, `wf:computeCostUSD`)
+    - `data/` ([workflow.ttl](../notes/examples/agentic-workflow/data/workflow.ttl), [artifacts.ttl](../notes/examples/agentic-workflow/data/artifacts.ttl)): Workflow A(병렬 리서치·비교 보고서) → Workflow B(사업 기획안·경영진 승인) → Workflow C(사업 실행·성과 모니터링) 3단 워크플로우와 10개 산출물 계보
+    - `shapes/` ([workflow-shapes.ttl](../notes/examples/agentic-workflow/shapes/workflow-shapes.ttl)): 설계–실행 연결(`p-plan:correspondsToStep`·`correspondsToVariable`), 검증 기준(`wf:criteria`), 담당 주체(`prov:wasAssociatedWith`) 누락을 차단하는 SHACL 규칙
+    - `queries/`: 오류 전파 범위(`01`), 원인 역추적(`02`), HITL 사람 승인 경로(`03`), OWL 2 RL 추론 전(0건)·후(6건) 대조(`04`), 재실행·후속 승인 단계 합산 총 리스크 산출(`05` — 8단계 · 17.5시간 · \$24.5)
+    - `docs/`: [01-워크플로우와_산출물_흐름.md](../notes/examples/agentic-workflow/docs/01-워크플로우와_산출물_흐름.md) · [02-오류전파_계산.md](../notes/examples/agentic-workflow/docs/02-오류전파_계산.md) · [03-총_리스크_계산.md](../notes/examples/agentic-workflow/docs/03-총_리스크_계산.md) · [04-검증_결과와_시스템_승격.md](../notes/examples/agentic-workflow/docs/04-검증_결과와_시스템_승격.md)
+  - **설계 배경:** 작성자가 운영 중인 [Multi-Swarm Orchestrator (MSO)](https://github.com/WMJOON/multi-swarm-orchestrator) 스킬셋의 3계층(작업 흐름 · 산출물 공급망 · 작업 기억) 중 앞의 2계층을 학습용으로 축약해 옮겼습니다.
 
 ---
 
@@ -11,7 +26,7 @@
 ### Added
 - **Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`) 15개 문서 정식 편입 (`00-INDEX` ~ `14-OWL-Time`)**
   - **이유:** `v0.1`에서 공개한 Part 1(기초 개념)만으로는 실무 `.ttl`·질의문·검증 문서를 리뷰할 때 표준 어휘를 바로 찾아보기 어려워, 자주 반복되는 핵심 어휘 레퍼런스를 공개 저장소에서 함께 제공하기 위함입니다.
-- **실습 예제 (`notes/examples/`) 폴더 신설 (`concepts/`와 `standard-vocabularies/` 사이 배치)**
+- **실습 예제 (`examples/` → `published/notes/examples/`) 폴더 신설 (`concepts/`와 `standard-vocabularies/` 사이 배치)**
   - **이유:** 개념 학습(Part 1) 직후 가상 시장조사 데이터(`요금제.ttl`, `경쟁관계.ttl`)와 SPARQL 쿼리 5종을 직접 확인한 뒤 표준 어휘 레퍼런스(Part 2)로 넘어가도록 학습 흐름을 연결하고, 본문 내 깨져 있던 예제 링크를 해소하기 위함입니다.
 - **3장 ([공통 의미와 개별 사실 나누기](../notes/concepts/03-0-공통_의미와_개별_사실.md))에 `RBox` 설명 별도 절(3.3) 신설**
   - **이유:** 실무 파일 분리 기준은 아직 명확하지 않더라도, 개념을 이해하고 보니 분류 규칙(`TBox`)과 관계 규칙(`RBox`)을 분리해서 바라보는 편이 훨씬 명확하며 4장에서 다루는 대칭·전이·역관계·관계 연쇄 추론을 이해하기 쉬워지기 때문입니다.
@@ -25,8 +40,8 @@
   - **이유:** 본문에서 `TBox`·`RBox`·`ABox` 3축을 도입한 만큼 용어 대조표에서도 세 개념을 나란히 참조할 수 있도록 맞추기 위함입니다.
 - **[표준 어휘 지도](../notes/standard-vocabularies/00-INDEX-표준_어휘_지도.md)의 `한눈에 보는 8가지 표준 스택` 다이어그램 섹션을 문서 하단(4절)으로 이동**
   - **이유:** 상단에 길고 복잡한 `drawio` 다이어그램 블록이 먼저 노출되어 첫인상이 부담스러웠기 때문에, 읽기 쉬운 어휘 트랙 표를 앞쪽에 배치하고 스택 다이어그램은 참고용으로 맨 아래로 내렸습니다.
-- **`README.md` 목차 확장 및 내부 상대 링크 정리**
-  - **이유:** Part 1 · 실습 예제 · Part 2 구조를 첫 화면에서 바로 탐색할 수 있게 하고, 공개 저장소 기준 상대 링크(`../examples/`, `../../README.md`)를 정리해 깨진 링크를 0건으로 확보하기 위함입니다.
+- **공개 저장소 `README.md` 목차 확장 및 내부 상대 링크 정리**
+  - **이유:** Part 1 · 실습 예제 · Part 2 구조를 첫 화면에서 바로 탐색할 수 있게 하고, 상위 작업 저장소 전용 경로(`../../docs/04-목차.md`, `../../examples/`)로 인해 공개 저장소에서 깨지던 링크를 0건으로 정리하기 위함입니다.
 
 ---
 
@@ -40,5 +55,6 @@
 - **`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**
   - **이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다.
 
+[v0.3]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.2...v0.3
 [v0.2]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.1...v0.2
 [v0.1]: https://github.com/WMJOON/w3c-ontology-study-notes/releases/tag/v0.1

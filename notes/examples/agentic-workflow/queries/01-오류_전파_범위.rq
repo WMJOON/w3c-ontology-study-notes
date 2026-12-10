@@ -1,0 +1,26 @@
+# 질문: 오류가 발견된 원천 산출물(wf:hasDefect true) 때문에
+#       영향을 받는 모든 하위 산출물과, 어느 워크플로우(Plan)의 어느 단계(Step)를
+#       다시 실행해야 하는가? (후속 워크플로우로 인계된 산출물까지 자동 추적)
+# 예시 데이터: ../data/workflow.ttl + ../data/artifacts.ttl
+
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+PREFIX wf:     <https://mso.dev/ontology/workflow#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?planLabel ?rerunStepLabel ?affectedLabel
+WHERE {
+  ?source wf:hasDefect true .
+
+  # 원천에서 직·간접적으로 파생된 모든 하위 산출물 (워크플로우 경계 초월)
+  ?affected prov:wasDerivedFrom+ ?source ;
+            rdfs:label ?affectedLabel ;
+            prov:wasGeneratedBy ?run .
+
+  # 실행 기록(Activity) → 설계 단계(Step) → 소속 워크플로우(Plan)
+  ?run p-plan:correspondsToStep ?step .
+  ?step rdfs:label ?rerunStepLabel ;
+        p-plan:isStepOfPlan ?plan .
+  ?plan rdfs:label ?planLabel .
+}
+ORDER BY ?planLabel ?rerunStepLabel

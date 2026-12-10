@@ -1,0 +1,21 @@
+# 질문: 워크플로우 설계도에서 자동 검증 단계(wf:Eval)에 문제가 생겼을 때,
+#       사람 담당자(wf:HumanAgent)에게 에스컬레이션되는 승인 경로는 어디인가?
+# 예시 데이터: ../data/workflow.ttl
+
+PREFIX wf:   <https://mso.dev/ontology/workflow#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?evalLabel ?decisionLabel ?humanLabel ?criteria
+WHERE {
+  ?eval a wf:Eval ;
+        rdfs:label ?evalLabel ;
+        wf:criteria ?criteria ;
+        wf:escalatesTo ?decision .
+
+  ?decision a wf:Decision ;
+            rdfs:label ?decisionLabel ;
+            wf:assignedRole ?human .
+
+  ?human a wf:HumanAgent ;
+         rdfs:label ?humanLabel .
+}
