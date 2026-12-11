@@ -110,6 +110,22 @@ PROV-O를 붙여 두면 **사람이 검증한 사실과 AI 모델이 자동 추�
 >
 > **함께 보기 (사전 계획·워크플로우 확장):** `PROV-O`는 이미 일어난 실행 이력에 집중하며 `prov:Plan`의 내부 단계 구조는 정의하지 않는다. 워크플로우의 단계(`Step`)와 입출력 슬롯(`Variable`)까지 모델링하려면 커뮤니티 확장 어휘인 [C1. P-Plan](../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)을 함께 사용한다.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+W3C PROV-O(`http://www.w3.org/ns/prov#`)는 난이도에 따라 **Starting Point(기본)** → **Expanded(확장)** → **Qualified(관계 상세화)** 3단계로 구성된다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **Starting Point (기본 3기둥·관계)** | `prov:Entity`, `prov:Activity`, `prov:Agent`, `prov:wasGeneratedBy`, `prov:wasDerivedFrom`, `prov:wasAttributedTo`, `prov:used`, `prov:wasInformedBy`, `prov:wasAssociatedWith`, `prov:actedOnBehalfOf`, `prov:startedAtTime`, `prov:endedAtTime` | 산출물·활동·주체와 기본 출처·파생·위임·실행 시각 관계 |
+| **Expanded (확장 클래스)** | `prov:Person`, `prov:Organization`, `prov:SoftwareAgent`, `prov:Collection`, `prov:EmptyCollection`, `prov:Bundle`, `prov:Location` | 주체 유형 세분화, 산출물 묶음, 출처 기록의 묶음(`Bundle`), 위치 |
+| **Expanded (확장 속성)** | `prov:generatedAtTime`, `prov:invalidatedAtTime`, `prov:wasInvalidatedBy`, `prov:invalidated`, `prov:generated`, `prov:wasRevisionOf`, `prov:wasQuotedFrom`, `prov:hadPrimarySource`, `prov:alternateOf`, `prov:specializationOf`, `prov:hadMember`, `prov:wasStartedBy`, `prov:wasEndedBy`, `prov:influenced`, `prov:atLocation`, `prov:value` | 개정·인용·1차 출처, 동일 대상의 다른 버전/관점, 무효화 시점, 값 표현 |
+| **Qualified (상세화 클래스)** | `prov:Influence`, `prov:EntityInfluence`, `prov:ActivityInfluence`, `prov:AgentInfluence`, `prov:Generation`, `prov:Usage`, `prov:Communication`, `prov:Start`, `prov:End`, `prov:Invalidation`, `prov:Derivation`, `prov:Revision`, `prov:Quotation`, `prov:PrimarySource`, `prov:Attribution`, `prov:Association`, `prov:Delegation`, `prov:Plan`, `prov:Role`, `prov:InstantaneousEvent` | 단순 이항 관계에 역할(`Role`)·계획(`Plan`)·시각 등 부가 정보를 붙이기 위한 중간 노드 |
+| **Qualified (상세화 속성)** | `prov:wasInfluencedBy`, `prov:qualifiedInfluence`, `prov:qualifiedGeneration`, `prov:qualifiedUsage`, `prov:qualifiedCommunication`, `prov:qualifiedStart`, `prov:qualifiedEnd`, `prov:qualifiedInvalidation`, `prov:qualifiedDerivation`, `prov:qualifiedRevision`, `prov:qualifiedQuotation`, `prov:qualifiedPrimarySource`, `prov:qualifiedAttribution`, `prov:qualifiedAssociation`, `prov:qualifiedDelegation`, `prov:influencer`, `prov:entity`, `prov:activity`, `prov:agent`, `prov:hadPlan`, `prov:hadRole`, `prov:hadActivity`, `prov:hadGeneration`, `prov:hadUsage`, `prov:atTime` | 개체·활동을 Qualified 중간 노드로 연결하고 세부 역할·계획·시각 지정 |
+
+> 공식 스펙: [W3C PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/)
 ---
 
 > **다음 어휘로 이동**: [29-V9-ORG](09-ORG-조직과_소속_관리.md) — 이제 도메인 표준 어휘 사례로 넘어가, 조직·부서·역할을 표현하는 **W3C ORG**를 살펴본다.

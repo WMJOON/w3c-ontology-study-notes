@@ -90,6 +90,24 @@ ex:ai-chatbot        a               skos:Concept ;          # 하위 개념: AI
 > [!note] 개발·데이터 관점 짚고 가기
 > `skos:broader`는 기본적으로 전이(Transitive) 속성이 아니며, 다단계 상위 개념을 탐색할 때는 표준 확장 속성인 `skos:broaderTransitive` 또는 SPARQL `skos:broader+`를 사용한다. 또한 검색·RAG 파이프라인에서 `skos:prefLabel`과 `skos:altLabel`을 동의어 확장(Query Expansion) 사전에 바로 공급할 수 있다.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+W3C SKOS Core(`http://www.w3.org/2004/02/skos/core#`)는 용어집과 분류체계에 특화된 간결한 어휘로, 아래 표가 전체 클래스·속성을 모두 포괄한다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **핵심 클래스** | `skos:Concept`, `skos:ConceptScheme`, `skos:Collection`, `skos:OrderedCollection` | 개별 개념, 용어집(체계) 전체, 비순서/순서 개념 묶음 |
+| **체계 소속·최상위** | `skos:inScheme`, `skos:hasTopConcept`, `skos:topConceptOf` | 개념이 속한 용어집 지정 및 최상위 진입 개념 표시 |
+| **어휘 라벨·코드** | `skos:prefLabel`, `skos:altLabel`, `skos:hiddenLabel`, `skos:notation` | 대표어(언어당 1개), 동의어·약어, 오탈자 검색용 숨김 라벨, 분류 코드 |
+| **문서화 노트** | `skos:note`, `skos:definition`, `skos:scopeNote`, `skos:example`, `skos:editorialNote`, `skos:historyNote`, `skos:changeNote` | 정의, 적용 범위 지침, 예시, 편집자 메모, 역사·변경 기록 |
+| **의미 관계 (같은 체계 내)** | `skos:semanticRelation`, `skos:broader`, `skos:narrower`, `skos:related`, `skos:broaderTransitive`, `skos:narrowerTransitive` | 상위·하위·연관 개념 관계 및 전이 상하위 추론 속성 |
+| **컬렉션 구성** | `skos:member`, `skos:memberList` | 개념 묶음(`Collection`/`OrderedCollection`)에 포함된 항목 연결 |
+| **매핑 관계 (다른 체계 간)** | `skos:mappingRelation`, `skos:exactMatch`, `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch` | 서로 다른 용어집(예: 사내 분류표 ↔ 산업 표준 코드) 간 개념 대응 |
+
+> 공식 스펙: [W3C SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/)
 ---
 
 > **다음 어휘로 이동**: [28-V8-PROV-O](08-PROV-O-출처와_이력_관리.md) — 마지막 표준 어휘로, **"이 사실이 어디서, 언제, 누가 만들었는가"** 출처와 이력을 기록하는 **PROV-O**를 살펴본다.

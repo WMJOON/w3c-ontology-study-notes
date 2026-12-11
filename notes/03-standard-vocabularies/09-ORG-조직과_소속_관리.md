@@ -78,6 +78,23 @@ ex:hong-lead-2026 a                       org:Membership ;         # 소속 이�
 > [!note] 개발·데이터 관점 짚고 가기
 > `org:Organization`은 `foaf:Agent` 및 `prov:Organization`의 하위 개념과 자연스럽게 호환된다. 따라서 [PROV-O](08-PROV-O-출처와_이력_관리.md)에서 `prov:wasAttributedTo ex:strategy-team`처럼 조직 개체를 그대로 출처 주체로 재사용할 수 있다.
 
+
+---
+
+## 4. 전체 어휘 한눈에 보기 (참고용)
+
+W3C Organization Ontology(`http://www.w3.org/ns/org#`)의 전체 클래스·속성 목록이다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **조직·거점 클래스** | `org:Organization`, `org:FormalOrganization`, `org:OrganizationalUnit`, `org:OrganizationalCollaboration`, `org:Site` | 일반 조직, 법인, 내부 부서/팀, 조직 간 합작·컨소시엄, 물리적 사업장 |
+| **조직 계층·연결 속성** | `org:subOrganizationOf`, `org:hasSubOrganization`, `org:transitiveSubOrganizationOf`, `org:unitOf`, `org:hasUnit`, `org:linkedTo`, `org:classification`, `org:identifier`, `org:purpose` | 모회사–자회사·부서 계층, 조직 간 연결, 업종 분류·사업자번호·목적 |
+| **사업장·위치 속성** | `org:hasSite`, `org:siteOf`, `org:hasPrimarySite`, `org:hasRegisteredSite`, `org:siteAddress`, `org:basedAt`, `org:location` | 본사·등기 소재지·지점 연결 및 구성원의 근무지 표현 |
+| **소속·역할·직위 클래스** | `org:Membership`, `org:Role`, `org:Post` | 기간·역할을 담는 소속 관계, 역할(직무), 사람과 무관한 공식 직위(자리) |
+| **소속·역할·직위 속성** | `org:memberOf`, `org:hasMember`, `org:hasMembership`, `org:member`, `org:organization`, `org:role`, `org:memberDuring`, `org:roleProperty`, `org:headOf`, `org:reportsTo`, `org:remuneration`, `org:hasPost`, `org:postIn`, `org:holds`, `org:heldBy` | 구성원 소속, 보고 라인, 보상, 직위 보유 관계 표현 |
+| **조직 개편 이력** | `org:ChangeEvent`, `org:changedBy`, `org:originalOrganization`, `org:resultedFrom`, `org:resultingOrganization` | 합병·분할·명칭 변경 등 조직 변동 사건과 전후 조직 연결 |
+
+> 공식 스펙: [W3C The Organization Ontology](https://www.w3.org/TR/vocab-org/)
 ---
 
 > **다음 어휘로 이동**: [30-V10-ODRL](10-ODRL-이용_정책_표현.md) — 조직(`org:`)에 이어, **"누가 어떤 문서에 무엇을 허용/금지받는가"** 정책과 권한을 표현하는 **ODRL**을 살펴본다.

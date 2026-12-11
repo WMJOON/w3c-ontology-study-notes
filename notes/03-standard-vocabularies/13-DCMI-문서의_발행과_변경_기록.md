@@ -55,4 +55,23 @@ source:Report1 dcterms:title "제품 출시 보고서"@ko ;
 
 **답 확인:** 보고서의 공식 발행일인 **1월 12일**이다. 사건 발생일과 우리 관측일은 각각 별도로 기록한다.
 
+
+---
+
+## 전체 어휘 한눈에 보기 (참고용)
+
+DCMI Metadata Terms(`http://purl.org/dc/terms/`)의 전체 속성과 주요 클래스를 범주별로 정리했다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **식별·제목·내용** | `dcterms:identifier`, `dcterms:title`, `dcterms:alternative`, `dcterms:description`, `dcterms:abstract`, `dcterms:tableOfContents`, `dcterms:subject`, `dcterms:type`, `dcterms:format`, `dcterms:medium`, `dcterms:extent`, `dcterms:language` | 식별자, 제목·부제, 요약·목차, 주제, 자료 유형·형식·분량·언어 |
+| **주체·권리·출처** | `dcterms:creator`, `dcterms:contributor`, `dcterms:publisher`, `dcterms:rights`, `dcterms:rightsHolder`, `dcterms:license`, `dcterms:accessRights`, `dcterms:audience`, `dcterms:mediator`, `dcterms:educationLevel`, `dcterms:source`, `dcterms:provenance`, `dcterms:bibliographicCitation` | 작성자·기여자·발행처, 저작권·라이선스·접근권, 대상 독자, 원본 출처·인용 |
+| **날짜·시공간 범위** | `dcterms:date`, `dcterms:created`, `dcterms:issued`, `dcterms:modified`, `dcterms:valid`, `dcterms:available`, `dcterms:dateAccepted`, `dcterms:dateCopyrighted`, `dcterms:dateSubmitted`, `dcterms:temporal`, `dcterms:spatial`, `dcterms:coverage` | 생성·발행·수정·유효·공개·접수일 및 시간적·공간적 적용 범위 |
+| **리소스 간 관계** | `dcterms:relation`, `dcterms:isVersionOf`, `dcterms:hasVersion`, `dcterms:isReplacedBy`, `dcterms:replaces`, `dcterms:isRequiredBy`, `dcterms:requires`, `dcterms:isPartOf`, `dcterms:hasPart`, `dcterms:isReferencedBy`, `dcterms:references`, `dcterms:isFormatOf`, `dcterms:hasFormat`, `dcterms:conformsTo` | 버전, 대체, 의존, 포함, 참조, 형식 변환, 규격 준수 관계 |
+| **컬렉션 관리** | `dcterms:accrualMethod`, `dcterms:accrualPeriodicity`, `dcterms:accrualPolicy`, `dcterms:instructionalMethod` | 자료 수집 방식·주기·정책 및 교육 방법 |
+| **주요 클래스** | `dcterms:Agent`, `dcterms:AgentClass`, `dcterms:BibliographicResource`, `dcterms:FileFormat`, `dcterms:Frequency`, `dcterms:Jurisdiction`, `dcterms:LicenseDocument`, `dcterms:LinguisticSystem`, `dcterms:Location`, `dcterms:MediaType`, `dcterms:PeriodOfTime`, `dcterms:PhysicalMedium`, `dcterms:Policy`, `dcterms:ProvenanceStatement`, `dcterms:RightsStatement`, `dcterms:SizeOrDuration`, `dcterms:Standard` | 위 속성들의 값(Range)으로 쓰이는 표준 메타데이터 클래스 |
+
+> 공식 스펙: [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+
+---
 [다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)

@@ -87,6 +87,24 @@ ex:CompetitorShape  a  sh:NodeShape ;                        # 검사 규칙 묶
 > [!note] 개발·데이터 관점 짚고 가기: SHACL Core vs SHACL-SPARQL
 > 기본 제공 제약(`minCount`, `class`, `in`, `pattern` 등)을 **SHACL Core**라 하고, "모회사 체인에 자기 자신이 다시 나타나는 순환(Cycle)이 없어야 한다"처럼 복잡한 그래프 규칙은 SHACL 안에 SPARQL을 끼워 넣는 **SHACL-SPARQL(`sh:sparql`)**로 검사한다. CI 단계에서 `pyshacl` 등으로 자동 검증 게이트를 세우는 것이 일반적이다.
 
+
+---
+
+## 4. 전체 어휘 한눈에 보기 (참고용)
+
+W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 어휘를 범주별로 정리했다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **셰이프·대상 지정** | `sh:Shape`, `sh:NodeShape`, `sh:PropertyShape`, `sh:property`, `sh:node`, `sh:targetNode`, `sh:targetClass`, `sh:targetSubjectsOf`, `sh:targetObjectsOf`, `sh:deactivated` | 검증 규칙 묶음 정의, 검사 대상 노드 선택 및 규칙 일시 비활성화 |
+| **경로 (Property Path)** | `sh:path`, `sh:alternativePath`, `sh:inversePath`, `sh:zeroOrMorePath`, `sh:oneOrMorePath`, `sh:zeroOrOnePath` | 단일 속성뿐 아니라 역방향·연쇄·반복 경로에 제약 적용 |
+| **타입·개수 제약** | `sh:class`, `sh:datatype`, `sh:nodeKind` (`sh:IRI`, `sh:BlankNode`, `sh:Literal`, `sh:BlankNodeOrIRI`, `sh:BlankNodeOrLiteral`, `sh:IRIOrLiteral`), `sh:minCount`, `sh:maxCount` | 클래스·자료형·노드 종류 및 최소/최대 등장 횟수 검사 |
+| **값 범위·문자열·언어** | `sh:minExclusive`, `sh:minInclusive`, `sh:maxExclusive`, `sh:maxInclusive`, `sh:minLength`, `sh:maxLength`, `sh:pattern`, `sh:flags`, `sh:languageIn`, `sh:uniqueLang` | 숫자·날짜 상하한, 문자열 길이, 정규식, 허용 언어 태그 및 언어당 1건 제한 |
+| **속성 쌍·논리·허용값** | `sh:equals`, `sh:disjoint`, `sh:lessThan`, `sh:lessThanOrEquals`, `sh:not`, `sh:and`, `sh:or`, `sh:xone`, `sh:in`, `sh:hasValue`, `sh:closed`, `sh:ignoredProperties`, `sh:qualifiedValueShape`, `sh:qualifiedMinCount`, `sh:qualifiedMaxCount`, `sh:qualifiedValueShapesDisjoint` | 두 속성 값 비교, 논리 조합, 허용값 목록, 닫힌 셰이프(미선언 속성 차단), 조건부 개수 |
+| **검증 리포트·심각도·문서화** | `sh:ValidationReport`, `sh:conforms`, `sh:result`, `sh:ValidationResult`, `sh:focusNode`, `sh:resultPath`, `sh:value`, `sh:sourceShape`, `sh:sourceConstraintComponent`, `sh:resultSeverity`, `sh:resultMessage`, `sh:severity` (`sh:Violation`, `sh:Warning`, `sh:Info`), `sh:message`, `sh:name`, `sh:description`, `sh:order`, `sh:group`, `sh:PropertyGroup` | 검증 통과 여부·위반 상세 리포트 구조, 심각도 등급 및 UI/문서 메타데이터 |
+| **SPARQL 기반 확장** | `sh:sparql`, `sh:SPARQLConstraint`, `sh:select`, `sh:prefixes`, `sh:declare`, `sh:prefix`, `sh:namespace` | Core 제약으로 표현하기 어려운 복합 규칙을 SPARQL 질의로 직접 작성 |
+
+> 공식 스펙: [W3C Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/)
 ---
 
 > **다음 어휘로 이동**: [27-V7-SKOS](07-SKOS-개념과_용어_관리.md) — 복잡한 OWL 논리 대신 **분류체계(택소노미)·동의어·용어집**을 표준화해 관리하는 **SKOS**를 살펴본다.

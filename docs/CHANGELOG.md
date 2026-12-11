@@ -6,9 +6,11 @@
 
 ---
 
-## [Unreleased]
+## [v0.4] - 2026-12-11
 
 ### Added
+- **표준 어휘 레퍼런스(`notes/03-standard-vocabularies/`) 13개 어휘 문서 하단에 전체 어휘 참고표 추가**
+  - **이유:** 기존에는 입문자용 핵심 어휘 6~8개만 수록되어 있어, 실무 `.ttl`·질의문·검증 문서에서 낯선 표준 어휘를 만났을 때 문서 내에서 바로 찾아보기 어려웠습니다. `RDF`·`RDFS`·`OWL`·`XSD`·`SPARQL`·`SHACL`·`SKOS`·`PROV-O`·`ORG`·`ODRL`·`WAC`·`DCMI`·`OWL-Time` 13편 하단에 범주별 전체 어휘 표와 공식 스펙 링크를 보강했습니다.
 - **Part 2b. 커뮤니티 · 확장 어휘 (`notes/04-community-vocabularies/`) 폴더 신설 및 `P-Plan` 레퍼런스 추가**
   - **이유:** `P-Plan`은 W3C 공식 표준(Recommendation)이 아니라 `PROV-O`의 학술·커뮤니티 확장 어휘이므로, 공식 표준 어휘(`03-standard-vocabularies/`)와 혼동되지 않도록 별도 폴더로 분리해 위상과 사용법을 안내하기 위함입니다.
   - **구성:**
@@ -73,6 +75,7 @@
 - **`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**
   - **이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다.
 
+[v0.4]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.3...v0.4
 [v0.3]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.2...v0.3
 [v0.2]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.1...v0.2
 [v0.1]: https://github.com/WMJOON/w3c-ontology-study-notes/releases/tag/v0.1

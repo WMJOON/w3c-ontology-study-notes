@@ -101,6 +101,23 @@ ex:sub-b  ex:ownedBy  ex:parent-x .
 > - **OWL 2 QL**: RDB 위에서 질의를 SQL로 재작성(Query Rewriting)할 때 적합.
 > - **OWL 2 EL**: 수십만 개의 대규모 클래스 계층(예: 의료 온톨로지 SNOMED CT)을 빠르게 분류할 때 적합.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+W3C OWL 2 네임스페이스(`http://www.w3.org/2002/07/owl#`)의 주요 어휘를 역할별로 정리했다. 실무에서는 보통 OWL 2 RL 프로필에 속한 어휘 위주로 사용한다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **온톨로지 메타·버전** | `owl:Ontology`, `owl:imports`, `owl:versionIRI`, `owl:versionInfo`, `owl:priorVersion`, `owl:backwardCompatibleWith`, `owl:incompatibleWith`, `owl:deprecated`, `owl:OntologyProperty`, `owl:AnnotationProperty` | 온톨로지 파일 자체의 식별, 가져오기, 버전 이력 및 폐기 표시 |
+| **클래스 선언·집합 연산** | `owl:Class`, `owl:Thing`, `owl:Nothing`, `owl:equivalentClass`, `owl:disjointWith`, `owl:AllDisjointClasses`, `owl:disjointUnionOf`, `owl:unionOf`, `owl:intersectionOf`, `owl:complementOf`, `owl:oneOf`, `owl:members` | 클래스 정의, 동치·배타 공리, 합·교·여집합 및 열거 클래스 |
+| **클래스 제약 (Restriction)** | `owl:Restriction`, `owl:onProperty`, `owl:allValuesFrom`, `owl:someValuesFrom`, `owl:hasValue`, `owl:hasSelf`, `owl:cardinality`, `owl:minCardinality`, `owl:maxCardinality`, `owl:qualifiedCardinality`, `owl:minQualifiedCardinality`, `owl:maxQualifiedCardinality`, `owl:onClass`, `owl:onDataRange`, `owl:hasKey` | 특정 속성의 값 타입·존재·개수 조건으로 클래스를 정의하거나 키(Key) 선언 |
+| **속성 선언·관계 공리 (RBox)** | `owl:ObjectProperty`, `owl:DatatypeProperty`, `owl:FunctionalProperty`, `owl:InverseFunctionalProperty`, `owl:TransitiveProperty`, `owl:SymmetricProperty`, `owl:AsymmetricProperty`, `owl:ReflexiveProperty`, `owl:IrreflexiveProperty`, `owl:inverseOf`, `owl:equivalentProperty`, `owl:propertyDisjointWith`, `owl:AllDisjointProperties`, `owl:propertyChainAxiom`, `owl:topObjectProperty`, `owl:bottomObjectProperty`, `owl:topDataProperty`, `owl:bottomDataProperty` | 개체/값 속성 구분 및 대칭·전이·역관계·함수성·관계 연쇄 추론 규칙 |
+| **개체 동일·구분·부정** | `owl:NamedIndividual`, `owl:sameAs`, `owl:differentFrom`, `owl:AllDifferent`, `owl:distinctMembers`, `owl:NegativePropertyAssertion`, `owl:sourceIndividual`, `owl:assertionProperty`, `owl:targetIndividual`, `owl:targetValue` | 개체 선언, 동일/상이 선언, 특정 관계가 성립하지 않음(부정 사실) 명시 |
+| **자료형 범위·공리 주석** | `owl:DataRange`, `owl:onDatatype`, `owl:withRestrictions`, `owl:datatypeComplementOf`, `owl:Axiom`, `owl:annotatedSource`, `owl:annotatedProperty`, `owl:annotatedTarget` | XSD 자료형에 세부 제약(범위 등) 추가 및 공리 자체에 출처·주석 부착 |
+
+> 공식 스펙: [W3C OWL 2 Web Ontology Language Quick Reference](https://www.w3.org/TR/owl2-quick-reference/)
 ---
 
 > **다음 어휘로 이동**: [24-V4-XSD](04-XSD-값의_자료형.md) — 방금 본 `owl:DatatypeProperty`의 값(리터럴)에 어떤 표준 자료형(`xsd:integer`, `xsd:date` 등)을 쓰는지 **XSD**로 정리한다.

@@ -78,6 +78,23 @@ ORDER BY ?name                                       # 이름 가나다순 정�
 > [!note] 개발·데이터 관점 짚고 가기: Property Path(`+`, `*`)와 추론의 관계
 > 추론기를 미리 돌리지 않은(역방향) 환경에서도 SPARQL의 Property Path를 쓰면 `ex:sub-a ex:ownedBy+ ?parent`처럼 전이 관계를 질의 시점에 바로 따라갈 수 있다. 다만 이 경우 M4에서 본 것처럼 규칙이 모델이 아니라 다시 쿼리 안으로 들어오므로, 팀 내 규칙 공유 범위를 보고 Materialization과 Property Path를 적절히 선택한다.
 
+
+---
+
+## 4. 전체 키워드·연산자 한눈에 보기 (참고용)
+
+W3C SPARQL 1.1 Query & Update의 주요 키워드와 내장 함수를 기능별로 정리했다.
+
+| 범주 | 키워드 / 연산자 목록 | 요약 역할 |
+|------|----------------------|-----------|
+| **프롤로그·질의 형식** | `BASE`, `PREFIX`, `SELECT`, `DISTINCT`, `REDUCED`, `CONSTRUCT`, `DESCRIBE`, `ASK` | 네임스페이스 선언 및 표 조회·그래프 생성·참/거짓 판별 형식 선택 |
+| **데이터셋·패턴 매칭** | `FROM`, `FROM NAMED`, `WHERE`, `GRAPH`, `OPTIONAL`, `UNION`, `MINUS`, `FILTER`, `EXISTS`, `NOT EXISTS`, `BIND`, `VALUES`, `SERVICE` | 대상 그래프 지정, 선택·합집합·차집합 패턴, 조건 필터, 변수 바인딩, 연합 질의 |
+| **집계·정렬·제한** | `GROUP BY`, `HAVING`, `ORDER BY`, `ASC`, `DESC`, `LIMIT`, `OFFSET`, `COUNT`, `SUM`, `MIN`, `MAX`, `AVG`, `GROUP_CONCAT`, `SAMPLE` | 그룹별 통계 집계, 정렬 순서, 페이징 및 문자열 결합 |
+| **경로 탐색 (Property Path)** | `/` (연쇄), `\|` (대체), `^` (역방향), `*` (0회 이상), `+` (1회 이상), `?` (0~1회), `!` (부정) | 여러 홉에 걸친 그래프 관계 패턴을 한 줄로 탐색 |
+| **주요 내장 함수** | `STR`, `LANG`, `LANGMATCHES`, `DATATYPE`, `BOUND`, `IRI`, `URI`, `BNODE`, `COALESCE`, `IF`, `REGEX`, `CONTAINS`, `STRSTARTS`, `STRENDS`, `SUBSTR`, `STRLEN`, `REPLACE`, `LCASE`, `UCASE`, `NOW`, `YEAR`, `MONTH`, `DAY`, `ISIRI`, `ISBLANK`, `ISLITERAL`, `ISNUMERIC` | 문자열·정규식·날짜 추출, 타입 판별, 조건 분기 및 결측값 처리 |
+| **그래프 갱신 (Update)** | `INSERT DATA`, `DELETE DATA`, `DELETE ... INSERT ... WHERE`, `LOAD`, `CLEAR`, `CREATE`, `DROP`, `COPY`, `MOVE`, `ADD` | 트리플 스토어에 데이터를 직접 삽입·수정·삭제하거나 Named Graph 관리 |
+
+> 공식 스펙: [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) · [SPARQL 1.1 Update](https://www.w3.org/TR/sparql11-update/)
 ---
 
 > **다음 어휘로 이동**: [26-V6-SHACL](06-SHACL-데이터_검증.md) — 저장된 그래프가 정책 제약을 지키는지 검사하는 검증 어휘 **SHACL**을 살펴본다.

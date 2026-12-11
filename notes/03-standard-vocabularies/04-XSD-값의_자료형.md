@@ -88,6 +88,23 @@ ex:competitor-a  ex:foundedYear   2018 ;                                   # xsd
 > - **`xsd:dateTime` 타임존**: `"2026-12-08T10:00:00"`처럼 타임존이 빠지면 서로 다른 서버·에이전트가 남긴 시각을 정확히 정렬할 수 없다. 항상 UTC(`Z`) 또는 오프셋(`+09:00`)을 붙인다.
 > - **`xsd:decimal` vs `xsd:double`**: 금액·할인율·비율 등 정확한 수치가 필요한 비즈니스 데이터는 이진 부동소수점 오차가 생기는 `xsd:double` 대신 **`xsd:decimal`**을 쓰는 것이 안전하다.
 
+
+---
+
+## 5. 전체 자료형 한눈에 보기 (참고용)
+
+W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)에서 정의하는 내장 자료형 전체를 범주별로 정리했다. 사용하는 RDF/SPARQL/SHACL 도구의 지원 여부를 확인한 뒤 선택한다.
+
+| 범주 | 자료형 목록 | 요약 역할 |
+|------|-------------|-----------|
+| **문자열·토큰** | `xsd:string`, `xsd:normalizedString`, `xsd:token`, `xsd:language`, `xsd:Name`, `xsd:NCName`, `xsd:NMTOKEN`, `xsd:ID`, `xsd:IDREF`, `xsd:ENTITY` | 일반 텍스트, 공백 정규화 문자열, 언어 코드, XML 식별자 문자열 |
+| **논리·이진·URI** | `xsd:boolean`, `xsd:hexBinary`, `xsd:base64Binary`, `xsd:anyURI`, `xsd:QName`, `xsd:NOTATION` | 참/거짓, 16진수·Base64 바이너리, URI 문자열, XML 적격 이름 |
+| **실수·십진수** | `xsd:decimal`, `xsd:float`, `xsd:double` | 정밀 십진수(금액·비율 권장), 단정밀도/배정밀도 부동소수점 |
+| **정수 (부호·범위)** | `xsd:integer`, `xsd:nonPositiveInteger`, `xsd:negativeInteger`, `xsd:nonNegativeInteger`, `xsd:positiveInteger`, `xsd:long`, `xsd:int`, `xsd:short`, `xsd:byte`, `xsd:unsignedLong`, `xsd:unsignedInt`, `xsd:unsignedShort`, `xsd:unsignedByte` | 임의 정밀도 정수, 부호 제한 정수, 고정 비트 폭 정수 |
+| **날짜·시각** | `xsd:dateTime`, `xsd:dateTimeStamp`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gDay`, `xsd:gMonth` | 전체 날짜·시각(타임존 필수 포함), 날짜·시각 단독, 연/월/일 부분 날짜 |
+| **기간 (Duration)** | `xsd:duration`, `xsd:yearMonthDuration`, `xsd:dayTimeDuration` | ISO 8601 기간 표현(예: `P1Y2M`, `PT30M`) |
+
+> 공식 스펙: [W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
 ---
 
 > **다음 어휘로 이동**: [25-V5-SPARQL](05-SPARQL-정보_조회.md) — 이제 이렇게 모델링하고 자료형까지 갖춘 그래프에서 원하는 답을 꺼내는 질의 언어 **SPARQL**을 살펴본다.

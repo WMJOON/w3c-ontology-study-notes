@@ -73,6 +73,22 @@ ex:competitor-a  rdf:type         ex:DirectCompetitor ;      # 종류(타입): �
 > [!note] 개발·데이터 관점 짚고 가기: 쿼드(Quad)와 Named Graph
 > 실무 트리플 스토어(예: `pyoxigraph`, Fuseki)에서는 트리플 3요소에 **네 번째 요소(그래프 이름, Named Graph)**를 붙여 **쿼드(Quad)**로 관리한다. 이를 통해 "어느 파일·어느 시점에서 적재된 트리플인가"를 그래프 단위로 분리해 갱신하거나 삭제할 수 있다.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+실무에서는 위 핵심 개념만으로도 대부분 충분하지만, 컨테이너·리스트·재구체화(Reification) 등이 포함된 `.ttl`을 읽을 때를 위해 W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 범주별로 모아 두었다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **타입·속성 선언** | `rdf:type`, `rdf:Property` | 개체의 클래스 소속 지정(`a` 축약형), 속성 자체의 타입 선언 |
+| **리터럴·자료형** | `rdf:langString`, `rdf:HTML`, `rdf:XMLLiteral`, `rdf:JSON`, `rdf:PlainLiteral`, `rdf:CompoundLiteral`, `rdf:language`, `rdf:direction` | 언어 태그 문자열, HTML/XML/JSON 리터럴 및 방향성 문자열 자료형 |
+| **리스트 (닫힌 순서 목록)** | `rdf:List`, `rdf:first`, `rdf:rest`, `rdf:nil` | Turtle `(...)` 축약의 실제 내부 구조(연결 리스트) |
+| **컨테이너 (열린 묶음)** | `rdf:Bag`, `rdf:Seq`, `rdf:Alt`, `rdf:_1`, `rdf:_2`, ... | 순서 무관(`Bag`), 순서 있음(`Seq`), 대안 중 택1(`Alt`)과 순번 속성 |
+| **재구체화 (Reification)** | `rdf:Statement`, `rdf:subject`, `rdf:predicate`, `rdf:object`, `rdf:value` | 트리플 문장 자체를 하나의 리소스로 가리키거나 주석·대표값을 붙일 때 |
+
+> 공식 스펙: [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---
 
 > **다음 어휘로 이동**: [22-V2-RDFS](02-RDFS-분류와_관계_계층.md) — RDF 트리플 위에 **클래스·관계 계층**과 **사람이 읽을 이름**을 얹는 RDFS를 살펴본다.

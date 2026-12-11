@@ -85,6 +85,21 @@ RDFS를 처음 볼 때 **혼동하기 쉬운 지점**이다.
 > [!note] 개발·데이터 관점 짚고 가기
 > RDFS 추론만으로는 M4에서 본 **대칭(`Symmetric`)**이나 **전이(`Transitive`)** 관계를 표현할 수 없다. RDFS는 클래스·관계의 상하 계층과 `domain`/`range` 타입 추론까지만 담당하며, 더 풍부한 관계 공리는 다음 모듈인 **OWL**이 맡는다.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+W3C RDFS 네임스페이스(`http://www.w3.org/2000/01/rdf-schema#`)는 의도적으로 작고 단순하게 설계되어 아래 15개 어휘가 사실상 전부다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **핵심 클래스** | `rdfs:Resource`, `rdfs:Class`, `rdfs:Literal`, `rdfs:Datatype` | 모든 자원의 최상위(`Resource`), 클래스, 리터럴 값, 자료형 |
+| **계층·제약 추론** | `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range` | 클래스·속성 상하위 계층과 주어/목적어 타입 추론 규칙 |
+| **문서화·주석** | `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso`, `rdfs:isDefinedBy` | 사람이 읽는 이름, 설명, 관련 참고 링크, 정의 출처 온톨로지 |
+| **컨테이너 지원** | `rdfs:Container`, `rdfs:ContainerMembershipProperty`, `rdfs:member` | RDF 컨테이너(`Bag`/`Seq`/`Alt`)의 상위 클래스와 범용 멤버 속성 |
+
+> 공식 스펙: [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---
 
 > **다음 어휘로 이동**: [23-V3-OWL](03-OWL-공리와_추론.md) — `owl:Class`·`owl:ObjectProperty`·`owl:DatatypeProperty`와 대칭·전이·역관계 등 본격적인 **추론 공리**를 선언하는 **OWL**을 살펴본다.

@@ -63,4 +63,22 @@ ex:PeriodEnd a time:Instant ;
 
 **답 확인:** 아니다. 자료의 공식 발행일을 표현하는 데 의미가 맞으면 `dcterms:issued`와 날짜 값을 사용하는 방식으로 충분할 수 있다. 기간 자체와 그 관계가 필요한 경우 OWL-Time 모델링을 검토한다.
 
+
+---
+
+## 전체 어휘 한눈에 보기 (참고용)
+
+W3C OWL-Time(`http://www.w3.org/2006/time#`)의 시점·기간·달력·Allen 기간 관계 전체 어휘를 범주별로 정리했다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **시간 개체·좌표 클래스** | `time:TemporalEntity`, `time:Instant`, `time:Interval`, `time:ProperInterval`, `time:TemporalPosition`, `time:TimePosition`, `time:GeneralDateTimeDescription`, `time:DateTimeDescription`, `time:DateTimeInterval`, `time:TemporalDuration`, `time:Duration`, `time:GeneralDurationDescription`, `time:DurationDescription`, `time:TRS`, `time:TemporalUnit`, `time:DayOfWeek`, `time:MonthOfYear`, `time:TimeZone` | 시점·기간·길이, 시간 참조 체계(TRS), 달력 구조화 표현, 단위·요일·월·시간대 |
+| **시점·기간 연결 속성** | `time:hasTime`, `time:hasBeginning`, `time:hasEnd`, `time:before`, `time:after`, `time:inside`, `time:hasTemporalDuration`, `time:hasDuration`, `time:hasDurationDescription`, `time:hasXSDDuration`, `time:inTemporalPosition`, `time:inTimePosition`, `time:inDateTime`, `time:inXSDDate`, `time:inXSDDateTime`, `time:inXSDDateTimeStamp`, `time:inXSDgYear`, `time:inXSDgYearMonth` | 대상에 시점/기간·시작/종료·전후 관계 및 XSD 리터럴 값 연결 |
+| **Allen 기간 관계 (13종+)** | `time:intervalBefore`, `time:intervalAfter`, `time:intervalMeets`, `time:intervalMetBy`, `time:intervalOverlaps`, `time:intervalOverlappedBy`, `time:intervalStarts`, `time:intervalStartedBy`, `time:intervalDuring`, `time:intervalContains`, `time:intervalFinishes`, `time:intervalFinishedBy`, `time:intervalEquals`, `time:intervalDisjoint`, `time:intervalIn` | 두 기간(`ProperInterval`) 사이의 선후·맞닿음·중첩·포함·일치 위상 관계 |
+| **달력·단위·좌표 속성** | `time:hasTRS`, `time:numericPosition`, `time:nominalPosition`, `time:numericDuration`, `time:unitType`, `time:year`, `time:month`, `time:monthOfYear`, `time:week`, `time:day`, `time:dayOfWeek`, `time:dayOfYear`, `time:hour`, `time:minute`, `time:second`, `time:timeZone`, `time:years`, `time:months`, `time:weeks`, `time:days`, `time:hours`, `time:minutes`, `time:seconds` | 연·월·주·일·시·분·초 단위의 구조화된 시점 및 기간 길이 표현 |
+| **주요 단위·요일 개체** | `time:unitMillennium`, `time:unitCentury`, `time:unitDecade`, `time:unitYear`, `time:unitMonth`, `time:unitWeek`, `time:unitDay`, `time:unitHour`, `time:unitMinute`, `time:unitSecond`, `time:Monday`, `time:Tuesday`, `time:Wednesday`, `time:Thursday`, `time:Friday`, `time:Saturday`, `time:Sunday` | 표준 시간 단위 및 요일 개체 |
+
+> 공식 스펙: [W3C Time Ontology in OWL (OWL-Time)](https://www.w3.org/TR/owl-time/)
+
+---
 [다음: 커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md)

@@ -78,6 +78,20 @@ ex:auth-lead-ctrl  a               acl:Authorization ;        # [규칙 2] 팀�
 > [!note] 개발·데이터 관점 짚고 가기: `acl:Append`의 쓰임새
 > WAC에는 `Read`/`Write` 외에 **`acl:Append`**(추가 전용)가 있다. 기존 기록을 수정·삭제하지 못하고 새 로그만 쌓아야 하는 **감사 로그(Audit Log)나 수집 파이프라인 에이전트**에 최소 권한을 줄 때 매우 유용하다.
 
+
+---
+
+## 5. 전체 어휘 한눈에 보기 (참고용)
+
+Solid Web Access Control(`http://www.w3.org/ns/auth/acl#`)은 경량 ACL 어휘로, 아래 표가 전체 클래스·속성을 포괄한다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **핵심 클래스** | `acl:Authorization`, `acl:Access`, `acl:Read`, `acl:Write`, `acl:Append`, `acl:Control`, `acl:AuthenticatedAgent`, `acl:Origin` | 권한 규칙 단위, 4가지 접근 모드, 인증된 사용자 집단, 웹 Origin |
+| **주체 지정 속성** | `acl:agent`, `acl:agentClass`, `acl:agentGroup`, `acl:origin`, `acl:owner` *(구버전)* | 특정 사용자, 전체/인증 집단(`foaf:Agent`, `acl:AuthenticatedAgent`), 그룹, 허용 웹 앱 출처 |
+| **대상·모드·상속 속성** | `acl:accessTo`, `acl:accessToClass`, `acl:default`, `acl:defaultForNew` *(구버전)*, `acl:mode`, `acl:accessControl`, `acl:delegates` | 리소스/폴더 지정, 하위 항목 기본 상속 권한, 부여 모드, ACL 리소스 연결 |
+
+> 공식 스펙: [Solid Web Access Control (WAC)](https://solidproject.org/TR/wac)
 ---
 
 > **다음 모듈로 이동**: [32-V12-표준-어휘-재사용-가이드](12-GUIDE-표준_어휘_재사용.md) — Part 2의 마무리로, 이 방대한 표준 어휘들 앞에서 **"참조할지, 확장할지, 새로 정의할지"** 판단하는 실무 기준을 정리한다.

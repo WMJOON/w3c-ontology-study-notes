@@ -73,6 +73,23 @@ ex:report-policy  a  odrl:Set ;                          # 정책 규칙 묶음
 > [!note] 개발·데이터 관점 짚고 가기: ODRL의 제약 조건 (`odrl:constraint`)
 > ODRL은 `odrl:constraint`를 통해 "2026-12-31까지만 열람 가능(`dateTime`)", "한국 리전 내부에서만 사용(`spatial`)" 같은 조건부 권한도 선언할 수 있다. 단, ODRL은 **정책을 표현하는 표준**이므로, 실제 차단 실행(Enforcement)은 애플리케이션이나 OPA/정책 엔진이 ODRL을 해석해 수행한다.
 
+
+---
+
+## 4. 전체 어휘 한눈에 보기 (참고용)
+
+W3C ODRL 2.2(`http://www.w3.org/ns/odrl/2/`)의 핵심 모델과 어휘 전체를 범주별로 정리했다.
+
+| 범주 | 어휘 목록 | 요약 역할 |
+|------|-----------|-----------|
+| **정책·규칙 클래스** | `odrl:Policy`, `odrl:Set`, `odrl:Offer`, `odrl:Agreement`, `odrl:Rule`, `odrl:Permission`, `odrl:Prohibition`, `odrl:Duty`, `odrl:ConflictTerm` (`odrl:perm`, `odrl:prohibit`, `odrl:invalid`) | 정책 유형(일반/제안/계약), 허용·금지·의무 규칙, 충돌 해결 전략 |
+| **자산·주체·행위·제약 클래스** | `odrl:Asset`, `odrl:AssetCollection`, `odrl:Party`, `odrl:PartyCollection`, `odrl:Action`, `odrl:Constraint`, `odrl:LogicalConstraint`, `odrl:LeftOperand`, `odrl:Operator`, `odrl:RightOperand` | 대상 자원, 행위 주체, 행위, 조건식 및 논리 복합 제약 |
+| **정책·규칙 연결 속성** | `odrl:uid`, `odrl:profile`, `odrl:inheritFrom`, `odrl:conflict`, `odrl:permission`, `odrl:prohibition`, `odrl:obligation`, `odrl:duty`, `odrl:consequence`, `odrl:remedy`, `odrl:action`, `odrl:target`, `odrl:assigner`, `odrl:assignee`, `odrl:function`, `odrl:relation`, `odrl:partOf`, `odrl:source`, `odrl:refinement` | 정책 구조, 위반 시 제재(`consequence`)·구제(`remedy`), 대상·주체·하위 정제 연결 |
+| **제약 조건 속성** | `odrl:constraint`, `odrl:leftOperand`, `odrl:operator`, `odrl:rightOperand`, `odrl:rightOperandReference`, `odrl:dataType`, `odrl:unit`, `odrl:status`, `odrl:and`, `odrl:or`, `odrl:xone`, `odrl:andSequence` | "기간·지역·횟수" 조건식과 논리 결합(`and`/`or`/`xone`) |
+| **대표 행위 (Action)** | `odrl:use`, `odrl:transfer`, `odrl:read`, `odrl:modify`, `odrl:distribute`, `odrl:reproduce`, `odrl:derive`, `odrl:archive`, `odrl:delete`, `odrl:display`, `odrl:execute`, `odrl:extract`, `odrl:index`, `odrl:present`, `odrl:attribute`, `odrl:compensate`, `odrl:inform`, `odrl:obtainConsent` | 허용·금지·의무 대상이 되는 표준 행위 어휘 |
+| **비교 연산자 (Operator)** | `odrl:eq`, `odrl:neq`, `odrl:gt`, `odrl:gteq`, `odrl:lt`, `odrl:lteq`, `odrl:isA`, `odrl:hasPart`, `odrl:isPartOf`, `odrl:isAllOf`, `odrl:isAnyOf`, `odrl:isNoneOf` | 제약 조건의 좌변과 우변을 비교하는 표준 연산자 |
+
+> 공식 스펙: [W3C ODRL Vocabulary & Expression 2.2](https://www.w3.org/TR/odrl-vocab/)
 ---
 
 > **다음 어휘로 이동**: [31-V11-WAC](11-WAC-리소스_접근_관리.md) — 정책·라이선스 중심의 ODRL과 달리, 파일·리소스의 **읽기/쓰기/제어 접근권한(ACL)**을 가볍게 표현하는 **WAC**를 살펴본다.
