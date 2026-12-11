@@ -23,7 +23,7 @@ Part 1(M0–M7)에서 온톨로지의 원리, 실제 미니 문법(Worked Exampl
 
 | 순서 | 표준 | 접두사 | 한 줄 역할 | 언제 꺼내 쓰나 | 공식 스펙 |
 |------|------|--------|------------|----------------|-----------|
-| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어(트리플)**로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-01-concepts/) |
+| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어(트리플)**로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) |
 | **V2** | [RDFS](02-RDFS-분류와_관계_계층.md) | `rdfs:` | **클래스·관계 계층**과 사람이 읽을 이름(`label`) 정의 | 기본 개념 계층과 문서화 | [W3C RDFS 1.1](https://www.w3.org/TR/rdf-schema/) |
 | **V3** | [OWL](03-OWL-공리와_추론.md) | `owl:` | `Class`·`ObjectProperty`·`DatatypeProperty`와 **추론 공리** 선언 | 관계 규칙으로 새 사실을 도출할 때 | [W3C OWL 2](https://www.w3.org/TR/owl2-overview/) |
 | **V4** | [XSD](04-XSD-값의_자료형.md) | `xsd:` | `DatatypeProperty` 리터럴의 **자료형(숫자·날짜·불리언·URI)** 표준 지정 | 비교·정렬·SHACL 타입 검증의 기준 | [W3C XSD 1.1](https://www.w3.org/TR/xmlschema11-2/) |
@@ -136,20 +136,48 @@ XSD에는 앞의 세 가지보다 많은 자료형이 있다. 아래는 시장�
 | `xsd:duration` | 기간 | `"P1Y2M"^^xsd:duration` | 1년 2개월 같은 기간 |
 | `xsd:anyURI` | URI 자료형 | `"https://example.org/product"^^xsd:anyURI` | 웹 주소 등을 값으로 적은 리터럴 |
 
-**웹 주소는 두 방식으로 표현할 수 있다.** 주소를 문자열처럼 값으로 기록한다면 `"https://example.org/product"^^xsd:anyURI`처럼 적을 수 있고, 그래프에서 식별할 대상을 연결한다면 `<https://example.org/product>`처럼 IRI로 적을 수 있다. 전자는 `리터럴`, 후자는 `IRI`이므로 같은 RDF 용어가 아니다. 예시 주소는 표기 설명용이다. [W3C RDF 개념 명세](https://www.w3.org/TR/rdf11-01-concepts/)
+**웹 주소는 두 방식으로 표현할 수 있다.** 주소를 문자열처럼 값으로 기록한다면 `"https://example.org/product"^^xsd:anyURI`처럼 적을 수 있고, 그래프에서 식별할 대상을 연결한다면 `<https://example.org/product>`처럼 IRI로 적을 수 있다. 전자는 `리터럴`, 후자는 `IRI`이므로 같은 RDF 용어가 아니다. 예시 주소는 표기 설명용이다. [W3C RDF 개념 명세](https://www.w3.org/TR/rdf11-concepts/)
 
 ### 3.2 그 밖의 XSD 자료형
 
 다음도 XSD에서 정의한다. 이름을 외우기보다 필요할 때 찾아보고, 사용하는 RDF·OWL 도구가 해당 자료형을 지원하는지 확인하자.
 
-| 범주 | 자료형 |
-|---|---|
-| 정수 범위·부호 | `xsd:long`, `xsd:int`, `xsd:short`, `xsd:byte`, `xsd:nonPositiveInteger`, `xsd:negativeInteger`, `xsd:positiveInteger`, `xsd:unsignedLong`, `xsd:unsignedInt`, `xsd:unsignedShort`, `xsd:unsignedByte` |
-| 날짜 일부 | `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gDay`, `xsd:gMonth` |
-| 기간의 세부 종류 | `xsd:yearMonthDuration`, `xsd:dayTimeDuration` |
-| 이진 데이터 | `xsd:hexBinary`, `xsd:base64Binary` |
-| XML 이름·문자열 | `xsd:normalizedString`, `xsd:token`, `xsd:language`, `xsd:Name`, `xsd:NCName`, `xsd:NMTOKEN`, `xsd:NMTOKENS`, `xsd:ID`, `xsd:IDREF`, `xsd:IDREFS`, `xsd:ENTITY`, `xsd:ENTITIES` |
-| XML 이름 공간 관련 | `xsd:QName`, `xsd:NOTATION` |
+| 자료형 | 한글명 | 예시 | 사용할 수 있는 값 |
+|---|---|---|---|
+| `xsd:long` | 64비트 정수 | `"9000000000"^^xsd:long` | 부호 있는 64비트 정수 |
+| `xsd:int` | 32비트 정수 | `"42000"^^xsd:int` | 부호 있는 32비트 정수 |
+| `xsd:short` | 16비트 정수 | `"32000"^^xsd:short` | 부호 있는 16비트 정수 |
+| `xsd:byte` | 8비트 정수 | `"120"^^xsd:byte` | `-128`부터 `127`까지의 정수 |
+| `xsd:nonPositiveInteger` | 0 이하 정수 | `"-5"^^xsd:nonPositiveInteger` | 0 이하(`≤ 0`)의 정수 |
+| `xsd:negativeInteger` | 음의 정수 | `"-1"^^xsd:negativeInteger` | 0보다 작은(`< 0`) 정수 |
+| `xsd:positiveInteger` | 양의 정수 | `"10"^^xsd:positiveInteger` | 1 이상(`> 0`)의 정수 |
+| `xsd:unsignedLong` | 부호 없는 64비트 정수 | `"18000000000"^^xsd:unsignedLong` | 0 이상의 64비트 정수 |
+| `xsd:unsignedInt` | 부호 없는 32비트 정수 | `"65536"^^xsd:unsignedInt` | 0 이상의 32비트 정수 |
+| `xsd:unsignedShort` | 부호 없는 16비트 정수 | `"8080"^^xsd:unsignedShort` | 0 이상의 16비트 정수 |
+| `xsd:unsignedByte` | 부호 없는 8비트 정수 | `"255"^^xsd:unsignedByte` | `0`부터 `255`까지의 정수 |
+| `xsd:gYearMonth` | 연월 | `"2026-12"^^xsd:gYearMonth` | 연도와 월만 나타내는 값 |
+| `xsd:gYear` | 연도 | `"2026"^^xsd:gYear` | 연도만 나타내는 값 |
+| `xsd:gMonthDay` | 월일 | `"--12-25"^^xsd:gMonthDay` | 매년 반복되는 월과 일 |
+| `xsd:gDay` | 일 | `"---15"^^xsd:gDay` | 매월 반복되는 일자 |
+| `xsd:gMonth` | 월 | `"--12"^^xsd:gMonth` | 매년 반복되는 월 |
+| `xsd:yearMonthDuration` | 연월 기간 | `"P1Y6M"^^xsd:yearMonthDuration` | 연·월 단위의 기간 (대소 비교 가능) |
+| `xsd:dayTimeDuration` | 일시 기간 | `"P3DT12H"^^xsd:dayTimeDuration` | 일·시·분·초 단위의 기간 (대소 비교 가능) |
+| `xsd:hexBinary` | 16진수 이진 데이터 | `"0FB7"^^xsd:hexBinary` | 16진수로 인코딩된 바이너리 값 |
+| `xsd:base64Binary` | Base64 이진 데이터 | `"SGVsbG8="^^xsd:base64Binary` | Base64로 인코딩된 바이너리 값 |
+| `xsd:normalizedString` | 정규화 문자열 | `"서울시 강남구"^^xsd:normalizedString` | 줄바꿈·탭을 공백으로 바꾼 문자열 |
+| `xsd:token` | 토큰 문자열 | `"PLAN-A"^^xsd:token` | 앞뒤 공백 제거 및 연속 공백을 하나로 줄인 문자열 |
+| `xsd:language` | 언어 코드 | `"ko-KR"^^xsd:language` | BCP 47 형식의 언어 태그 문자열 |
+| `xsd:Name` | XML 이름 | `"ex:Plan"^^xsd:Name` | XML 이름 규칙을 따르는 문자열 |
+| `xsd:NCName` | 비콜론 XML 이름 | `"BasicPlan"^^xsd:NCName` | 콜론(`:`)을 포함하지 않는 XML 이름 |
+| `xsd:NMTOKEN` | 이름 토큰 | `"v1.2"^^xsd:NMTOKEN` | XML 이름 토큰 문자열 |
+| `xsd:NMTOKENS` | 이름 토큰 목록 | `"v1.2 v1.3"^^xsd:NMTOKENS` | 공백으로 구분된 `NMTOKEN` 목록 |
+| `xsd:ID` | XML 식별자 | `"doc-001"^^xsd:ID` | XML 문서 내 고유 식별자 문자열 |
+| `xsd:IDREF` | XML 식별자 참조 | `"doc-001"^^xsd:IDREF` | `xsd:ID` 값을 참조하는 문자열 |
+| `xsd:IDREFS` | XML 식별자 참조 목록 | `"doc-001 doc-002"^^xsd:IDREFS` | 공백으로 구분된 `IDREF` 목록 |
+| `xsd:ENTITY` | XML 엔티티 | `"logoImg"^^xsd:ENTITY` | XML에서 선언된 엔티티 이름 |
+| `xsd:ENTITIES` | XML 엔티티 목록 | `"logoImg iconImg"^^xsd:ENTITIES` | 공백으로 구분된 `ENTITY` 목록 |
+| `xsd:QName` | 적격 이름 | `"ex:price"^^xsd:QName` | 접두사를 포함한 XML 적격 이름 |
+| `xsd:NOTATION` | 표기법 이름 | `"ex:jpeg"^^xsd:NOTATION` | XML 표기법 선언을 참조하는 이름 |
 
 이 표는 읽기용 안내이며 XSD의 모든 특수·추상 자료형과 제약을 망라한 정의표는 아니다. 정확한 범위와 사용 조건은 [W3C XSD 자료형 명세](https://www.w3.org/TR/xmlschema11-2/)를 확인한다. RDF 도구의 지원은 별도로 확인해야 한다.
 
