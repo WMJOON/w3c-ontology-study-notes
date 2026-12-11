@@ -26,6 +26,7 @@ def local_name(uri) -> str:
 def main():
     g = Graph()
     g.parse(BASE / "ontology" / "memory-tbox.ttl", format="turtle")
+    g.parse(BASE / "data" / "workflow-steps.ttl", format="turtle")
     g.parse(BASE / "data" / "memories.ttl", format="turtle")
 
     # 1. SHACL 검증

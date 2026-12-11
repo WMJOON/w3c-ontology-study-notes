@@ -1,0 +1,30 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix mem:    <https://example.org/agent-memory#> .
+
+# =============================================================================
+# 워크플로우 설계 층 (P-Plan) — 기억(Work-Memory)이 매달리는 4단계 파이프라인
+#   CrawlStep (수집) -> ExtractStep (추출) -> ValidateStep (검증) -> DeployStep (배포)
+# =============================================================================
+
+mem:DataIngestionPlan a p-plan:Plan ;
+    rdfs:label "외부 문서 수집·추출·검증·배포 파이프라인"@ko .
+
+mem:CrawlStep a p-plan:Step ;
+    p-plan:isStepOfPlan mem:DataIngestionPlan ;
+    rdfs:label "1단계: 외부 API·문서 수집 (Crawl)"@ko .
+
+mem:ExtractStep a p-plan:Step ;
+    p-plan:isStepOfPlan mem:DataIngestionPlan ;
+    p-plan:isPrecededBy mem:CrawlStep ;
+    rdfs:label "2단계: LLM 구조화 추출 (Extract)"@ko .
+
+mem:ValidateStep a p-plan:Step ;
+    p-plan:isStepOfPlan mem:DataIngestionPlan ;
+    p-plan:isPrecededBy mem:ExtractStep ;
+    rdfs:label "3단계: SHACL 계약 검증 (Validate)"@ko .
+
+mem:DeployStep a p-plan:Step ;
+    p-plan:isStepOfPlan mem:DataIngestionPlan ;
+    p-plan:isPrecededBy mem:ValidateStep ;
+    rdfs:label "4단계: 정본 그래프 적재·배포 (Deploy)"@ko .

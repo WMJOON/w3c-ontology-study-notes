@@ -3,6 +3,7 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix p-plan:  <http://purl.org/net/p-plan#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix wm:      <https://mso.dev/ontology/work-memory#> .
 
@@ -95,6 +96,16 @@ wm:verifiedIn a owl:ObjectProperty ;
     rdfs:domain wm:MemoryEntry ;
     rdfs:range  wm:ReleaseNote ;
     rdfs:label "릴리스에서 유효성 재검증됨"@ko .
+
+wm:occurredAtStep a owl:ObjectProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  p-plan:Step ;
+    rdfs:label "발생한 워크플로우 단계 (Workflow <-> Memory 연결)"@ko .
+
+wm:guardsStep a owl:ObjectProperty ;
+    rdfs:domain wm:Principle ;
+    rdfs:range  p-plan:Step ;
+    rdfs:label "운영 원칙이 방어하는 워크플로우 단계 (환류 루프)"@ko .
 
 # ─── 4. 속성 (Datatype Properties) ───────────────────────────────────────────
 

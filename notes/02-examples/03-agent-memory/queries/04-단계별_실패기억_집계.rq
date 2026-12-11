@@ -1,0 +1,21 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+PREFIX wm:     <https://mso.dev/ontology/work-memory#>
+
+# 04. Workflow(P-Plan) 단계별 누적 실패 기억(IssueNote) 수 · 총 손실(분) · 방어 원칙(Principle) 조회
+SELECT ?step ?stepLabel (COUNT(DISTINCT ?issue) AS ?issueCount) (COALESCE(SUM(?down), 0) AS ?totalDowntimeMin) (COUNT(DISTINCT ?pr) AS ?guardPrinciples)
+WHERE {
+    ?step a p-plan:Step ;
+          rdfs:label ?stepLabel .
+    OPTIONAL {
+        ?issue a wm:IssueNote ;
+               wm:occurredAtStep ?step ;
+               wm:downtimeMin ?down .
+    }
+    OPTIONAL {
+        ?pr a wm:Principle ;
+            wm:guardsStep ?step .
+    }
+}
+GROUP BY ?step ?stepLabel
+ORDER BY DESC(?totalDowntimeMin) ?step
