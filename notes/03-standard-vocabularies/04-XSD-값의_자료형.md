@@ -95,9 +95,31 @@ ex:competitor-a  ex:foundedYear   2018 ;                                   # xsd
 
 W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)의 내장 자료형 전체를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
 | `xsd:string` | 문자열 | 일반 유니코드 문자열 | `"엔터프라이즈 요금제"^^xsd:string` |
+| `xsd:boolean` | 불리언(참/거짓) | 참(`true`) 또는 거짓(`false`) 논리값 | `"true"^^xsd:boolean` |
+| `xsd:anyURI` | URI 리터럴 | 웹 주소·URI를 리터럴 값으로 표현 (개체 IRI와 구분) | `"https://example.org"^^xsd:anyURI` |
+| `xsd:decimal` | 십진수 | 오차 없는 임의 정밀도 10진수 (금액·비율 권장) | `"29900.50"^^xsd:decimal` |
+| `xsd:float` | 단정밀도 부동소수점 | IEEE 32비트 근사 실수 | `"1.5E2"^^xsd:float` |
+| `xsd:double` | 배정밀도 부동소수점 | IEEE 64비트 근사 실수 | `"3.14159265"^^xsd:double` |
+| `xsd:integer` | 정수 | 임의 크기의 정수 (음수·0·양수 모두 가능) | `"1250"^^xsd:integer` |
+| `xsd:nonNegativeInteger` | 음이 아닌 정수 | 0 이상의 정수 (`≥ 0`, 인원·개수에 권장) | `"0"^^xsd:nonNegativeInteger` |
+| `xsd:positiveInteger` | 양의 정수 | 1 이상의 정수 (`> 0`) | `"10"^^xsd:positiveInteger` |
+| `xsd:dateTime` | 날짜와 시각 | 날짜와 시각 (타임존 선택) | `"2026-12-11T09:00:00+09:00"^^xsd:dateTime` |
+| `xsd:dateTimeStamp` | 타임존 필수 날짜·시각 | 타임존 표기가 필수인 날짜와 시각 (XSD 1.1) | `"2026-12-11T09:00:00+09:00"^^xsd:dateTimeStamp` |
+| `xsd:date` | 날짜 | 연-월-일 날짜 단독 표현 | `"2026-12-11"^^xsd:date` |
+| `xsd:time` | 시각 | 시:분:초 시각 단독 표현 | `"09:30:00+09:00"^^xsd:time` |
+| `xsd:gYearMonth` | 연월 | 연도와 월만 표현 | `"2026-12"^^xsd:gYearMonth` |
+| `xsd:gYear` | 연도 | 연도만 표현 | `"2026"^^xsd:gYear` |
+| `xsd:duration` | 기간 | ISO 8601 일반 기간 표현 | `"P1Y2M3DT4H"^^xsd:duration` |
+
+### 기타 어휘
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
 | `xsd:normalizedString` | 정규화 문자열 | 줄바꿈·탭을 공백으로 정규화한 문자열 | `"서울시 강남구"^^xsd:normalizedString` |
 | `xsd:token` | 토큰 문자열 | 앞뒤 공백 제거 및 연속 공백을 하나로 줄인 문자열 | `"PLAN-A"^^xsd:token` |
 | `xsd:language` | 언어 코드 | BCP 47 표준 언어 태그 문자열 | `"ko-KR"^^xsd:language` |
@@ -107,20 +129,12 @@ W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)의 내장 자료형 전�
 | `xsd:ID` | XML 식별자 | XML 문서 내 고유 식별자 문자열 | `"doc-001"^^xsd:ID` |
 | `xsd:IDREF` | XML 식별자 참조 | `xsd:ID` 값을 참조하는 문자열 | `"doc-001"^^xsd:IDREF` |
 | `xsd:ENTITY` | XML 엔티티 | XML에서 선언된 엔티티 이름 | `"logoImg"^^xsd:ENTITY` |
-| `xsd:boolean` | 불리언(참/거짓) | 참(`true`) 또는 거짓(`false`) 논리값 | `"true"^^xsd:boolean` |
 | `xsd:hexBinary` | 16진수 이진 데이터 | 16진수로 인코딩된 바이너리 데이터 | `"0FB7"^^xsd:hexBinary` |
 | `xsd:base64Binary` | Base64 이진 데이터 | Base64로 인코딩된 바이너리 데이터 | `"SGVsbG8="^^xsd:base64Binary` |
-| `xsd:anyURI` | URI 리터럴 | 웹 주소·URI를 리터럴 값으로 표현 (개체 IRI와 구분) | `"https://example.org"^^xsd:anyURI` |
 | `xsd:QName` | 적격 이름 | 접두사를 포함한 XML 적격 이름 | `"ex:price"^^xsd:QName` |
 | `xsd:NOTATION` | 표기법 이름 | XML 표기법 선언 참조 | `"ex:jpeg"^^xsd:NOTATION` |
-| `xsd:decimal` | 십진수 | 오차 없는 임의 정밀도 10진수 (금액·비율 권장) | `"29900.50"^^xsd:decimal` |
-| `xsd:float` | 단정밀도 부동소수점 | IEEE 32비트 근사 실수 | `"1.5E2"^^xsd:float` |
-| `xsd:double` | 배정밀도 부동소수점 | IEEE 64비트 근사 실수 | `"3.14159265"^^xsd:double` |
-| `xsd:integer` | 정수 | 임의 크기의 정수 (음수·0·양수 모두 가능) | `"1250"^^xsd:integer` |
 | `xsd:nonPositiveInteger` | 0 이하 정수 | 0 이하의 정수 (`≤ 0`) | `"-5"^^xsd:nonPositiveInteger` |
 | `xsd:negativeInteger` | 음의 정수 | 0보다 작은 정수 (`< 0`) | `"-1"^^xsd:negativeInteger` |
-| `xsd:nonNegativeInteger` | 음이 아닌 정수 | 0 이상의 정수 (`≥ 0`, 인원·개수에 권장) | `"0"^^xsd:nonNegativeInteger` |
-| `xsd:positiveInteger` | 양의 정수 | 1 이상의 정수 (`> 0`) | `"10"^^xsd:positiveInteger` |
 | `xsd:long` | 64비트 정수 | 부호 있는 64비트 정수 | `"9000000000"^^xsd:long` |
 | `xsd:int` | 32비트 정수 | 부호 있는 32비트 정수 | `"42000"^^xsd:int` |
 | `xsd:short` | 16비트 정수 | 부호 있는 16비트 정수 | `"32000"^^xsd:short` |
@@ -129,20 +143,14 @@ W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)의 내장 자료형 전�
 | `xsd:unsignedInt` | 부호 없는 32비트 정수 | 0 이상 32비트 정수 | `"65536"^^xsd:unsignedInt` |
 | `xsd:unsignedShort` | 부호 없는 16비트 정수 | 0 이상 16비트 정수 | `"8080"^^xsd:unsignedShort` |
 | `xsd:unsignedByte` | 부호 없는 8비트 정수 | 0~255 범위 정수 | `"255"^^xsd:unsignedByte` |
-| `xsd:dateTime` | 날짜와 시각 | 날짜와 시각 (타임존 선택) | `"2026-12-11T09:00:00+09:00"^^xsd:dateTime` |
-| `xsd:dateTimeStamp` | 타임존 필수 날짜·시각 | 타임존 표기가 필수인 날짜와 시각 (XSD 1.1) | `"2026-12-11T09:00:00+09:00"^^xsd:dateTimeStamp` |
-| `xsd:date` | 날짜 | 연-월-일 날짜 단독 표현 | `"2026-12-11"^^xsd:date` |
-| `xsd:time` | 시각 | 시:분:초 시각 단독 표현 | `"09:30:00+09:00"^^xsd:time` |
-| `xsd:gYearMonth` | 연월 | 연도와 월만 표현 | `"2026-12"^^xsd:gYearMonth` |
-| `xsd:gYear` | 연도 | 연도만 표현 | `"2026"^^xsd:gYear` |
 | `xsd:gMonthDay` | 월일 | 매년 반복되는 월과 일 표현 | `"--12-25"^^xsd:gMonthDay` |
 | `xsd:gDay` | 일 | 매월 반복되는 일자 표현 | `"---15"^^xsd:gDay` |
 | `xsd:gMonth` | 월 | 매년 반복되는 월 표현 | `"--12"^^xsd:gMonth` |
-| `xsd:duration` | 기간 | ISO 8601 일반 기간 표현 | `"P1Y2M3DT4H"^^xsd:duration` |
 | `xsd:yearMonthDuration` | 연월 기간 | 연·월 단위 기간 (대소 비교 가능) | `"P1Y6M"^^xsd:yearMonthDuration` |
 | `xsd:dayTimeDuration` | 일시 기간 | 일·시·분·초 단위 기간 (대소 비교 가능) | `"P3DT12H"^^xsd:dayTimeDuration` |
 
 > 공식 스펙: [W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
+
 ---
 
 > **다음 어휘로 이동**: [25-V5-SPARQL](05-SPARQL-정보_조회.md) — 이제 이렇게 모델링하고 자료형까지 갖춘 그래프에서 원하는 답을 꺼내는 질의 언어 **SPARQL**을 살펴본다.

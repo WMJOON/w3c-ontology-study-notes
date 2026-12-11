@@ -80,22 +80,31 @@ ex:competitor-a  rdf:type         ex:DirectCompetitor ;      # 종류(타입): �
 
 W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
 | `rdf:type` | 유형(소속) | 개체가 특정 클래스의 인스턴스임을 선언 (`a`로 축약) | `ex:companyA rdf:type ex:Competitor .` |
 | `rdf:Property` | 속성 | 트리플의 술어 역할을 하는 속성 자체의 클래스 | `ex:hasPrice a rdf:Property .` |
 | `rdf:langString` | 언어 태그 문자열 | 언어 태그가 붙은 문자열 리터럴의 자료형 | `"경쟁사"@ko` |
 | `rdf:HTML` | HTML 리터럴 | HTML 마크업 조각을 값으로 담는 자료형 | `"<b>강조</b>"^^rdf:HTML` |
-| `rdf:XMLLiteral` | XML 리터럴 | XML 콘텐츠를 값으로 담는 자료형 | `"<note>메모</note>"^^rdf:XMLLiteral` |
 | `rdf:JSON` | JSON 리터럴 | JSON 데이터를 리터럴 값으로 담는 자료형 | `"{\"tier\":1}"^^rdf:JSON` |
-| `rdf:PlainLiteral` | 평문 리터럴 | 언어 태그 문자열과 일반 문자열을 통합하는 구형 자료형 | `"예시@ko"^^rdf:PlainLiteral` |
-| `rdf:CompoundLiteral` | 복합 리터럴 | 언어와 텍스트 방향을 함께 표현하는 복합 리터럴 노드 | `_:lbl a rdf:CompoundLiteral .` |
-| `rdf:language` | 언어 지정 | `rdf:CompoundLiteral`의 언어 태그 지정 | `_:lbl rdf:language "ko" .` |
-| `rdf:direction` | 텍스트 방향 | `rdf:CompoundLiteral`의 쓰기 방향(`ltr`/`rtl`) 지정 | `_:lbl rdf:direction "ltr" .` |
 | `rdf:List` | 리스트 | 닫힌 순서 목록(Turtle `(...)` 축약의 내부 클래스) | `_:list1 a rdf:List .` |
 | `rdf:first` | 첫 원소 | `rdf:List`의 첫 번째 항목 지정 | `_:list1 rdf:first ex:itemA .` |
 | `rdf:rest` | 나머지 목록 | `rdf:List`에서 첫 원소를 제외한 다음 노드 연결 | `_:list1 rdf:rest _:list2 .` |
 | `rdf:nil` | 빈 리스트 | 리스트의 끝을 나타내는 빈 목록 개체 | `_:list2 rdf:rest rdf:nil .` |
+
+### 기타 어휘
+
+평소 트리플 작성 시에는 쓰지 않는 특수·구형 어휘다. 특히 `rdf:Statement`·`subject`·`predicate`·`object`는 문장 자체에 메타데이터를 붙이는 **재구체화(Reification)** 용도이며, 일반 사실은 Turtle의 순서로 표현한다.
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `rdf:XMLLiteral` | XML 리터럴 | XML 콘텐츠를 값으로 담는 자료형 | `"<note>메모</note>"^^rdf:XMLLiteral` |
+| `rdf:PlainLiteral` | 평문 리터럴 | 언어 태그 문자열과 일반 문자열을 통합하는 구형 자료형 | `"예시@ko"^^rdf:PlainLiteral` |
+| `rdf:CompoundLiteral` | 복합 리터럴 | 언어와 텍스트 방향을 함께 표현하는 복합 리터럴 노드 | `_:lbl a rdf:CompoundLiteral .` |
+| `rdf:language` | 언어 지정 | `rdf:CompoundLiteral`의 언어 태그 지정 | `_:lbl rdf:language "ko" .` |
+| `rdf:direction` | 텍스트 방향 | `rdf:CompoundLiteral`의 쓰기 방향(`ltr`/`rtl`) 지정 | `_:lbl rdf:direction "ltr" .` |
 | `rdf:Bag` | 비순서 묶음 | 순서가 중요하지 않은 열린 컨테이너 | `ex:tags a rdf:Bag .` |
 | `rdf:Seq` | 순서 목록 | 순서가 중요한 열린 컨테이너 | `ex:steps a rdf:Seq .` |
 | `rdf:Alt` | 대안 묶음 | 여러 대안 중 하나를 선택하는 컨테이너 | `ex:mirrors a rdf:Alt .` |
@@ -107,6 +116,7 @@ W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전
 | `rdf:value` | 대표값 | 복합 구조 노드에서 주된 값을 가리킬 때 사용 | `ex:priceNode rdf:value 10000 .` |
 
 > 공식 스펙: [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
+
 ---
 
 > **다음 어휘로 이동**: [22-V2-RDFS](02-RDFS-분류와_관계_계층.md) — RDF 트리플 위에 **클래스·관계 계층**과 **사람이 읽을 이름**을 얹는 RDFS를 살펴본다.

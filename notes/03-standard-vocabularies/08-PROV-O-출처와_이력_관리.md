@@ -117,6 +117,8 @@ PROV-O를 붙여 두면 **사람이 검증한 사실과 AI 모델이 자동 추�
 
 W3C PROV-O(`http://www.w3.org/ns/prov#`)의 Starting Point · Expanded · Qualified 전체 어휘를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
 | `prov:Entity` | 산출물(개체) | 추적 대상이 되는 데이터·문서·산출물 | `ex:reportV1 a prov:Entity .` |
@@ -126,7 +128,6 @@ W3C PROV-O(`http://www.w3.org/ns/prov#`)의 Starting Point · Expanded · Qualif
 | `prov:wasDerivedFrom` | 파생 원본 | 산출물이 어느 원본 산출물에서 파생되었는지 연결 | `ex:reportV1 prov:wasDerivedFrom ex:rawData .` |
 | `prov:wasAttributedTo` | 책임 주체 | 산출물의 작성·책임 주체 연결 | `ex:reportV1 prov:wasAttributedTo ex:strategyTeam .` |
 | `prov:used` | 사용 재료 | 활동이 입력 재료로 사용한 산출물 연결 | `ex:run01 prov:used ex:rawData .` |
-| `prov:wasInformedBy` | 선행 활동 전달 | 활동 A가 활동 B의 산출물을 통해 정보를 전달받음 | `ex:verifyRun prov:wasInformedBy ex:draftRun .` |
 | `prov:wasAssociatedWith` | 수행 주체 | 활동을 수행하거나 관여한 주체 연결 | `ex:run01 prov:wasAssociatedWith ex:agentBot .` |
 | `prov:actedOnBehalfOf` | 위임 대행 | 주체 A가 주체 B의 위임을 받아 행동함 | `ex:agentBot prov:actedOnBehalfOf ex:pmKim .` |
 | `prov:startedAtTime` | 시작 시각 | 활동이 시작된 시각 (`xsd:dateTime`) | `ex:run01 prov:startedAtTime "2026-12-10T09:00:00Z"^^xsd:dateTime .` |
@@ -134,18 +135,28 @@ W3C PROV-O(`http://www.w3.org/ns/prov#`)의 Starting Point · Expanded · Qualif
 | `prov:Person` | 사람 주체 | 사람 행위자 (`prov:Agent` 하위) | `ex:pmKim a prov:Person .` |
 | `prov:Organization` | 조직 주체 | 조직·기관 행위자 (`prov:Agent` 하위) | `ex:strategyTeam a prov:Organization .` |
 | `prov:SoftwareAgent` | 소프트웨어 주체 | 스크립트·시스템·AI 에이전트 (`prov:Agent` 하위) | `ex:agentBot a prov:SoftwareAgent .` |
+| `prov:generatedAtTime` | 생성 시각 | 산출물이 생성된 시각 (`xsd:dateTime`) | `ex:reportV1 prov:generatedAtTime "2026-12-10T09:15:00Z"^^xsd:dateTime .` |
+| `prov:invalidatedAtTime` | 무효화 시각 | 산출물이 폐기·무효화된 시각 | `ex:oldNews prov:invalidatedAtTime "2026-12-11T10:00:00Z"^^xsd:dateTime .` |
+| `prov:wasInvalidatedBy` | 무효화 활동 | 산출물을 폐기·무효화한 활동 | `ex:oldNews prov:wasInvalidatedBy ex:retractRun .` |
+| `prov:wasRevisionOf` | 개정 원본 | 이전 버전의 개정판임을 표시 | `ex:reportV2 prov:wasRevisionOf ex:reportV1 .` |
+| `prov:wasQuotedFrom` | 인용 원본 | 원본의 일부를 직접 인용했음을 표시 | `ex:quote1 prov:wasQuotedFrom ex:irDoc .` |
+| `prov:hadPrimarySource` | 1차 원천 출처 | 1차 원천 자료임을 표시 | `ex:summary prov:hadPrimarySource ex:officialFiling .` |
+| `prov:Plan` | 계획 | 활동이 따르는 절차·계획 (내부 단계는 `P-Plan` 확장) | `ex:sopPlan a prov:Plan .` |
+| `prov:Role` | 역할 | 주체나 산출물이 활동에서 맡은 구체적 역할 | `ex:reviewerRole a prov:Role .` |
+
+### 기타 어휘
+
+관계 자체에 역할·계획·시각 등을 덧붙이는 **Qualified(상세화)** 패턴과 확장 보조 어휘다. 단순 출처 추적에서는 위 기본 어휘만으로도 충분하다.
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `prov:wasInformedBy` | 선행 활동 전달 | 활동 A가 활동 B의 산출물을 통해 정보를 전달받음 | `ex:verifyRun prov:wasInformedBy ex:draftRun .` |
 | `prov:Collection` | 산출물 묶음 | 여러 `Entity`를 구성원으로 담는 컬렉션 | `ex:q4Dataset a prov:Collection .` |
 | `prov:EmptyCollection` | 빈 묶음 | 구성원이 없는 빈 컬렉션 | `ex:initSet a prov:EmptyCollection .` |
 | `prov:Bundle` | 출처 번들 | 출처 기록 자체에 출처를 붙이기 위한 묶음 | `ex:auditBundle a prov:Bundle .` |
 | `prov:Location` | 위치 | 물리적·지리적·논리적 위치 | `ex:seoulRegion a prov:Location .` |
-| `prov:generatedAtTime` | 생성 시각 | 산출물이 생성된 시각 (`xsd:dateTime`) | `ex:reportV1 prov:generatedAtTime "2026-12-10T09:15:00Z"^^xsd:dateTime .` |
-| `prov:invalidatedAtTime` | 무효화 시각 | 산출물이 폐기·무효화된 시각 | `ex:oldNews prov:invalidatedAtTime "2026-12-11T10:00:00Z"^^xsd:dateTime .` |
-| `prov:wasInvalidatedBy` | 무효화 활동 | 산출물을 폐기·무효화한 활동 | `ex:oldNews prov:wasInvalidatedBy ex:retractRun .` |
 | `prov:generated` | 생성함(역관계) | `wasGeneratedBy`의 역관계 (활동 → 산출물) | `ex:run01 prov:generated ex:reportV1 .` |
 | `prov:invalidated` | 무효화함(역관계) | `wasInvalidatedBy`의 역관계 (활동 → 산출물) | `ex:retractRun prov:invalidated ex:oldNews .` |
-| `prov:wasRevisionOf` | 개정 원본 | 이전 버전의 개정판임을 표시 | `ex:reportV2 prov:wasRevisionOf ex:reportV1 .` |
-| `prov:wasQuotedFrom` | 인용 원본 | 원본의 일부를 직접 인용했음을 표시 | `ex:quote1 prov:wasQuotedFrom ex:irDoc .` |
-| `prov:hadPrimarySource` | 1차 원천 출처 | 1차 원천 자료임을 표시 | `ex:summary prov:hadPrimarySource ex:officialFiling .` |
 | `prov:alternateOf` | 대체 표현 | 같은 현실 대상을 다른 관점/시점으로 표현한 개체 | `ex:priceDec prov:alternateOf ex:priceNov .` |
 | `prov:specializationOf` | 특정화 표현 | 더 구체적인 기간·버전으로 한정된 개체 | `ex:priceDec prov:specializationOf ex:pricePage .` |
 | `prov:hadMember` | 컬렉션 구성원 | `Collection`에 포함된 개별 `Entity` 연결 | `ex:q4Dataset prov:hadMember ex:rawData .` |
@@ -171,8 +182,6 @@ W3C PROV-O(`http://www.w3.org/ns/prov#`)의 Starting Point · Expanded · Qualif
 | `prov:Attribution` | 귀속 상세화 | `wasAttributedTo`에 역할을 붙이는 노드 | `[ a prov:Attribution ; prov:agent ex:pmKim ]` |
 | `prov:Association` | 관여 상세화 | `wasAssociatedWith`에 계획·역할을 붙이는 노드 | `[ a prov:Association ; prov:agent ex:bot ; prov:hadPlan ex:plan1 ]` |
 | `prov:Delegation` | 위임 상세화 | `actedOnBehalfOf`의 상세화 노드 | `[ a prov:Delegation ; prov:agent ex:pmKim ]` |
-| `prov:Plan` | 계획 | 활동이 따르는 절차·계획 (내부 단계는 `P-Plan` 확장) | `ex:sopPlan a prov:Plan .` |
-| `prov:Role` | 역할 | 주체나 산출물이 활동에서 맡은 구체적 역할 | `ex:reviewerRole a prov:Role .` |
 | `prov:InstantaneousEvent` | 순간 사건 | 생성·사용·시작·종료·무효화 등 순간 사건 상위 클래스 | `prov:Generation rdfs:subClassOf prov:InstantaneousEvent .` |
 | `prov:wasInfluencedBy` | 영향 받음(역관계) | `influenced`의 역관계 | `ex:reportV1 prov:wasInfluencedBy ex:rawData .` |
 | `prov:qualifiedInfluence` | 상세화 연결(상위) | 모든 `qualified*` 속성의 상위 속성 | `prov:qualifiedUsage rdfs:subPropertyOf prov:qualifiedInfluence .` |
@@ -201,6 +210,7 @@ W3C PROV-O(`http://www.w3.org/ns/prov#`)의 Starting Point · Expanded · Qualif
 | `prov:atTime` | 발생 시각 | `InstantaneousEvent`가 일어난 시각 지정 | `_:use1 prov:atTime "2026-12-10T09:05:00Z"^^xsd:dateTime .` |
 
 > 공식 스펙: [W3C PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/)
+
 ---
 
 > **다음 어휘로 이동**: [29-V9-ORG](09-ORG-조직과_소속_관리.md) — 이제 도메인 표준 어휘 사례로 넘어가, 조직·부서·역할을 표현하는 **W3C ORG**를 살펴본다.

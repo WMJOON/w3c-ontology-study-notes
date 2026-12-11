@@ -94,24 +94,17 @@ ex:CompetitorShape  a  sh:NodeShape ;                        # 검사 규칙 묶
 
 W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 어휘를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
-| `sh:Shape` | 셰이프(상위) | `NodeShape`와 `PropertyShape`의 공통 상위 클래스 | `ex:MyShape a sh:Shape .` |
 | `sh:NodeShape` | 노드 셰이프 | 특정 개체(포커스 노드) 전체에 적용하는 검증 규칙 묶음 | `ex:PlanShape a sh:NodeShape .` |
 | `sh:PropertyShape` | 속성 셰이프 | 특정 속성 경로의 값들에 적용하는 검증 규칙 | `ex:PriceProp a sh:PropertyShape .` |
 | `sh:property` | 속성 규칙 연결 | `NodeShape`에서 개별 `PropertyShape`를 연결 | `ex:PlanShape sh:property [ sh:path ex:price ] .` |
 | `sh:node` | 중첩 셰이프 검증 | 값 노드가 또 다른 `NodeShape`를 만족해야 함을 지정 | `sh:node ex:AddressShape` |
 | `sh:targetNode` | 특정 노드 대상 | 특정 개체 IRI 1개를 직접 검사 대상으로 지정 | `sh:targetNode ex:companyA` |
 | `sh:targetClass` | 클래스 대상 | 특정 클래스의 모든 인스턴스를 검사 대상으로 지정 | `sh:targetClass ex:PricePlan` |
-| `sh:targetSubjectsOf` | 속성 주어 대상 | 특정 속성의 주어로 등장하는 모든 노드를 검사 대상으로 지정 | `sh:targetSubjectsOf ex:hasPrice` |
-| `sh:targetObjectsOf` | 속성 목적어 대상 | 특정 속성의 목적어로 등장하는 모든 노드를 검사 대상으로 지정 | `sh:targetObjectsOf ex:approvedBy` |
-| `sh:deactivated` | 규칙 비활성화 | `true`로 설정해 해당 셰이프 검사를 일시 중단 | `sh:deactivated true` |
 | `sh:path` | 검사 경로 | `PropertyShape`가 검사할 속성 또는 경로 지정 | `sh:path ex:monthlyPrice` |
-| `sh:alternativePath` | 대체 경로 | 여러 속성 중 하나라도 따라가는 경로 (`\|`) | `sh:path [ sh:alternativePath ( rdfs:label skos:prefLabel ) ]` |
-| `sh:inversePath` | 역방향 경로 | 목적어→주어 반대 방향으로 따라가는 경로 (`^`) | `sh:path [ sh:inversePath ex:owns ]` |
-| `sh:zeroOrMorePath` | 0회 이상 경로 | 0회 이상 반복 경로 (`*`) | `sh:path [ sh:zeroOrMorePath ex:parentOf ]` |
-| `sh:oneOrMorePath` | 1회 이상 경로 | 1회 이상 반복 경로 (`+`) | `sh:path [ sh:oneOrMorePath prov:wasDerivedFrom ]` |
-| `sh:zeroOrOnePath` | 선택 경로 | 0회 또는 1회 경로 (`?`) | `sh:path [ sh:zeroOrOnePath ex:aliasOf ]` |
 | `sh:class` | 클래스 제한 | 값 노드가 지정 클래스(또는 하위 클래스)여야 함 | `sh:class ex:Company` |
 | `sh:datatype` | 자료형 제한 | 리터럴 값이 지정 XSD 자료형이어야 함 | `sh:datatype xsd:decimal` |
 | `sh:nodeKind` | 노드 종류 제한 | IRI·빈 노드·리터럴 중 허용할 노드 종류 지정 | `sh:nodeKind sh:IRI` |
@@ -124,40 +117,54 @@ W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 
 | `sh:minLength` | 최소 길이 | 문자열 최소 글자 수 제한 | `sh:minLength 2` |
 | `sh:maxLength` | 최대 길이 | 문자열 최대 글자 수 제한 | `sh:maxLength 200` |
 | `sh:pattern` | 정규식 패턴 | 문자열이 정규표현식과 일치해야 함 | `sh:pattern "^EP-[0-9]{3}$"` |
-| `sh:flags` | 정규식 플래그 | `sh:pattern`의 정규식 옵션(예: 대소문자 무시) | `sh:flags "i"` |
 | `sh:languageIn` | 허용 언어 목록 | 허용할 언어 태그 목록 지정 | `sh:languageIn ( "ko" "en" )` |
 | `sh:uniqueLang` | 언어당 유일값 | `true`이면 같은 언어 태그 리터럴 중복 금지 | `sh:uniqueLang true` |
-| `sh:equals` | 속성 값 일치 | 두 속성의 값 집합이 완전히 같아야 함 | `sh:equals ex:confirmEmail` |
-| `sh:disjoint` | 속성 값 배타 | 두 속성의 값 집합이 겹치지 않아야 함 | `sh:disjoint ex:blockedUser` |
-| `sh:lessThan` | 속성 값 미만 | 현재 속성 값이 비교 속성 값보다 작아야 함 (`<`) | `sh:lessThan ex:endDate` |
-| `sh:lessThanOrEquals` | 속성 값 이하 | 현재 속성 값이 비교 속성 값 이하야 함 (`<=`) | `sh:lessThanOrEquals ex:dueDate` |
 | `sh:not` | 부정 제약(NOT) | 지정 셰이프를 만족하지 않아야 함 | `sh:not [ sh:class ex:Deprecated ]` |
 | `sh:and` | 논리곱 제약(AND) | 목록의 모든 셰이프를 동시에 만족해야 함 | `sh:and ( ex:ShapeA ex:ShapeB )` |
 | `sh:or` | 논리합 제약(OR) | 목록 중 최소 1개 셰이프를 만족해야 함 | `sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] )` |
-| `sh:xone` | 배타논리합(XOR) | 목록 중 정확히 1개 셰이프만 만족해야 함 | `sh:xone ( ex:FreePlanShape ex:PaidPlanShape )` |
 | `sh:in` | 허용값 목록(Enum) | 값이 지정된 목록 안에 포함되어야 함 | `sh:in ( "high" "medium" "low" )` |
 | `sh:hasValue` | 필수 특정 값 | 지정된 특정 값/IRI를 반드시 포함해야 함 | `sh:hasValue "KRW"` |
 | `sh:closed` | 닫힌 셰이프 | `true`이면 셰이프에 선언되지 않은 임의 속성 차단 | `sh:closed true` |
 | `sh:ignoredProperties` | 닫힌 셰이프 예외 | `sh:closed true`일 때 예외로 허용할 속성 목록 | `sh:ignoredProperties ( rdf:type )` |
-| `sh:qualifiedValueShape` | 조건부 개수 셰이프 | 특정 조건을 만족하는 값만 골라 개수를 셀 기준 셰이프 | `sh:qualifiedValueShape [ sh:class ex:HumanAgent ]` |
-| `sh:qualifiedMinCount` | 조건부 최소 개수 | `sh:qualifiedValueShape` 만족 값의 최소 개수 | `sh:qualifiedMinCount 1` |
-| `sh:qualifiedMaxCount` | 조건부 최대 개수 | `sh:qualifiedValueShape` 만족 값의 최대 개수 | `sh:qualifiedMaxCount 2` |
-| `sh:qualifiedValueShapesDisjoint` | 조건부 셰이프 배타 | 형제 조건부 셰이프끼리 값이 겹치지 않도록 제한 | `sh:qualifiedValueShapesDisjoint true` |
 | `sh:ValidationReport` | 검증 리포트 | 검증 실행 결과를 담는 최상위 리포트 클래스 | `_:rep a sh:ValidationReport .` |
 | `sh:conforms` | 검증 통과 여부 | 전체 검증 통과 여부 (`true`/`false`) | `_:rep sh:conforms false .` |
 | `sh:result` | 위반 결과 연결 | 리포트에 포함된 개별 위반 항목 연결 | `_:rep sh:result _:res1 .` |
-| `sh:ValidationResult` | 개별 위반 결과 | 검증 위반 1건을 표현하는 클래스 | `_:res1 a sh:ValidationResult .` |
 | `sh:focusNode` | 위반 대상 노드 | 위반이 발생한 개체(포커스 노드) | `_:res1 sh:focusNode ex:planA .` |
 | `sh:resultPath` | 위반 속성 경로 | 위반이 발생한 속성 경로 | `_:res1 sh:resultPath ex:price .` |
-| `sh:value` | 위반 원인 값 | 위반을 일으킨 실제 값 | `_:res1 sh:value -100 .` |
-| `sh:sourceShape` | 위반 발생 셰이프 | 위반을 검출한 셰이프 연결 | `_:res1 sh:sourceShape ex:PriceProp .` |
-| `sh:sourceConstraintComponent` | 위반 제약 유형 | 위반된 제약 종류(예: `sh:MinCountConstraintComponent`) | `_:res1 sh:sourceConstraintComponent sh:MinCountConstraintComponent .` |
 | `sh:resultSeverity` | 결과 심각도 | 리포트 결과에 기록된 심각도 등급 | `_:res1 sh:resultSeverity sh:Violation .` |
 | `sh:resultMessage` | 결과 오류 메시지 | 리포트 결과에 출력된 안내 메시지 | `_:res1 sh:resultMessage "가격이 누락되었습니다."@ko .` |
 | `sh:severity` | 심각도 설정 | 규칙 위반 시 심각도 지정 (`Violation`/`Warning`/`Info`) | `sh:severity sh:Warning` |
 | `sh:message` | 사용자 오류 메시지 | 위반 시 출력할 커스텀 메시지 지정 | `sh:message "월 요금은 필수입니다."@ko` |
 | `sh:name` | 표시 이름 | 폼·문서 표시용 속성 이름 | `sh:name "월 요금"@ko` |
 | `sh:description` | 규칙 설명 | 속성 규칙에 대한 사람이 읽는 설명 | `sh:description "VAT 포함 월 구독료"@ko` |
+
+### 기타 어휘
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `sh:Shape` | 셰이프(상위) | `NodeShape`와 `PropertyShape`의 공통 상위 클래스 | `ex:MyShape a sh:Shape .` |
+| `sh:targetSubjectsOf` | 속성 주어 대상 | 특정 속성의 주어로 등장하는 모든 노드를 검사 대상으로 지정 | `sh:targetSubjectsOf ex:hasPrice` |
+| `sh:targetObjectsOf` | 속성 목적어 대상 | 특정 속성의 목적어로 등장하는 모든 노드를 검사 대상으로 지정 | `sh:targetObjectsOf ex:approvedBy` |
+| `sh:deactivated` | 규칙 비활성화 | `true`로 설정해 해당 셰이프 검사를 일시 중단 | `sh:deactivated true` |
+| `sh:alternativePath` | 대체 경로 | 여러 속성 중 하나라도 따라가는 경로 (`\|`) | `sh:path [ sh:alternativePath ( rdfs:label skos:prefLabel ) ]` |
+| `sh:inversePath` | 역방향 경로 | 목적어→주어 반대 방향으로 따라가는 경로 (`^`) | `sh:path [ sh:inversePath ex:owns ]` |
+| `sh:zeroOrMorePath` | 0회 이상 경로 | 0회 이상 반복 경로 (`*`) | `sh:path [ sh:zeroOrMorePath ex:parentOf ]` |
+| `sh:oneOrMorePath` | 1회 이상 경로 | 1회 이상 반복 경로 (`+`) | `sh:path [ sh:oneOrMorePath prov:wasDerivedFrom ]` |
+| `sh:zeroOrOnePath` | 선택 경로 | 0회 또는 1회 경로 (`?`) | `sh:path [ sh:zeroOrOnePath ex:aliasOf ]` |
+| `sh:flags` | 정규식 플래그 | `sh:pattern`의 정규식 옵션(예: 대소문자 무시) | `sh:flags "i"` |
+| `sh:equals` | 속성 값 일치 | 두 속성의 값 집합이 완전히 같아야 함 | `sh:equals ex:confirmEmail` |
+| `sh:disjoint` | 속성 값 배타 | 두 속성의 값 집합이 겹치지 않아야 함 | `sh:disjoint ex:blockedUser` |
+| `sh:lessThan` | 속성 값 미만 | 현재 속성 값이 비교 속성 값보다 작아야 함 (`<`) | `sh:lessThan ex:endDate` |
+| `sh:lessThanOrEquals` | 속성 값 이하 | 현재 속성 값이 비교 속성 값 이하야 함 (`<=`) | `sh:lessThanOrEquals ex:dueDate` |
+| `sh:xone` | 배타논리합(XOR) | 목록 중 정확히 1개 셰이프만 만족해야 함 | `sh:xone ( ex:FreePlanShape ex:PaidPlanShape )` |
+| `sh:qualifiedValueShape` | 조건부 개수 셰이프 | 특정 조건을 만족하는 값만 골라 개수를 셀 기준 셰이프 | `sh:qualifiedValueShape [ sh:class ex:HumanAgent ]` |
+| `sh:qualifiedMinCount` | 조건부 최소 개수 | `sh:qualifiedValueShape` 만족 값의 최소 개수 | `sh:qualifiedMinCount 1` |
+| `sh:qualifiedMaxCount` | 조건부 최대 개수 | `sh:qualifiedValueShape` 만족 값의 최대 개수 | `sh:qualifiedMaxCount 2` |
+| `sh:qualifiedValueShapesDisjoint` | 조건부 셰이프 배타 | 형제 조건부 셰이프끼리 값이 겹치지 않도록 제한 | `sh:qualifiedValueShapesDisjoint true` |
+| `sh:ValidationResult` | 개별 위반 결과 | 검증 위반 1건을 표현하는 클래스 | `_:res1 a sh:ValidationResult .` |
+| `sh:value` | 위반 원인 값 | 위반을 일으킨 실제 값 | `_:res1 sh:value -100 .` |
+| `sh:sourceShape` | 위반 발생 셰이프 | 위반을 검출한 셰이프 연결 | `_:res1 sh:sourceShape ex:PriceProp .` |
+| `sh:sourceConstraintComponent` | 위반 제약 유형 | 위반된 제약 종류(예: `sh:MinCountConstraintComponent`) | `_:res1 sh:sourceConstraintComponent sh:MinCountConstraintComponent .` |
 | `sh:order` | 표시 순서 | 폼·문서에서 표시할 정렬 순번 | `sh:order 1` |
 | `sh:group` | 그룹 소속 | 속성 셰이프를 특정 `PropertyGroup`에 연결 | `sh:group ex:PricingGroup` |
 | `sh:PropertyGroup` | 속성 그룹 | 관련 속성 셰이프들을 화면/문서 섹션으로 묶는 클래스 | `ex:PricingGroup a sh:PropertyGroup .` |
@@ -170,6 +177,7 @@ W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 
 | `sh:namespace` | 네임스페이스 URI | 접두사가 가리키는 네임스페이스 URI 지정 | `sh:namespace "https://example.org/#"^^xsd:anyURI` |
 
 > 공식 스펙: [W3C Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/)
+
 ---
 
 > **다음 어휘로 이동**: [27-V7-SKOS](07-SKOS-개념과_용어_관리.md) — 복잡한 OWL 논리 대신 **분류체계(택소노미)·동의어·용어집**을 표준화해 관리하는 **SKOS**를 살펴본다.

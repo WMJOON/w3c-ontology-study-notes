@@ -85,18 +85,15 @@ ORDER BY ?name                                       # 이름 가나다순 정�
 
 W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함수를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
-| `BASE` | 기준 URI 선언 | 상대 IRI를 해석할 기준 URI 선언 | `BASE <https://example.org/>` |
 | `PREFIX` | 접두사 선언 | 긴 네임스페이스 URI의 짧은 접두사 선언 | `PREFIX ex: <https://example.org/#>` |
 | `SELECT` | 표 형태 조회 | 조건에 맞는 변수 값을 테이블 형태로 조회 | `SELECT ?name ?price WHERE { ... }` |
 | `DISTINCT` | 중복 행 제거 | 조회 결과에서 중복되는 행을 제거 | `SELECT DISTINCT ?step WHERE { ... }` |
-| `REDUCED` | 중복 제거 허용 | 중복 제거 여부를 엔진 최적화에 위임 | `SELECT REDUCED ?x WHERE { ... }` |
 | `CONSTRUCT` | 그래프 생성 조회 | 조회 결과를 새 RDF 트리플 그래프로 구성해 반환 | `CONSTRUCT { ?a ex:related ?b } WHERE { ... }` |
-| `DESCRIBE` | 리소스 설명 조회 | 특정 리소스를 설명하는 RDF 그래프 반환 | `DESCRIBE ex:companyA` |
 | `ASK` | 존재 여부 판별 | 패턴 일치 여부를 `true`/`false`로만 반환 | `ASK { ex:compA ex:competesWith ex:compB }` |
-| `FROM` | 기본 그래프 지정 | 질의 대상 기본 그래프(Default Graph) 지정 | `FROM <https://example.org/data.ttl>` |
-| `FROM NAMED` | 명명 그래프 지정 | 질의 대상 Named Graph 지정 | `FROM NAMED <https://example.org/g1>` |
 | `WHERE` | 패턴 본문 | 매칭할 그래프 패턴 블록 시작 | `WHERE { ?s a ex:Plan . }` |
 | `GRAPH` | 특정 그래프 탐색 | 특정 Named Graph 내부에서만 패턴 매칭 | `GRAPH ?g { ?s ex:hasPrice ?p }` |
 | `OPTIONAL` | 선택 매칭(LEFT JOIN) | 값이 없어도 기존 행을 유지하는 선택 패턴 | `OPTIONAL { ?plan ex:price ?p }` |
@@ -107,7 +104,6 @@ W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함�
 | `NOT EXISTS` | 서브패턴 부재 조건 | `FILTER` 안에서 특정 패턴이 없을 때 참 | `FILTER NOT EXISTS { ?x ex:price ?p }` |
 | `BIND` | 변수 계산 할당 | 계산식·변환 결과를 새 변수에 할당 | `BIND (?price * 12 AS ?annual)` |
 | `VALUES` | 인라인 값 주입 | 허용 값 목록을 테이블 형태로 직접 주입 | `VALUES ?tier { ex:Pro ex:Enterprise }` |
-| `SERVICE` | 연합 질의 | 원격 SPARQL 엔드포인트에 부분 질의 위임 | `SERVICE <https://query.wikidata.org/sparql> { ... }` |
 | `GROUP BY` | 그룹 묶기 | 지정 변수 기준으로 행을 묶어 집계 | `GROUP BY ?company` |
 | `HAVING` | 집계 조건 필터 | `GROUP BY` 집계 결과에 조건 적용 | `HAVING (COUNT(?plan) > 2)` |
 | `ORDER BY` | 결과 정렬 | 지정 변수·표현식 기준으로 결과 정렬 | `ORDER BY DESC(?price)` |
@@ -121,14 +117,12 @@ W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함�
 | `MIN` | 최솟값 집계 | 그룹 내 최솟값 계산 | `SELECT (MIN(?price) AS ?minPrice)` |
 | `MAX` | 최댓값 집계 | 그룹 내 최댓값 계산 | `SELECT (MAX(?price) AS ?maxPrice)` |
 | `GROUP_CONCAT` | 문자열 결합 집계 | 그룹 내 문자열을 구분자로 이어 붙임 | `(GROUP_CONCAT(?tag; SEPARATOR=", ") AS ?tags)` |
-| `SAMPLE` | 대표값 선택 | 그룹 내 임의의 대표값 1개 선택 | `SELECT (SAMPLE(?label) AS ?lbl)` |
 | `/` (연쇄 경로) | 경로 연쇄 | 속성 `p1` 다음에 `p2`를 연속으로 따라감 | `?a prov:wasGeneratedBy/p-plan:correspondsToStep ?step` |
 | `\|` (대체 경로) | 경로 선택 | 속성 `p1` 또는 `p2` 중 하나를 따라감 | `?x (rdfs:label\|skos:prefLabel) ?name` |
 | `^` (역방향 경로) | 역방향 경로 | 속성을 목적어→주어 반대 방향으로 따라감 | `?parent ^org:subOrganizationOf ?child` |
 | `*` (0회 이상) | 0회 이상 반복 경로 | 경로를 0회 이상 반복 탐색(자기 자신 포함) | `?step p-plan:isPrecededBy* ?origin` |
 | `+` (1회 이상) | 1회 이상 반복 경로 | 경로를 1회 이상 반복 탐색 | `?artifact prov:wasDerivedFrom+ ?raw` |
 | `?` (0~1회) | 선택 경로 | 경로를 0회 또는 1회 탐색 | `?x ex:alias? ?y` |
-| `!` (부정 경로) | 제외 경로 | 지정 속성을 제외한 나머지 속성 매칭 | `?x !rdf:type ?y` |
 | `STR` | 문자열 변환 | 리터럴이나 IRI를 일반 문자열로 변환 | `STR(?label)` |
 | `LANG` | 언어 태그 추출 | 리터럴의 언어 태그 추출 | `FILTER (LANG(?lbl) = "ko")` |
 | `DATATYPE` | 자료형 추출 | 리터럴의 자료형 IRI 추출 | `DATATYPE(?price)` |
@@ -138,6 +132,19 @@ W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함�
 | `REGEX` | 정규식 검사 | 정규표현식 패턴 일치 여부 검사 | `FILTER REGEX(?name, "^Pro", "i")` |
 | `CONTAINS` | 부분 문자열 포함 | 특정 문자열 포함 여부 검사 | `FILTER CONTAINS(?title, "AI")` |
 | `REPLACE` | 문자열 치환 | 정규식 일치 부분을 새 문자열로 치환 | `REPLACE(?code, "-", "_")` |
+
+### 기타 어휘
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `BASE` | 기준 URI 선언 | 상대 IRI를 해석할 기준 URI 선언 | `BASE <https://example.org/>` |
+| `REDUCED` | 중복 제거 허용 | 중복 제거 여부를 엔진 최적화에 위임 | `SELECT REDUCED ?x WHERE { ... }` |
+| `DESCRIBE` | 리소스 설명 조회 | 특정 리소스를 설명하는 RDF 그래프 반환 | `DESCRIBE ex:companyA` |
+| `FROM` | 기본 그래프 지정 | 질의 대상 기본 그래프(Default Graph) 지정 | `FROM <https://example.org/data.ttl>` |
+| `FROM NAMED` | 명명 그래프 지정 | 질의 대상 Named Graph 지정 | `FROM NAMED <https://example.org/g1>` |
+| `SERVICE` | 연합 질의 | 원격 SPARQL 엔드포인트에 부분 질의 위임 | `SERVICE <https://query.wikidata.org/sparql> { ... }` |
+| `SAMPLE` | 대표값 선택 | 그룹 내 임의의 대표값 1개 선택 | `SELECT (SAMPLE(?label) AS ?lbl)` |
+| `!` (부정 경로) | 제외 경로 | 지정 속성을 제외한 나머지 속성 매칭 | `?x !rdf:type ?y` |
 | `STRSTARTS` | 접두사 일치 | 문자열이 특정 접두사로 시작하는지 검사 | `FILTER STRSTARTS(?id, "EP-")` |
 | `STRENDS` | 접미사 일치 | 문자열이 특정 접미사로 끝나는지 검사 | `FILTER STRENDS(?url, ".pdf")` |
 | `SUBSTR` | 부분 문자열 추출 | 지정 위치와 길이만큼 부분 문자열 추출 | `SUBSTR(?dateStr, 1, 4)` |
@@ -162,6 +169,7 @@ W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함�
 | `ADD` | 그래프 병합 | 원본 그래프 내용을 대상 그래프에 추가 병합 | `ADD <g1> TO <g2>` |
 
 > 공식 스펙: [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) · [SPARQL 1.1 Update](https://www.w3.org/TR/sparql11-update/)
+
 ---
 
 > **다음 어휘로 이동**: [26-V6-SHACL](06-SHACL-데이터_검증.md) — 저장된 그래프가 정책 제약을 지키는지 검사하는 검증 어휘 **SHACL**을 살펴본다.

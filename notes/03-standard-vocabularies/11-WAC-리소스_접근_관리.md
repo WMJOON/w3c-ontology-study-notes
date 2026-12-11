@@ -85,30 +85,38 @@ ex:auth-lead-ctrl  a               acl:Authorization ;        # [규칙 2] 팀�
 
 Solid Web Access Control(`http://www.w3.org/ns/auth/acl#`)의 전체 클래스·속성 20개를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
 | `acl:Authorization` | 접근 권한 규칙 | 주체·대상·권한 모드를 묶은 개별 ACL 규칙 | `<#readRule> a acl:Authorization .` |
-| `acl:Access` | 접근 모드(상위) | `Read`·`Write`·`Append`·`Control`의 상위 클래스 | `acl:Read rdfs:subClassOf acl:Access .` |
 | `acl:Read` | 읽기 권한 | 리소스 내용을 조회·읽기할 수 있는 권한 | `acl:mode acl:Read` |
 | `acl:Write` | 쓰기 권한 | 리소스 내용을 수정·덮어쓰기·삭제할 수 있는 권한 | `acl:mode acl:Write` |
 | `acl:Append` | 추가 전용 권한 | 기존 내용 수정·삭제 없이 새 데이터만 덧붙이는 권한 | `acl:mode acl:Append` |
 | `acl:Control` | 권한 관리(제어) | 리소스의 ACL 설정 자체를 읽고 수정하는 관리자 권한 | `acl:mode acl:Control` |
 | `acl:AuthenticatedAgent` | 인증된 사용자 전체 | 로그인(인증)을 거친 모든 사용자를 가리키는 특수 집단 | `acl:agentClass acl:AuthenticatedAgent` |
-| `acl:Origin` | 웹 앱 출처 | 요청을 보낸 웹 애플리케이션의 Origin(도메인) | `<https://app.example.org> a acl:Origin .` |
 | `acl:agent` | 특정 주체 | 권한을 부여할 특정 개인·에이전트 WebID 지정 | `acl:agent <https://example.org/users/kim#me>` |
 | `acl:agentClass` | 주체 집단 | 권한을 부여할 집단 클래스 지정 (`foaf:Agent` 등) | `acl:agentClass foaf:Agent` |
 | `acl:agentGroup` | 사용자 그룹 | 권한을 부여할 그룹(`vcard:Group`) 지정 | `acl:agentGroup <https://example.org/groups/strategy#this>` |
+| `acl:accessTo` | 적용 대상 리소스 | 규칙이 직접 적용되는 파일·폴더 URI 지정 | `acl:accessTo <https://example.org/reports/q4.ttl>` |
+| `acl:default` | 하위 기본 상속 권한 | 폴더 하위의 새·기존 리소스에 상속될 기본 권한 지정 | `acl:default <https://example.org/reports/>` |
+| `acl:mode` | 부여 권한 모드 | 규칙이 허용하는 접근 모드 연결 | `acl:mode acl:Read, acl:Append` |
+
+### 기타 어휘
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `acl:Access` | 접근 모드(상위) | `Read`·`Write`·`Append`·`Control`의 상위 클래스 | `acl:Read rdfs:subClassOf acl:Access .` |
+| `acl:Origin` | 웹 앱 출처 | 요청을 보낸 웹 애플리케이션의 Origin(도메인) | `<https://app.example.org> a acl:Origin .` |
 | `acl:origin` | 허용 웹 앱 출처 | 접근을 허용할 웹 앱 Origin 제한 | `acl:origin <https://app.example.org>` |
 | `acl:owner` | 소유자 *(구버전)* | 리소스 소유자 지정 (현재는 `acl:Control` 권장) | `acl:owner <https://example.org/users/admin#me>` |
-| `acl:accessTo` | 적용 대상 리소스 | 규칙이 직접 적용되는 파일·폴더 URI 지정 | `acl:accessTo <https://example.org/reports/q4.ttl>` |
 | `acl:accessToClass` | 적용 대상 클래스 | 특정 클래스에 속한 리소스들에 일괄 적용 | `acl:accessToClass ex:PublicReport` |
-| `acl:default` | 하위 기본 상속 권한 | 폴더 하위의 새·기존 리소스에 상속될 기본 권한 지정 | `acl:default <https://example.org/reports/>` |
 | `acl:defaultForNew` | 신규 상속 *(구버전)* | `acl:default`의 구버전 명칭 (현재 비권장) | `acl:defaultForNew <https://example.org/reports/>` |
-| `acl:mode` | 부여 권한 모드 | 규칙이 허용하는 접근 모드 연결 | `acl:mode acl:Read, acl:Append` |
 | `acl:accessControl` | ACL 문서 연결 | 리소스와 해당 리소스의 ACL 설정 문서 연결 | `ex:doc1 acl:accessControl ex:doc1Acl .` |
 | `acl:delegates` | 권한 위임 | 특정 주체가 다른 주체에게 권한 대행을 위임함을 표시 | `ex:kim acl:delegates ex:assistantBot .` |
 
 > 공식 스펙: [Solid Web Access Control (WAC)](https://solidproject.org/TR/wac)
+
 ---
 
 > **다음 모듈로 이동**: [32-V12-표준-어휘-재사용-가이드](12-GUIDE-표준_어휘_재사용.md) — Part 2의 마무리로, 이 방대한 표준 어휘들 앞에서 **"참조할지, 확장할지, 새로 정의할지"** 판단하는 실무 기준을 정리한다.

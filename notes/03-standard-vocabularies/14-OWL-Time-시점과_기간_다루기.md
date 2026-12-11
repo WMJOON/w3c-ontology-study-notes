@@ -70,19 +70,53 @@ ex:PeriodEnd a time:Instant ;
 
 W3C OWL-Time(`http://www.w3.org/2006/time#`)의 전체 클래스·속성·Allen 기간 관계를 정리했다.
 
+### 자주 사용하는 어휘
+
 | 어휘 | 한글명 | 정의 | 예시 |
 |---|---|---|---|
-| `time:TemporalEntity` | 시간 개체(상위) | `Instant`와 `Interval`의 공통 상위 클래스 | `time:Instant rdfs:subClassOf time:TemporalEntity .` |
 | `time:Instant` | 시점 | 길이가 0인 하나의 시점 | `ex:tStart a time:Instant .` |
 | `time:Interval` | 기간 | 시작과 끝이 있는 시간 구간 | `ex:promoPeriod a time:Interval .` |
 | `time:ProperInterval` | 진정한 기간 | 시작과 끝이 서로 다른(길이 > 0) 기간 | `ex:q4Interval a time:ProperInterval .` |
+| `time:Duration` | 단일 단위 길이 | 숫자 1개와 단위 1개로 표현한 기간 길이 | `[ a time:Duration ; time:numericDuration 30 ; time:unitType time:unitDay ]` |
+| `time:hasTime` | 시간 연결 | 임의의 개체에 `TemporalEntity` 연결 | `ex:event1 time:hasTime ex:promoPeriod .` |
+| `time:hasBeginning` | 시작 시점 | 시간 개체의 시작 `Instant` 연결 | `ex:promoPeriod time:hasBeginning ex:tStart .` |
+| `time:hasEnd` | 종료 시점 | 시간 개체의 종료 `Instant` 연결 | `ex:promoPeriod time:hasEnd ex:tEnd .` |
+| `time:before` | 이전(선행) | 시간 개체 A가 B보다 앞서 일어남 | `ex:tStart time:before ex:tEnd .` |
+| `time:after` | 이후(후행) | 시간 개체 A가 B보다 뒤에 일어남 (`before` 역관계) | `ex:tEnd time:after ex:tStart .` |
+| `time:inside` | 내부 시점 | 특정 `Instant`가 `Interval` 내부에 포함됨 | `ex:promoPeriod time:inside ex:launchDay .` |
+| `time:hasDuration` | 단일 길이 연결 | 단일 단위 길이(`Duration`) 연결 | `ex:promoPeriod time:hasDuration ex:dur30d .` |
+| `time:hasXSDDuration` | XSD 기간 값 | XSD 기간 리터럴(`xsd:duration`) 직접 연결 | `ex:promoPeriod time:hasXSDDuration "P30D"^^xsd:duration .` |
+| `time:inXSDDate` | XSD 날짜 값 | `Instant`를 `xsd:date` 리터럴로 직접 연결 | `ex:tStart time:inXSDDate "2026-01-01"^^xsd:date .` |
+| `time:inXSDDateTimeStamp` | 타임존 필수 날짜·시각 | `Instant`를 `xsd:dateTimeStamp`로 연결 *(권장)* | `ex:tStart time:inXSDDateTimeStamp "2026-01-01T00:00:00+09:00"^^xsd:dateTimeStamp .` |
+| `time:intervalBefore` | 기간 선행 | 기간 A가 기간 B 시작 전에 완전히 끝남 | `ex:q1 time:intervalBefore ex:q3 .` |
+| `time:intervalAfter` | 기간 후행 | 기간 A가 기간 B 종료 후에 시작함 | `ex:q3 time:intervalAfter ex:q1 .` |
+| `time:intervalMeets` | 기간 맞닿음(앞) | 기간 A의 끝이 기간 B의 시작과 정확히 일치 | `ex:q1 time:intervalMeets ex:q2 .` |
+| `time:intervalOverlaps` | 기간 중첩(앞) | A가 먼저 시작해 B와 일부 겹치고 B보다 먼저 끝남 | `ex:promoA time:intervalOverlaps ex:promoB .` |
+| `time:intervalDuring` | 기간 내부 포함 | A가 B의 내부에 완전히 포함됨 (시작·끝 모두 안쪽) | `ex:feb2026 time:intervalDuring ex:q1_2026 .` |
+| `time:intervalContains` | 기간 포함함 | A가 B를 내부에 완전히 포함함 (`intervalDuring` 역관계) | `ex:q1_2026 time:intervalContains ex:feb2026 .` |
+| `time:intervalEquals` | 기간 일치 | A와 B의 시작 시점과 종료 시점이 모두 동일 | `ex:planPeriod time:intervalEquals ex:contractPeriod .` |
+| `time:intervalDisjoint` | 기간 분리 | A와 B가 전혀 겹치지 않음 (`Before` 또는 `After`) | `ex:q1 time:intervalDisjoint ex:q3 .` |
+| `time:numericDuration` | 길이 수치 | `Duration`의 숫자 크기 | `ex:dur30d time:numericDuration 30 .` |
+| `time:unitType` | 단위 지정 | `Duration`·`DateTimeDescription`의 시간 단위 | `ex:dur30d time:unitType time:unitDay .` |
+| `time:unitYear` | 년 단위 | 1년 표준 시간 단위 | `time:unitType time:unitYear` |
+| `time:unitMonth` | 월 단위 | 1개월 표준 시간 단위 | `time:unitType time:unitMonth` |
+| `time:unitWeek` | 주 단위 | 1주 표준 시간 단위 | `time:unitType time:unitWeek` |
+| `time:unitDay` | 일 단위 | 1일 표준 시간 단위 | `time:unitType time:unitDay` |
+| `time:unitHour` | 시간 단위 | 1시간 표준 시간 단위 | `time:unitType time:unitHour` |
+| `time:unitMinute` | 분 단위 | 1분 표준 시간 단위 | `time:unitType time:unitMinute` |
+| `time:unitSecond` | 초 단위 | 1초 표준 시간 단위 | `time:unitType time:unitSecond` |
+
+### 기타 어휘
+
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `time:TemporalEntity` | 시간 개체(상위) | `Instant`와 `Interval`의 공통 상위 클래스 | `time:Instant rdfs:subClassOf time:TemporalEntity .` |
 | `time:TemporalPosition` | 시간 위치(상위) | 시간축 위의 위치 표현 상위 클래스 | `ex:pos1 a time:TemporalPosition .` |
 | `time:TimePosition` | 좌표 시간 위치 | 숫자 또는 명목 좌표로 표현한 시간 위치 | `[ a time:TimePosition ; time:numericPosition 1733875200 ]` |
 | `time:GeneralDateTimeDescription` | 일반 달력 시점 | 임의 달력 체계(TRS)의 구조화된 날짜·시각 | `_:dt a time:GeneralDateTimeDescription .` |
 | `time:DateTimeDescription` | 그레고리력 시점 | 그레고리력 기준의 구조화된 날짜·시각 | `[ a time:DateTimeDescription ; time:year "2026"^^xsd:gYear ]` |
 | `time:DateTimeInterval` | 달력 단위 기간 | 연·월·일 등 달력 단위에 딱 떨어지는 기간 | `ex:dec2026 a time:DateTimeInterval .` |
 | `time:TemporalDuration` | 시간 길이(상위) | 시간의 길이 표현 상위 클래스 | `ex:dur1 a time:TemporalDuration .` |
-| `time:Duration` | 단일 단위 길이 | 숫자 1개와 단위 1개로 표현한 기간 길이 | `[ a time:Duration ; time:numericDuration 30 ; time:unitType time:unitDay ]` |
 | `time:GeneralDurationDescription` | 일반 분해 길이 | 임의 시간 체계의 연·월·일·시·분·초 분해 길이 | `_:gd a time:GeneralDurationDescription .` |
 | `time:DurationDescription` | 그레고리력 분해 길이 | 그레고리력 기준의 연·월·일·시·분·초 분해 길이 | `[ a time:DurationDescription ; time:months 3 ]` |
 | `time:TRS` | 시간 참조 체계 | 그레고리력·Unix 시간 등 시간 기준 체계 | `<http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> a time:TRS .` |
@@ -90,44 +124,24 @@ W3C OWL-Time(`http://www.w3.org/2006/time#`)의 전체 클래스·속성·Allen 
 | `time:DayOfWeek` | 요일 클래스 | `time:Monday`~`time:Sunday`의 클래스 | `time:Friday a time:DayOfWeek .` |
 | `time:MonthOfYear` | 월 클래스 | 연중 1~12월을 나타내는 클래스 | `ex:December a time:MonthOfYear .` |
 | `time:TimeZone` | 시간대 클래스 | 표준 시간대(예: KST, UTC) 클래스 | `ex:KST a time:TimeZone .` |
-| `time:hasTime` | 시간 연결 | 임의의 개체에 `TemporalEntity` 연결 | `ex:event1 time:hasTime ex:promoPeriod .` |
-| `time:hasBeginning` | 시작 시점 | 시간 개체의 시작 `Instant` 연결 | `ex:promoPeriod time:hasBeginning ex:tStart .` |
-| `time:hasEnd` | 종료 시점 | 시간 개체의 종료 `Instant` 연결 | `ex:promoPeriod time:hasEnd ex:tEnd .` |
-| `time:before` | 이전(선행) | 시간 개체 A가 B보다 앞서 일어남 | `ex:tStart time:before ex:tEnd .` |
-| `time:after` | 이후(후행) | 시간 개체 A가 B보다 뒤에 일어남 (`before` 역관계) | `ex:tEnd time:after ex:tStart .` |
-| `time:inside` | 내부 시점 | 특정 `Instant`가 `Interval` 내부에 포함됨 | `ex:promoPeriod time:inside ex:launchDay .` |
 | `time:hasTemporalDuration` | 길이 연결(상위) | 시간 개체에 `TemporalDuration` 연결 | `ex:promoPeriod time:hasTemporalDuration ex:dur30d .` |
-| `time:hasDuration` | 단일 길이 연결 | 단일 단위 길이(`Duration`) 연결 | `ex:promoPeriod time:hasDuration ex:dur30d .` |
 | `time:hasDurationDescription` | 분해 길이 연결 | 분해 길이(`GeneralDurationDescription`) 연결 | `ex:promoPeriod time:hasDurationDescription ex:durDesc .` |
-| `time:hasXSDDuration` | XSD 기간 값 | XSD 기간 리터럴(`xsd:duration`) 직접 연결 | `ex:promoPeriod time:hasXSDDuration "P30D"^^xsd:duration .` |
 | `time:inTemporalPosition` | 시간 위치 연결 | `Instant`를 일반 `TemporalPosition`으로 연결 | `ex:tStart time:inTemporalPosition ex:pos1 .` |
 | `time:inTimePosition` | 좌표 위치 연결 | `Instant`를 숫자/명목 좌표(`TimePosition`)로 연결 | `ex:tStart time:inTimePosition ex:unixPos .` |
 | `time:inDateTime` | 달력 시점 연결 | `Instant`를 구조화된 `DateTimeDescription`으로 연결 | `ex:tStart time:inDateTime ex:dtDesc1 .` |
-| `time:inXSDDate` | XSD 날짜 값 | `Instant`를 `xsd:date` 리터럴로 직접 연결 | `ex:tStart time:inXSDDate "2026-01-01"^^xsd:date .` |
 | `time:inXSDDateTime` | XSD 날짜·시각 *(구버전)* | `Instant`를 `xsd:dateTime`으로 연결 (타임존 선택) | `ex:tStart time:inXSDDateTime "2026-01-01T00:00:00"^^xsd:dateTime .` |
-| `time:inXSDDateTimeStamp` | 타임존 필수 날짜·시각 | `Instant`를 `xsd:dateTimeStamp`로 연결 *(권장)* | `ex:tStart time:inXSDDateTimeStamp "2026-01-01T00:00:00+09:00"^^xsd:dateTimeStamp .` |
 | `time:inXSDgYear` | XSD 연도 값 | `Instant`를 `xsd:gYear` 리터럴로 연결 | `ex:tStart time:inXSDgYear "2026"^^xsd:gYear .` |
 | `time:inXSDgYearMonth` | XSD 연월 값 | `Instant`를 `xsd:gYearMonth` 리터럴로 연결 | `ex:tStart time:inXSDgYearMonth "2026-01"^^xsd:gYearMonth .` |
-| `time:intervalBefore` | 기간 선행 | 기간 A가 기간 B 시작 전에 완전히 끝남 | `ex:q1 time:intervalBefore ex:q3 .` |
-| `time:intervalAfter` | 기간 후행 | 기간 A가 기간 B 종료 후에 시작함 | `ex:q3 time:intervalAfter ex:q1 .` |
-| `time:intervalMeets` | 기간 맞닿음(앞) | 기간 A의 끝이 기간 B의 시작과 정확히 일치 | `ex:q1 time:intervalMeets ex:q2 .` |
 | `time:intervalMetBy` | 기간 맞닿음(뒤) | 기간 A의 시작이 기간 B의 끝과 정확히 일치 | `ex:q2 time:intervalMetBy ex:q1 .` |
-| `time:intervalOverlaps` | 기간 중첩(앞) | A가 먼저 시작해 B와 일부 겹치고 B보다 먼저 끝남 | `ex:promoA time:intervalOverlaps ex:promoB .` |
 | `time:intervalOverlappedBy` | 기간 중첩(뒤) | `intervalOverlaps`의 역관계 | `ex:promoB time:intervalOverlappedBy ex:promoA .` |
 | `time:intervalStarts` | 같은 시작(짧음) | A와 B가 동시에 시작하고 A가 먼저 끝남 | `ex:jan2026 time:intervalStarts ex:q1_2026 .` |
 | `time:intervalStartedBy` | 같은 시작(김) | `intervalStarts`의 역관계 | `ex:q1_2026 time:intervalStartedBy ex:jan2026 .` |
-| `time:intervalDuring` | 기간 내부 포함 | A가 B의 내부에 완전히 포함됨 (시작·끝 모두 안쪽) | `ex:feb2026 time:intervalDuring ex:q1_2026 .` |
-| `time:intervalContains` | 기간 포함함 | A가 B를 내부에 완전히 포함함 (`intervalDuring` 역관계) | `ex:q1_2026 time:intervalContains ex:feb2026 .` |
 | `time:intervalFinishes` | 같은 종료(짧음) | A가 B보다 늦게 시작해 같은 시점에 끝남 | `ex:mar2026 time:intervalFinishes ex:q1_2026 .` |
 | `time:intervalFinishedBy` | 같은 종료(김) | `intervalFinishes`의 역관계 | `ex:q1_2026 time:intervalFinishedBy ex:mar2026 .` |
-| `time:intervalEquals` | 기간 일치 | A와 B의 시작 시점과 종료 시점이 모두 동일 | `ex:planPeriod time:intervalEquals ex:contractPeriod .` |
-| `time:intervalDisjoint` | 기간 분리 | A와 B가 전혀 겹치지 않음 (`Before` 또는 `After`) | `ex:q1 time:intervalDisjoint ex:q3 .` |
 | `time:intervalIn` | 기간 소속 | A가 B 안에 속함 (`During`·`Starts`·`Finishes` 통합) | `ex:jan2026 time:intervalIn ex:q1_2026 .` |
 | `time:hasTRS` | 참조 체계 지정 | 시간 위치/설명이 사용하는 TRS 지정 | `ex:pos1 time:hasTRS <http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> .` |
 | `time:numericPosition` | 숫자 좌표 | 시간 좌표의 숫자 값(예: Unix 시간) | `ex:unixPos time:numericPosition 1733875200 .` |
 | `time:nominalPosition` | 명목 좌표 | 시간 좌표의 명목 이름(예: 지질 시대명) | `ex:eraPos time:nominalPosition "Holocene" .` |
-| `time:numericDuration` | 길이 수치 | `Duration`의 숫자 크기 | `ex:dur30d time:numericDuration 30 .` |
-| `time:unitType` | 단위 지정 | `Duration`·`DateTimeDescription`의 시간 단위 | `ex:dur30d time:unitType time:unitDay .` |
 | `time:year` | 연 필드 | 시점 설명의 연(Year) | `ex:dtDesc1 time:year "2026"^^xsd:gYear .` |
 | `time:month` | 월 필드 | 시점 설명의 월(Month) | `ex:dtDesc1 time:month "--12"^^xsd:gMonth .` |
 | `time:week` | 주차 필드 | 시점 설명의 연중 주차(1~53) | `ex:dtDesc1 time:week 50 .` |
@@ -149,13 +163,6 @@ W3C OWL-Time(`http://www.w3.org/2006/time#`)의 전체 클래스·속성·Allen 
 | `time:unitMillennium` | 천년 단위 | 1,000년 표준 시간 단위 | `time:unitType time:unitMillennium` |
 | `time:unitCentury` | 세기 단위 | 100년 표준 시간 단위 | `time:unitType time:unitCentury` |
 | `time:unitDecade` | 10년 단위 | 10년 표준 시간 단위 | `time:unitType time:unitDecade` |
-| `time:unitYear` | 년 단위 | 1년 표준 시간 단위 | `time:unitType time:unitYear` |
-| `time:unitMonth` | 월 단위 | 1개월 표준 시간 단위 | `time:unitType time:unitMonth` |
-| `time:unitWeek` | 주 단위 | 1주 표준 시간 단위 | `time:unitType time:unitWeek` |
-| `time:unitDay` | 일 단위 | 1일 표준 시간 단위 | `time:unitType time:unitDay` |
-| `time:unitHour` | 시간 단위 | 1시간 표준 시간 단위 | `time:unitType time:unitHour` |
-| `time:unitMinute` | 분 단위 | 1분 표준 시간 단위 | `time:unitType time:unitMinute` |
-| `time:unitSecond` | 초 단위 | 1초 표준 시간 단위 | `time:unitType time:unitSecond` |
 | `time:Monday` | 월요일 | 월요일 표준 개체 | `time:dayOfWeek time:Monday` |
 | `time:Tuesday` | 화요일 | 화요일 표준 개체 | `time:dayOfWeek time:Tuesday` |
 | `time:Wednesday` | 수요일 | 수요일 표준 개체 | `time:dayOfWeek time:Wednesday` |
@@ -165,5 +172,6 @@ W3C OWL-Time(`http://www.w3.org/2006/time#`)의 전체 클래스·속성·Allen 
 | `time:Sunday` | 일요일 | 일요일 표준 개체 | `time:dayOfWeek time:Sunday` |
 
 > 공식 스펙: [W3C Time Ontology in OWL (OWL-Time)](https://www.w3.org/TR/owl-time/)
+
 ---
 [다음: 커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md)
