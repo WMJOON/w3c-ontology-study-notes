@@ -90,14 +90,25 @@ RDFS를 처음 볼 때 **혼동하기 쉬운 지점**이다.
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C RDFS 네임스페이스(`http://www.w3.org/2000/01/rdf-schema#`)는 의도적으로 작고 단순하게 설계되어 아래 15개 어휘가 사실상 전부다.
+W3C RDFS 네임스페이스(`http://www.w3.org/2000/01/rdf-schema#`)의 전체 어휘 15개를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **핵심 클래스** | `rdfs:Resource`, `rdfs:Class`, `rdfs:Literal`, `rdfs:Datatype` | 모든 자원의 최상위(`Resource`), 클래스, 리터럴 값, 자료형 |
-| **계층·제약 추론** | `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range` | 클래스·속성 상하위 계층과 주어/목적어 타입 추론 규칙 |
-| **문서화·주석** | `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso`, `rdfs:isDefinedBy` | 사람이 읽는 이름, 설명, 관련 참고 링크, 정의 출처 온톨로지 |
-| **컨테이너 지원** | `rdfs:Container`, `rdfs:ContainerMembershipProperty`, `rdfs:member` | RDF 컨테이너(`Bag`/`Seq`/`Alt`)의 상위 클래스와 범용 멤버 속성 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `rdfs:Resource` | 클래스 | RDF에서 표현할 수 있는 모든 자원의 최상위 클래스 |
+| `rdfs:Class` | 클래스 | 클래스(분류) 자체를 나타내는 메타 클래스 |
+| `rdfs:Literal` | 클래스 | 문자열·숫자·날짜 등 모든 리터럴 값의 클래스 |
+| `rdfs:Datatype` | 클래스 | XSD 등 리터럴 자료형 자체의 클래스 |
+| `rdfs:Container` | 클래스 | RDF 컨테이너(`rdf:Bag`, `rdf:Seq`, `rdf:Alt`)의 상위 클래스 |
+| `rdfs:ContainerMembershipProperty` | 클래스 | `rdf:_1`, `rdf:_2` 같은 컨테이너 멤버 속성들의 클래스 |
+| `rdfs:subClassOf` | 속성 | 하위 클래스 → 상위 클래스 계층 선언 (추론: 하위 인스턴스는 상위에도 속함) |
+| `rdfs:subPropertyOf` | 속성 | 하위 속성 → 상위 속성 계층 선언 (추론: 하위 관계가 성립하면 상위도 성립) |
+| `rdfs:domain` | 속성 | 이 속성의 **주어**가 속할 클래스를 선언 (타입 추론 용도) |
+| `rdfs:range` | 속성 | 이 속성의 **목적어**가 속할 클래스 또는 자료형 선언 (타입 추론 용도) |
+| `rdfs:member` | 속성 | 컨테이너와 그 구성원을 연결하는 범용 상위 속성 |
+| `rdfs:label` | 속성 | 사람이 읽기 쉬운 이름(언어 태그 `@ko`/`@en` 권장) |
+| `rdfs:comment` | 속성 | 클래스·속성·개체에 대한 자연어 설명문 |
+| `rdfs:seeAlso` | 속성 | 추가 참고 정보나 관련 리소스 링크 |
+| `rdfs:isDefinedBy` | 속성 | 이 용어가 어느 온톨로지·명세에서 정의되었는지 출처 연결 |
 
 > 공식 스펙: [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---

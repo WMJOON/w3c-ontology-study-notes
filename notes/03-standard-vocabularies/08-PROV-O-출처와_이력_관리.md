@@ -115,15 +115,90 @@ PROV-O를 붙여 두면 **사람이 검증한 사실과 AI 모델이 자동 추�
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C PROV-O(`http://www.w3.org/ns/prov#`)는 난이도에 따라 **Starting Point(기본)** → **Expanded(확장)** → **Qualified(관계 상세화)** 3단계로 구성된다.
+W3C PROV-O(`http://www.w3.org/ns/prov#`)의 **Starting Point(기본)** · **Expanded(확장)** · **Qualified(상세화)** 전체 어휘를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **Starting Point (기본 3기둥·관계)** | `prov:Entity`, `prov:Activity`, `prov:Agent`, `prov:wasGeneratedBy`, `prov:wasDerivedFrom`, `prov:wasAttributedTo`, `prov:used`, `prov:wasInformedBy`, `prov:wasAssociatedWith`, `prov:actedOnBehalfOf`, `prov:startedAtTime`, `prov:endedAtTime` | 산출물·활동·주체와 기본 출처·파생·위임·실행 시각 관계 |
-| **Expanded (확장 클래스)** | `prov:Person`, `prov:Organization`, `prov:SoftwareAgent`, `prov:Collection`, `prov:EmptyCollection`, `prov:Bundle`, `prov:Location` | 주체 유형 세분화, 산출물 묶음, 출처 기록의 묶음(`Bundle`), 위치 |
-| **Expanded (확장 속성)** | `prov:generatedAtTime`, `prov:invalidatedAtTime`, `prov:wasInvalidatedBy`, `prov:invalidated`, `prov:generated`, `prov:wasRevisionOf`, `prov:wasQuotedFrom`, `prov:hadPrimarySource`, `prov:alternateOf`, `prov:specializationOf`, `prov:hadMember`, `prov:wasStartedBy`, `prov:wasEndedBy`, `prov:influenced`, `prov:atLocation`, `prov:value` | 개정·인용·1차 출처, 동일 대상의 다른 버전/관점, 무효화 시점, 값 표현 |
-| **Qualified (상세화 클래스)** | `prov:Influence`, `prov:EntityInfluence`, `prov:ActivityInfluence`, `prov:AgentInfluence`, `prov:Generation`, `prov:Usage`, `prov:Communication`, `prov:Start`, `prov:End`, `prov:Invalidation`, `prov:Derivation`, `prov:Revision`, `prov:Quotation`, `prov:PrimarySource`, `prov:Attribution`, `prov:Association`, `prov:Delegation`, `prov:Plan`, `prov:Role`, `prov:InstantaneousEvent` | 단순 이항 관계에 역할(`Role`)·계획(`Plan`)·시각 등 부가 정보를 붙이기 위한 중간 노드 |
-| **Qualified (상세화 속성)** | `prov:wasInfluencedBy`, `prov:qualifiedInfluence`, `prov:qualifiedGeneration`, `prov:qualifiedUsage`, `prov:qualifiedCommunication`, `prov:qualifiedStart`, `prov:qualifiedEnd`, `prov:qualifiedInvalidation`, `prov:qualifiedDerivation`, `prov:qualifiedRevision`, `prov:qualifiedQuotation`, `prov:qualifiedPrimarySource`, `prov:qualifiedAttribution`, `prov:qualifiedAssociation`, `prov:qualifiedDelegation`, `prov:influencer`, `prov:entity`, `prov:activity`, `prov:agent`, `prov:hadPlan`, `prov:hadRole`, `prov:hadActivity`, `prov:hadGeneration`, `prov:hadUsage`, `prov:atTime` | 개체·활동을 Qualified 중간 노드로 연결하고 세부 역할·계획·시각 지정 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `prov:Entity` | Starting · 클래스 | 추적 대상이 되는 데이터·문서·산출물 |
+| `prov:Activity` | Starting · 클래스 | 산출물을 생성·사용·변환하는 작업 또는 실행 |
+| `prov:Agent` | Starting · 클래스 | 작업 수행이나 산출물에 책임을 지는 주체 |
+| `prov:wasGeneratedBy` | Starting · 속성 | 산출물이 어느 활동에서 생성되었는지 연결 |
+| `prov:wasDerivedFrom` | Starting · 속성 | 산출물이 어느 원본 산출물에서 파생되었는지 연결 |
+| `prov:wasAttributedTo` | Starting · 속성 | 산출물의 책임 주체(작성자·기관) 연결 |
+| `prov:used` | Starting · 속성 | 활동이 입력 재료로 사용한 산출물 연결 |
+| `prov:wasInformedBy` | Starting · 속성 | 활동 A가 활동 B의 산출물을 거쳐 정보를 전달받음 |
+| `prov:wasAssociatedWith` | Starting · 속성 | 활동을 수행하거나 관여한 주체 연결 |
+| `prov:actedOnBehalfOf` | Starting · 속성 | 주체 A가 주체 B의 위임을 받아 행동함 |
+| `prov:startedAtTime` | Starting · 속성 | 활동이 시작된 시각 (`xsd:dateTime`) |
+| `prov:endedAtTime` | Starting · 속성 | 활동이 종료된 시각 (`xsd:dateTime`) |
+| `prov:Person` | Expanded · 클래스 | 사람 주체 (`prov:Agent` 하위) |
+| `prov:Organization` | Expanded · 클래스 | 조직·기관 주체 (`prov:Agent` 하위) |
+| `prov:SoftwareAgent` | Expanded · 클래스 | 소프트웨어·스크립트·AI 에이전트 주체 (`prov:Agent` 하위) |
+| `prov:Collection` | Expanded · 클래스 | 여러 `Entity`를 담는 묶음 산출물 |
+| `prov:EmptyCollection` | Expanded · 클래스 | 구성원이 없는 빈 컬렉션 |
+| `prov:Bundle` | Expanded · 클래스 | 출처 기록(Provenance) 자체를 묶어 출처를 다시 붙이는 번들 |
+| `prov:Location` | Expanded · 클래스 | 물리적·지리적·논리적 위치 |
+| `prov:generatedAtTime` | Expanded · 속성 | 산출물이 생성된 시각 (`xsd:dateTime`) |
+| `prov:invalidatedAtTime` | Expanded · 속성 | 산출물이 폐기·무효화된 시각 |
+| `prov:wasInvalidatedBy` | Expanded · 속성 | 산출물을 무효화·삭제한 활동 |
+| `prov:generated` | Expanded · 속성 | `wasGeneratedBy`의 역관계 (활동 → 산출물) |
+| `prov:invalidated` | Expanded · 속성 | `wasInvalidatedBy`의 역관계 (활동 → 무효화된 산출물) |
+| `prov:wasRevisionOf` | Expanded · 속성 | 이전 버전의 개정판임을 표시 (`wasDerivedFrom` 하위) |
+| `prov:wasQuotedFrom` | Expanded · 속성 | 원본의 일부를 직접 인용했음을 표시 |
+| `prov:hadPrimarySource` | Expanded · 속성 | 1차 원천 자료임을 표시 |
+| `prov:alternateOf` | Expanded · 속성 | 같은 현실 대상을 다른 관점/시점으로 표현한 두 `Entity` |
+| `prov:specializationOf` | Expanded · 속성 | 더 구체적인 기간/버전으로 한정된 `Entity` |
+| `prov:hadMember` | Expanded · 속성 | `Collection`에 포함된 개별 `Entity` 연결 |
+| `prov:wasStartedBy` | Expanded · 속성 | 활동을 촉발(트리거)한 `Entity` |
+| `prov:wasEndedBy` | Expanded · 속성 | 활동을 종료시킨 `Entity` |
+| `prov:influenced` | Expanded · 속성 | 모든 PROV 영향 관계의 최상위 속성 |
+| `prov:atLocation` | Expanded · 속성 | 개체·활동·주체의 위치 연결 |
+| `prov:value` | Expanded · 속성 | `Entity`가 담고 있는 직접 리터럴 값 |
+| `prov:Influence` | Qualified · 클래스 | 모든 관계 상세화(Qualification) 노드의 상위 클래스 |
+| `prov:EntityInfluence` | Qualified · 클래스 | `Entity`가 영향을 준 상세화 노드 상위 클래스 |
+| `prov:ActivityInfluence` | Qualified · 클래스 | `Activity`가 영향을 준 상세화 노드 상위 클래스 |
+| `prov:AgentInfluence` | Qualified · 클래스 | `Agent`가 영향을 준 상세화 노드 상위 클래스 |
+| `prov:Generation` | Qualified · 클래스 | `wasGeneratedBy`에 시각·역할을 붙이는 상세화 노드 |
+| `prov:Usage` | Qualified · 클래스 | `used`에 사용 시점·역할을 붙이는 상세화 노드 |
+| `prov:Communication` | Qualified · 클래스 | `wasInformedBy`의 상세화 노드 |
+| `prov:Start` | Qualified · 클래스 | `wasStartedBy`의 상세화 노드 |
+| `prov:End` | Qualified · 클래스 | `wasEndedBy`의 상세화 노드 |
+| `prov:Invalidation` | Qualified · 클래스 | `wasInvalidatedBy`의 상세화 노드 |
+| `prov:Derivation` | Qualified · 클래스 | `wasDerivedFrom`의 상세화 노드 |
+| `prov:Revision` | Qualified · 클래스 | `wasRevisionOf`의 상세화 노드 |
+| `prov:Quotation` | Qualified · 클래스 | `wasQuotedFrom`의 상세화 노드 |
+| `prov:PrimarySource` | Qualified · 클래스 | `hadPrimarySource`의 상세화 노드 |
+| `prov:Attribution` | Qualified · 클래스 | `wasAttributedTo`의 상세화 노드 |
+| `prov:Association` | Qualified · 클래스 | `wasAssociatedWith`에 계획(`Plan`)·역할을 붙이는 상세화 노드 |
+| `prov:Delegation` | Qualified · 클래스 | `actedOnBehalfOf`의 상세화 노드 |
+| `prov:Plan` | Qualified · 클래스 | 활동이 따르는 절차·계획 (내부 단계 구조는 `P-Plan` 등 확장 사용) |
+| `prov:Role` | Qualified · 클래스 | 주체나 산출물이 활동에서 맡은 구체적 역할 |
+| `prov:InstantaneousEvent` | Qualified · 클래스 | 생성·사용·시작·종료·무효화 등 순간 사건 상위 클래스 |
+| `prov:wasInfluencedBy` | Qualified · 속성 | `influenced`의 역관계 |
+| `prov:qualifiedInfluence` | Qualified · 속성 | 모든 `qualified*` 속성의 상위 속성 |
+| `prov:qualifiedGeneration` | Qualified · 속성 | `Entity` → `Generation` 상세화 노드 연결 |
+| `prov:qualifiedUsage` | Qualified · 속성 | `Activity` → `Usage` 상세화 노드 연결 |
+| `prov:qualifiedCommunication` | Qualified · 속성 | `Activity` → `Communication` 상세화 노드 연결 |
+| `prov:qualifiedStart` | Qualified · 속성 | `Activity` → `Start` 상세화 노드 연결 |
+| `prov:qualifiedEnd` | Qualified · 속성 | `Activity` → `End` 상세화 노드 연결 |
+| `prov:qualifiedInvalidation` | Qualified · 속성 | `Entity` → `Invalidation` 상세화 노드 연결 |
+| `prov:qualifiedDerivation` | Qualified · 속성 | `Entity` → `Derivation` 상세화 노드 연결 |
+| `prov:qualifiedRevision` | Qualified · 속성 | `Entity` → `Revision` 상세화 노드 연결 |
+| `prov:qualifiedQuotation` | Qualified · 속성 | `Entity` → `Quotation` 상세화 노드 연결 |
+| `prov:qualifiedPrimarySource` | Qualified · 속성 | `Entity` → `PrimarySource` 상세화 노드 연결 |
+| `prov:qualifiedAttribution` | Qualified · 속성 | `Entity` → `Attribution` 상세화 노드 연결 |
+| `prov:qualifiedAssociation` | Qualified · 속성 | `Activity` → `Association` 상세화 노드 연결 |
+| `prov:qualifiedDelegation` | Qualified · 속성 | `Agent` → `Delegation` 상세화 노드 연결 |
+| `prov:influencer` | Qualified · 속성 | 상세화 노드에서 영향 원천을 가리키는 상위 속성 |
+| `prov:entity` | Qualified · 속성 | 상세화 노드에서 대상 `Entity` 연결 |
+| `prov:activity` | Qualified · 속성 | 상세화 노드에서 대상 `Activity` 연결 |
+| `prov:agent` | Qualified · 속성 | 상세화 노드에서 대상 `Agent` 연결 |
+| `prov:hadPlan` | Qualified · 속성 | `Association`에서 활동이 따른 `prov:Plan` 연결 |
+| `prov:hadRole` | Qualified · 속성 | 상세화 노드에서 역할(`prov:Role`) 지정 |
+| `prov:hadActivity` | Qualified · 속성 | 파생·시작·종료 등에 관여한 보조 `Activity` 연결 |
+| `prov:hadGeneration` | Qualified · 속성 | `Derivation`이 참조하는 `Generation` 연결 |
+| `prov:hadUsage` | Qualified · 속성 | `Derivation`이 참조하는 `Usage` 연결 |
+| `prov:atTime` | Qualified · 속성 | `InstantaneousEvent`가 일어난 시각 지정 |
 
 > 공식 스펙: [W3C PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/)
 ---

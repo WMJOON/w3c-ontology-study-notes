@@ -83,16 +83,83 @@ ORDER BY ?name                                       # 이름 가나다순 정�
 
 ## 4. 전체 키워드·연산자 한눈에 보기 (참고용)
 
-W3C SPARQL 1.1 Query & Update의 주요 키워드와 내장 함수를 기능별로 정리했다.
+W3C SPARQL 1.1 Query & Update의 주요 키워드, 경로 연산자, 내장 함수를 항목별로 정리했다.
 
-| 범주 | 키워드 / 연산자 목록 | 요약 역할 |
-|------|----------------------|-----------|
-| **프롤로그·질의 형식** | `BASE`, `PREFIX`, `SELECT`, `DISTINCT`, `REDUCED`, `CONSTRUCT`, `DESCRIBE`, `ASK` | 네임스페이스 선언 및 표 조회·그래프 생성·참/거짓 판별 형식 선택 |
-| **데이터셋·패턴 매칭** | `FROM`, `FROM NAMED`, `WHERE`, `GRAPH`, `OPTIONAL`, `UNION`, `MINUS`, `FILTER`, `EXISTS`, `NOT EXISTS`, `BIND`, `VALUES`, `SERVICE` | 대상 그래프 지정, 선택·합집합·차집합 패턴, 조건 필터, 변수 바인딩, 연합 질의 |
-| **집계·정렬·제한** | `GROUP BY`, `HAVING`, `ORDER BY`, `ASC`, `DESC`, `LIMIT`, `OFFSET`, `COUNT`, `SUM`, `MIN`, `MAX`, `AVG`, `GROUP_CONCAT`, `SAMPLE` | 그룹별 통계 집계, 정렬 순서, 페이징 및 문자열 결합 |
-| **경로 탐색 (Property Path)** | `/` (연쇄), `\|` (대체), `^` (역방향), `*` (0회 이상), `+` (1회 이상), `?` (0~1회), `!` (부정) | 여러 홉에 걸친 그래프 관계 패턴을 한 줄로 탐색 |
-| **주요 내장 함수** | `STR`, `LANG`, `LANGMATCHES`, `DATATYPE`, `BOUND`, `IRI`, `URI`, `BNODE`, `COALESCE`, `IF`, `REGEX`, `CONTAINS`, `STRSTARTS`, `STRENDS`, `SUBSTR`, `STRLEN`, `REPLACE`, `LCASE`, `UCASE`, `NOW`, `YEAR`, `MONTH`, `DAY`, `ISIRI`, `ISBLANK`, `ISLITERAL`, `ISNUMERIC` | 문자열·정규식·날짜 추출, 타입 판별, 조건 분기 및 결측값 처리 |
-| **그래프 갱신 (Update)** | `INSERT DATA`, `DELETE DATA`, `DELETE ... INSERT ... WHERE`, `LOAD`, `CLEAR`, `CREATE`, `DROP`, `COPY`, `MOVE`, `ADD` | 트리플 스토어에 데이터를 직접 삽입·수정·삭제하거나 Named Graph 관리 |
+| 키워드 / 연산자 | 구분 | 설명 |
+|---|---|---|
+| `BASE` | 프롤로그 | 상대 IRI를 해석할 기준 URI 선언 |
+| `PREFIX` | 프롤로그 | 긴 네임스페이스 URI의 짧은 접두사 선언 |
+| `SELECT` | 질의 형식 | 조건에 맞는 변수 값을 표(테이블) 형태로 조회 |
+| `DISTINCT` | 결과 수식 | 조회 결과에서 완전히 중복되는 행 제거 |
+| `REDUCED` | 결과 수식 | 중복 제거를 엔진 최적화에 맡겨 허용 |
+| `CONSTRUCT` | 질의 형식 | 조회 결과를 새 RDF 트리플 그래프로 변환·생성 |
+| `DESCRIBE` | 질의 형식 | 특정 리소스를 설명하는 RDF 그래프 반환 |
+| `ASK` | 질의 형식 | 패턴 일치 여부를 참(`true`)/거짓(`false`)으로만 반환 |
+| `FROM` | 데이터셋 | 기본 그래프(Default Graph)로 사용할 그래프 지정 |
+| `FROM NAMED` | 데이터셋 | 질의 대상 Named Graph 지정 |
+| `WHERE` | 패턴 매칭 | 탐색할 그래프 패턴 본문 블록 시작 |
+| `GRAPH` | 패턴 매칭 | 특정 Named Graph 내부에서만 패턴 매칭 |
+| `OPTIONAL` | 패턴 매칭 | 값이 없어도 기존 행을 버리지 않는 좌외부 조인(LEFT JOIN) |
+| `UNION` | 패턴 매칭 | 둘 이상의 그래프 패턴 중 하나라도 일치하면 포함(합집합) |
+| `MINUS` | 패턴 매칭 | 뒤쪽 패턴과 일치하는 결과를 제외(차집합) |
+| `FILTER` | 조건 | 비교·정규식·함수 조건식으로 매칭 결과 필터링 |
+| `EXISTS` | 조건 | `FILTER` 안에서 특정 서브패턴이 존재할 때 참 |
+| `NOT EXISTS` | 조건 | `FILTER` 안에서 특정 서브패턴이 존재하지 않을 때 참 |
+| `BIND` | 바인딩 | 계산식이나 변환 결과를 새 변수에 할당 |
+| `VALUES` | 바인딩 | 인라인 데이터 테이블로 허용 값 목록을 직접 주입 |
+| `SERVICE` | 연합 질의 | 원격 SPARQL 엔드포인트에 부분 질의를 위임 |
+| `GROUP BY` | 집계 | 지정 변수 기준으로 행을 묶어 집계 |
+| `HAVING` | 집계 | `GROUP BY` 집계 결과에 대한 조건 필터 |
+| `ORDER BY` | 정렬 | 지정 변수·표현식 기준으로 결과 행 정렬 |
+| `ASC` | 정렬 | `ORDER BY`에서 오름차순 정렬 지정 |
+| `DESC` | 정렬 | `ORDER BY`에서 내림차순 정렬 지정 |
+| `LIMIT` | 페이징 | 반환할 최대 행 수 제한 |
+| `OFFSET` | 페이징 | 지정한 행 수만큼 건너뛰고 조회 시작 |
+| `COUNT` | 집계 함수 | 그룹 내 일치 건수 계산 |
+| `SUM` | 집계 함수 | 그룹 내 수치 값의 합계 계산 |
+| `AVG` | 집계 함수 | 그룹 내 수치 값의 평균 계산 |
+| `MIN` | 집계 함수 | 그룹 내 최솟값 계산 |
+| `MAX` | 집계 함수 | 그룹 내 최댓값 계산 |
+| `GROUP_CONCAT` | 집계 함수 | 그룹 내 문자열 값을 구분자로 이어 붙임 |
+| `SAMPLE` | 집계 함수 | 그룹 내에서 임의의 대표값 1개 선택 |
+| `/` (연쇄 경로) | Property Path | 속성 `p1/p2`를 순서대로 이어 따라감 |
+| `\|` (대체 경로) | Property Path | 속성 `p1` 또는 `p2` 중 하나를 따라감 |
+| `^` (역방향 경로) | Property Path | 속성 `^p`를 목적어→주어 반대 방향으로 따라감 |
+| `*` (0회 이상) | Property Path | 경로를 0회 이상 반복 탐색 (자기 자신 포함) |
+| `+` (1회 이상) | Property Path | 경로를 1회 이상 반복 탐색 |
+| `?` (0~1회) | Property Path | 경로를 0회 또는 1회 선택적으로 탐색 |
+| `!` (부정 경로) | Property Path | 지정 속성을 제외한 나머지 속성 매칭 |
+| `STR` | 내장 함수 | 리터럴이나 IRI를 일반 문자열로 변환 |
+| `LANG` | 내장 함수 | 리터럴의 언어 태그(예: `"ko"`) 추출 |
+| `DATATYPE` | 내장 함수 | 리터럴의 자료형 IRI 추출 |
+| `BOUND` | 내장 함수 | 변수에 값이 바인딩되어 있는지(결측 여부) 확인 |
+| `COALESCE` | 내장 함수 | 인자 중 오류가 없고 값이 있는 첫 번째 값 반환 |
+| `IF` | 내장 함수 | 조건식에 따라 참/거짓 분기 값 반환 |
+| `REGEX` | 내장 함수 | 정규표현식 패턴 일치 여부 검사 |
+| `CONTAINS` | 내장 함수 | 특정 부분 문자열 포함 여부 검사 |
+| `REPLACE` | 내장 함수 | 정규식 패턴에 일치하는 문자열 치환 |
+| `STRSTARTS` | 내장 함수 | 문자열이 특정 접두사로 시작하는지 검사 |
+| `STRENDS` | 내장 함수 | 문자열이 특정 접미사로 끝나는지 검사 |
+| `SUBSTR` | 내장 함수 | 지정 위치·길이만큼 부분 문자열 추출 |
+| `STRLEN` | 내장 함수 | 문자열 길이 반환 |
+| `NOW` | 내장 함수 | 쿼리 실행 시점의 현재 `xsd:dateTime` 반환 |
+| `YEAR` | 내장 함수 | 날짜·시각 리터럴에서 연도 추출 |
+| `MONTH` | 내장 함수 | 날짜·시각 리터럴에서 월 추출 |
+| `DAY` | 내장 함수 | 날짜·시각 리터럴에서 일 추출 |
+| `ISIRI` | 내장 함수 | 값이 IRI인지 판별 |
+| `ISBLANK` | 내장 함수 | 값이 빈 노드(Blank Node)인지 판별 |
+| `ISLITERAL` | 내장 함수 | 값이 리터럴인지 판별 |
+| `ISNUMERIC` | 내장 함수 | 값이 숫자형 리터럴인지 판별 |
+| `INSERT DATA` | Update | 고정 트리플 데이터를 그래프에 직접 추가 |
+| `DELETE DATA` | Update | 고정 트리플 데이터를 그래프에서 직접 삭제 |
+| `DELETE ... INSERT ... WHERE` | Update | 패턴 조건에 맞는 기존 트리플을 찾아 수정·교체 |
+| `LOAD` | Update | 외부 RDF 문서의 트리플을 그래프에 적재 |
+| `CLEAR` | Update | 그래프 내부의 모든 트리플 삭제 (그래프는 유지) |
+| `CREATE` | Update | 새 빈 Named Graph 생성 |
+| `DROP` | Update | Named Graph 자체를 완전히 삭제 |
+| `COPY` | Update | 원본 그래프 내용을 대상 그래프로 덮어쓰기 복사 |
+| `MOVE` | Update | 원본 그래프 내용을 대상 그래프로 이동 후 원본 삭제 |
+| `ADD` | Update | 원본 그래프 내용을 대상 그래프에 추가 병합 |
 
 > 공식 스펙: [W3C SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) · [SPARQL 1.1 Update](https://www.w3.org/TR/sparql11-update/)
 ---

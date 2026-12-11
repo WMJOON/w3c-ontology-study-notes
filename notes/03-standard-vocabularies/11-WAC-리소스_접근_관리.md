@@ -83,13 +83,30 @@ ex:auth-lead-ctrl  a               acl:Authorization ;        # [규칙 2] 팀�
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-Solid Web Access Control(`http://www.w3.org/ns/auth/acl#`)은 경량 ACL 어휘로, 아래 표가 전체 클래스·속성을 포괄한다.
+Solid Web Access Control(`http://www.w3.org/ns/auth/acl#`)의 전체 클래스·속성 20개를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **핵심 클래스** | `acl:Authorization`, `acl:Access`, `acl:Read`, `acl:Write`, `acl:Append`, `acl:Control`, `acl:AuthenticatedAgent`, `acl:Origin` | 권한 규칙 단위, 4가지 접근 모드, 인증된 사용자 집단, 웹 Origin |
-| **주체 지정 속성** | `acl:agent`, `acl:agentClass`, `acl:agentGroup`, `acl:origin`, `acl:owner` *(구버전)* | 특정 사용자, 전체/인증 집단(`foaf:Agent`, `acl:AuthenticatedAgent`), 그룹, 허용 웹 앱 출처 |
-| **대상·모드·상속 속성** | `acl:accessTo`, `acl:accessToClass`, `acl:default`, `acl:defaultForNew` *(구버전)*, `acl:mode`, `acl:accessControl`, `acl:delegates` | 리소스/폴더 지정, 하위 항목 기본 상속 권한, 부여 모드, ACL 리소스 연결 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `acl:Authorization` | 클래스 | 특정 주체·대상·권한 모드를 묶은 개별 접근제어 규칙 |
+| `acl:Access` | 클래스 | 접근 권한 모드(`Read`·`Write`·`Append`·`Control`)의 상위 클래스 |
+| `acl:Read` | 권한 모드 | 리소스 읽기(조회) 권한 |
+| `acl:Write` | 권한 모드 | 리소스 수정·덮어쓰기·삭제 권한 |
+| `acl:Append` | 권한 모드 | 기존 내용 수정·삭제 없이 새 데이터만 추가하는 권한 |
+| `acl:Control` | 권한 모드 | 리소스의 ACL 권한 설정 자체를 읽고 수정하는 관리자 권한 |
+| `acl:AuthenticatedAgent` | 클래스 | 로그인(인증)을 거친 모든 사용자를 가리키는 특수 집단 |
+| `acl:Origin` | 클래스 | 요청을 보낸 웹 애플리케이션의 Origin(도메인) |
+| `acl:agent` | 주체 속성 | 권한을 부여할 특정 개인/에이전트 WebID 지정 |
+| `acl:agentClass` | 주체 속성 | 권한을 부여할 집단 클래스 지정 (예: `foaf:Agent`, `acl:AuthenticatedAgent`) |
+| `acl:agentGroup` | 주체 속성 | 권한을 부여할 사용자 그룹(`vcard:Group`) 지정 |
+| `acl:origin` | 주체 속성 | 접근을 허용할 웹 앱 Origin 제한 |
+| `acl:owner` | 주체 속성 | 리소스 소유자 지정 *(구버전, 현재는 `acl:Control` 권장)* |
+| `acl:accessTo` | 대상 속성 | 규칙이 직접 적용되는 특정 리소스·폴더 URI 지정 |
+| `acl:accessToClass` | 대상 속성 | 특정 클래스에 속하는 리소스들에 일괄 적용 |
+| `acl:default` | 상속 속성 | 컨테이너(폴더) 하위의 새·기존 리소스에 상속될 기본 권한 지정 |
+| `acl:defaultForNew` | 상속 속성 | `acl:default`의 구버전 명칭 *(현재 비권장)* |
+| `acl:mode` | 권한 속성 | 규칙이 부여하는 접근 모드(`Read`·`Write`·`Append`·`Control`) 연결 |
+| `acl:accessControl` | 연결 속성 | 리소스와 해당 리소스의 ACL 문서를 연결 |
+| `acl:delegates` | 위임 속성 | 특정 주체가 다른 주체에게 권한 대행을 위임함을 표시 |
 
 > 공식 스펙: [Solid Web Access Control (WAC)](https://solidproject.org/TR/wac)
 ---

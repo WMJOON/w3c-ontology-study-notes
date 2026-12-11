@@ -93,16 +93,54 @@ ex:competitor-a  ex:foundedYear   2018 ;                                   # xsd
 
 ## 5. 전체 자료형 한눈에 보기 (참고용)
 
-W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)에서 정의하는 내장 자료형 전체를 범주별로 정리했다. 사용하는 RDF/SPARQL/SHACL 도구의 지원 여부를 확인한 뒤 선택한다.
+W3C XML Schema 1.1(`http://www.w3.org/2001/XMLSchema#`)의 내장 자료형 전체를 항목별로 정리했다.
 
-| 범주 | 자료형 목록 | 요약 역할 |
-|------|-------------|-----------|
-| **문자열·토큰** | `xsd:string`, `xsd:normalizedString`, `xsd:token`, `xsd:language`, `xsd:Name`, `xsd:NCName`, `xsd:NMTOKEN`, `xsd:ID`, `xsd:IDREF`, `xsd:ENTITY` | 일반 텍스트, 공백 정규화 문자열, 언어 코드, XML 식별자 문자열 |
-| **논리·이진·URI** | `xsd:boolean`, `xsd:hexBinary`, `xsd:base64Binary`, `xsd:anyURI`, `xsd:QName`, `xsd:NOTATION` | 참/거짓, 16진수·Base64 바이너리, URI 문자열, XML 적격 이름 |
-| **실수·십진수** | `xsd:decimal`, `xsd:float`, `xsd:double` | 정밀 십진수(금액·비율 권장), 단정밀도/배정밀도 부동소수점 |
-| **정수 (부호·범위)** | `xsd:integer`, `xsd:nonPositiveInteger`, `xsd:negativeInteger`, `xsd:nonNegativeInteger`, `xsd:positiveInteger`, `xsd:long`, `xsd:int`, `xsd:short`, `xsd:byte`, `xsd:unsignedLong`, `xsd:unsignedInt`, `xsd:unsignedShort`, `xsd:unsignedByte` | 임의 정밀도 정수, 부호 제한 정수, 고정 비트 폭 정수 |
-| **날짜·시각** | `xsd:dateTime`, `xsd:dateTimeStamp`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gDay`, `xsd:gMonth` | 전체 날짜·시각(타임존 필수 포함), 날짜·시각 단독, 연/월/일 부분 날짜 |
-| **기간 (Duration)** | `xsd:duration`, `xsd:yearMonthDuration`, `xsd:dayTimeDuration` | ISO 8601 기간 표현(예: `P1Y2M`, `PT30M`) |
+| 자료형 | 구분 | 설명 |
+|---|---|---|
+| `xsd:string` | 문자열 | 일반 유니코드 문자열 |
+| `xsd:normalizedString` | 문자열 | 줄바꿈·탭을 공백으로 정규화한 문자열 |
+| `xsd:token` | 문자열 | 앞뒤 공백 제거 및 연속 공백을 단일 공백으로 축약한 문자열 |
+| `xsd:language` | 문자열 | BCP 47 언어 코드 (예: `ko`, `en-US`) |
+| `xsd:Name` | 문자열 | XML 이름 규칙을 따르는 문자열 |
+| `xsd:NCName` | 문자열 | 콜론(`:`)을 포함하지 않는 XML 이름 |
+| `xsd:NMTOKEN` | 문자열 | XML 이름 토큰 문자열 |
+| `xsd:ID` | 문자열 | XML 문서 내 고유 식별자 문자열 |
+| `xsd:IDREF` | 문자열 | `xsd:ID`를 참조하는 식별자 문자열 |
+| `xsd:ENTITY` | 문자열 | XML 선언 엔티티 이름 |
+| `xsd:boolean` | 논리 | 참(`true`/`1`) 또는 거짓(`false`/`0`) |
+| `xsd:hexBinary` | 이진 | 16진수로 인코딩된 바이너리 데이터 |
+| `xsd:base64Binary` | 이진 | Base64로 인코딩된 바이너리 데이터 |
+| `xsd:anyURI` | URI | 웹 주소·URI를 리터럴 값으로 표현 (개체 IRI와는 구분) |
+| `xsd:QName` | XML | 접두사 포함 XML 적격 이름 |
+| `xsd:NOTATION` | XML | XML 표기법 선언 참조 |
+| `xsd:decimal` | 실수 | 임의 정밀도 10진수 (금액·비율 등 정확한 수치에 권장) |
+| `xsd:float` | 실수 | IEEE 32비트 단정밀도 부동소수점 |
+| `xsd:double` | 실수 | IEEE 64비트 배정밀도 부동소수점 |
+| `xsd:integer` | 정수 | 임의 크기의 정수 (음수·0·양수 모두 가능) |
+| `xsd:nonPositiveInteger` | 정수 | 0 이하의 정수 (`≤ 0`) |
+| `xsd:negativeInteger` | 정수 | 음의 정수 (`< 0`) |
+| `xsd:nonNegativeInteger` | 정수 | 0 이상의 정수 (`≥ 0`, 개수·인원수에 권장) |
+| `xsd:positiveInteger` | 정수 | 양의 정수 (`> 0`) |
+| `xsd:long` | 정수 | 부호 있는 64비트 정수 |
+| `xsd:int` | 정수 | 부호 있는 32비트 정수 |
+| `xsd:short` | 정수 | 부호 있는 16비트 정수 |
+| `xsd:byte` | 정수 | 부호 있는 8비트 정수 (`-128`~`127`) |
+| `xsd:unsignedLong` | 정수 | 부호 없는 64비트 정수 |
+| `xsd:unsignedInt` | 정수 | 부호 없는 32비트 정수 |
+| `xsd:unsignedShort` | 정수 | 부호 없는 16비트 정수 |
+| `xsd:unsignedByte` | 정수 | 부호 없는 8비트 정수 (`0`~`255`) |
+| `xsd:dateTime` | 날짜·시각 | 날짜와 시각 (예: `2026-12-11T09:00:00+09:00`, 타임존 선택) |
+| `xsd:dateTimeStamp` | 날짜·시각 | 타임존이 **필수**인 날짜와 시각 (XSD 1.1) |
+| `xsd:date` | 날짜·시각 | 날짜 단독 (예: `2026-12-11`) |
+| `xsd:time` | 날짜·시각 | 시각 단독 (예: `09:00:00+09:00`) |
+| `xsd:gYearMonth` | 날짜 일부 | 연도와 월 (예: `2026-12`) |
+| `xsd:gYear` | 날짜 일부 | 연도 단독 (예: `2026`) |
+| `xsd:gMonthDay` | 날짜 일부 | 월과 일 (예: `--12-11`) |
+| `xsd:gDay` | 날짜 일부 | 일 단독 (예: `---11`) |
+| `xsd:gMonth` | 날짜 일부 | 월 단독 (예: `--12`) |
+| `xsd:duration` | 기간 | ISO 8601 일반 기간 (예: `P1Y2M3DT4H`) |
+| `xsd:yearMonthDuration` | 기간 | 연·월 단위 기간 (예: `P1Y6M`, 순서 비교 가능) |
+| `xsd:dayTimeDuration` | 기간 | 일·시·분·초 단위 기간 (예: `P3DT12H`, 순서 비교 가능) |
 
 > 공식 스펙: [W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes](https://www.w3.org/TR/xmlschema11-2/)
 ---

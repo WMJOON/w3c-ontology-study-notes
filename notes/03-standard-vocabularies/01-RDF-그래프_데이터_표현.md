@@ -78,15 +78,33 @@ ex:competitor-a  rdf:type         ex:DirectCompetitor ;      # 종류(타입): �
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-실무에서는 위 핵심 개념만으로도 대부분 충분하지만, 컨테이너·리스트·재구체화(Reification) 등이 포함된 `.ttl`을 읽을 때를 위해 W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 범주별로 모아 두었다.
+W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **타입·속성 선언** | `rdf:type`, `rdf:Property` | 개체의 클래스 소속 지정(`a` 축약형), 속성 자체의 타입 선언 |
-| **리터럴·자료형** | `rdf:langString`, `rdf:HTML`, `rdf:XMLLiteral`, `rdf:JSON`, `rdf:PlainLiteral`, `rdf:CompoundLiteral`, `rdf:language`, `rdf:direction` | 언어 태그 문자열, HTML/XML/JSON 리터럴 및 방향성 문자열 자료형 |
-| **리스트 (닫힌 순서 목록)** | `rdf:List`, `rdf:first`, `rdf:rest`, `rdf:nil` | Turtle `(...)` 축약의 실제 내부 구조(연결 리스트) |
-| **컨테이너 (열린 묶음)** | `rdf:Bag`, `rdf:Seq`, `rdf:Alt`, `rdf:_1`, `rdf:_2`, ... | 순서 무관(`Bag`), 순서 있음(`Seq`), 대안 중 택1(`Alt`)과 순번 속성 |
-| **재구체화 (Reification)** | `rdf:Statement`, `rdf:subject`, `rdf:predicate`, `rdf:object`, `rdf:value` | 트리플 문장 자체를 하나의 리소스로 가리키거나 주석·대표값을 붙일 때 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `rdf:type` | 속성 | 개체가 어떤 클래스의 인스턴스임을 선언 (`a`로 축약 가능) |
+| `rdf:Property` | 클래스 | RDF 속성(술어) 자체의 클래스 |
+| `rdf:langString` | 자료형 | 언어 태그가 붙은 문자열 리터럴(예: `"경쟁사"@ko`)의 자료형 |
+| `rdf:HTML` | 자료형 | HTML 마크업 조각을 담는 리터럴 자료형 |
+| `rdf:XMLLiteral` | 자료형 | XML 콘텐츠를 담는 리터럴 자료형 |
+| `rdf:JSON` | 자료형 | JSON 값을 담는 리터럴 자료형 (JSON-LD 1.1) |
+| `rdf:PlainLiteral` | 자료형 | 언어 태그 문자열과 일반 문자열을 통합 표현하는 구형 호환 자료형 |
+| `rdf:CompoundLiteral` | 클래스 | 언어와 텍스트 방향(`ltr`/`rtl`)을 함께 표현하는 복합 리터럴 노드 |
+| `rdf:language` | 속성 | `rdf:CompoundLiteral`의 언어 태그 지정 |
+| `rdf:direction` | 속성 | `rdf:CompoundLiteral`의 텍스트 방향(`ltr`/`rtl`) 지정 |
+| `rdf:List` | 클래스 | 닫힌 순서 목록(Turtle `(...)` 축약의 내부 구조) |
+| `rdf:first` | 속성 | `rdf:List`의 첫 번째 원소 지정 |
+| `rdf:rest` | 속성 | `rdf:List`의 첫 번째 원소를 제외한 나머지 목록 연결 |
+| `rdf:nil` | 개체 | 빈 리스트(리스트의 끝)를 나타내는 특수 개체 |
+| `rdf:Bag` | 클래스 | 순서가 중요하지 않은 열린 묶음 컨테이너 |
+| `rdf:Seq` | 클래스 | 순서가 중요한 열린 목록 컨테이너 |
+| `rdf:Alt` | 클래스 | 여러 대안 중 하나를 선택하는 컨테이너 |
+| `rdf:_1`, `rdf:_2`, ... | 속성 | 컨테이너(`Bag`/`Seq`/`Alt`)의 1번, 2번, ... 멤버를 가리키는 순번 속성 |
+| `rdf:Statement` | 클래스 | 트리플 문장 자체를 하나의 리소스로 가리키는 재구체화(Reification) 클래스 |
+| `rdf:subject` | 속성 | `rdf:Statement`의 주어 지정 |
+| `rdf:predicate` | 속성 | `rdf:Statement`의 술어 지정 |
+| `rdf:object` | 속성 | `rdf:Statement`의 목적어 지정 |
+| `rdf:value` | 속성 | 구조화된 복합 값에서 대표값(주된 값)을 가리킬 때 사용 |
 
 > 공식 스펙: [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---

@@ -92,17 +92,82 @@ ex:CompetitorShape  a  sh:NodeShape ;                        # 검사 규칙 묶
 
 ## 4. 전체 어휘 한눈에 보기 (참고용)
 
-W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 어휘를 범주별로 정리했다.
+W3C SHACL Core 및 SHACL-SPARQL(`http://www.w3.org/ns/shacl#`)의 전체 핵심 어휘를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **셰이프·대상 지정** | `sh:Shape`, `sh:NodeShape`, `sh:PropertyShape`, `sh:property`, `sh:node`, `sh:targetNode`, `sh:targetClass`, `sh:targetSubjectsOf`, `sh:targetObjectsOf`, `sh:deactivated` | 검증 규칙 묶음 정의, 검사 대상 노드 선택 및 규칙 일시 비활성화 |
-| **경로 (Property Path)** | `sh:path`, `sh:alternativePath`, `sh:inversePath`, `sh:zeroOrMorePath`, `sh:oneOrMorePath`, `sh:zeroOrOnePath` | 단일 속성뿐 아니라 역방향·연쇄·반복 경로에 제약 적용 |
-| **타입·개수 제약** | `sh:class`, `sh:datatype`, `sh:nodeKind` (`sh:IRI`, `sh:BlankNode`, `sh:Literal`, `sh:BlankNodeOrIRI`, `sh:BlankNodeOrLiteral`, `sh:IRIOrLiteral`), `sh:minCount`, `sh:maxCount` | 클래스·자료형·노드 종류 및 최소/최대 등장 횟수 검사 |
-| **값 범위·문자열·언어** | `sh:minExclusive`, `sh:minInclusive`, `sh:maxExclusive`, `sh:maxInclusive`, `sh:minLength`, `sh:maxLength`, `sh:pattern`, `sh:flags`, `sh:languageIn`, `sh:uniqueLang` | 숫자·날짜 상하한, 문자열 길이, 정규식, 허용 언어 태그 및 언어당 1건 제한 |
-| **속성 쌍·논리·허용값** | `sh:equals`, `sh:disjoint`, `sh:lessThan`, `sh:lessThanOrEquals`, `sh:not`, `sh:and`, `sh:or`, `sh:xone`, `sh:in`, `sh:hasValue`, `sh:closed`, `sh:ignoredProperties`, `sh:qualifiedValueShape`, `sh:qualifiedMinCount`, `sh:qualifiedMaxCount`, `sh:qualifiedValueShapesDisjoint` | 두 속성 값 비교, 논리 조합, 허용값 목록, 닫힌 셰이프(미선언 속성 차단), 조건부 개수 |
-| **검증 리포트·심각도·문서화** | `sh:ValidationReport`, `sh:conforms`, `sh:result`, `sh:ValidationResult`, `sh:focusNode`, `sh:resultPath`, `sh:value`, `sh:sourceShape`, `sh:sourceConstraintComponent`, `sh:resultSeverity`, `sh:resultMessage`, `sh:severity` (`sh:Violation`, `sh:Warning`, `sh:Info`), `sh:message`, `sh:name`, `sh:description`, `sh:order`, `sh:group`, `sh:PropertyGroup` | 검증 통과 여부·위반 상세 리포트 구조, 심각도 등급 및 UI/문서 메타데이터 |
-| **SPARQL 기반 확장** | `sh:sparql`, `sh:SPARQLConstraint`, `sh:select`, `sh:prefixes`, `sh:declare`, `sh:prefix`, `sh:namespace` | Core 제약으로 표현하기 어려운 복합 규칙을 SPARQL 질의로 직접 작성 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `sh:Shape` | 셰이프 | `NodeShape`와 `PropertyShape`의 공통 상위 클래스 |
+| `sh:NodeShape` | 셰이프 | 특정 개체(포커스 노드) 전체에 적용하는 검증 규칙 묶음 |
+| `sh:PropertyShape` | 셰이프 | 특정 속성 경로의 값들에 적용하는 검증 규칙 |
+| `sh:property` | 셰이프 | `NodeShape`에서 개별 `PropertyShape`를 연결 |
+| `sh:node` | 셰이프 | 값 노드가 또 다른 `NodeShape`를 만족해야 함을 지정 |
+| `sh:targetNode` | 대상 지정 | 특정 개체 IRI 1개를 직접 검사 대상으로 지정 |
+| `sh:targetClass` | 대상 지정 | 특정 클래스의 모든 인스턴스를 검사 대상으로 지정 |
+| `sh:targetSubjectsOf` | 대상 지정 | 특정 속성의 주어로 등장하는 모든 노드를 검사 대상으로 지정 |
+| `sh:targetObjectsOf` | 대상 지정 | 특정 속성의 목적어로 등장하는 모든 노드를 검사 대상으로 지정 |
+| `sh:deactivated` | 셰이프 | `true`로 설정해 해당 셰이프 검사를 일시 비활성화 |
+| `sh:path` | 경로 | `PropertyShape`가 검사할 속성 또는 경로 지정 |
+| `sh:alternativePath` | 경로 | 여러 속성 중 하나라도 따라가는 대체 경로 (`\|`) |
+| `sh:inversePath` | 경로 | 목적어→주어 역방향으로 따라가는 경로 (`^`) |
+| `sh:zeroOrMorePath` | 경로 | 0회 이상 반복 경로 (`*`) |
+| `sh:oneOrMorePath` | 경로 | 1회 이상 반복 경로 (`+`) |
+| `sh:zeroOrOnePath` | 경로 | 0회 또는 1회 선택 경로 (`?`) |
+| `sh:class` | 타입 제약 | 값 노드가 지정 클래스(또는 하위 클래스)의 인스턴스여야 함 |
+| `sh:datatype` | 타입 제약 | 리터럴 값이 지정 XSD 자료형이어야 함 |
+| `sh:nodeKind` | 타입 제약 | 노드 유형 제한 (`sh:IRI`, `sh:BlankNode`, `sh:Literal`, `sh:BlankNodeOrIRI`, `sh:BlankNodeOrLiteral`, `sh:IRIOrLiteral`) |
+| `sh:minCount` | 개수 제약 | 속성 값의 최소 개수 (예: `1`이면 필수값) |
+| `sh:maxCount` | 개수 제약 | 속성 값의 최대 개수 (예: `1`이면 단일값) |
+| `sh:minExclusive` | 범위 제약 | 값이 기준보다 엄격히 커야 함 (`>`) |
+| `sh:minInclusive` | 범위 제약 | 값이 기준 이상이어야 함 (`>=`) |
+| `sh:maxExclusive` | 범위 제약 | 값이 기준보다 엄격히 작아야 함 (`<`) |
+| `sh:maxInclusive` | 범위 제약 | 값이 기준 이하여야 함 (`<=`) |
+| `sh:minLength` | 문자열 제약 | 문자열 최소 길이 |
+| `sh:maxLength` | 문자열 제약 | 문자열 최대 길이 |
+| `sh:pattern` | 문자열 제약 | 정규표현식 패턴 일치 여부 검사 |
+| `sh:flags` | 문자열 제약 | `sh:pattern`의 정규식 플래그(예: 대소문자 무시 `"i"`) |
+| `sh:languageIn` | 언어 제약 | 허용할 언어 태그 목록 지정 (예: `("ko" "en")`) |
+| `sh:uniqueLang` | 언어 제약 | `true`이면 같은 언어 태그의 리터럴이 중복될 수 없음 |
+| `sh:equals` | 속성 쌍 비교 | 두 속성의 값 집합이 완전히 같아야 함 |
+| `sh:disjoint` | 속성 쌍 비교 | 두 속성의 값 집합이 겹치지 않아야 함 |
+| `sh:lessThan` | 속성 쌍 비교 | 현재 속성 값이 비교 대상 속성 값보다 작아야 함 (`<`) |
+| `sh:lessThanOrEquals` | 속성 쌍 비교 | 현재 속성 값이 비교 대상 속성 값 이하야 함 (`<=`) |
+| `sh:not` | 논리 제약 | 지정 셰이프를 만족하지 않아야 함 (NOT) |
+| `sh:and` | 논리 제약 | 목록의 모든 셰이프를 동시에 만족해야 함 (AND) |
+| `sh:or` | 논리 제약 | 목록 중 최소 1개 셰이프를 만족해야 함 (OR) |
+| `sh:xone` | 논리 제약 | 목록 중 정확히 1개 셰이프만 만족해야 함 (XOR) |
+| `sh:in` | 허용값 | 값이 지정 목록(Enum) 안에 포함되어야 함 |
+| `sh:hasValue` | 허용값 | 지정된 특정 값/IRI를 반드시 포함해야 함 |
+| `sh:closed` | 닫힌 셰이프 | `true`이면 셰이프에 선언되지 않은 임의 속성을 위반으로 처리 |
+| `sh:ignoredProperties` | 닫힌 셰이프 | `sh:closed true`일 때 예외로 허용할 속성 목록(예: `rdf:type`) |
+| `sh:qualifiedValueShape` | 조건부 개수 | 특정 조건 셰이프를 만족하는 값의 개수를 셀 때 기준 셰이프 |
+| `sh:qualifiedMinCount` | 조건부 개수 | `sh:qualifiedValueShape`를 만족하는 값의 최소 개수 |
+| `sh:qualifiedMaxCount` | 조건부 개수 | `sh:qualifiedValueShape`를 만족하는 값의 최대 개수 |
+| `sh:qualifiedValueShapesDisjoint` | 조건부 개수 | 형제 조건부 셰이프끼리 값이 겹치지 않도록 제한 |
+| `sh:ValidationReport` | 리포트 | 검증 실행 결과를 담는 최상위 리포트 클래스 |
+| `sh:conforms` | 리포트 | 전체 검증 통과 여부 (`true`/`false`) |
+| `sh:result` | 리포트 | 리포트에 포함된 개별 위반 항목(`ValidationResult`) 연결 |
+| `sh:ValidationResult` | 리포트 | 개별 검증 위반 1건을 표현하는 클래스 |
+| `sh:focusNode` | 리포트 | 위반이 발생한 대상 개체(포커스 노드) |
+| `sh:resultPath` | 리포트 | 위반이 발생한 속성 경로 |
+| `sh:value` | 리포트 | 위반을 일으킨 실제 값 |
+| `sh:sourceShape` | 리포트 | 위반을 발생시킨 셰이프 |
+| `sh:sourceConstraintComponent` | 리포트 | 위반된 제약 종류(예: `sh:MinCountConstraintComponent`) |
+| `sh:resultSeverity` | 리포트 | 리포트 결과에 기록된 심각도 |
+| `sh:resultMessage` | 리포트 | 리포트 결과에 출력된 위반 안내 메시지 |
+| `sh:severity` | 메타·심각도 | 위반 심각도 지정 (`sh:Violation`, `sh:Warning`, `sh:Info`) |
+| `sh:message` | 메타·심각도 | 위반 시 출력할 사용자 정의 오류 메시지 |
+| `sh:name` | 문서화 | 폼·문서 표시용 속성 이름 |
+| `sh:description` | 문서화 | 속성 규칙에 대한 사람이 읽는 설명 |
+| `sh:order` | 문서화 | 폼·문서에서 표시할 정렬 순번 |
+| `sh:group` | 문서화 | 속성 셰이프를 특정 `PropertyGroup`에 소속시킴 |
+| `sh:PropertyGroup` | 문서화 | 관련 속성 셰이프들을 화면/문서 섹션으로 묶는 그룹 클래스 |
+| `sh:sparql` | SPARQL 확장 | 셰이프에 `SPARQLConstraint` 규칙을 연결 |
+| `sh:SPARQLConstraint` | SPARQL 확장 | SPARQL 쿼리로 복합 검증 규칙을 정의하는 클래스 |
+| `sh:select` | SPARQL 확장 | 위반 행을 반환하는 `SELECT` 쿼리 문자열 |
+| `sh:prefixes` | SPARQL 확장 | SHACL-SPARQL 쿼리가 참조할 접두사 선언 묶음 연결 |
+| `sh:declare` | SPARQL 확장 | 개별 접두사 선언 노드(`sh:PrefixDeclaration`) 연결 |
+| `sh:prefix` | SPARQL 확장 | 접두사 이름 문자열(예: `"ex"`) 지정 |
+| `sh:namespace` | SPARQL 확장 | 접두사가 가리키는 네임스페이스 URI 지정 |
 
 > 공식 스펙: [W3C Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/)
 ---

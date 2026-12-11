@@ -95,17 +95,42 @@ ex:ai-chatbot        a               skos:Concept ;          # 하위 개념: AI
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C SKOS Core(`http://www.w3.org/2004/02/skos/core#`)는 용어집과 분류체계에 특화된 간결한 어휘로, 아래 표가 전체 클래스·속성을 모두 포괄한다.
+W3C SKOS Core(`http://www.w3.org/2004/02/skos/core#`)의 전체 클래스·속성 32개를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **핵심 클래스** | `skos:Concept`, `skos:ConceptScheme`, `skos:Collection`, `skos:OrderedCollection` | 개별 개념, 용어집(체계) 전체, 비순서/순서 개념 묶음 |
-| **체계 소속·최상위** | `skos:inScheme`, `skos:hasTopConcept`, `skos:topConceptOf` | 개념이 속한 용어집 지정 및 최상위 진입 개념 표시 |
-| **어휘 라벨·코드** | `skos:prefLabel`, `skos:altLabel`, `skos:hiddenLabel`, `skos:notation` | 대표어(언어당 1개), 동의어·약어, 오탈자 검색용 숨김 라벨, 분류 코드 |
-| **문서화 노트** | `skos:note`, `skos:definition`, `skos:scopeNote`, `skos:example`, `skos:editorialNote`, `skos:historyNote`, `skos:changeNote` | 정의, 적용 범위 지침, 예시, 편집자 메모, 역사·변경 기록 |
-| **의미 관계 (같은 체계 내)** | `skos:semanticRelation`, `skos:broader`, `skos:narrower`, `skos:related`, `skos:broaderTransitive`, `skos:narrowerTransitive` | 상위·하위·연관 개념 관계 및 전이 상하위 추론 속성 |
-| **컬렉션 구성** | `skos:member`, `skos:memberList` | 개념 묶음(`Collection`/`OrderedCollection`)에 포함된 항목 연결 |
-| **매핑 관계 (다른 체계 간)** | `skos:mappingRelation`, `skos:exactMatch`, `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch` | 서로 다른 용어집(예: 사내 분류표 ↔ 산업 표준 코드) 간 개념 대응 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `skos:Concept` | 클래스 | 용어집·분류체계의 개별 개념 단위 |
+| `skos:ConceptScheme` | 클래스 | 개념들이 모인 하나의 용어집·분류체계 전체 |
+| `skos:Collection` | 클래스 | 공통 기준으로 묶은 순서 없는 개념 그룹 |
+| `skos:OrderedCollection` | 클래스 | 표시·분류 순서가 의미 있는 개념 그룹 |
+| `skos:inScheme` | 체계 소속 | 개념이 어느 `ConceptScheme`에 속하는지 연결 |
+| `skos:hasTopConcept` | 체계 소속 | `ConceptScheme`의 최상위(루트) 진입 개념 지정 |
+| `skos:topConceptOf` | 체계 소속 | `hasTopConcept`의 역관계 (개념 → 체계) |
+| `skos:prefLabel` | 라벨 | 언어별 공식 대표 용어 (언어당 1개 원칙) |
+| `skos:altLabel` | 라벨 | 동의어·약어·구 명칭 (여러 개 가능) |
+| `skos:hiddenLabel` | 라벨 | 오탈자·검색 보정용 숨김 라벨 (화면 노출 안 함) |
+| `skos:notation` | 라벨 | 분류 코드·기호 (예: `"CAT-01"^^ex:code`) |
+| `skos:note` | 문서화 | 모든 SKOS 설명 노트의 상위 속성 |
+| `skos:definition` | 문서화 | 개념의 공식 정의문 |
+| `skos:scopeNote` | 문서화 | 실무 분류 시 포함/제외 경계 지침 |
+| `skos:example` | 문서화 | 개념이 실제로 쓰이는 구체적 예시 |
+| `skos:editorialNote` | 문서화 | 편집자·관리자 내부 작업 메모 |
+| `skos:historyNote` | 문서화 | 과거 명칭·의미 변천 이력 |
+| `skos:changeNote` | 문서화 | 최근 수정 내역·변경 사유 기록 |
+| `skos:semanticRelation` | 의미 관계 | 같은 체계 내 모든 개념 관계의 상위 속성 |
+| `skos:broader` | 의미 관계 | 더 넓은 상위 개념 연결 (직접 부모) |
+| `skos:narrower` | 의미 관계 | 더 좁은 하위 개념 연결 (`broader`의 역관계) |
+| `skos:related` | 의미 관계 | 상하위는 아니지만 연관된 개념 연결 (대칭) |
+| `skos:broaderTransitive` | 의미 관계 | `broader`의 전이 폐포 (모든 조상 개념 추론용) |
+| `skos:narrowerTransitive` | 의미 관계 | `narrower`의 전이 폐포 (모든 자손 개념 추론용) |
+| `skos:member` | 컬렉션 | `Collection`에 속한 개별 개념 또는 하위 컬렉션 |
+| `skos:memberList` | 컬렉션 | `OrderedCollection`의 순서 있는 멤버 `rdf:List` |
+| `skos:mappingRelation` | 체계 간 매핑 | 서로 다른 용어집 간 개념 대응 관계의 상위 속성 |
+| `skos:exactMatch` | 체계 간 매핑 | 두 체계의 개념이 사실상 동일하게 치환 가능함 (전이·대칭) |
+| `skos:closeMatch` | 체계 간 매핑 | 거의 유사하지만 완전히 동일하지는 않은 대응 (대칭) |
+| `skos:broadMatch` | 체계 간 매핑 | 다른 체계의 더 넓은 개념에 대응 |
+| `skos:narrowMatch` | 체계 간 매핑 | 다른 체계의 더 좁은 개념에 대응 |
+| `skos:relatedMatch` | 체계 간 매핑 | 다른 체계의 연관 개념에 대응 |
 
 > 공식 스펙: [W3C SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/)
 ---

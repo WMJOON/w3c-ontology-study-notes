@@ -68,17 +68,102 @@ ex:PeriodEnd a time:Instant ;
 
 ## 전체 어휘 한눈에 보기 (참고용)
 
-W3C OWL-Time(`http://www.w3.org/2006/time#`)의 시점·기간·달력·Allen 기간 관계 전체 어휘를 범주별로 정리했다.
+W3C OWL-Time(`http://www.w3.org/2006/time#`)의 전체 클래스·속성·Allen 기간 관계를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **시간 개체·좌표 클래스** | `time:TemporalEntity`, `time:Instant`, `time:Interval`, `time:ProperInterval`, `time:TemporalPosition`, `time:TimePosition`, `time:GeneralDateTimeDescription`, `time:DateTimeDescription`, `time:DateTimeInterval`, `time:TemporalDuration`, `time:Duration`, `time:GeneralDurationDescription`, `time:DurationDescription`, `time:TRS`, `time:TemporalUnit`, `time:DayOfWeek`, `time:MonthOfYear`, `time:TimeZone` | 시점·기간·길이, 시간 참조 체계(TRS), 달력 구조화 표현, 단위·요일·월·시간대 |
-| **시점·기간 연결 속성** | `time:hasTime`, `time:hasBeginning`, `time:hasEnd`, `time:before`, `time:after`, `time:inside`, `time:hasTemporalDuration`, `time:hasDuration`, `time:hasDurationDescription`, `time:hasXSDDuration`, `time:inTemporalPosition`, `time:inTimePosition`, `time:inDateTime`, `time:inXSDDate`, `time:inXSDDateTime`, `time:inXSDDateTimeStamp`, `time:inXSDgYear`, `time:inXSDgYearMonth` | 대상에 시점/기간·시작/종료·전후 관계 및 XSD 리터럴 값 연결 |
-| **Allen 기간 관계 (13종+)** | `time:intervalBefore`, `time:intervalAfter`, `time:intervalMeets`, `time:intervalMetBy`, `time:intervalOverlaps`, `time:intervalOverlappedBy`, `time:intervalStarts`, `time:intervalStartedBy`, `time:intervalDuring`, `time:intervalContains`, `time:intervalFinishes`, `time:intervalFinishedBy`, `time:intervalEquals`, `time:intervalDisjoint`, `time:intervalIn` | 두 기간(`ProperInterval`) 사이의 선후·맞닿음·중첩·포함·일치 위상 관계 |
-| **달력·단위·좌표 속성** | `time:hasTRS`, `time:numericPosition`, `time:nominalPosition`, `time:numericDuration`, `time:unitType`, `time:year`, `time:month`, `time:monthOfYear`, `time:week`, `time:day`, `time:dayOfWeek`, `time:dayOfYear`, `time:hour`, `time:minute`, `time:second`, `time:timeZone`, `time:years`, `time:months`, `time:weeks`, `time:days`, `time:hours`, `time:minutes`, `time:seconds` | 연·월·주·일·시·분·초 단위의 구조화된 시점 및 기간 길이 표현 |
-| **주요 단위·요일 개체** | `time:unitMillennium`, `time:unitCentury`, `time:unitDecade`, `time:unitYear`, `time:unitMonth`, `time:unitWeek`, `time:unitDay`, `time:unitHour`, `time:unitMinute`, `time:unitSecond`, `time:Monday`, `time:Tuesday`, `time:Wednesday`, `time:Thursday`, `time:Friday`, `time:Saturday`, `time:Sunday` | 표준 시간 단위 및 요일 개체 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `time:TemporalEntity` | 핵심 클래스 | `Instant`와 `Interval`의 공통 상위 클래스 |
+| `time:Instant` | 핵심 클래스 | 길이가 0인 하나의 시점 |
+| `time:Interval` | 핵심 클래스 | 시작과 끝이 있는 시간 구간(기간) |
+| `time:ProperInterval` | 핵심 클래스 | 시작과 끝이 서로 다른(길이 > 0) 진정한 기간 |
+| `time:TemporalPosition` | 좌표 클래스 | 시간축 위의 위치 표현 상위 클래스 |
+| `time:TimePosition` | 좌표 클래스 | 숫자 또는 명목 좌표로 표현한 시간 위치 |
+| `time:GeneralDateTimeDescription` | 달력 클래스 | 임의 달력 체계(TRS)의 구조화된 날짜·시각 설명 |
+| `time:DateTimeDescription` | 달력 클래스 | 그레고리력 기준의 구조화된 날짜·시각 설명 |
+| `time:DateTimeInterval` | 달력 클래스 | 연·월·일 단위(예: 2026년 12월)에 딱 떨어지는 기간 |
+| `time:TemporalDuration` | 길이 클래스 | 시간의 길이 표현 상위 클래스 |
+| `time:Duration` | 길이 클래스 | 단일 단위와 숫자로 표현한 기간 길이 (예: 30일) |
+| `time:GeneralDurationDescription` | 길이 클래스 | 임의 시간 체계(TRS)의 연·월·일·시·분·초 분해 기간 길이 |
+| `time:DurationDescription` | 길이 클래스 | 그레고리력 기준의 연·월·일·시·분·초 분해 기간 길이 |
+| `time:TRS` | 기준 클래스 | 시간 참조 체계 (그레고리력, Unix 시간, 지질 시대 등) |
+| `time:TemporalUnit` | 단위 클래스 | 시간 측정 단위 클래스 (`unitYear`~`unitSecond`) |
+| `time:DayOfWeek` | 보조 클래스 | 요일 클래스 (`time:Monday`~`time:Sunday`) |
+| `time:MonthOfYear` | 보조 클래스 | 월 클래스 |
+| `time:TimeZone` | 보조 클래스 | 표준 시간대(Timezone) 클래스 |
+| `time:hasTime` | 연결 속성 | 임의의 개체에 시간 개체(`TemporalEntity`) 연결 |
+| `time:hasBeginning` | 연결 속성 | 시간 개체의 시작 시점(`Instant`) 연결 |
+| `time:hasEnd` | 연결 속성 | 시간 개체의 종료 시점(`Instant`) 연결 |
+| `time:before` | 순서 속성 | 시간 개체 A가 B보다 앞서 일어남 |
+| `time:after` | 순서 속성 | 시간 개체 A가 B보다 뒤에 일어남 (`before`의 역관계) |
+| `time:inside` | 포함 속성 | 특정 시점(`Instant`)이 기간(`Interval`) 내부에 포함됨 |
+| `time:hasTemporalDuration` | 길이 속성 | 시간 개체에 길이(`TemporalDuration`) 연결 |
+| `time:hasDuration` | 길이 속성 | 단일 단위 길이(`Duration`) 연결 |
+| `time:hasDurationDescription` | 길이 속성 | 구조화된 길이(`GeneralDurationDescription`) 연결 |
+| `time:hasXSDDuration` | 길이 속성 | XSD 기간 리터럴(`xsd:duration`) 직접 연결 |
+| `time:inTemporalPosition` | 시점 값 | `Instant`를 일반 `TemporalPosition` 노드로 연결 |
+| `time:inTimePosition` | 시점 값 | `Instant`를 숫자/명목 좌표(`TimePosition`) 노드로 연결 |
+| `time:inDateTime` | 시점 값 | `Instant`를 구조화된 `DateTimeDescription`으로 연결 |
+| `time:inXSDDate` | 시점 값 | `Instant`를 `xsd:date` 리터럴로 직접 연결 |
+| `time:inXSDDateTime` | 시점 값 | `Instant`를 `xsd:dateTime` 리터럴로 연결 *(구버전, 타임존 선택)* |
+| `time:inXSDDateTimeStamp` | 시점 값 | `Instant`를 타임존 필수 `xsd:dateTimeStamp`로 연결 *(권장)* |
+| `time:inXSDgYear` | 시점 값 | `Instant`를 연도 리터럴(`xsd:gYear`)로 연결 |
+| `time:inXSDgYearMonth` | 시점 값 | `Instant`를 연월 리터럴(`xsd:gYearMonth`)로 연결 |
+| `time:intervalBefore` | Allen 관계 | 기간 A가 기간 B 시작 전에 완전히 끝남 |
+| `time:intervalAfter` | Allen 관계 | 기간 A가 기간 B 종료 후에 시작함 (`intervalBefore` 역관계) |
+| `time:intervalMeets` | Allen 관계 | 기간 A의 끝이 기간 B의 시작과 정확히 맞닿음 |
+| `time:intervalMetBy` | Allen 관계 | 기간 A의 시작이 기간 B의 끝과 정확히 맞닿음 |
+| `time:intervalOverlaps` | Allen 관계 | 기간 A가 먼저 시작해 B와 일부 겹치고 B보다 먼저 끝남 |
+| `time:intervalOverlappedBy` | Allen 관계 | `intervalOverlaps`의 역관계 |
+| `time:intervalStarts` | Allen 관계 | 기간 A와 B가 같은 시점에 시작하고 A가 먼저 끝남 |
+| `time:intervalStartedBy` | Allen 관계 | `intervalStarts`의 역관계 |
+| `time:intervalDuring` | Allen 관계 | 기간 A가 기간 B의 내부에 완전히 포함됨 (시작·끝 모두 안쪽) |
+| `time:intervalContains` | Allen 관계 | 기간 A가 기간 B를 완전히 포함함 (`intervalDuring` 역관계) |
+| `time:intervalFinishes` | Allen 관계 | 기간 A가 B보다 늦게 시작해 같은 시점에 끝남 |
+| `time:intervalFinishedBy` | Allen 관계 | `intervalFinishes`의 역관계 |
+| `time:intervalEquals` | Allen 관계 | 기간 A와 B의 시작 시점과 종료 시점이 모두 동일함 |
+| `time:intervalDisjoint` | Allen 관계 | 기간 A와 B가 전혀 겹치지 않음 (`Before` 또는 `After`) |
+| `time:intervalIn` | Allen 관계 | 기간 A가 B 안에 속함 (`During`·`Starts`·`Finishes` 통합) |
+| `time:hasTRS` | 달력·좌표 | 시간 위치/설명이 사용하는 시간 참조 체계(TRS) 지정 |
+| `time:numericPosition` | 달력·좌표 | 시간 좌표의 숫자 값(예: Unix 타임스탬프) |
+| `time:nominalPosition` | 달력·좌표 | 시간 좌표의 명목 이름(예: 지질 시대명) |
+| `time:numericDuration` | 달력·좌표 | `Duration`의 수치 값 |
+| `time:unitType` | 달력·좌표 | `Duration` 또는 `DateTimeDescription`의 시간 단위 지정 |
+| `time:year` | 달력 필드 | 시점 설명의 연(Year) 필드 |
+| `time:month` | 달력 필드 | 시점 설명의 월(Month) 필드 |
+| `time:week` | 달력 필드 | 시점 설명의 연중 주차(Week) 필드 |
+| `time:day` | 달력 필드 | 시점 설명의 일(Day) 필드 |
+| `time:hour` | 달력 필드 | 시점 설명의 시(Hour) 필드 |
+| `time:minute` | 달력 필드 | 시점 설명의 분(Minute) 필드 |
+| `time:second` | 달력 필드 | 시점 설명의 초(Second) 필드 |
+| `time:monthOfYear` | 달력 필드 | 시점 설명의 월 개체(`MonthOfYear`) 연결 |
+| `time:dayOfWeek` | 달력 필드 | 시점 설명의 요일 개체(`DayOfWeek`) 연결 |
+| `time:dayOfYear` | 달력 필드 | 연중 몇 번째 날인지(1~366) 지정 |
+| `time:timeZone` | 달력 필드 | 시점 설명의 시간대(`TimeZone`) 연결 |
+| `time:years` | 길이 필드 | 기간 길이의 연(Years) 수량 |
+| `time:months` | 길이 필드 | 기간 길이의 월(Months) 수량 |
+| `time:weeks` | 길이 필드 | 기간 길이의 주(Weeks) 수량 |
+| `time:days` | 길이 필드 | 기간 길이의 일(Days) 수량 |
+| `time:hours` | 길이 필드 | 기간 길이의 시(Hours) 수량 |
+| `time:minutes` | 길이 필드 | 기간 길이의 분(Minutes) 수량 |
+| `time:seconds` | 길이 필드 | 기간 길이의 초(Seconds) 수량 |
+| `time:unitMillennium` | 단위 개체 | 1,000년 단위 |
+| `time:unitCentury` | 단위 개체 | 100년 단위 |
+| `time:unitDecade` | 단위 개체 | 10년 단위 |
+| `time:unitYear` | 단위 개체 | 1년 단위 |
+| `time:unitMonth` | 단위 개체 | 1개월 단위 |
+| `time:unitWeek` | 단위 개체 | 1주 단위 |
+| `time:unitDay` | 단위 개체 | 1일 단위 |
+| `time:unitHour` | 단위 개체 | 1시간 단위 |
+| `time:unitMinute` | 단위 개체 | 1분 단위 |
+| `time:unitSecond` | 단위 개체 | 1초 단위 |
+| `time:Monday` | 요일 개체 | 월요일 |
+| `time:Tuesday` | 요일 개체 | 화요일 |
+| `time:Wednesday` | 요일 개체 | 수요일 |
+| `time:Thursday` | 요일 개체 | 목요일 |
+| `time:Friday` | 요일 개체 | 금요일 |
+| `time:Saturday` | 요일 개체 | 토요일 |
+| `time:Sunday` | 요일 개체 | 일요일 |
 
 > 공식 스펙: [W3C Time Ontology in OWL (OWL-Time)](https://www.w3.org/TR/owl-time/)
-
 ---
 [다음: 커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md)

@@ -78,16 +78,89 @@ ex:report-policy  a  odrl:Set ;                          # 정책 규칙 묶음
 
 ## 4. 전체 어휘 한눈에 보기 (참고용)
 
-W3C ODRL 2.2(`http://www.w3.org/ns/odrl/2/`)의 핵심 모델과 어휘 전체를 범주별로 정리했다.
+W3C ODRL 2.2(`http://www.w3.org/ns/odrl/2/`)의 핵심 클래스·속성·행위·연산자를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **정책·규칙 클래스** | `odrl:Policy`, `odrl:Set`, `odrl:Offer`, `odrl:Agreement`, `odrl:Rule`, `odrl:Permission`, `odrl:Prohibition`, `odrl:Duty`, `odrl:ConflictTerm` (`odrl:perm`, `odrl:prohibit`, `odrl:invalid`) | 정책 유형(일반/제안/계약), 허용·금지·의무 규칙, 충돌 해결 전략 |
-| **자산·주체·행위·제약 클래스** | `odrl:Asset`, `odrl:AssetCollection`, `odrl:Party`, `odrl:PartyCollection`, `odrl:Action`, `odrl:Constraint`, `odrl:LogicalConstraint`, `odrl:LeftOperand`, `odrl:Operator`, `odrl:RightOperand` | 대상 자원, 행위 주체, 행위, 조건식 및 논리 복합 제약 |
-| **정책·규칙 연결 속성** | `odrl:uid`, `odrl:profile`, `odrl:inheritFrom`, `odrl:conflict`, `odrl:permission`, `odrl:prohibition`, `odrl:obligation`, `odrl:duty`, `odrl:consequence`, `odrl:remedy`, `odrl:action`, `odrl:target`, `odrl:assigner`, `odrl:assignee`, `odrl:function`, `odrl:relation`, `odrl:partOf`, `odrl:source`, `odrl:refinement` | 정책 구조, 위반 시 제재(`consequence`)·구제(`remedy`), 대상·주체·하위 정제 연결 |
-| **제약 조건 속성** | `odrl:constraint`, `odrl:leftOperand`, `odrl:operator`, `odrl:rightOperand`, `odrl:rightOperandReference`, `odrl:dataType`, `odrl:unit`, `odrl:status`, `odrl:and`, `odrl:or`, `odrl:xone`, `odrl:andSequence` | "기간·지역·횟수" 조건식과 논리 결합(`and`/`or`/`xone`) |
-| **대표 행위 (Action)** | `odrl:use`, `odrl:transfer`, `odrl:read`, `odrl:modify`, `odrl:distribute`, `odrl:reproduce`, `odrl:derive`, `odrl:archive`, `odrl:delete`, `odrl:display`, `odrl:execute`, `odrl:extract`, `odrl:index`, `odrl:present`, `odrl:attribute`, `odrl:compensate`, `odrl:inform`, `odrl:obtainConsent` | 허용·금지·의무 대상이 되는 표준 행위 어휘 |
-| **비교 연산자 (Operator)** | `odrl:eq`, `odrl:neq`, `odrl:gt`, `odrl:gteq`, `odrl:lt`, `odrl:lteq`, `odrl:isA`, `odrl:hasPart`, `odrl:isPartOf`, `odrl:isAllOf`, `odrl:isAnyOf`, `odrl:isNoneOf` | 제약 조건의 좌변과 우변을 비교하는 표준 연산자 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `odrl:Policy` | 정책 · 클래스 | 허용·금지·의무 규칙을 담는 정책 최상위 클래스 |
+| `odrl:Set` | 정책 · 클래스 | 주체 미지정 일반 규칙 모음 정책 |
+| `odrl:Offer` | 정책 · 클래스 | 제공자(`assigner`)가 조건을 제시하는 제안 정책 |
+| `odrl:Agreement` | 정책 · 클래스 | 제공자와 수혜자(`assignee`)가 합의한 계약 정책 |
+| `odrl:Rule` | 규칙 · 클래스 | `Permission`·`Prohibition`·`Duty`의 공통 상위 클래스 |
+| `odrl:Permission` | 규칙 · 클래스 | 특정 행위를 **허용**하는 규칙 |
+| `odrl:Prohibition` | 규칙 · 클래스 | 특정 행위를 **금지**하는 규칙 |
+| `odrl:Duty` | 규칙 · 클래스 | 반드시 수행해야 하는 **의무** 규칙 |
+| `odrl:ConflictTerm` | 정책 · 클래스 | 허용과 금지가 충돌할 때 우선순위 전략 (`odrl:perm`, `odrl:prohibit`, `odrl:invalid`) |
+| `odrl:Asset` | 대상 · 클래스 | 정책이 적용되는 데이터·문서·서비스 자산 |
+| `odrl:AssetCollection` | 대상 · 클래스 | 조건(`refinement`)으로 묶인 자산 집합 |
+| `odrl:Party` | 주체 · 클래스 | 정책에 관여하는 사람·조직·에이전트 |
+| `odrl:PartyCollection` | 주체 · 클래스 | 조건으로 묶인 주체 집합 |
+| `odrl:Action` | 행위 · 클래스 | 허용·금지·의무의 대상이 되는 행위 |
+| `odrl:Constraint` | 제약 · 클래스 | 좌변·연산자·우변으로 이루어진 조건식 |
+| `odrl:LogicalConstraint` | 제약 · 클래스 | 여러 `Constraint`를 논리 연산자로 결합한 복합 조건 |
+| `odrl:LeftOperand` | 제약 · 클래스 | 조건식의 좌변(예: `dateTime`, `spatial`, `count`) |
+| `odrl:Operator` | 제약 · 클래스 | 조건식의 비교 연산자 |
+| `odrl:RightOperand` | 제약 · 클래스 | 조건식의 우변 기준값 |
+| `odrl:uid` | 정책 속성 | 정책·규칙·자산의 고유 식별자 |
+| `odrl:profile` | 정책 속성 | 정책이 따르는 도메인 ODRL 프로필 IRI |
+| `odrl:inheritFrom` | 정책 속성 | 상위 정책의 규칙을 상속받음 |
+| `odrl:conflict` | 정책 속성 | 규칙 충돌 시 해결 전략(`ConflictTerm`) 지정 |
+| `odrl:permission` | 정책 속성 | 정책에 포함된 `Permission` 규칙 연결 |
+| `odrl:prohibition` | 정책 속성 | 정책에 포함된 `Prohibition` 규칙 연결 |
+| `odrl:obligation` | 정책 속성 | 정책 전체에 부과된 독립 의무(`Duty`) 연결 |
+| `odrl:duty` | 규칙 속성 | `Permission`을 행사하기 위해 선행/동반해야 하는 `Duty` 연결 |
+| `odrl:consequence` | 규칙 속성 | `Duty` 미이행 시 발생하는 제재 `Duty` 연결 |
+| `odrl:remedy` | 규칙 속성 | `Prohibition` 위반 시 취해야 할 구제 조치 `Duty` 연결 |
+| `odrl:action` | 규칙 속성 | 규칙이 허용·금지·강제하는 행위 지정 |
+| `odrl:target` | 규칙 속성 | 규칙이 적용되는 대상 `Asset` 지정 |
+| `odrl:assigner` | 규칙 속성 | 정책을 발행·부여하는 주체 |
+| `odrl:assignee` | 규칙 속성 | 정책의 적용을 받는 대상 주체 |
+| `odrl:function` | 규칙 속성 | `assigner`·`assignee` 등 주체 역할 속성의 상위 속성 |
+| `odrl:relation` | 규칙 속성 | `target` 등 자산 관계 속성의 상위 속성 |
+| `odrl:partOf` | 집합 속성 | 개별 자산/주체가 속한 `Collection` 연결 |
+| `odrl:source` | 집합 속성 | `AssetCollection`/`PartyCollection`의 원천 위치 |
+| `odrl:refinement` | 제약 속성 | 행위·자산·주체 집합의 범위를 좁히는 세부 제약 |
+| `odrl:constraint` | 제약 속성 | 규칙에 붙는 조건식(`Constraint`) 연결 |
+| `odrl:leftOperand` | 제약 속성 | 조건식의 좌변 지정 |
+| `odrl:operator` | 제약 속성 | 조건식의 비교 연산자 지정 |
+| `odrl:rightOperand` | 제약 속성 | 조건식의 우변 리터럴/개체 값 지정 |
+| `odrl:rightOperandReference` | 제약 속성 | 실행 시점에 조회할 외부 우변 값 URI 참조 |
+| `odrl:dataType` | 제약 속성 | `rightOperand` 값의 자료형 지정 |
+| `odrl:unit` | 제약 속성 | `rightOperand` 값의 측정 단위 지정 |
+| `odrl:status` | 제약 속성 | 제약 조건의 현재 이행 상태 표시 |
+| `odrl:and` | 논리 연산 | 목록의 모든 제약 조건을 동시에 만족해야 함 (AND) |
+| `odrl:or` | 논리 연산 | 목록 중 하나 이상의 제약 조건을 만족해야 함 (OR) |
+| `odrl:xone` | 논리 연산 | 목록 중 정확히 하나만 만족해야 함 (XOR) |
+| `odrl:andSequence` | 논리 연산 | 목록의 제약 조건을 순서대로 모두 만족해야 함 |
+| `odrl:use` | 대표 Action | 자산을 일반적인 방식으로 이용 |
+| `odrl:transfer` | 대표 Action | 자산의 소유권 또는 권한을 타인에게 이전 |
+| `odrl:read` | 대표 Action | 자산 내용을 읽기·조회 |
+| `odrl:modify` | 대표 Action | 자산 내용을 변경·편집 |
+| `odrl:delete` | 대표 Action | 자산을 영구 삭제 |
+| `odrl:distribute` | 대표 Action | 자산을 외부 또는 제3자에게 배포 |
+| `odrl:reproduce` | 대표 Action | 자산의 사본을 복제 |
+| `odrl:derive` | 대표 Action | 기존 자산을 바탕으로 2차 파생물 생성 |
+| `odrl:archive` | 대표 Action | 자산을 장기 보존용으로 아카이빙 |
+| `odrl:display` | 대표 Action | 자산을 화면 등에 시각적으로 표시 |
+| `odrl:execute` | 대표 Action | 소프트웨어·스크립트 자산을 실행 |
+| `odrl:extract` | 대표 Action | 자산에서 일부 정보·데이터를 추출 |
+| `odrl:index` | 대표 Action | 검색·조회를 위해 자산을 색인화 |
+| `odrl:attribute` | 의무 Action | 원저작자·출처를 명시할 의무 |
+| `odrl:compensate` | 의무 Action | 금전적·비금전적 대가를 지급할 의무 |
+| `odrl:inform` | 의무 Action | 특정 주체에게 이용 사실을 통지할 의무 |
+| `odrl:obtainConsent` | 의무 Action | 이용 전 명시적 동의를 획득할 의무 |
+| `odrl:eq` | Operator | 좌변과 우변이 같음 (`=`) |
+| `odrl:neq` | Operator | 좌변과 우변이 같지 않음 (`!=`) |
+| `odrl:gt` | Operator | 좌변이 우변보다 큼 (`>`) |
+| `odrl:gteq` | Operator | 좌변이 우변 이상임 (`>=`) |
+| `odrl:lt` | Operator | 좌변이 우변보다 작음 (`<`) |
+| `odrl:lteq` | Operator | 좌변이 우변 이하임 (`<=`) |
+| `odrl:isA` | Operator | 좌변이 우변 클래스의 인스턴스임 |
+| `odrl:hasPart` | Operator | 좌변 집합이 우변 원소를 포함함 |
+| `odrl:isPartOf` | Operator | 좌변 원소가 우변 집합에 포함됨 |
+| `odrl:isAllOf` | Operator | 좌변이 우변 집합의 모든 원소와 일치함 |
+| `odrl:isAnyOf` | Operator | 좌변이 우변 집합의 원소 중 하나 이상과 일치함 |
+| `odrl:isNoneOf` | Operator | 좌변이 우변 집합의 어떤 원소와도 일치하지 않음 |
 
 > 공식 스펙: [W3C ODRL Vocabulary & Expression 2.2](https://www.w3.org/TR/odrl-vocab/)
 ---

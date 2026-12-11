@@ -83,16 +83,54 @@ ex:hong-lead-2026 a                       org:Membership ;         # 소속 이�
 
 ## 4. 전체 어휘 한눈에 보기 (참고용)
 
-W3C Organization Ontology(`http://www.w3.org/ns/org#`)의 전체 클래스·속성 목록이다.
+W3C Organization Ontology(`http://www.w3.org/ns/org#`)의 전체 클래스·속성 44개를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **조직·거점 클래스** | `org:Organization`, `org:FormalOrganization`, `org:OrganizationalUnit`, `org:OrganizationalCollaboration`, `org:Site` | 일반 조직, 법인, 내부 부서/팀, 조직 간 합작·컨소시엄, 물리적 사업장 |
-| **조직 계층·연결 속성** | `org:subOrganizationOf`, `org:hasSubOrganization`, `org:transitiveSubOrganizationOf`, `org:unitOf`, `org:hasUnit`, `org:linkedTo`, `org:classification`, `org:identifier`, `org:purpose` | 모회사–자회사·부서 계층, 조직 간 연결, 업종 분류·사업자번호·목적 |
-| **사업장·위치 속성** | `org:hasSite`, `org:siteOf`, `org:hasPrimarySite`, `org:hasRegisteredSite`, `org:siteAddress`, `org:basedAt`, `org:location` | 본사·등기 소재지·지점 연결 및 구성원의 근무지 표현 |
-| **소속·역할·직위 클래스** | `org:Membership`, `org:Role`, `org:Post` | 기간·역할을 담는 소속 관계, 역할(직무), 사람과 무관한 공식 직위(자리) |
-| **소속·역할·직위 속성** | `org:memberOf`, `org:hasMember`, `org:hasMembership`, `org:member`, `org:organization`, `org:role`, `org:memberDuring`, `org:roleProperty`, `org:headOf`, `org:reportsTo`, `org:remuneration`, `org:hasPost`, `org:postIn`, `org:holds`, `org:heldBy` | 구성원 소속, 보고 라인, 보상, 직위 보유 관계 표현 |
-| **조직 개편 이력** | `org:ChangeEvent`, `org:changedBy`, `org:originalOrganization`, `org:resultedFrom`, `org:resultingOrganization` | 합병·분할·명칭 변경 등 조직 변동 사건과 전후 조직 연결 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `org:Organization` | 조직 · 클래스 | 법인·기관·모임 등 모든 조직의 상위 클래스 |
+| `org:FormalOrganization` | 조직 · 클래스 | 법적 인격(법인격)을 갖춘 공식 조직 |
+| `org:OrganizationalUnit` | 조직 · 클래스 | 상위 조직 내부의 부서·본부·팀 |
+| `org:OrganizationalCollaboration` | 조직 · 클래스 | 둘 이상의 조직이 함께 구성한 합작·컨소시엄·프로젝트 |
+| `org:Site` | 거점 · 클래스 | 본사·지점·연구소 등 조직의 물리적 사업장 |
+| `org:Membership` | 소속 · 클래스 | 구성원–조직–역할–기간을 묶는 n항 소속 관계 노드 |
+| `org:Role` | 소속 · 클래스 | 조직 내 직무·역할 (예: 팀장, 검토자) |
+| `org:Post` | 소속 · 클래스 | 특정 사람과 독립적으로 존재하는 공식 직위/자리 (예: CEO) |
+| `org:ChangeEvent` | 변동 · 클래스 | 합병·분할·명칭 변경 등 조직 구조 변경 사건 |
+| `org:subOrganizationOf` | 조직 계층 | 하위 조직(자회사 등) → 상위 조직(모회사) 연결 |
+| `org:hasSubOrganization` | 조직 계층 | `subOrganizationOf`의 역관계 (상위 → 하위 조직) |
+| `org:transitiveSubOrganizationOf` | 조직 계층 | `subOrganizationOf`의 전이 확장 (손자회사까지 탐색) |
+| `org:unitOf` | 조직 계층 | 내부 부서(`OrganizationalUnit`) → 소속 조직 연결 |
+| `org:hasUnit` | 조직 계층 | `unitOf`의 역관계 (조직 → 내부 부서) |
+| `org:linkedTo` | 조직 관계 | 상하위 외의 파트너십·제휴 등 일반 조직 간 연결 |
+| `org:classification` | 조직 메타 | 업종·기관 유형 분류 코드(`skos:Concept`) 연결 |
+| `org:identifier` | 조직 메타 | 사업자등록번호·법인번호 등 공식 식별 코드 |
+| `org:purpose` | 조직 메타 | 조직의 설립 목적이나 주요 사업 영역 |
+| `org:hasSite` | 거점 | 조직이 운영하는 사업장(`Site`) 연결 |
+| `org:siteOf` | 거점 | `hasSite`의 역관계 (`Site` → 조직) |
+| `org:hasPrimarySite` | 거점 | 조직의 주된 사업장(본사) 연결 |
+| `org:hasRegisteredSite` | 거점 | 법인의 공식 등기 소재지 연결 |
+| `org:siteAddress` | 거점 | `Site`의 주소(`vCard` 등) 연결 |
+| `org:basedAt` | 거점 | 구성원이 상주·근무하는 `Site` 연결 |
+| `org:location` | 거점 | 구성원의 사무실 위치·호실 등 단순 문자열 위치 |
+| `org:memberOf` | 소속 | 사람/에이전트 → 소속 조직 단순 연결 |
+| `org:hasMember` | 소속 | `memberOf`의 역관계 (조직 → 구성원) |
+| `org:hasMembership` | 소속 | 사람/에이전트 → `org:Membership` 노드 연결 |
+| `org:member` | 소속 | `org:Membership` → 구성원 연결 |
+| `org:organization` | 소속 | `org:Membership` → 조직 연결 |
+| `org:role` | 소속 | `org:Membership` 또는 `Post` → `org:Role` 연결 |
+| `org:memberDuring` | 소속 | `org:Membership`의 소속 기간(`time:Interval`) 연결 |
+| `org:roleProperty` | 소속 | `org:Role`에 대응하는 단축 속성 연결 |
+| `org:headOf` | 소속 | 구성원이 특정 조직/부서의 책임자(장)임을 표시 |
+| `org:reportsTo` | 소속 | 구성원 또는 직위의 보고 대상(상사) 연결 |
+| `org:remuneration` | 소속 | 소속·직위에 따른 보상·급여 정보 |
+| `org:hasPost` | 직위 | 조직이 보유한 공식 직위(`org:Post`) 연결 |
+| `org:postIn` | 직위 | `hasPost`의 역관계 (`Post` → 조직) |
+| `org:holds` | 직위 | 사람/에이전트가 현재 맡고 있는 `org:Post` 연결 |
+| `org:heldBy` | 직위 | `holds`의 역관계 (`Post` → 사람/에이전트) |
+| `org:changedBy` | 변동 이력 | 기존 조직 → 변경 사건(`ChangeEvent`) 연결 |
+| `org:originalOrganization` | 변동 이력 | `ChangeEvent` → 변경 전 기존 조직 연결 |
+| `org:resultedFrom` | 변동 이력 | 새로 생긴 조직 → 원인 사건(`ChangeEvent`) 연결 |
+| `org:resultingOrganization` | 변동 이력 | `ChangeEvent` → 변경 후 결과 조직 연결 |
 
 > 공식 스펙: [W3C The Organization Ontology](https://www.w3.org/TR/vocab-org/)
 ---

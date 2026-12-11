@@ -60,18 +60,81 @@ source:Report1 dcterms:title "제품 출시 보고서"@ko ;
 
 ## 전체 어휘 한눈에 보기 (참고용)
 
-DCMI Metadata Terms(`http://purl.org/dc/terms/`)의 전체 속성과 주요 클래스를 범주별로 정리했다.
+DCMI Metadata Terms(`http://purl.org/dc/terms/`)의 전체 속성 55개와 주요 클래스를 항목별로 정리했다.
 
-| 범주 | 어휘 목록 | 요약 역할 |
-|------|-----------|-----------|
-| **식별·제목·내용** | `dcterms:identifier`, `dcterms:title`, `dcterms:alternative`, `dcterms:description`, `dcterms:abstract`, `dcterms:tableOfContents`, `dcterms:subject`, `dcterms:type`, `dcterms:format`, `dcterms:medium`, `dcterms:extent`, `dcterms:language` | 식별자, 제목·부제, 요약·목차, 주제, 자료 유형·형식·분량·언어 |
-| **주체·권리·출처** | `dcterms:creator`, `dcterms:contributor`, `dcterms:publisher`, `dcterms:rights`, `dcterms:rightsHolder`, `dcterms:license`, `dcterms:accessRights`, `dcterms:audience`, `dcterms:mediator`, `dcterms:educationLevel`, `dcterms:source`, `dcterms:provenance`, `dcterms:bibliographicCitation` | 작성자·기여자·발행처, 저작권·라이선스·접근권, 대상 독자, 원본 출처·인용 |
-| **날짜·시공간 범위** | `dcterms:date`, `dcterms:created`, `dcterms:issued`, `dcterms:modified`, `dcterms:valid`, `dcterms:available`, `dcterms:dateAccepted`, `dcterms:dateCopyrighted`, `dcterms:dateSubmitted`, `dcterms:temporal`, `dcterms:spatial`, `dcterms:coverage` | 생성·발행·수정·유효·공개·접수일 및 시간적·공간적 적용 범위 |
-| **리소스 간 관계** | `dcterms:relation`, `dcterms:isVersionOf`, `dcterms:hasVersion`, `dcterms:isReplacedBy`, `dcterms:replaces`, `dcterms:isRequiredBy`, `dcterms:requires`, `dcterms:isPartOf`, `dcterms:hasPart`, `dcterms:isReferencedBy`, `dcterms:references`, `dcterms:isFormatOf`, `dcterms:hasFormat`, `dcterms:conformsTo` | 버전, 대체, 의존, 포함, 참조, 형식 변환, 규격 준수 관계 |
-| **컬렉션 관리** | `dcterms:accrualMethod`, `dcterms:accrualPeriodicity`, `dcterms:accrualPolicy`, `dcterms:instructionalMethod` | 자료 수집 방식·주기·정책 및 교육 방법 |
-| **주요 클래스** | `dcterms:Agent`, `dcterms:AgentClass`, `dcterms:BibliographicResource`, `dcterms:FileFormat`, `dcterms:Frequency`, `dcterms:Jurisdiction`, `dcterms:LicenseDocument`, `dcterms:LinguisticSystem`, `dcterms:Location`, `dcterms:MediaType`, `dcterms:PeriodOfTime`, `dcterms:PhysicalMedium`, `dcterms:Policy`, `dcterms:ProvenanceStatement`, `dcterms:RightsStatement`, `dcterms:SizeOrDuration`, `dcterms:Standard` | 위 속성들의 값(Range)으로 쓰이는 표준 메타데이터 클래스 |
+| 어휘 | 구분 | 설명 |
+|---|---|---|
+| `dcterms:identifier` | 식별·설명 | 문서·리소스의 고유 식별자 (ISBN, DOI, 문서 번호 등) |
+| `dcterms:title` | 식별·설명 | 리소스의 공식 제목 |
+| `dcterms:alternative` | 식별·설명 | 부제·약칭 등 대체 제목 |
+| `dcterms:description` | 식별·설명 | 리소스 내용에 대한 전반적 설명 |
+| `dcterms:abstract` | 식별·설명 | 리소스의 핵심 요약문(초록) |
+| `dcterms:tableOfContents` | 식별·설명 | 리소스의 목차 목록 |
+| `dcterms:subject` | 식별·설명 | 리소스가 다루는 주제·키워드·분류 개념 |
+| `dcterms:type` | 식별·설명 | 리소스의 장르·성격(데이터셋, 보고서, 이미지 등) |
+| `dcterms:format` | 식별·설명 | 파일 형식·MIME 타입 또는 물리적 규격 |
+| `dcterms:medium` | 식별·설명 | 리소스가 담긴 매체(종이, 웹, PDF 등) |
+| `dcterms:extent` | 식별·설명 | 리소스의 크기·분량·재생 시간 |
+| `dcterms:language` | 식별·설명 | 리소스 작성 언어 (예: `ko`, `en`) |
+| `dcterms:creator` | 주체·권리 | 리소스를 만든 주 저자·작성자 |
+| `dcterms:contributor` | 주체·권리 | 편집·번역·검토 등 기여자 |
+| `dcterms:publisher` | 주체·권리 | 리소스를 공식 발행·배포한 기관 또는 주체 |
+| `dcterms:rights` | 주체·권리 | 저작권·이용 조건에 관한 권리 진술 |
+| `dcterms:rightsHolder` | 주체·권리 | 리소스의 권리를 보유한 개인·기관 |
+| `dcterms:license` | 주체·권리 | 공식 라이선스 문서(예: CC-BY, MIT) 연결 |
+| `dcterms:accessRights` | 주체·권리 | 공개 범위·보안 등급 등 접근 권한 안내 |
+| `dcterms:audience` | 주체·권리 | 리소스의 대상 독자층 |
+| `dcterms:mediator` | 주체·권리 | 대상 독자에게 리소스 접근을 중개하는 주체 |
+| `dcterms:educationLevel` | 주체·권리 | 대상 독자의 교육·숙련 수준 |
+| `dcterms:source` | 출처 | 현재 리소스가 파생된 원본 리소스 |
+| `dcterms:provenance` | 출처 | 소유권·관리 이력에 관한 출처 진술 |
+| `dcterms:bibliographicCitation` | 출처 | 서지 인용 표기 문자열 |
+| `dcterms:date` | 날짜·범위 | 리소스 생애주기와 관련된 일반 날짜 |
+| `dcterms:created` | 날짜·범위 | 리소스가 처음 생성된 날짜 |
+| `dcterms:issued` | 날짜·범위 | 리소스가 공식 발행·공표된 날짜 |
+| `dcterms:modified` | 날짜·범위 | 리소스가 마지막으로 수정된 날짜 |
+| `dcterms:valid` | 날짜·범위 | 리소스가 유효한 날짜 또는 유효기간 |
+| `dcterms:available` | 날짜·범위 | 리소스가 이용 가능해진(또는 될) 날짜 |
+| `dcterms:dateAccepted` | 날짜·범위 | 논문·문서가 승인/채택된 날짜 |
+| `dcterms:dateCopyrighted` | 날짜·범위 | 저작권이 등록·발생한 날짜 |
+| `dcterms:dateSubmitted` | 날짜·범위 | 리소스가 제출된 날짜 |
+| `dcterms:coverage` | 날짜·범위 | 리소스가 다루는 시공간적·관할 범위 |
+| `dcterms:temporal` | 날짜·범위 | 리소스 내용이 다루는 시대·기간 범위 |
+| `dcterms:spatial` | 날짜·범위 | 리소스 내용이 다루는 지리적 위치·지역 |
+| `dcterms:relation` | 리소스 관계 | 관련된 다른 리소스와의 일반 연결 |
+| `dcterms:isVersionOf` | 리소스 관계 | 이 리소스가 원본의 특정 버전·개정판임 |
+| `dcterms:hasVersion` | 리소스 관계 | 이 리소스의 파생 버전·개정판 연결 |
+| `dcterms:isReplacedBy` | 리소스 관계 | 이 리소스를 대체하는 새 리소스 연결 |
+| `dcterms:replaces` | 리소스 관계 | 이 리소스가 대체하는 구 리소스 연결 |
+| `dcterms:isRequiredBy` | 리소스 관계 | 이 리소스를 필요로 하는 다른 리소스 |
+| `dcterms:requires` | 리소스 관계 | 이 리소스가 의존하는 선행 리소스 |
+| `dcterms:isPartOf` | 리소스 관계 | 이 리소스가 포함된 상위 리소스 |
+| `dcterms:hasPart` | 리소스 관계 | 이 리소스에 포함된 하위 리소스 |
+| `dcterms:isReferencedBy` | 리소스 관계 | 이 리소스를 인용·참조하는 다른 리소스 |
+| `dcterms:references` | 리소스 관계 | 이 리소스가 인용·참조하는 다른 리소스 |
+| `dcterms:isFormatOf` | 리소스 관계 | 같은 내용을 다른 형식으로 표현한 원본 |
+| `dcterms:hasFormat` | 리소스 관계 | 같은 내용의 다른 형식 변환본 |
+| `dcterms:conformsTo` | 리소스 관계 | 이 리소스가 준수하는 표준·규격 연결 |
+| `dcterms:accrualMethod` | 컬렉션 관리 | 컬렉션에 항목을 수집·추가하는 방식 |
+| `dcterms:accrualPeriodicity` | 컬렉션 관리 | 컬렉션 갱신 주기(일간·월간 등) |
+| `dcterms:accrualPolicy` | 컬렉션 관리 | 컬렉션 항목 추가 정책 |
+| `dcterms:instructionalMethod` | 컬렉션 관리 | 교육 자료의 교수·학습 방법 |
+| `dcterms:Agent` | 주요 클래스 | 작성·기여·발행 등 행위 주체 클래스 |
+| `dcterms:AgentClass` | 주요 클래스 | 주체들의 집단·유형 클래스 |
+| `dcterms:BibliographicResource` | 주요 클래스 | 책·논문·보고서 등 서지 자료 클래스 |
+| `dcterms:Standard` | 주요 클래스 | 비교·준수 기준이 되는 표준·규격 클래스 |
+| `dcterms:LicenseDocument` | 주요 클래스 | 공식 이용 허락(라이선스) 문서 클래스 |
+| `dcterms:RightsStatement` | 주요 클래스 | 저작권·접근권 등 권리 진술 클래스 |
+| `dcterms:Policy` | 주요 클래스 | 관리·수집·접근 정책 클래스 |
+| `dcterms:Location` | 주요 클래스 | 지리적 공간·지역 클래스 |
+| `dcterms:PeriodOfTime` | 주요 클래스 | 시작과 끝이 있는 시간 구간 클래스 |
+| `dcterms:Jurisdiction` | 주요 클래스 | 법적·행정적 관할 구역 클래스 |
+| `dcterms:MediaType` | 주요 클래스 | MIME 타입 등 미디어 유형 클래스 |
+| `dcterms:FileFormat` | 주요 클래스 | 디지털 파일 포맷 클래스 |
+| `dcterms:Frequency` | 주요 클래스 | 발행·갱신 주기(일간·월간 등) 클래스 |
+| `dcterms:ProvenanceStatement` | 주요 클래스 | 소유권·관리 이력 진술 클래스 |
+| `dcterms:SizeOrDuration` | 주요 클래스 | 파일 크기·페이지 수·재생 시간 클래스 |
 
 > 공식 스펙: [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
-
 ---
 [다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)
