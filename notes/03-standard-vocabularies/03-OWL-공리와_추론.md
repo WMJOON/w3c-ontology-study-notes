@@ -108,88 +108,90 @@ ex:sub-b  ex:ownedBy  ex:parent-x .
 
 W3C OWL 2 네임스페이스(`http://www.w3.org/2002/07/owl#`)의 주요 어휘를 정리했다.
 
+> **프로필 표기 범례**: `✅` 지원 · `⚠️` 제한적 지원 *(예: RL의 서브/슈퍼클래스 위치 제한·`maxCardinality` 0/1만 허용, EL의 데이터 속성 한정 `FunctionalProperty`·단일 개체 `oneOf`, QL의 `owl:Thing` 대상 `someValuesFrom`)* · `—` 미지원 *(OWL 2 Full 전용 포함)*
+
 ### 자주 사용하는 어휘
 
-| 어휘 | 한글명 | 정의 | 예시 |
-|---|---|---|---|
-| `owl:Ontology` | 온톨로지 | 온톨로지 문서/그래프 자체를 선언하는 클래스 | `<https://example.org/ont> a owl:Ontology .` |
-| `owl:imports` | 가져오기 | 다른 온톨로지 파일을 현재 온톨로지에 포함 | `<https://example.org/ont> owl:imports <http://www.w3.org/ns/prov-o#> .` |
-| `owl:versionIRI` | 버전 IRI | 특정 버전 스냅샷을 식별하는 버전 전용 IRI | `<https://example.org/ont> owl:versionIRI <https://example.org/ont/1.0> .` |
-| `owl:versionInfo` | 버전 정보 | 사람이 읽는 버전 문자열 주석 | `<https://example.org/ont> owl:versionInfo "1.0.0" .` |
-| `owl:deprecated` | 폐기 표시 | 더 이상 쓰지 않는 클래스·속성임을 표시 | `ex:oldProp owl:deprecated true .` |
-| `owl:AnnotationProperty` | 주석 속성 | 추론에 영향을 주지 않는 메타데이터용 속성 선언 | `ex:reviewNote a owl:AnnotationProperty .` |
-| `owl:Class` | 클래스 | OWL 도메인 분류(클래스) 선언 | `ex:Competitor a owl:Class .` |
-| `owl:equivalentClass` | 동치 클래스 | 두 클래스가 완전히 같은 외연임을 선언 | `ex:Firm owl:equivalentClass ex:Company .` |
-| `owl:disjointWith` | 배타 클래스 | 두 클래스에 동시에 속할 수 없음을 선언 | `ex:Company owl:disjointWith ex:Product .` |
-| `owl:AllDisjointClasses` | 다중 배타 클래스 | 3개 이상 클래스가 모두 쌍마다 배타적임을 묶어 선언 | `[ a owl:AllDisjointClasses ; owl:members ( ex:A ex:B ex:C ) ] .` |
-| `owl:unionOf` | 합집합(OR) | 여러 클래스 중 하나 이상에 속하는 합집합 정의 | `[ owl:unionOf ( ex:Partner ex:Vendor ) ]` |
-| `owl:intersectionOf` | 교집합(AND) | 여러 클래스에 동시에 속하는 교집합 정의 | `[ owl:intersectionOf ( ex:Company ex:SaaS ) ]` |
-| `owl:oneOf` | 열거 클래스 | 허용 개체 목록을 직접 열거해 클래스 정의 | `ex:Tier owl:oneOf ( ex:Free ex:Pro ex:Enterprise ) .` |
-| `owl:members` | 대상 목록 | `AllDisjointClasses` 등의 대상 목록 연결 | `owl:members ( ex:Task ex:Eval ex:Decision )` |
-| `owl:hasKey` | 식별 키 | 지정 속성 값이 같으면 동일 개체로 추론하는 키 선언 | `ex:Company owl:hasKey ( ex:bizRegNo ) .` |
-| `owl:ObjectProperty` | 개체 속성 | 개체와 개체를 연결하는 관계 속성 선언 | `ex:competesWith a owl:ObjectProperty .` |
-| `owl:DatatypeProperty` | 데이터 속성 | 개체와 리터럴 값을 연결하는 속성 선언 | `ex:monthlyPrice a owl:DatatypeProperty .` |
-| `owl:FunctionalProperty` | 함수적 속성 | 주어당 목적어 값이 최대 1개뿐인 속성 | `ex:hasCEO a owl:FunctionalProperty .` |
-| `owl:InverseFunctionalProperty` | 역함수적 속성 | 목적어 값이 같으면 주어도 동일 개체로 추론 | `ex:hasEmail a owl:InverseFunctionalProperty .` |
-| `owl:TransitiveProperty` | 전이 속성 | A→B이고 B→C이면 A→C로 이어지는 속성 | `ex:ownedBy a owl:TransitiveProperty .` |
-| `owl:SymmetricProperty` | 대칭 속성 | A→B이면 B→A도 성립하는 양방향 속성 | `ex:competesWith a owl:SymmetricProperty .` |
-| `owl:AsymmetricProperty` | 비대칭 속성 | A→B이면 B→A는 성립할 수 없는 단방향 속성 | `ex:parentOf a owl:AsymmetricProperty .` |
-| `owl:IrreflexiveProperty` | 비반사 속성 | 자기 자신과 맺을 수 없는 관계 | `ex:competesWith a owl:IrreflexiveProperty .` |
-| `owl:inverseOf` | 역관계 | 두 속성이 서로 반대 방향임을 선언 | `ex:owns owl:inverseOf ex:ownedBy .` |
-| `owl:equivalentProperty` | 동치 속성 | 두 속성이 동일한 의미임을 선언 | `ex:price owl:equivalentProperty ex:cost .` |
-| `owl:propertyChainAxiom` | 관계 연쇄 공리 | 여러 속성의 연쇄 경로가 특정 속성으로 함의됨 | `ex:impacts owl:propertyChainAxiom ( ex:feeds ex:generates ) .` |
-| `owl:NamedIndividual` | 명명 개체 | 이름(IRI)이 부여된 개별 인스턴스 선언 | `ex:companyA a owl:NamedIndividual .` |
-| `owl:sameAs` | 동일 개체 | 두 IRI가 현실의 완전히 같은 개체임을 선언 | `ex:compA owl:sameAs ex:companyAlpha .` |
-| `owl:differentFrom` | 상이 개체 | 두 IRI가 서로 다른 개체임을 명시 | `ex:compA owl:differentFrom ex:compB .` |
-| `owl:AllDifferent` | 다중 상이 개체 | 목록의 모든 개체가 서로 다름을 묶어 선언 | `[ a owl:AllDifferent ; owl:distinctMembers ( ex:A ex:B ex:C ) ] .` |
-| `owl:distinctMembers` | 상이 개체 목록 | `AllDifferent`에 속한 서로 다른 개체 목록 | `owl:distinctMembers ( ex:A ex:B )` |
+| 어휘 | 한글명 | 정의 | 예시 | DL | EL | QL | RL |
+|---|---|---|---|---|---|---|---|
+| `owl:Ontology` | 온톨로지 | 온톨로지 문서/그래프 자체를 선언하는 클래스 | `<https://example.org/ont> a owl:Ontology .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:imports` | 가져오기 | 다른 온톨로지 파일을 현재 온톨로지에 포함 | `<https://example.org/ont> owl:imports <http://www.w3.org/ns/prov-o#> .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:versionIRI` | 버전 IRI | 특정 버전 스냅샷을 식별하는 버전 전용 IRI | `<https://example.org/ont> owl:versionIRI <https://example.org/ont/1.0> .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:versionInfo` | 버전 정보 | 사람이 읽는 버전 문자열 주석 | `<https://example.org/ont> owl:versionInfo "1.0.0" .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:deprecated` | 폐기 표시 | 더 이상 쓰지 않는 클래스·속성임을 표시 | `ex:oldProp owl:deprecated true .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:AnnotationProperty` | 주석 속성 | 추론에 영향을 주지 않는 메타데이터용 속성 선언 | `ex:reviewNote a owl:AnnotationProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:Class` | 클래스 | OWL 도메인 분류(클래스) 선언 | `ex:Competitor a owl:Class .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:equivalentClass` | 동치 클래스 | 두 클래스가 완전히 같은 외연임을 선언 | `ex:Firm owl:equivalentClass ex:Company .` | ✅ | ✅ | ✅ | ⚠️ |
+| `owl:disjointWith` | 배타 클래스 | 두 클래스에 동시에 속할 수 없음을 선언 | `ex:Company owl:disjointWith ex:Product .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:AllDisjointClasses` | 다중 배타 클래스 | 3개 이상 클래스가 모두 쌍마다 배타적임을 묶어 선언 | `[ a owl:AllDisjointClasses ; owl:members ( ex:A ex:B ex:C ) ] .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:unionOf` | 합집합(OR) | 여러 클래스 중 하나 이상에 속하는 합집합 정의 | `[ owl:unionOf ( ex:Partner ex:Vendor ) ]` | ✅ | — | — | ⚠️ |
+| `owl:intersectionOf` | 교집합(AND) | 여러 클래스에 동시에 속하는 교집합 정의 | `[ owl:intersectionOf ( ex:Company ex:SaaS ) ]` | ✅ | ✅ | ⚠️ | ✅ |
+| `owl:oneOf` | 열거 클래스 | 허용 개체 목록을 직접 열거해 클래스 정의 | `ex:Tier owl:oneOf ( ex:Free ex:Pro ex:Enterprise ) .` | ✅ | ⚠️ | — | ⚠️ |
+| `owl:members` | 대상 목록 | `AllDisjointClasses` 등의 대상 목록 연결 | `owl:members ( ex:Task ex:Eval ex:Decision )` | ✅ | ✅ | ✅ | ✅ |
+| `owl:hasKey` | 식별 키 | 지정 속성 값이 같으면 동일 개체로 추론하는 키 선언 | `ex:Company owl:hasKey ( ex:bizRegNo ) .` | ✅ | ✅ | — | ✅ |
+| `owl:ObjectProperty` | 개체 속성 | 개체와 개체를 연결하는 관계 속성 선언 | `ex:competesWith a owl:ObjectProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:DatatypeProperty` | 데이터 속성 | 개체와 리터럴 값을 연결하는 속성 선언 | `ex:monthlyPrice a owl:DatatypeProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:FunctionalProperty` | 함수적 속성 | 주어당 목적어 값이 최대 1개뿐인 속성 | `ex:hasCEO a owl:FunctionalProperty .` | ✅ | ⚠️ | — | ✅ |
+| `owl:InverseFunctionalProperty` | 역함수적 속성 | 목적어 값이 같으면 주어도 동일 개체로 추론 | `ex:hasEmail a owl:InverseFunctionalProperty .` | ✅ | — | — | ✅ |
+| `owl:TransitiveProperty` | 전이 속성 | A→B이고 B→C이면 A→C로 이어지는 속성 | `ex:ownedBy a owl:TransitiveProperty .` | ✅ | ✅ | — | ✅ |
+| `owl:SymmetricProperty` | 대칭 속성 | A→B이면 B→A도 성립하는 양방향 속성 | `ex:competesWith a owl:SymmetricProperty .` | ✅ | — | ✅ | ✅ |
+| `owl:AsymmetricProperty` | 비대칭 속성 | A→B이면 B→A는 성립할 수 없는 단방향 속성 | `ex:parentOf a owl:AsymmetricProperty .` | ✅ | — | ✅ | ✅ |
+| `owl:IrreflexiveProperty` | 비반사 속성 | 자기 자신과 맺을 수 없는 관계 | `ex:competesWith a owl:IrreflexiveProperty .` | ✅ | — | ✅ | ✅ |
+| `owl:inverseOf` | 역관계 | 두 속성이 서로 반대 방향임을 선언 | `ex:owns owl:inverseOf ex:ownedBy .` | ✅ | — | ✅ | ✅ |
+| `owl:equivalentProperty` | 동치 속성 | 두 속성이 동일한 의미임을 선언 | `ex:price owl:equivalentProperty ex:cost .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:propertyChainAxiom` | 관계 연쇄 공리 | 여러 속성의 연쇄 경로가 특정 속성으로 함의됨 | `ex:impacts owl:propertyChainAxiom ( ex:feeds ex:generates ) .` | ✅ | ✅ | — | ✅ |
+| `owl:NamedIndividual` | 명명 개체 | 이름(IRI)이 부여된 개별 인스턴스 선언 | `ex:companyA a owl:NamedIndividual .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:sameAs` | 동일 개체 | 두 IRI가 현실의 완전히 같은 개체임을 선언 | `ex:compA owl:sameAs ex:companyAlpha .` | ✅ | ✅ | — | ✅ |
+| `owl:differentFrom` | 상이 개체 | 두 IRI가 서로 다른 개체임을 명시 | `ex:compA owl:differentFrom ex:compB .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:AllDifferent` | 다중 상이 개체 | 목록의 모든 개체가 서로 다름을 묶어 선언 | `[ a owl:AllDifferent ; owl:distinctMembers ( ex:A ex:B ex:C ) ] .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:distinctMembers` | 상이 개체 목록 | `AllDifferent`에 속한 서로 다른 개체 목록 | `owl:distinctMembers ( ex:A ex:B )` | ✅ | ✅ | ✅ | ✅ |
 
 ### 기타 어휘
 
-| 어휘 | 한글명 | 정의 | 예시 |
-|---|---|---|---|
-| `owl:priorVersion` | 이전 버전 | 직전 버전 온톨로지 연결 | `<https://example.org/ont/2.0> owl:priorVersion <https://example.org/ont/1.0> .` |
-| `owl:backwardCompatibleWith` | 하위 호환 버전 | 하위 호환이 유지되는 이전 버전 명시 | `ex:ont2 owl:backwardCompatibleWith ex:ont1 .` |
-| `owl:incompatibleWith` | 비호환 버전 | 하위 호환이 깨진 이전 버전 명시 | `ex:ont2 owl:incompatibleWith ex:ont0 .` |
-| `owl:OntologyProperty` | 온톨로지 속성 | 온톨로지 간 관계를 기술하는 속성 클래스 | `owl:imports a owl:OntologyProperty .` |
-| `owl:Thing` | 최상위 클래스 | 모든 OWL 개체가 속하는 최상위 클래스 | `ex:Competitor rdfs:subClassOf owl:Thing .` |
-| `owl:Nothing` | 공집합 클래스 | 인스턴스를 가질 수 없는 빈 클래스(모순 검출 기준) | `ex:InvalidClass owl:equivalentClass owl:Nothing .` |
-| `owl:disjointUnionOf` | 배타 합집합 | 상위 클래스가 배타적 하위 클래스들의 합집합임을 선언 | `ex:Agent owl:disjointUnionOf ( ex:Human ex:Bot ) .` |
-| `owl:complementOf` | 여집합(NOT) | 특정 클래스에 속하지 않는 대상의 여집합 정의 | `ex:NonCustomer owl:complementOf ex:Customer .` |
-| `owl:Restriction` | 속성 제약 클래스 | 특정 속성 조건으로 익명 클래스를 정의하는 블록 | `[ a owl:Restriction ; owl:onProperty ex:hasPlan ]` |
-| `owl:onProperty` | 제약 대상 속성 | `Restriction`이 적용되는 속성 지정 | `owl:onProperty ex:hasPrice` |
-| `owl:allValuesFrom` | 전체 값 제한(∀) | 해당 속성의 모든 값이 지정 클래스/자료형이어야 함 | `owl:allValuesFrom ex:VerifiedReport` |
-| `owl:someValuesFrom` | 존재 값 제한(∃) | 지정 클래스/자료형의 값이 최소 1개 존재해야 함 | `owl:someValuesFrom ex:PricePlan` |
-| `owl:hasValue` | 특정 값 보유 | 속성이 지정된 특정 개체/리터럴 값을 반드시 가짐 | `owl:hasValue "KRW"` |
-| `owl:hasSelf` | 자기 참조 제한 | 개체가 자기 자신과 해당 속성으로 연결됨 | `owl:hasSelf true` |
-| `owl:cardinality` | 정확한 개수 | 속성 값의 정확한 개수 제약 | `owl:cardinality 1` |
-| `owl:minCardinality` | 최소 개수 | 속성 값의 최소 개수 제약 | `owl:minCardinality 1` |
-| `owl:maxCardinality` | 최대 개수 | 속성 값의 최대 개수 제약 | `owl:maxCardinality 3` |
-| `owl:qualifiedCardinality` | 타입별 정확한 개수 | 특정 타입 값의 정확한 개수 제약 | `owl:qualifiedCardinality 1 ; owl:onClass ex:Lead` |
-| `owl:minQualifiedCardinality` | 타입별 최소 개수 | 특정 타입 값의 최소 개수 제약 | `owl:minQualifiedCardinality 1 ; owl:onClass ex:Reviewer` |
-| `owl:maxQualifiedCardinality` | 타입별 최대 개수 | 특정 타입 값의 최대 개수 제약 | `owl:maxQualifiedCardinality 2 ; owl:onClass ex:Approver` |
-| `owl:onClass` | 제한 대상 클래스 | Qualified 개수 제약의 대상 클래스 지정 | `owl:onClass ex:Approver` |
-| `owl:onDataRange` | 제한 대상 자료형 | Qualified 개수 제약의 대상 자료형 지정 | `owl:onDataRange xsd:decimal` |
-| `owl:ReflexiveProperty` | 반사 속성 | 모든 개체가 자기 자신과 맺는 관계 | `ex:sameGroupAs a owl:ReflexiveProperty .` |
-| `owl:propertyDisjointWith` | 배타 속성 | 같은 쌍에 두 속성이 동시에 성립할 수 없음 | `ex:partnerOf owl:propertyDisjointWith ex:competitorOf .` |
-| `owl:AllDisjointProperties` | 다중 배타 속성 | 3개 이상 속성이 쌍마다 배타적임을 묶어 선언 | `[ a owl:AllDisjointProperties ; owl:members ( ex:p1 ex:p2 ex:p3 ) ] .` |
-| `owl:topObjectProperty` | 최상위 개체 속성 | 모든 개체 쌍을 연결하는 최상위 ObjectProperty | `ex:rel rdfs:subPropertyOf owl:topObjectProperty .` |
-| `owl:bottomObjectProperty` | 최하위 개체 속성 | 어떤 개체 쌍도 연결하지 않는 공집합 ObjectProperty | `ex:impossibleRel owl:equivalentProperty owl:bottomObjectProperty .` |
-| `owl:topDataProperty` | 최상위 데이터 속성 | 모든 개체와 리터럴을 연결하는 최상위 DatatypeProperty | `ex:val rdfs:subPropertyOf owl:topDataProperty .` |
-| `owl:bottomDataProperty` | 최하위 데이터 속성 | 어떤 값도 연결하지 않는 공집합 DatatypeProperty | `ex:noVal owl:equivalentProperty owl:bottomDataProperty .` |
-| `owl:NegativePropertyAssertion` | 부정 사실 선언 | 특정 개체 쌍/값 사이에 관계가 성립하지 않음을 명시 | `[ a owl:NegativePropertyAssertion ; owl:sourceIndividual ex:A ; ... ] .` |
-| `owl:sourceIndividual` | 부정 사실 주어 | `NegativePropertyAssertion`의 주어 개체 | `owl:sourceIndividual ex:compA` |
-| `owl:assertionProperty` | 부정 사실 속성 | `NegativePropertyAssertion`의 대상 속성 | `owl:assertionProperty ex:competesWith` |
-| `owl:targetIndividual` | 부정 사실 목적어(개체) | `NegativePropertyAssertion`의 목적어 개체 | `owl:targetIndividual ex:compB` |
-| `owl:targetValue` | 부정 사실 목적어(값) | `NegativePropertyAssertion`의 목적어 리터럴 값 | `owl:targetValue 0` |
-| `owl:DataRange` | 자료형 범위 | 사용자 정의 자료형 제약 범위 클래스 | `ex:PositivePrice a owl:DataRange .` |
-| `owl:onDatatype` | 기반 자료형 | 제약을 걸 기반 XSD 자료형 지정 | `owl:onDatatype xsd:decimal` |
-| `owl:withRestrictions` | 패싯 제약 목록 | 최소/최대값·패턴 등 패싯 제약 목록 연결 | `owl:withRestrictions ( [ xsd:minInclusive 0 ] )` |
-| `owl:datatypeComplementOf` | 자료형 여집합 | 특정 자료형 범위를 제외한 여집합 자료형 | `[ a rdfs:Datatype ; owl:datatypeComplementOf xsd:string ]` |
-| `owl:Axiom` | 공리 주석 노드 | 공리(트리플) 자체에 출처·메모를 달기 위한 클래스 | `[ a owl:Axiom ; owl:annotatedSource ex:A ; ... ] .` |
-| `owl:annotatedSource` | 주석 대상 주어 | 주석을 붙일 공리의 주어 | `owl:annotatedSource ex:compA` |
-| `owl:annotatedProperty` | 주석 대상 속성 | 주석을 붙일 공리의 술어 | `owl:annotatedProperty ex:competesWith` |
-| `owl:annotatedTarget` | 주석 대상 목적어 | 주석을 붙일 공리의 목적어 | `owl:annotatedTarget ex:compB` |
+| 어휘 | 한글명 | 정의 | 예시 | DL | EL | QL | RL |
+|---|---|---|---|---|---|---|---|
+| `owl:priorVersion` | 이전 버전 | 직전 버전 온톨로지 연결 | `<https://example.org/ont/2.0> owl:priorVersion <https://example.org/ont/1.0> .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:backwardCompatibleWith` | 하위 호환 버전 | 하위 호환이 유지되는 이전 버전 명시 | `ex:ont2 owl:backwardCompatibleWith ex:ont1 .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:incompatibleWith` | 비호환 버전 | 하위 호환이 깨진 이전 버전 명시 | `ex:ont2 owl:incompatibleWith ex:ont0 .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:OntologyProperty` | 온톨로지 속성 | 온톨로지 간 관계를 기술하는 속성 클래스 | `owl:imports a owl:OntologyProperty .` | — | — | — | — |
+| `owl:Thing` | 최상위 클래스 | 모든 OWL 개체가 속하는 최상위 클래스 | `ex:Competitor rdfs:subClassOf owl:Thing .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:Nothing` | 공집합 클래스 | 인스턴스를 가질 수 없는 빈 클래스(모순 검출 기준) | `ex:InvalidClass owl:equivalentClass owl:Nothing .` | ✅ | ✅ | — | ⚠️ |
+| `owl:disjointUnionOf` | 배타 합집합 | 상위 클래스가 배타적 하위 클래스들의 합집합임을 선언 | `ex:Agent owl:disjointUnionOf ( ex:Human ex:Bot ) .` | ✅ | — | — | — |
+| `owl:complementOf` | 여집합(NOT) | 특정 클래스에 속하지 않는 대상의 여집합 정의 | `ex:NonCustomer owl:complementOf ex:Customer .` | ✅ | — | ⚠️ | ⚠️ |
+| `owl:Restriction` | 속성 제약 클래스 | 특정 속성 조건으로 익명 클래스를 정의하는 블록 | `[ a owl:Restriction ; owl:onProperty ex:hasPlan ]` | ✅ | ✅ | ✅ | ✅ |
+| `owl:onProperty` | 제약 대상 속성 | `Restriction`이 적용되는 속성 지정 | `owl:onProperty ex:hasPrice` | ✅ | ✅ | ✅ | ✅ |
+| `owl:allValuesFrom` | 전체 값 제한(∀) | 해당 속성의 모든 값이 지정 클래스/자료형이어야 함 | `owl:allValuesFrom ex:VerifiedReport` | ✅ | — | — | ⚠️ |
+| `owl:someValuesFrom` | 존재 값 제한(∃) | 지정 클래스/자료형의 값이 최소 1개 존재해야 함 | `owl:someValuesFrom ex:PricePlan` | ✅ | ✅ | ⚠️ | ⚠️ |
+| `owl:hasValue` | 특정 값 보유 | 속성이 지정된 특정 개체/리터럴 값을 반드시 가짐 | `owl:hasValue "KRW"` | ✅ | ✅ | — | ✅ |
+| `owl:hasSelf` | 자기 참조 제한 | 개체가 자기 자신과 해당 속성으로 연결됨 | `owl:hasSelf true` | ✅ | ✅ | — | — |
+| `owl:cardinality` | 정확한 개수 | 속성 값의 정확한 개수 제약 | `owl:cardinality 1` | ✅ | — | — | — |
+| `owl:minCardinality` | 최소 개수 | 속성 값의 최소 개수 제약 | `owl:minCardinality 1` | ✅ | — | — | — |
+| `owl:maxCardinality` | 최대 개수 | 속성 값의 최대 개수 제약 | `owl:maxCardinality 3` | ✅ | — | — | ⚠️ |
+| `owl:qualifiedCardinality` | 타입별 정확한 개수 | 특정 타입 값의 정확한 개수 제약 | `owl:qualifiedCardinality 1 ; owl:onClass ex:Lead` | ✅ | — | — | — |
+| `owl:minQualifiedCardinality` | 타입별 최소 개수 | 특정 타입 값의 최소 개수 제약 | `owl:minQualifiedCardinality 1 ; owl:onClass ex:Reviewer` | ✅ | — | — | — |
+| `owl:maxQualifiedCardinality` | 타입별 최대 개수 | 특정 타입 값의 최대 개수 제약 | `owl:maxQualifiedCardinality 2 ; owl:onClass ex:Approver` | ✅ | — | — | ⚠️ |
+| `owl:onClass` | 제한 대상 클래스 | Qualified 개수 제약의 대상 클래스 지정 | `owl:onClass ex:Approver` | ✅ | — | — | ⚠️ |
+| `owl:onDataRange` | 제한 대상 자료형 | Qualified 개수 제약의 대상 자료형 지정 | `owl:onDataRange xsd:decimal` | ✅ | — | — | ⚠️ |
+| `owl:ReflexiveProperty` | 반사 속성 | 모든 개체가 자기 자신과 맺는 관계 | `ex:sameGroupAs a owl:ReflexiveProperty .` | ✅ | ✅ | ✅ | — |
+| `owl:propertyDisjointWith` | 배타 속성 | 같은 쌍에 두 속성이 동시에 성립할 수 없음 | `ex:partnerOf owl:propertyDisjointWith ex:competitorOf .` | ✅ | — | ✅ | ✅ |
+| `owl:AllDisjointProperties` | 다중 배타 속성 | 3개 이상 속성이 쌍마다 배타적임을 묶어 선언 | `[ a owl:AllDisjointProperties ; owl:members ( ex:p1 ex:p2 ex:p3 ) ] .` | ✅ | — | ✅ | ✅ |
+| `owl:topObjectProperty` | 최상위 개체 속성 | 모든 개체 쌍을 연결하는 최상위 ObjectProperty | `ex:rel rdfs:subPropertyOf owl:topObjectProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:bottomObjectProperty` | 최하위 개체 속성 | 어떤 개체 쌍도 연결하지 않는 공집합 ObjectProperty | `ex:impossibleRel owl:equivalentProperty owl:bottomObjectProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:topDataProperty` | 최상위 데이터 속성 | 모든 개체와 리터럴을 연결하는 최상위 DatatypeProperty | `ex:val rdfs:subPropertyOf owl:topDataProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:bottomDataProperty` | 최하위 데이터 속성 | 어떤 값도 연결하지 않는 공집합 DatatypeProperty | `ex:noVal owl:equivalentProperty owl:bottomDataProperty .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:NegativePropertyAssertion` | 부정 사실 선언 | 특정 개체 쌍/값 사이에 관계가 성립하지 않음을 명시 | `[ a owl:NegativePropertyAssertion ; owl:sourceIndividual ex:A ; ... ] .` | ✅ | ✅ | — | ✅ |
+| `owl:sourceIndividual` | 부정 사실 주어 | `NegativePropertyAssertion`의 주어 개체 | `owl:sourceIndividual ex:compA` | ✅ | ✅ | — | ✅ |
+| `owl:assertionProperty` | 부정 사실 속성 | `NegativePropertyAssertion`의 대상 속성 | `owl:assertionProperty ex:competesWith` | ✅ | ✅ | — | ✅ |
+| `owl:targetIndividual` | 부정 사실 목적어(개체) | `NegativePropertyAssertion`의 목적어 개체 | `owl:targetIndividual ex:compB` | ✅ | ✅ | — | ✅ |
+| `owl:targetValue` | 부정 사실 목적어(값) | `NegativePropertyAssertion`의 목적어 리터럴 값 | `owl:targetValue 0` | ✅ | ✅ | — | ✅ |
+| `owl:DataRange` | 자료형 범위 | 사용자 정의 자료형 제약 범위 클래스 | `ex:PositivePrice a owl:DataRange .` | ✅ | — | — | — |
+| `owl:onDatatype` | 기반 자료형 | 제약을 걸 기반 XSD 자료형 지정 | `owl:onDatatype xsd:decimal` | ✅ | — | — | — |
+| `owl:withRestrictions` | 패싯 제약 목록 | 최소/최대값·패턴 등 패싯 제약 목록 연결 | `owl:withRestrictions ( [ xsd:minInclusive 0 ] )` | ✅ | — | — | — |
+| `owl:datatypeComplementOf` | 자료형 여집합 | 특정 자료형 범위를 제외한 여집합 자료형 | `[ a rdfs:Datatype ; owl:datatypeComplementOf xsd:string ]` | ✅ | — | — | — |
+| `owl:Axiom` | 공리 주석 노드 | 공리(트리플) 자체에 출처·메모를 달기 위한 클래스 | `[ a owl:Axiom ; owl:annotatedSource ex:A ; ... ] .` | ✅ | ✅ | ✅ | ✅ |
+| `owl:annotatedSource` | 주석 대상 주어 | 주석을 붙일 공리의 주어 | `owl:annotatedSource ex:compA` | ✅ | ✅ | ✅ | ✅ |
+| `owl:annotatedProperty` | 주석 대상 속성 | 주석을 붙일 공리의 술어 | `owl:annotatedProperty ex:competesWith` | ✅ | ✅ | ✅ | ✅ |
+| `owl:annotatedTarget` | 주석 대상 목적어 | 주석을 붙일 공리의 목적어 | `owl:annotatedTarget ex:compB` | ✅ | ✅ | ✅ | ✅ |
 
 > 공식 스펙: [W3C OWL 2 Web Ontology Language Quick Reference](https://www.w3.org/TR/owl2-quick-reference/)
 
