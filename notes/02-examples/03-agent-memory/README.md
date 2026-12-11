@@ -4,7 +4,7 @@
 >
 > **자매 노트 (통계 · 그래프 이론):** [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)
 
-[**Multi-Swarm Orchestrator (MSO)**](https://github.com/WMJOON/multi-swarm-orchestrator)의 세 번째 계층인 **작업 기억(`work-memory`)**을 온톨로지 개체(**Individuals**)로 선언하고, **실패한 기억**(장애·연쇄 오류·폐기된 결정·미회고 조치)을 `SHACL` · `SPARQL` · **그래프·베이즈 통계**로 분석하는 실습 예제입니다.
+[**Multi-Swarm Orchestrator (MSO)**](https://github.com/WMJOON/multi-swarm-orchestrator)의 세 번째 계층인 **작업 기억**(`work-memory`)을 온톨로지 개체(**Individuals**)로 선언하고, **실패한 기억**(장애·연쇄 오류·폐기된 결정·미회고 조치)을 `SHACL` · `SPARQL` · **그래프·베이즈 통계**로 분석하는 실습 예제입니다.
 
 ---
 
