@@ -90,25 +90,25 @@ RDFS를 처음 볼 때 **혼동하기 쉬운 지점**이다.
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C RDFS 네임스페이스(`http://www.w3.org/2000/01/rdf-schema#`)의 전체 어휘 15개를 항목별로 정리했다.
+W3C RDFS 네임스페이스(`http://www.w3.org/2000/01/rdf-schema#`)의 전체 어휘 15개를 정리했다.
 
-| 어휘 | 구분 | 설명 |
-|---|---|---|
-| `rdfs:Resource` | 클래스 | RDF에서 표현할 수 있는 모든 자원의 최상위 클래스 |
-| `rdfs:Class` | 클래스 | 클래스(분류) 자체를 나타내는 메타 클래스 |
-| `rdfs:Literal` | 클래스 | 문자열·숫자·날짜 등 모든 리터럴 값의 클래스 |
-| `rdfs:Datatype` | 클래스 | XSD 등 리터럴 자료형 자체의 클래스 |
-| `rdfs:Container` | 클래스 | RDF 컨테이너(`rdf:Bag`, `rdf:Seq`, `rdf:Alt`)의 상위 클래스 |
-| `rdfs:ContainerMembershipProperty` | 클래스 | `rdf:_1`, `rdf:_2` 같은 컨테이너 멤버 속성들의 클래스 |
-| `rdfs:subClassOf` | 속성 | 하위 클래스 → 상위 클래스 계층 선언 (추론: 하위 인스턴스는 상위에도 속함) |
-| `rdfs:subPropertyOf` | 속성 | 하위 속성 → 상위 속성 계층 선언 (추론: 하위 관계가 성립하면 상위도 성립) |
-| `rdfs:domain` | 속성 | 이 속성의 **주어**가 속할 클래스를 선언 (타입 추론 용도) |
-| `rdfs:range` | 속성 | 이 속성의 **목적어**가 속할 클래스 또는 자료형 선언 (타입 추론 용도) |
-| `rdfs:member` | 속성 | 컨테이너와 그 구성원을 연결하는 범용 상위 속성 |
-| `rdfs:label` | 속성 | 사람이 읽기 쉬운 이름(언어 태그 `@ko`/`@en` 권장) |
-| `rdfs:comment` | 속성 | 클래스·속성·개체에 대한 자연어 설명문 |
-| `rdfs:seeAlso` | 속성 | 추가 참고 정보나 관련 리소스 링크 |
-| `rdfs:isDefinedBy` | 속성 | 이 용어가 어느 온톨로지·명세에서 정의되었는지 출처 연결 |
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `rdfs:Resource` | 자원(최상위) | RDF에서 표현할 수 있는 모든 대상의 최상위 클래스 | `ex:item1 a rdfs:Resource .` |
+| `rdfs:Class` | 클래스 | 분류(클래스) 자체를 선언하는 메타 클래스 | `ex:Company a rdfs:Class .` |
+| `rdfs:Literal` | 리터럴 | 문자열·숫자·날짜 등 모든 리터럴 값의 클래스 | `ex:note rdfs:range rdfs:Literal .` |
+| `rdfs:Datatype` | 자료형 | XSD 등 리터럴 자료형 자체를 나타내는 클래스 | `xsd:integer a rdfs:Datatype .` |
+| `rdfs:Container` | 컨테이너 | `rdf:Bag`·`Seq`·`Alt`의 공통 상위 클래스 | `rdf:Bag rdfs:subClassOf rdfs:Container .` |
+| `rdfs:ContainerMembershipProperty` | 컨테이너 멤버 속성 | `rdf:_1`, `rdf:_2` 같은 순번 속성의 클래스 | `rdf:_1 a rdfs:ContainerMembershipProperty .` |
+| `rdfs:subClassOf` | 하위 클래스 | 하위 클래스 → 상위 클래스 계층 선언 | `ex:DirectCompetitor rdfs:subClassOf ex:Competitor .` |
+| `rdfs:subPropertyOf` | 하위 속성 | 하위 속성 → 상위 속성 계층 선언 | `ex:directCompetes rdfs:subPropertyOf ex:competesWith .` |
+| `rdfs:domain` | 정의역(주어 타입) | 이 속성의 주어가 속할 클래스를 선언 (추론용) | `ex:hasPrice rdfs:domain ex:Plan .` |
+| `rdfs:range` | 치역(목적어 타입) | 이 속성의 목적어가 속할 클래스·자료형 선언 (추론용) | `ex:hasPrice rdfs:range xsd:decimal .` |
+| `rdfs:member` | 구성원 | 컨테이너와 그 구성원을 연결하는 범용 상위 속성 | `ex:steps rdfs:member ex:stepA .` |
+| `rdfs:label` | 이름(라벨) | 사람이 읽기 쉬운 이름 지정 | `ex:Plan rdfs:label "요금제"@ko .` |
+| `rdfs:comment` | 설명(주석) | 클래스·속성·개체에 대한 자연어 설명 | `ex:Plan rdfs:comment "월 구독 상품"@ko .` |
+| `rdfs:seeAlso` | 참고 링크 | 추가 설명이나 관련 리소스 연결 | `ex:Plan rdfs:seeAlso <https://example.org/docs> .` |
+| `rdfs:isDefinedBy` | 정의 출처 | 이 용어가 정의된 온톨로지·명세 URI 연결 | `ex:Plan rdfs:isDefinedBy <https://example.org/ont> .` |
 
 > 공식 스펙: [W3C RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---

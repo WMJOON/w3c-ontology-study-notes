@@ -95,42 +95,42 @@ ex:ai-chatbot        a               skos:Concept ;          # 하위 개념: AI
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C SKOS Core(`http://www.w3.org/2004/02/skos/core#`)의 전체 클래스·속성 32개를 항목별로 정리했다.
+W3C SKOS Core(`http://www.w3.org/2004/02/skos/core#`)의 전체 클래스·속성 32개를 정리했다.
 
-| 어휘 | 구분 | 설명 |
-|---|---|---|
-| `skos:Concept` | 클래스 | 용어집·분류체계의 개별 개념 단위 |
-| `skos:ConceptScheme` | 클래스 | 개념들이 모인 하나의 용어집·분류체계 전체 |
-| `skos:Collection` | 클래스 | 공통 기준으로 묶은 순서 없는 개념 그룹 |
-| `skos:OrderedCollection` | 클래스 | 표시·분류 순서가 의미 있는 개념 그룹 |
-| `skos:inScheme` | 체계 소속 | 개념이 어느 `ConceptScheme`에 속하는지 연결 |
-| `skos:hasTopConcept` | 체계 소속 | `ConceptScheme`의 최상위(루트) 진입 개념 지정 |
-| `skos:topConceptOf` | 체계 소속 | `hasTopConcept`의 역관계 (개념 → 체계) |
-| `skos:prefLabel` | 라벨 | 언어별 공식 대표 용어 (언어당 1개 원칙) |
-| `skos:altLabel` | 라벨 | 동의어·약어·구 명칭 (여러 개 가능) |
-| `skos:hiddenLabel` | 라벨 | 오탈자·검색 보정용 숨김 라벨 (화면 노출 안 함) |
-| `skos:notation` | 라벨 | 분류 코드·기호 (예: `"CAT-01"^^ex:code`) |
-| `skos:note` | 문서화 | 모든 SKOS 설명 노트의 상위 속성 |
-| `skos:definition` | 문서화 | 개념의 공식 정의문 |
-| `skos:scopeNote` | 문서화 | 실무 분류 시 포함/제외 경계 지침 |
-| `skos:example` | 문서화 | 개념이 실제로 쓰이는 구체적 예시 |
-| `skos:editorialNote` | 문서화 | 편집자·관리자 내부 작업 메모 |
-| `skos:historyNote` | 문서화 | 과거 명칭·의미 변천 이력 |
-| `skos:changeNote` | 문서화 | 최근 수정 내역·변경 사유 기록 |
-| `skos:semanticRelation` | 의미 관계 | 같은 체계 내 모든 개념 관계의 상위 속성 |
-| `skos:broader` | 의미 관계 | 더 넓은 상위 개념 연결 (직접 부모) |
-| `skos:narrower` | 의미 관계 | 더 좁은 하위 개념 연결 (`broader`의 역관계) |
-| `skos:related` | 의미 관계 | 상하위는 아니지만 연관된 개념 연결 (대칭) |
-| `skos:broaderTransitive` | 의미 관계 | `broader`의 전이 폐포 (모든 조상 개념 추론용) |
-| `skos:narrowerTransitive` | 의미 관계 | `narrower`의 전이 폐포 (모든 자손 개념 추론용) |
-| `skos:member` | 컬렉션 | `Collection`에 속한 개별 개념 또는 하위 컬렉션 |
-| `skos:memberList` | 컬렉션 | `OrderedCollection`의 순서 있는 멤버 `rdf:List` |
-| `skos:mappingRelation` | 체계 간 매핑 | 서로 다른 용어집 간 개념 대응 관계의 상위 속성 |
-| `skos:exactMatch` | 체계 간 매핑 | 두 체계의 개념이 사실상 동일하게 치환 가능함 (전이·대칭) |
-| `skos:closeMatch` | 체계 간 매핑 | 거의 유사하지만 완전히 동일하지는 않은 대응 (대칭) |
-| `skos:broadMatch` | 체계 간 매핑 | 다른 체계의 더 넓은 개념에 대응 |
-| `skos:narrowMatch` | 체계 간 매핑 | 다른 체계의 더 좁은 개념에 대응 |
-| `skos:relatedMatch` | 체계 간 매핑 | 다른 체계의 연관 개념에 대응 |
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `skos:Concept` | 개념 | 용어집·분류체계의 개별 개념 단위 | `ex:DirectCompetitorConcept a skos:Concept .` |
+| `skos:ConceptScheme` | 개념 체계(용어집) | 개념들이 모인 하나의 용어집·분류체계 전체 | `ex:MarketTaxonomy a skos:ConceptScheme .` |
+| `skos:Collection` | 개념 묶음 | 공통 기준으로 묶은 순서 없는 개념 그룹 | `ex:CoreTerms a skos:Collection .` |
+| `skos:OrderedCollection` | 순서 개념 묶음 | 표시·분류 순서가 의미 있는 개념 그룹 | `ex:PriorityStages a skos:OrderedCollection .` |
+| `skos:inScheme` | 소속 체계 | 개념이 어느 `ConceptScheme`에 속하는지 연결 | `ex:SaaS skos:inScheme ex:MarketTaxonomy .` |
+| `skos:hasTopConcept` | 최상위 개념 | `ConceptScheme`의 최상위(루트) 진입 개념 지정 | `ex:MarketTaxonomy skos:hasTopConcept ex:Software .` |
+| `skos:topConceptOf` | 최상위 소속 체계 | `hasTopConcept`의 역관계 (개념 → 체계) | `ex:Software skos:topConceptOf ex:MarketTaxonomy .` |
+| `skos:prefLabel` | 대표 용어 | 언어별 공식 대표 용어 (언어당 1개 원칙) | `ex:SaaS skos:prefLabel "클라우드 구독형"@ko .` |
+| `skos:altLabel` | 동의어·약어 | 동의어·약어·구 명칭 (여러 개 가능) | `ex:SaaS skos:altLabel "사스"@ko, "SaaS"@en .` |
+| `skos:hiddenLabel` | 숨김 라벨 | 오탈자·검색 보정용 비노출 라벨 | `ex:SaaS skos:hiddenLabel "싸스"@ko .` |
+| `skos:notation` | 분류 코드 | 기계·업무용 분류 기호·코드 | `ex:SaaS skos:notation "SW-01" .` |
+| `skos:note` | 일반 노트 | 모든 SKOS 설명 노트의 상위 속성 | `ex:SaaS skos:note "내부 분류 기준"@ko .` |
+| `skos:definition` | 정의 | 개념의 공식 정의문 | `ex:SaaS skos:definition "월/연 구독형 클라우드 소프트웨어"@ko .` |
+| `skos:scopeNote` | 적용 범위 지침 | 실무 분류 시 포함·제외 경계 안내 | `ex:SaaS skos:scopeNote "설치형 온프레미스는 제외"@ko .` |
+| `skos:example` | 예시 | 개념이 실제로 쓰이는 구체적 사례 | `ex:SaaS skos:example "Slack, Notion"@en .` |
+| `skos:editorialNote` | 편집 메모 | 편집자·관리자 내부 작업 메모 | `ex:SaaS skos:editorialNote "Q4 용어 정비 시 재검토"@ko .` |
+| `skos:historyNote` | 변천 이력 | 과거 명칭·의미 변경 이력 | `ex:SaaS skos:historyNote "2024년까지 ASP로 표기"@ko .` |
+| `skos:changeNote` | 변경 기록 | 최근 수정 내역·변경 사유 | `ex:SaaS skos:changeNote "2026-12-10 약어 추가"@ko .` |
+| `skos:semanticRelation` | 의미 관계(상위) | 같은 체계 내 모든 개념 관계의 상위 속성 | `skos:broader rdfs:subPropertyOf skos:semanticRelation .` |
+| `skos:broader` | 상위 개념 | 더 넓은 직접 상위 개념 연결 | `ex:SaaS skos:broader ex:Software .` |
+| `skos:narrower` | 하위 개념 | 더 좁은 직접 하위 개념 연결 (`broader` 역관계) | `ex:Software skos:narrower ex:SaaS .` |
+| `skos:related` | 연관 개념 | 상하위는 아니지만 밀접한 개념 연결 (대칭) | `ex:SaaS skos:related ex:CloudInfra .` |
+| `skos:broaderTransitive` | 전이 상위 개념 | `broader`의 전이 폐포 (모든 조상 개념 추론용) | `ex:SaaS skos:broaderTransitive ex:ITProduct .` |
+| `skos:narrowerTransitive` | 전이 하위 개념 | `narrower`의 전이 폐포 (모든 자손 개념 추론용) | `ex:ITProduct skos:narrowerTransitive ex:SaaS .` |
+| `skos:member` | 컬렉션 구성원 | `Collection`에 속한 개별 개념 또는 하위 컬렉션 | `ex:CoreTerms skos:member ex:SaaS .` |
+| `skos:memberList` | 순서 구성원 목록 | `OrderedCollection`의 순서 있는 `rdf:List` | `ex:PriorityStages skos:memberList ( ex:S1 ex:S2 ) .` |
+| `skos:mappingRelation` | 체계 간 매핑(상위) | 서로 다른 용어집 간 개념 대응의 상위 속성 | `skos:exactMatch rdfs:subPropertyOf skos:mappingRelation .` |
+| `skos:exactMatch` | 정확 일치 매핑 | 두 체계의 개념이 동일하게 치환 가능 (전이·대칭) | `ex:SaaS skos:exactMatch ext:CloudSoftware .` |
+| `skos:closeMatch` | 유사 일치 매핑 | 거의 유사하나 완전 치환은 어려운 대응 (대칭) | `ex:SME skos:closeMatch ext:SmallBusiness .` |
+| `skos:broadMatch` | 타 체계 상위 매핑 | 다른 체계의 더 넓은 개념에 대응 | `ex:B2BSaaS skos:broadMatch ext:Software .` |
+| `skos:narrowMatch` | 타 체계 하위 매핑 | 다른 체계의 더 좁은 개념에 대응 | `ex:Software skos:narrowMatch ext:B2BSaaS .` |
+| `skos:relatedMatch` | 타 체계 연관 매핑 | 다른 체계의 연관 개념에 대응 | `ex:SaaS skos:relatedMatch ext:Subscription .` |
 
 > 공식 스펙: [W3C SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/)
 ---

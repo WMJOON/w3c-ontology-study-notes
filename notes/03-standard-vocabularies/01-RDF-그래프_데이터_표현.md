@@ -78,33 +78,33 @@ ex:competitor-a  rdf:type         ex:DirectCompetitor ;      # 종류(타입): �
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 항목별로 정리했다.
+W3C RDF 네임스페이스(`http://www.w3.org/1999/02/22-rdf-syntax-ns#`)의 전체 어휘를 정리했다.
 
-| 어휘 | 구분 | 설명 |
-|---|---|---|
-| `rdf:type` | 속성 | 개체가 어떤 클래스의 인스턴스임을 선언 (`a`로 축약 가능) |
-| `rdf:Property` | 클래스 | RDF 속성(술어) 자체의 클래스 |
-| `rdf:langString` | 자료형 | 언어 태그가 붙은 문자열 리터럴(예: `"경쟁사"@ko`)의 자료형 |
-| `rdf:HTML` | 자료형 | HTML 마크업 조각을 담는 리터럴 자료형 |
-| `rdf:XMLLiteral` | 자료형 | XML 콘텐츠를 담는 리터럴 자료형 |
-| `rdf:JSON` | 자료형 | JSON 값을 담는 리터럴 자료형 (JSON-LD 1.1) |
-| `rdf:PlainLiteral` | 자료형 | 언어 태그 문자열과 일반 문자열을 통합 표현하는 구형 호환 자료형 |
-| `rdf:CompoundLiteral` | 클래스 | 언어와 텍스트 방향(`ltr`/`rtl`)을 함께 표현하는 복합 리터럴 노드 |
-| `rdf:language` | 속성 | `rdf:CompoundLiteral`의 언어 태그 지정 |
-| `rdf:direction` | 속성 | `rdf:CompoundLiteral`의 텍스트 방향(`ltr`/`rtl`) 지정 |
-| `rdf:List` | 클래스 | 닫힌 순서 목록(Turtle `(...)` 축약의 내부 구조) |
-| `rdf:first` | 속성 | `rdf:List`의 첫 번째 원소 지정 |
-| `rdf:rest` | 속성 | `rdf:List`의 첫 번째 원소를 제외한 나머지 목록 연결 |
-| `rdf:nil` | 개체 | 빈 리스트(리스트의 끝)를 나타내는 특수 개체 |
-| `rdf:Bag` | 클래스 | 순서가 중요하지 않은 열린 묶음 컨테이너 |
-| `rdf:Seq` | 클래스 | 순서가 중요한 열린 목록 컨테이너 |
-| `rdf:Alt` | 클래스 | 여러 대안 중 하나를 선택하는 컨테이너 |
-| `rdf:_1`, `rdf:_2`, ... | 속성 | 컨테이너(`Bag`/`Seq`/`Alt`)의 1번, 2번, ... 멤버를 가리키는 순번 속성 |
-| `rdf:Statement` | 클래스 | 트리플 문장 자체를 하나의 리소스로 가리키는 재구체화(Reification) 클래스 |
-| `rdf:subject` | 속성 | `rdf:Statement`의 주어 지정 |
-| `rdf:predicate` | 속성 | `rdf:Statement`의 술어 지정 |
-| `rdf:object` | 속성 | `rdf:Statement`의 목적어 지정 |
-| `rdf:value` | 속성 | 구조화된 복합 값에서 대표값(주된 값)을 가리킬 때 사용 |
+| 어휘 | 한글명 | 정의 | 예시 |
+|---|---|---|---|
+| `rdf:type` | 유형(소속) | 개체가 특정 클래스의 인스턴스임을 선언 (`a`로 축약) | `ex:companyA rdf:type ex:Competitor .` |
+| `rdf:Property` | 속성 | 트리플의 술어 역할을 하는 속성 자체의 클래스 | `ex:hasPrice a rdf:Property .` |
+| `rdf:langString` | 언어 태그 문자열 | 언어 태그가 붙은 문자열 리터럴의 자료형 | `"경쟁사"@ko` |
+| `rdf:HTML` | HTML 리터럴 | HTML 마크업 조각을 값으로 담는 자료형 | `"<b>강조</b>"^^rdf:HTML` |
+| `rdf:XMLLiteral` | XML 리터럴 | XML 콘텐츠를 값으로 담는 자료형 | `"<note>메모</note>"^^rdf:XMLLiteral` |
+| `rdf:JSON` | JSON 리터럴 | JSON 데이터를 리터럴 값으로 담는 자료형 | `"{\"tier\":1}"^^rdf:JSON` |
+| `rdf:PlainLiteral` | 평문 리터럴 | 언어 태그 문자열과 일반 문자열을 통합하는 구형 자료형 | `"예시@ko"^^rdf:PlainLiteral` |
+| `rdf:CompoundLiteral` | 복합 리터럴 | 언어와 텍스트 방향을 함께 표현하는 복합 리터럴 노드 | `_:lbl a rdf:CompoundLiteral .` |
+| `rdf:language` | 언어 지정 | `rdf:CompoundLiteral`의 언어 태그 지정 | `_:lbl rdf:language "ko" .` |
+| `rdf:direction` | 텍스트 방향 | `rdf:CompoundLiteral`의 쓰기 방향(`ltr`/`rtl`) 지정 | `_:lbl rdf:direction "ltr" .` |
+| `rdf:List` | 리스트 | 닫힌 순서 목록(Turtle `(...)` 축약의 내부 클래스) | `_:list1 a rdf:List .` |
+| `rdf:first` | 첫 원소 | `rdf:List`의 첫 번째 항목 지정 | `_:list1 rdf:first ex:itemA .` |
+| `rdf:rest` | 나머지 목록 | `rdf:List`에서 첫 원소를 제외한 다음 노드 연결 | `_:list1 rdf:rest _:list2 .` |
+| `rdf:nil` | 빈 리스트 | 리스트의 끝을 나타내는 빈 목록 개체 | `_:list2 rdf:rest rdf:nil .` |
+| `rdf:Bag` | 비순서 묶음 | 순서가 중요하지 않은 열린 컨테이너 | `ex:tags a rdf:Bag .` |
+| `rdf:Seq` | 순서 목록 | 순서가 중요한 열린 컨테이너 | `ex:steps a rdf:Seq .` |
+| `rdf:Alt` | 대안 묶음 | 여러 대안 중 하나를 선택하는 컨테이너 | `ex:mirrors a rdf:Alt .` |
+| `rdf:_1`, `rdf:_2`, ... | 순번 멤버 | 컨테이너의 1번, 2번, ... 구성원을 가리키는 속성 | `ex:steps rdf:_1 ex:stepA .` |
+| `rdf:Statement` | 진술(문장) | 트리플 문장 자체를 하나의 리소스로 지칭하는 클래스 | `ex:stmt1 a rdf:Statement .` |
+| `rdf:subject` | 주어 | `rdf:Statement`의 주어 지정 | `ex:stmt1 rdf:subject ex:companyA .` |
+| `rdf:predicate` | 술어 | `rdf:Statement`의 술어 지정 | `ex:stmt1 rdf:predicate ex:hasPrice .` |
+| `rdf:object` | 목적어 | `rdf:Statement`의 목적어 지정 | `ex:stmt1 rdf:object 10000 .` |
+| `rdf:value` | 대표값 | 복합 구조 노드에서 주된 값을 가리킬 때 사용 | `ex:priceNode rdf:value 10000 .` |
 
 > 공식 스펙: [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
 ---
