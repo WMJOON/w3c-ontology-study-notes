@@ -1,0 +1,12 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wm:   <https://mso.dev/ontology/work-memory#>
+
+# 02. 종결된 트러블슈팅(TS) 중 아직 회고(Episode)로 승격되지 않은 누락 기억 탐지
+SELECT ?ts ?tsLabel ?issueLabel
+WHERE {
+    ?ts a wm:TroubleShooting ;
+        rdfs:label ?tsLabel ;
+        wm:status "closed" .
+    OPTIONAL { ?issue wm:resolvedBy ?ts ; rdfs:label ?issueLabel . }
+    FILTER NOT EXISTS { ?ts wm:analyzedIn ?ep . }
+}

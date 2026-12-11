@@ -1,0 +1,18 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wm:   <https://mso.dev/ontology/work-memory#>
+
+# 03. 신규 릴리스(RN) 이후 무효화(invalidatedBy)되거나 재검증(verifiedIn)된 기억 점검
+SELECT ?entry ?label ?relation ?releaseLabel
+WHERE {
+    {
+        ?entry wm:invalidatedBy ?rn ;
+               rdfs:label ?label .
+        BIND("invalidatedBy (폐기/무효)" AS ?relation)
+    } UNION {
+        ?entry wm:verifiedIn ?rn ;
+               rdfs:label ?label .
+        BIND("verifiedIn (유효 재검증)" AS ?relation)
+    }
+    ?rn rdfs:label ?releaseLabel .
+}
+ORDER BY ?relation ?entry

@@ -1,0 +1,173 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wm:      <https://mso.dev/ontology/work-memory#> .
+@prefix mem:     <https://example.org/agent-memory#> .
+
+# =============================================================================
+# 에이전트 작업 기억 개체(Individuals) 선언 — 실패 기억 중심 ABox
+# =============================================================================
+
+# ─── 행위자 (prov:Agent) ─────────────────────────────────────────────────────
+mem:PlannerAgent a prov:SoftwareAgent ; rdfs:label "기획 에이전트"@ko .
+mem:CrawlerAgent a prov:SoftwareAgent ; rdfs:label "수집 에이전트"@ko .
+mem:LeadEngineer a prov:Person ;        rdfs:label "담당 엔지니어"@ko .
+
+# ─── 릴리스 기준점 (ReleaseNote) ──────────────────────────────────────────────
+mem:RN_v01 a wm:ReleaseNote ;
+    rdfs:label "v0.1 초기 파이프라인 릴리스"@ko ;
+    dcterms:created "2026-11-01"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "pipeline" ;
+    wm:status "active" .
+
+mem:RN_v02 a wm:ReleaseNote ;
+    rdfs:label "v0.2 비동기 큐·스키마 게이트 도입 릴리스"@ko ;
+    dcterms:created "2026-12-01"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "pipeline" ;
+    wm:status "active" .
+
+# ─── 의사결정 기억 (Decision) ─────────────────────────────────────────────────
+
+# AD_01: 실패를 연쇄 유발한 위험한 에이전트 결정 (타임아웃·재시도 없이 동기 호출)
+mem:AD_01 a wm:AgentDecision ;
+    rdfs:label "외부 API 동기 호출(타임아웃 미설정) 결정"@ko ;
+    dcterms:created "2026-11-03"^^xsd:date ;
+    prov:wasAttributedTo mem:CrawlerAgent ;
+    wm:component "crawler" ;
+    wm:status "deprecated" ;
+    wm:invalidatedBy mem:RN_v02 .
+
+# AD_02: LLM 출력 JSON을 스키마 검증 없이 바로 적재한 결정
+mem:AD_02 a wm:AgentDecision ;
+    rdfs:label "LLM 추출 JSON 무검증 DB 적재 결정"@ko ;
+    dcterms:created "2026-11-10"^^xsd:date ;
+    prov:wasAttributedTo mem:PlannerAgent ;
+    wm:component "extractor" ;
+    wm:status "deprecated" ;
+    wm:invalidatedBy mem:RN_v02 .
+
+# UD_01: 사람이 내린 안전한 정책 결정 (SHACL 통과 전 배포 금지)
+mem:UD_01 a wm:UserDecision ;
+    rdfs:label "SHACL 검증 실패 시 배포 차단 정책"@ko ;
+    dcterms:created "2026-12-01"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "validator" ;
+    wm:status "active" ;
+    wm:verifiedIn mem:RN_v02 .
+
+# ─── 실패 · 이슈 기억 (IssueNote) ─────────────────────────────────────────────
+
+mem:IN_01 a wm:IssueNote ;
+    rdfs:label "외부 API 응답 지연으로 수집 워커 전체 멈춤"@ko ;
+    dcterms:created "2026-11-05"^^xsd:date ;
+    prov:wasAttributedTo mem:CrawlerAgent ;
+    wm:component "crawler" ;
+    wm:severity "high" ;
+    wm:downtimeMin 45 ;
+    wm:status "closed" ;
+    wm:causedBy mem:AD_01 ;
+    wm:resolvedBy mem:TS_01 .
+
+mem:IN_02 a wm:IssueNote ;
+    rdfs:label "재시도 폭주(Retry Storm)로 Rate Limit 차단"@ko ;
+    dcterms:created "2026-11-08"^^xsd:date ;
+    prov:wasAttributedTo mem:CrawlerAgent ;
+    wm:component "crawler" ;
+    wm:severity "high" ;
+    wm:downtimeMin 60 ;
+    wm:status "closed" ;
+    wm:causedBy mem:IN_01 ;
+    wm:resolvedBy mem:TS_02 .
+
+mem:IN_03 a wm:IssueNote ;
+    rdfs:label "LLM 출력 필드 누락(null)으로 하류 집계 파이프라인 붕괴"@ko ;
+    dcterms:created "2026-11-15"^^xsd:date ;
+    prov:wasAttributedTo mem:PlannerAgent ;
+    wm:component "extractor" ;
+    wm:severity "high" ;
+    wm:downtimeMin 35 ;
+    wm:status "closed" ;
+    wm:causedBy mem:AD_02 ;
+    wm:resolvedBy mem:TS_03 .
+
+# IN_04: 해결은 되었으나 아직 회고(EP)로 승격되지 않은 최신 이슈
+mem:IN_04 a wm:IssueNote ;
+    rdfs:label "PDF 임베디드 base64 이미지 청킹 폭증 이슈"@ko ;
+    dcterms:created "2026-12-05"^^xsd:date ;
+    prov:wasAttributedTo mem:CrawlerAgent ;
+    wm:component "crawler" ;
+    wm:severity "medium" ;
+    wm:downtimeMin 20 ;
+    wm:status "closed" ;
+    wm:resolvedBy mem:TS_04 .
+
+# ─── 원인 분석 · 조치 기억 (TroubleShooting) ──────────────────────────────────
+
+mem:TS_01 a wm:TroubleShooting ;
+    rdfs:label "요청 타임아웃 10초 제한 및 서킷 브레이커 추가"@ko ;
+    dcterms:created "2026-11-05"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "crawler" ;
+    wm:status "closed" ;
+    wm:analyzedIn mem:EP_01 .
+
+mem:TS_02 a wm:TroubleShooting ;
+    rdfs:label "지수 백오프(Exponential Backoff) + Jitter 적용"@ko ;
+    dcterms:created "2026-11-08"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "crawler" ;
+    wm:status "closed" ;
+    wm:analyzedIn mem:EP_01 .
+
+mem:TS_03 a wm:TroubleShooting ;
+    rdfs:label "SHACL 필수값·자료형 게이트를 DB 적재 앞단에 배치"@ko ;
+    dcterms:created "2026-11-15"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "extractor" ;
+    wm:status "closed" ;
+    wm:analyzedIn mem:EP_02 .
+
+# TS_04: 종결됐으나 아직 EP 회고가 없는 누락 사례!
+mem:TS_04 a wm:TroubleShooting ;
+    rdfs:label "Docling --image-export-mode placeholder 옵션 적용"@ko ;
+    dcterms:created "2026-12-05"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "crawler" ;
+    wm:status "closed" .
+
+# ─── 통찰 승격 기억 (Episode -> Pattern -> Principle) ─────────────────────────
+
+mem:EP_01 a wm:Episode ;
+    rdfs:label "회고 #1: 외부 API 무방비 호출 연쇄 장애 회고"@ko ;
+    dcterms:created "2026-11-10"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "crawler" ;
+    wm:status "active" ;
+    wm:showsPattern mem:PT_01 .
+
+mem:EP_02 a wm:Episode ;
+    rdfs:label "회고 #2: 경계 무검증 입력으로 인한 하류 붕괴 회고"@ko ;
+    dcterms:created "2026-11-18"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "extractor" ;
+    wm:status "active" ;
+    wm:showsPattern mem:PT_01 .
+
+mem:PT_01 a wm:Pattern ;
+    rdfs:label "반복 패턴: 외부 경계(API·LLM) 무방비 신뢰로 인한 연쇄 실패"@ko ;
+    dcterms:created "2026-11-20"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "pipeline" ;
+    wm:status "active" ;
+    wm:crystallizedIn mem:PR_01 .
+
+mem:PR_01 a wm:Principle ;
+    rdfs:label "원칙 #1: 모든 외부 경계(API·LLM 출력)는 타임아웃+SHACL 계약 통과 후에만 내부 그래프에 적재한다"@ko ;
+    dcterms:created "2026-11-22"^^xsd:date ;
+    prov:wasAttributedTo mem:LeadEngineer ;
+    wm:component "pipeline" ;
+    wm:status "active" ;
+    wm:verifiedIn mem:RN_v02 .

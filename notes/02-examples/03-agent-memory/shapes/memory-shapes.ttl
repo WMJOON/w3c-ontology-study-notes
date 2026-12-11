@@ -1,0 +1,59 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wm:      <https://mso.dev/ontology/work-memory#> .
+
+# =============================================================================
+# Work-Memory SHACL 품질 게이트
+# =============================================================================
+
+wm:MemoryEntryShape a sh:NodeShape ;
+    sh:targetClass wm:MemoryEntry ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "모든 기억 개체는 사람이 읽을 수 있는 rdfs:label이 필수입니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path dcterms:created ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:message "모든 기억 개체는 생성일(dcterms:created, xsd:date)이 필수입니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:message "모든 기억 개체는 기록 주체(prov:wasAttributedTo)가 필수입니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path wm:component ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:message "모든 기억 개체는 소속 컴포넌트(wm:component)가 필수입니다."@ko ;
+    ] .
+
+wm:IssueNoteShape a sh:NodeShape ;
+    sh:targetClass wm:IssueNote ;
+    sh:property [
+        sh:path wm:severity ;
+        sh:in ( "high" "medium" "low" ) ;
+        sh:minCount 1 ;
+        sh:message "IssueNote의 severity는 high/medium/low 중 하나여야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path wm:downtimeMin ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:message "IssueNote는 0 이상의 손실 시간(wm:downtimeMin)을 기록해야 합니다."@ko ;
+    ] .
+
+wm:PrincipleShape a sh:NodeShape ;
+    sh:targetClass wm:Principle ;
+    sh:property [
+        sh:path [ sh:inversePath wm:crystallizedIn ] ;
+        sh:minCount 1 ;
+        sh:message "운영 원칙(Principle)은 반드시 하나 이상의 반복 패턴(Pattern)에서 도출되어야 합니다."@ko ;
+    ] .

@@ -1,0 +1,119 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wm:      <https://mso.dev/ontology/work-memory#> .
+
+# =============================================================================
+# Work-Memory 온톨로지 (TBox · RBox)
+# - 에이전트와 사람이 협업하며 남기는 기억(결정·이슈·조치·회고·패턴·원칙)을
+#   개체(Individual)와 인과·승격 관계로 선언하는 스키마
+# =============================================================================
+
+wm:MemoryEntry a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "작업 기억 항목 (MemoryEntry)"@ko .
+
+# ─── 1. 실행 기록 층 (Track Record) ───────────────────────────────────────────
+
+wm:Decision a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "의사결정 기억 (Decision)"@ko .
+
+wm:UserDecision a owl:Class ;
+    rdfs:subClassOf wm:Decision ;
+    rdfs:label "사용자 결정 (UD)"@ko .
+
+wm:AgentDecision a owl:Class ;
+    rdfs:subClassOf wm:Decision ;
+    rdfs:label "에이전트 결정 (AD)"@ko .
+
+wm:IssueNote a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "실패·이슈 기억 (IN)"@ko .
+
+wm:TroubleShooting a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "원인 분석 및 조치 기억 (TS)"@ko .
+
+wm:ReleaseNote a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "릴리스 기준점 (RN)"@ko .
+
+# ─── 2. 통찰 승격 층 (Insight Ladder: Episode -> Pattern -> Principle) ────────
+
+wm:Episode a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "사건 회고 (EP)"@ko .
+
+wm:Pattern a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "반복 실패/성공 패턴 (PT)"@ko .
+
+wm:Principle a owl:Class ;
+    rdfs:subClassOf wm:MemoryEntry ;
+    rdfs:label "운영 원칙 (PR)"@ko .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wm:Decision wm:IssueNote wm:TroubleShooting wm:ReleaseNote wm:Episode wm:Pattern wm:Principle ) .
+
+# ─── 3. 인과 · 승격 · 유효성 관계 (RBox) ──────────────────────────────────────
+
+wm:causedBy a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  wm:MemoryEntry ;
+    rdfs:label "원인이 됨 (전이 인과)"@ko .
+
+wm:resolvedBy a owl:ObjectProperty ;
+    rdfs:domain wm:IssueNote ;
+    rdfs:range  wm:TroubleShooting ;
+    rdfs:label "조치로 해결됨"@ko .
+
+wm:analyzedIn a owl:ObjectProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  wm:Episode ;
+    rdfs:label "회고로 분석됨"@ko .
+
+wm:showsPattern a owl:ObjectProperty ;
+    rdfs:domain wm:Episode ;
+    rdfs:range  wm:Pattern ;
+    rdfs:label "반복 패턴을 드러냄"@ko .
+
+wm:crystallizedIn a owl:ObjectProperty ;
+    rdfs:domain wm:Pattern ;
+    rdfs:range  wm:Principle ;
+    rdfs:label "운영 원칙으로 정립됨"@ko .
+
+wm:invalidatedBy a owl:ObjectProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  wm:ReleaseNote ;
+    rdfs:label "신규 릴리스로 무효화됨"@ko .
+
+wm:verifiedIn a owl:ObjectProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  wm:ReleaseNote ;
+    rdfs:label "릴리스에서 유효성 재검증됨"@ko .
+
+# ─── 4. 속성 (Datatype Properties) ───────────────────────────────────────────
+
+wm:component a owl:DatatypeProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  xsd:string ;
+    rdfs:label "대상 컴포넌트"@ko .
+
+wm:severity a owl:DatatypeProperty ;
+    rdfs:domain wm:IssueNote ;
+    rdfs:range  xsd:string ;
+    rdfs:label "심각도 (high/medium/low)"@ko .
+
+wm:downtimeMin a owl:DatatypeProperty ;
+    rdfs:domain wm:IssueNote ;
+    rdfs:range  xsd:integer ;
+    rdfs:label "장애·지연 손실(분)"@ko .
+
+wm:status a owl:DatatypeProperty ;
+    rdfs:domain wm:MemoryEntry ;
+    rdfs:range  xsd:string ;
+    rdfs:label "상태 (open/closed/active/deprecated)"@ko .

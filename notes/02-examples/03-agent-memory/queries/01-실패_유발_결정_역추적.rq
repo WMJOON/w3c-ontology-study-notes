@@ -1,0 +1,16 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wm:   <https://mso.dev/ontology/work-memory#>
+
+# 01. 어떤 결정(Decision)이 연쇄 실패(IssueNote)와 총 장애 손실(분)을 유발했는가?
+#     (wm:causedBy+ 전이 경로로 1-hop뿐 아니라 2-hop 연쇄 장애 IN_02까지 함께 집계)
+SELECT ?decision ?decisionLabel (COUNT(DISTINCT ?issue) AS ?issueCount) (SUM(?down) AS ?totalDowntimeMin)
+WHERE {
+    ?issue a wm:IssueNote ;
+           wm:causedBy+ ?decision ;
+           wm:downtimeMin ?down .
+    ?decision a ?dType ;
+              rdfs:label ?decisionLabel .
+    FILTER(?dType IN (wm:AgentDecision, wm:UserDecision, wm:Decision))
+}
+GROUP BY ?decision ?decisionLabel
+ORDER BY DESC(?totalDowntimeMin)
