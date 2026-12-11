@@ -107,6 +107,8 @@ PROV-O를 붙여 두면 **사람이 검증한 사실과 AI 모델이 자동 추�
 
 > [!note] 개발·데이터 관점 짚고 가기: 주체(Agent) 세분화
 > PROV-O는 `prov:Agent`의 하위 클래스로 `prov:Person`(사람), `prov:Organization`(조직), `prov:SoftwareAgent`(스크립트·LLM 에이전트)를 기본 제공한다. 이를 통해 "AI(`SoftwareAgent`)가 생성한 초안"과 "담당자(`Person`)가 최종 승인한 정본"을 온톨로지 레벨에서 깔끔하게 분리해 감사(Audit)할 수 있다.
+>
+> **함께 보기 (사전 계획·워크플로우 확장):** `PROV-O`는 이미 일어난 실행 이력에 집중하며 `prov:Plan`의 내부 단계 구조는 정의하지 않는다. 워크플로우의 단계(`Step`)와 입출력 슬롯(`Variable`)까지 모델링하려면 커뮤니티 확장 어휘인 [C1. P-Plan](../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)을 함께 사용한다.
 
 ---
 

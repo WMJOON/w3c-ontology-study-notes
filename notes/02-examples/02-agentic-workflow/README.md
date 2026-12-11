@@ -1,6 +1,6 @@
 # 2. 에이전틱 워크플로우와 PROV-O 오류 전파 (`02-agentic-workflow/`)
 
-> **상위 안내:** [실습 예제 안내](../README.md) · **관련 본문:** [3장. 공통 의미와 개별 사실](../../concepts/03-0-공통_의미와_개별_사실.md) · [4장. 관계형 추론의 동작](../../concepts/04-0-관계형_추론의_동작.md) · [6장b. 조사 출처와 이력 관리](../../concepts/06-2-조사_출처와_이력_관리하기.md) · [V8. PROV-O 표준 어휘](../../standard-vocabularies/08-PROV-O-출처와_이력_관리.md)
+> **상위 안내:** [실습 예제 안내](../README.md) · **관련 본문:** [3장. 공통 의미와 개별 사실](../../01-concepts/03-0-공통_의미와_개별_사실.md) · [4장. 관계형 추론의 동작](../../01-concepts/04-0-관계형_추론의_동작.md) · [6장b. 조사 출처와 이력 관리](../../01-concepts/06-2-조사_출처와_이력_관리하기.md) · [V8. PROV-O 표준 어휘](../../03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md) · [C1. P-Plan 커뮤니티 확장 어휘](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
 
 AI 에이전트와 사람이 함께 산출물을 만들고 검증하는 **에이전틱 워크플로우(Agentic Workflow)**를 **`P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층)** 중심으로 설계·검증하는 실습 예제입니다. [**Multi-Swarm Orchestrator (MSO)**](https://github.com/WMJOON/multi-swarm-orchestrator) 스킬셋의 세 핵심 계층(작업 흐름 · 산출물 공급망 · 작업 기억) 가운데 **작업 흐름(Workflow)**과 **산출물 공급망(Artifact Stream)** 두 가지만 학습용으로 축약해 옮겼습니다.
 

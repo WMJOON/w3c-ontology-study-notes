@@ -42,7 +42,7 @@ tags: [학습자료, 온톨로지, 어휘, OWL, V3]
 
 ## 2. 짧은 예시 읽기: 선언(TBox) → 사실(ABox) → 추론 결과
 
-[M2](../concepts/02-0-온톨로지의_뼈대.md)에서 본 `owl:Class`·`owl:ObjectProperty`·`owl:DatatypeProperty` 선언 위에, OWL 공리가 실제로 어떻게 쓰이고 어떤 새 사실을 만들어 내는지 한 번에 보자.
+[M2](../01-concepts/02-0-온톨로지의_뼈대.md)에서 본 `owl:Class`·`owl:ObjectProperty`·`owl:DatatypeProperty` 선언 위에, OWL 공리가 실제로 어떻게 쓰이고 어떤 새 사실을 만들어 내는지 한 번에 보자.
 
 ```turtle
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

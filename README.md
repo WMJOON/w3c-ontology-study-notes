@@ -31,65 +31,74 @@
 
 ## 목차
 
-> **Part 1 (`notes/concepts/`)**에서 온톨로지의 핵심 원리와 실무 설계 기준을 익히고, **실습 예제 (`notes/examples/`)**에서 시장조사(OWA)·에이전틱 워크플로우(CWA + Provenance) 데이터와 쿼리를 직접 확인한 뒤, **Part 2 (`notes/standard-vocabularies/`)**에서 실무 문서 검토에 필요한 W3C 표준 어휘를 레퍼런스로 꺼내 볼 수 있습니다.
+> **Part 1 (`notes/01-concepts/`)**에서 온톨로지의 핵심 원리와 실무 설계 기준을 익히고, **실습 예제 (`notes/02-examples/`)**에서 시장조사(OWA)·에이전틱 워크플로우(CWA + Provenance) 데이터와 쿼리를 직접 확인한 뒤, **Part 2 (`notes/03-standard-vocabularies/`)**에서 실무 문서 검토에 필요한 W3C 표준 어휘를 레퍼런스로 꺼내 볼 수 있습니다.
 
-### Part 1. 온톨로지 기초 (`notes/concepts/`)
+### Part 1. 온톨로지 기초 (`notes/01-concepts/`)
 
 | 장 | 모듈 | 제목 | 다루는 내용 |
 |---|---|---|---|
-| **1장** | M1 | [문제에서 출발하기](notes/concepts/01-문제에서_출발하기.md) | 사실과 의미의 구분, 경쟁사 시장조사 실무 질문 |
-| **2장** | M2 | [온톨로지의 뼈대](notes/concepts/02-0-온톨로지의_뼈대.md) | 주어·술어·목적어(트리플), Turtle 읽기 기초, 분류와 개체 |
-| | M2a | [빠진 가격 정보 확인](notes/concepts/02-1-빠진_가격정보_확인.md) | 필수값 누락 검사(SHACL)와 “미확인” vs “무료” 구분 |
-| | M2b | [값의 종류 구분하기](notes/concepts/02-2-값의_종류_구분하기.md) | 가격·인원·주소·날짜 등 값의 자료형(XSD) 이해 |
-| **3장** | M3 | [공통 의미와 개별 사실 나누기](notes/concepts/03-0-공통_의미와_개별_사실.md) | 공통 분류(`TBox`)·관계 규칙(`RBox`)·개별 사실(`ABox`), 폴더 구성, 정본 관리 팁 |
-| | M3a | [정본 TTL과 테이블(CSV·XLSX) 변환](notes/concepts/03-1-정본_TTL과_테이블_변환.md) | 검증된 그래프 데이터를 엑셀·CSV 표로 펼치는 원리와 오차 방지 |
-| | M3b | [실무에서 사용하는 도구와 라이브러리](notes/concepts/03-2-실무_도구와_라이브러리.md) | 검증·추론·조회·그래프 DB(Neo4j 등) 도구 지도 한눈에 보기 |
-| **4장** | M4 | [관계형 추론의 동작](notes/concepts/04-0-관계형_추론의_동작.md) | 계층·대칭·전이·역관계·배타·관계 연쇄 규칙에서 결론이 따라오는 원리 |
-| | M4a | [정보가 없을 때: CWA와 OWA](notes/concepts/04-1-정보가_없을_때.md) | 기록이 없을 때의 두 가지 해석(닫힌 세계 vs 열린 세계) |
-| | M4b | [예시 ①: 서비스 정책 검토 (CWA)](notes/concepts/04-2-ex_1-서비스_정책_검토.md) | 권한·정책 시스템에서 분류와 개별 대상 구분하기 |
-| | M4c | [예시 ②: 경쟁사 시장조사 (OWA)](notes/concepts/04-2-ex_2-경쟁사_시장조사.md) | 불완전한 시장조사 자료에서 분류와 개별 대상 구분하기 |
-| **5장** | M5 | [필요한 정보 찾기](notes/concepts/05-0-필요한_정보_찾기.md) | AI·개발자가 만든 조회 쿼리를 기획 관점에서 검토하는 기준 |
-| | M5a | [자주 묻는 질문 예시](notes/concepts/05-1-자주_묻는_질문_예시.md) | 가격·자료형·미확인·평균·경쟁 밀도 조회 사례 리뷰 |
-| **6장** | M6 | [실무 판단과 설계](notes/concepts/06-0-실무_판단과_설계.md) | 도입 여부 판단, 운영 기준, 용어·분류·출처 관점 분리 |
-| | M6a | [개념과 용어 정리하기](notes/concepts/06-1-개념과_용어_정리하기.md) | 팀 용어집·분류체계(SKOS)와 도메인 분류의 차이 |
-| | M6b | [조사 출처와 이력 관리하기](notes/concepts/06-2-조사_출처와_이력_관리하기.md) | 조사 자료의 출처·담당자·신뢰도 이력(PROV-O) 관리 |
-| **7장** | M7 | [직접 만드는 이름과 관계](notes/concepts/07-0-직접_만드는_이름과_관계.md) | 표준 어휘 재사용 vs 직접 정의 기준, 식별자(IRI) 관리 |
-| | M7a | [관계 이름과 IRI 설계](notes/concepts/07-1-관계_이름과_IRI_설계.md) | 읽기 쉬운 속성 이름 패턴과 관계 방향 정하기 |
-| | M7b | [발행·관측·사건 시점 구분하기](notes/concepts/07-2-발행_관측_사건_시점_구분.md) | 자료 발행일·조사 시점·사건 발생일 구분하기 |
-| | M7c | [출처 재관측과 평가 이력](notes/concepts/07-3-출처_재관측과_평가_이력.md) | 같은 출처를 다시 조사할 때의 평가 이력 남기기 |
-| **부록** | — | [용어 사전 및 참고 자료](notes/concepts/appendix-용어사전_참고자료.md) | 실무 표현 ↔ 온톨로지 용어 대조표, W3C 참고 문서 |
+| **1장** | M1 | [문제에서 출발하기](notes/01-concepts/01-문제에서_출발하기.md) | 사실과 의미의 구분, 경쟁사 시장조사 실무 질문 |
+| **2장** | M2 | [온톨로지의 뼈대](notes/01-concepts/02-0-온톨로지의_뼈대.md) | 주어·술어·목적어(트리플), Turtle 읽기 기초, 분류와 개체 |
+| | M2a | [빠진 가격 정보 확인](notes/01-concepts/02-1-빠진_가격정보_확인.md) | 필수값 누락 검사(SHACL)와 “미확인” vs “무료” 구분 |
+| | M2b | [값의 종류 구분하기](notes/01-concepts/02-2-값의_종류_구분하기.md) | 가격·인원·주소·날짜 등 값의 자료형(XSD) 이해 |
+| **3장** | M3 | [공통 의미와 개별 사실 나누기](notes/01-concepts/03-0-공통_의미와_개별_사실.md) | 공통 분류(`TBox`)·관계 규칙(`RBox`)·개별 사실(`ABox`), 폴더 구성, 정본 관리 팁 |
+| | M3a | [정본 TTL과 테이블(CSV·XLSX) 변환](notes/01-concepts/03-1-정본_TTL과_테이블_변환.md) | 검증된 그래프 데이터를 엑셀·CSV 표로 펼치는 원리와 오차 방지 |
+| | M3b | [실무에서 사용하는 도구와 라이브러리](notes/01-concepts/03-2-실무_도구와_라이브러리.md) | 검증·추론·조회·그래프 DB(Neo4j 등) 도구 지도 한눈에 보기 |
+| **4장** | M4 | [관계형 추론의 동작](notes/01-concepts/04-0-관계형_추론의_동작.md) | 계층·대칭·전이·역관계·배타·관계 연쇄 규칙에서 결론이 따라오는 원리 |
+| | M4a | [정보가 없을 때: CWA와 OWA](notes/01-concepts/04-1-정보가_없을_때.md) | 기록이 없을 때의 두 가지 해석(닫힌 세계 vs 열린 세계) |
+| | M4b | [예시 ①: 서비스 정책 검토 (CWA)](notes/01-concepts/04-2-ex_1-서비스_정책_검토.md) | 권한·정책 시스템에서 분류와 개별 대상 구분하기 |
+| | M4c | [예시 ②: 경쟁사 시장조사 (OWA)](notes/01-concepts/04-2-ex_2-경쟁사_시장조사.md) | 불완전한 시장조사 자료에서 분류와 개별 대상 구분하기 |
+| **5장** | M5 | [필요한 정보 찾기](notes/01-concepts/05-0-필요한_정보_찾기.md) | AI·개발자가 만든 조회 쿼리를 기획 관점에서 검토하는 기준 |
+| | M5a | [자주 묻는 질문 예시](notes/01-concepts/05-1-자주_묻는_질문_예시.md) | 가격·자료형·미확인·평균·경쟁 밀도 조회 사례 리뷰 |
+| **6장** | M6 | [실무 판단과 설계](notes/01-concepts/06-0-실무_판단과_설계.md) | 도입 여부 판단, 운영 기준, 용어·분류·출처 관점 분리 |
+| | M6a | [개념과 용어 정리하기](notes/01-concepts/06-1-개념과_용어_정리하기.md) | 팀 용어집·분류체계(SKOS)와 도메인 분류의 차이 |
+| | M6b | [조사 출처와 이력 관리하기](notes/01-concepts/06-2-조사_출처와_이력_관리하기.md) | 조사 자료의 출처·담당자·신뢰도 이력(PROV-O) 관리 |
+| **7장** | M7 | [직접 만드는 이름과 관계](notes/01-concepts/07-0-직접_만드는_이름과_관계.md) | 표준 어휘 재사용 vs 직접 정의 기준, 식별자(IRI) 관리 |
+| | M7a | [관계 이름과 IRI 설계](notes/01-concepts/07-1-관계_이름과_IRI_설계.md) | 읽기 쉬운 속성 이름 패턴과 관계 방향 정하기 |
+| | M7b | [발행·관측·사건 시점 구분하기](notes/01-concepts/07-2-발행_관측_사건_시점_구분.md) | 자료 발행일·조사 시점·사건 발생일 구분하기 |
+| | M7c | [출처 재관측과 평가 이력](notes/01-concepts/07-3-출처_재관측과_평가_이력.md) | 같은 출처를 다시 조사할 때의 평가 이력 남기기 |
+| **부록** | — | [용어 사전 및 참고 자료](notes/01-concepts/appendix-용어사전_참고자료.md) | 실무 표현 ↔ 온톨로지 용어 대조표, W3C 참고 문서 |
 
-### 실습 예제 (`notes/examples/`)
+### 실습 예제 (`notes/02-examples/`)
 
-Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이전틱 워크플로우의 오류 전파·총 리스크를 계산하는 실전 사례(CWA + Provenance) 모음입니다. ([전체 안내](notes/examples/README.md))
+Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이전틱 워크플로우의 오류 전파·총 리스크를 계산하는 실전 사례(CWA + Provenance) 모음입니다. ([전체 안내](notes/02-examples/README.md))
 
 | 번호 | 예제 | 다루는 내용 |
 |---|---|---|
-| **1** | [시장조사 예제 (`01-market-research/`)](notes/examples/01-market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
-| **2** | [에이전틱 워크플로우 예제 (`02-agentic-workflow/`)](notes/examples/02-agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크 계산식 `docs/` 4편 (CWA + Provenance) |
+| **1** | [시장조사 예제 (`01-market-research/`)](notes/02-examples/01-market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
+| **2** | [에이전틱 워크플로우 예제 (`02-agentic-workflow/`)](notes/02-examples/02-agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크 계산식 `docs/` 4편 (CWA + Provenance) |
 
-### Part 2. 표준 어휘 레퍼런스 (`notes/standard-vocabularies/`)
+### Part 2. 표준 어휘 레퍼런스 (`notes/03-standard-vocabularies/`)
 
 실무 `.ttl`·질의문·검증 문서를 리뷰할 때 자주 반복되는 핵심 표준 어휘와 경계·함정을 정리한 레퍼런스입니다.
 
 | 번호 | 모듈 | 제목 | 다루는 내용 |
 |---|---|---|---|
-| **지도** | V0 | [표준 어휘 지도](notes/standard-vocabularies/00-INDEX-표준_어휘_지도.md) | 표준 어휘 스택 전체 지도와 역할 분담 한눈에 보기 |
-| **01** | V1 | [RDF — 그래프 데이터 표현](notes/standard-vocabularies/01-RDF-그래프_데이터_표현.md) | 트리플·IRI·리터럴·`rdf:type` 등 바닥 데이터 모델 핵심 어휘 |
-| **02** | V2 | [RDFS — 분류와 관계 계층](notes/standard-vocabularies/02-RDFS-분류와_관계_계층.md) | `subClassOf`·`subPropertyOf`·`domain`/`range`·라벨과 설명 |
-| **03** | V3 | [OWL — 공리와 추론](notes/standard-vocabularies/03-OWL-공리와_추론.md) | 클래스·속성 공리(대칭·전이·역관계·배타·연쇄)와 추론 경계 |
-| **04** | V4 | [XSD — 값의 자료형](notes/standard-vocabularies/04-XSD-값의_자료형.md) | 숫자·문자열·날짜·불리언 등 리터럴 자료형과 표기 주의점 |
-| **05** | V5 | [SPARQL — 정보 조회](notes/standard-vocabularies/05-SPARQL-정보_조회.md) | `SELECT`·`OPTIONAL`·`FILTER`·집계 등 그래프 조회 핵심 패턴 |
-| **06** | V6 | [SHACL — 데이터 검증](notes/standard-vocabularies/06-SHACL-데이터_검증.md) | `NodeShape`·`PropertyShape`·필수값/자료형/허용값 품질 게이트 |
-| **07** | V7 | [SKOS — 개념과 용어 관리](notes/standard-vocabularies/07-SKOS-개념과_용어_관리.md) | `Concept`·`prefLabel`/`altLabel`·`broader`/`narrower` 용어집 설계 |
-| **08** | V8 | [PROV-O — 출처와 이력 관리](notes/standard-vocabularies/08-PROV-O-출처와_이력_관리.md) | `Entity`·`Activity`·`Agent`로 조사 출처·담당자·생성 이력 남기기 |
-| **09** | V9 | [ORG — 조직과 소속 관리](notes/standard-vocabularies/09-ORG-조직과_소속_관리.md) | 조직·부서·구성원·역할·소속 기간 표현 표준 어휘 |
-| **10** | V10 | [ODRL — 이용 정책 표현](notes/standard-vocabularies/10-ODRL-이용_정책_표현.md) | 허용(`Permission`)·금지(`Prohibition`)·의무(`Duty`) 정책 모델링 |
-| **11** | V11 | [WAC — 리소스 접근 관리](notes/standard-vocabularies/11-WAC-리소스_접근_관리.md) | 읽기·쓰기·제어 권한(`Authorization`)과 접근 제어 규칙 |
-| **12** | V12 | [GUIDE — 표준 어휘 재사용](notes/standard-vocabularies/12-GUIDE-표준_어휘_재사용.md) | 기존 표준 어휘 탐색·재사용 기준과 자체 어휘와의 조합 원칙 |
-| **13** | V13 | [DCMI — 문서의 발행과 변경 기록](notes/standard-vocabularies/13-DCMI-문서의_발행과_변경_기록.md) | `dcterms:created`·`issued`·`modified`·`publisher` 등 문서 메타데이터 |
-| **14** | V14 | [OWL-Time — 시점과 기간 다루기](notes/standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md) | 시점(`Instant`)·기간(`Interval`)과 시간 전후 관계 표현 |
+| **지도** | V0 | [표준 어휘 지도](notes/03-standard-vocabularies/00-INDEX-표준_어휘_지도.md) | 표준 어휘 스택 전체 지도와 역할 분담 한눈에 보기 |
+| **01** | V1 | [RDF — 그래프 데이터 표현](notes/03-standard-vocabularies/01-RDF-그래프_데이터_표현.md) | 트리플·IRI·리터럴·`rdf:type` 등 바닥 데이터 모델 핵심 어휘 |
+| **02** | V2 | [RDFS — 분류와 관계 계층](notes/03-standard-vocabularies/02-RDFS-분류와_관계_계층.md) | `subClassOf`·`subPropertyOf`·`domain`/`range`·라벨과 설명 |
+| **03** | V3 | [OWL — 공리와 추론](notes/03-standard-vocabularies/03-OWL-공리와_추론.md) | 클래스·속성 공리(대칭·전이·역관계·배타·연쇄)와 추론 경계 |
+| **04** | V4 | [XSD — 값의 자료형](notes/03-standard-vocabularies/04-XSD-값의_자료형.md) | 숫자·문자열·날짜·불리언 등 리터럴 자료형과 표기 주의점 |
+| **05** | V5 | [SPARQL — 정보 조회](notes/03-standard-vocabularies/05-SPARQL-정보_조회.md) | `SELECT`·`OPTIONAL`·`FILTER`·집계 등 그래프 조회 핵심 패턴 |
+| **06** | V6 | [SHACL — 데이터 검증](notes/03-standard-vocabularies/06-SHACL-데이터_검증.md) | `NodeShape`·`PropertyShape`·필수값/자료형/허용값 품질 게이트 |
+| **07** | V7 | [SKOS — 개념과 용어 관리](notes/03-standard-vocabularies/07-SKOS-개념과_용어_관리.md) | `Concept`·`prefLabel`/`altLabel`·`broader`/`narrower` 용어집 설계 |
+| **08** | V8 | [PROV-O — 출처와 이력 관리](notes/03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md) | `Entity`·`Activity`·`Agent`로 조사 출처·담당자·생성 이력 남기기 |
+| **09** | V9 | [ORG — 조직과 소속 관리](notes/03-standard-vocabularies/09-ORG-조직과_소속_관리.md) | 조직·부서·구성원·역할·소속 기간 표현 표준 어휘 |
+| **10** | V10 | [ODRL — 이용 정책 표현](notes/03-standard-vocabularies/10-ODRL-이용_정책_표현.md) | 허용(`Permission`)·금지(`Prohibition`)·의무(`Duty`) 정책 모델링 |
+| **11** | V11 | [WAC — 리소스 접근 관리](notes/03-standard-vocabularies/11-WAC-리소스_접근_관리.md) | 읽기·쓰기·제어 권한(`Authorization`)과 접근 제어 규칙 |
+| **12** | V12 | [GUIDE — 표준 어휘 재사용](notes/03-standard-vocabularies/12-GUIDE-표준_어휘_재사용.md) | 기존 표준 어휘 탐색·재사용 기준과 자체 어휘와의 조합 원칙 |
+| **13** | V13 | [DCMI — 문서의 발행과 변경 기록](notes/03-standard-vocabularies/13-DCMI-문서의_발행과_변경_기록.md) | `dcterms:created`·`issued`·`modified`·`publisher` 등 문서 메타데이터 |
+| **14** | V14 | [OWL-Time — 시점과 기간 다루기](notes/03-standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md) | 시점(`Instant`)·기간(`Interval`)과 시간 전후 관계 표현 |
+
+### Part 2b. 커뮤니티 · 확장 어휘 (`notes/04-community-vocabularies/`)
+
+W3C·DCMI 등 국제 표준화 기구의 공식 권고안은 아니지만, 표준 어휘의 빈자리를 메우기 위해 학계·실무 커뮤니티에서 널리 재사용되는 확장 어휘를 별도로 구분해 정리합니다.
+
+| 번호 | 모듈 | 제목 | 다루는 내용 |
+|---|---|---|---|
+| **지도** | C0 | [커뮤니티 어휘 지도](notes/04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md) | 공식 표준과 커뮤니티 확장 어휘의 구분 기준 및 주요 목록 |
+| **01** | C1 | [P-Plan — 워크플로우와 계획 표현](notes/04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md) | `PROV-O` 확장 — 워크플로우 계획(`Plan`)·단계(`Step`)·입출력 변수(`Variable`)와 실행 이력 연결 |
 
 ---
 
-[**시작하기: M1. 문제에서 출발하기**](notes/concepts/01-문제에서_출발하기.md) — 사례의 사실과 관계를 살펴보며, 질문에 답하려면 어떤 전제가 필요한지 생각해 봅니다.
+[**시작하기: M1. 문제에서 출발하기**](notes/01-concepts/01-문제에서_출발하기.md) — 사례의 사실과 관계를 살펴보며, 질문에 답하려면 어떤 전제가 필요한지 생각해 봅니다.

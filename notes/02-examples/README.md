@@ -1,6 +1,6 @@
-# 실습 예제 (`notes/examples/`)
+# 실습 예제 (`notes/02-examples/`)
 
-> **목차:** [전체 목차 (README)](../../README.md) · **이전:** [Part 1. 온톨로지 기초](../concepts/01-문제에서_출발하기.md) · **다음:** [Part 2. 표준 어휘 지도](../standard-vocabularies/00-INDEX-표준_어휘_지도.md)
+> **목차:** [전체 목차 (README)](../../README.md) · **이전:** [Part 1. 온톨로지 기초](../01-concepts/01-문제에서_출발하기.md) · **다음:** [Part 2. 표준 어휘 지도](../03-standard-vocabularies/00-INDEX-표준_어휘_지도.md)
 
 Part 1(온톨로지 기초)과 Part 2(표준 어휘)의 개념을 실제 `Turtle` · `SHACL` · `SPARQL` 파일로 확인해 볼 수 있는 실습 예제 모음입니다.
 

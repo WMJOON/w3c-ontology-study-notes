@@ -3,7 +3,7 @@ title: V14. 시점과 기간 다루기 — OWL-Time
 module: V14
 parent: "../../docs/04-목차.md"
 prev: "13-DCMI-문서의_발행과_변경_기록.md"
-next: "../concepts/appendix-용어사전_참고자료.md"
+next: "../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md"
 estimated_time: 10분
 status: draft
 updated: 2026-12-09
@@ -11,7 +11,7 @@ updated: 2026-12-09
 
 # V14. 시점과 기간 다루기
 
-> **소요 시간:** 약 10분 · [이전: 문서의 발행과 변경 기록](13-DCMI-문서의_발행과_변경_기록.md) · [다음: 용어사전과 참고자료](../concepts/appendix-용어사전_참고자료.md)
+> **소요 시간:** 약 10분 · [이전: 문서의 발행과 변경 기록](13-DCMI-문서의_발행과_변경_기록.md) · [다음: 커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md)
 
 ## 언제 필요할까?
 
@@ -63,4 +63,4 @@ ex:PeriodEnd a time:Instant ;
 
 **답 확인:** 아니다. 자료의 공식 발행일을 표현하는 데 의미가 맞으면 `dcterms:issued`와 날짜 값을 사용하는 방식으로 충분할 수 있다. 기간 자체와 그 관계가 필요한 경우 OWL-Time 모델링을 검토한다.
 
-[다음: 용어사전과 참고자료](../concepts/appendix-용어사전_참고자료.md)
+[다음: 커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md)

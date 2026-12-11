@@ -2,7 +2,7 @@
 title: V0. 표준 어휘 지도 — 8가지 표준은 어떻게 역할을 나누나
 module: V0
 parent: "../../docs/04-목차.md"
-prev: "[출처 재관측과 평가 이력](../concepts/07-3-출처_재관측과_평가_이력.md)"
+prev: "[출처 재관측과 평가 이력](../01-concepts/07-3-출처_재관측과_평가_이력.md)"
 next: "[21-V1-RDF](01-RDF-그래프_데이터_표현.md)"
 estimated_time: 5분
 status: draft
@@ -12,7 +12,7 @@ tags: [학습자료, 온톨로지, 강의, 어휘, V0]
 
 # V0. 표준 어휘 지도: 8가지 표준은 어떻게 역할을 나누나
 
-> **소요 시간**: 약 5분 · **목차**: [목차 (README)](../../README.md) · **이전**: [출처 재관측과 평가 이력](../concepts/07-3-출처_재관측과_평가_이력.md) · **다음**: [21-V1-RDF](01-RDF-그래프_데이터_표현.md)
+> **소요 시간**: 약 5분 · **목차**: [목차 (README)](../../README.md) · **이전**: [출처 재관측과 평가 이력](../01-concepts/07-3-출처_재관측과_평가_이력.md) · **다음**: [21-V1-RDF](01-RDF-그래프_데이터_표현.md)
 
 Part 1(M0–M7)에서 온톨로지의 원리, 실제 미니 문법(Worked Example), 그리고 도입 판단 기준을 익혔다.
 이제 **Part 2는 실무 문서(`.ttl`, 질의문, 검증 파일)를 리뷰할 때 필요한 어휘를 꺼내 보는 표준 어휘 레퍼런스**다. 각 표준에서 **실무에서 80% 이상 반복되는 핵심 어휘 5~8개**와 **자주 틀리는 경계·함정**에 집중한다.
@@ -23,7 +23,7 @@ Part 1(M0–M7)에서 온톨로지의 원리, 실제 미니 문법(Worked Exampl
 
 | 순서 | 표준 | 접두사 | 한 줄 역할 | 언제 꺼내 쓰나 | 공식 스펙 |
 |------|------|--------|------------|----------------|-----------|
-| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어(트리플)**로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) |
+| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어(트리플)**로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-01-concepts/) |
 | **V2** | [RDFS](02-RDFS-분류와_관계_계층.md) | `rdfs:` | **클래스·관계 계층**과 사람이 읽을 이름(`label`) 정의 | 기본 개념 계층과 문서화 | [W3C RDFS 1.1](https://www.w3.org/TR/rdf-schema/) |
 | **V3** | [OWL](03-OWL-공리와_추론.md) | `owl:` | `Class`·`ObjectProperty`·`DatatypeProperty`와 **추론 공리** 선언 | 관계 규칙으로 새 사실을 도출할 때 | [W3C OWL 2](https://www.w3.org/TR/owl2-overview/) |
 | **V4** | [XSD](04-XSD-값의_자료형.md) | `xsd:` | `DatatypeProperty` 리터럴의 **자료형(숫자·날짜·불리언·URI)** 표준 지정 | 비교·정렬·SHACL 타입 검증의 기준 | [W3C XSD 1.1](https://www.w3.org/TR/xmlschema11-2/) |
@@ -53,6 +53,7 @@ Part 1(M0–M7)에서 온톨로지의 원리, 실제 미니 문법(Worked Exampl
 | **[DQV](https://www.w3.org/TR/vocab-dqv/)** | `dqv:` | W3C | 데이터 품질 지표(완전성·신선도·정확도 등)와 측정 결과 표현 |
 | **[VoID](https://www.w3.org/TR/void/)** | `void:` | W3C | RDF 데이터셋 자체의 규모, 엔드포인트, 링크셋(Linkset) 기술 |
 | **[PAV](https://pav-ontology.github.io/pav/)** | `pav:` | 학계/실무 | PROV-O 경량 확장 — 저작(`authoredBy`), 큐레이션(`curatedBy`), 수집(`retrievedFrom`) 구분 |
+| **[P-Plan](../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)** | `p-plan:` | 학계/커뮤니티 | PROV-O 확장 — 워크플로우 계획(`Plan`)·단계(`Step`)·입출력 변수(`Variable`)와 실행 이력 연결 *(별도 해설: [커뮤니티 어휘 지도](../04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md))* |
 
 ### 2.2 조직 · 사람 · 권한 · 프라이버시
 | 어휘 (공식 스펙) | 접두사 | 표준/주체 | 주요 용도 |
@@ -135,7 +136,7 @@ XSD에는 앞의 세 가지보다 많은 자료형이 있다. 아래는 시장�
 | `xsd:duration` | 기간 | `"P1Y2M"^^xsd:duration` | 1년 2개월 같은 기간 |
 | `xsd:anyURI` | URI 자료형 | `"https://example.org/product"^^xsd:anyURI` | 웹 주소 등을 값으로 적은 리터럴 |
 
-**웹 주소는 두 방식으로 표현할 수 있다.** 주소를 문자열처럼 값으로 기록한다면 `"https://example.org/product"^^xsd:anyURI`처럼 적을 수 있고, 그래프에서 식별할 대상을 연결한다면 `<https://example.org/product>`처럼 IRI로 적을 수 있다. 전자는 `리터럴`, 후자는 `IRI`이므로 같은 RDF 용어가 아니다. 예시 주소는 표기 설명용이다. [W3C RDF 개념 명세](https://www.w3.org/TR/rdf11-concepts/)
+**웹 주소는 두 방식으로 표현할 수 있다.** 주소를 문자열처럼 값으로 기록한다면 `"https://example.org/product"^^xsd:anyURI`처럼 적을 수 있고, 그래프에서 식별할 대상을 연결한다면 `<https://example.org/product>`처럼 IRI로 적을 수 있다. 전자는 `리터럴`, 후자는 `IRI`이므로 같은 RDF 용어가 아니다. 예시 주소는 표기 설명용이다. [W3C RDF 개념 명세](https://www.w3.org/TR/rdf11-01-concepts/)
 
 ### 3.2 그 밖의 XSD 자료형
 

@@ -2,7 +2,7 @@
 title: 부록 — 공통 용어 사전 & 참고 자료
 module: Appendix
 parent: "../../docs/04-목차.md"
-prev: "[시점과 기간 다루기](../standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md)"
+prev: "[시점과 기간 다루기](../03-standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md)"
 status: draft
 updated: 2026-12-10
 tags: [학습자료, 온톨로지, 강의, 부록, 용어사전]
@@ -10,7 +10,7 @@ tags: [학습자료, 온톨로지, 강의, 부록, 용어사전]
 
 # 부록: 공통 용어 사전 & 참고 자료
 
-> **목차**: [목차 (README)](../../README.md) · **이전**: [시점과 기간 다루기](../standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md)
+> **목차**: [목차 (README)](../../README.md) · **이전**: [시점과 기간 다루기](../03-standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md)
 
 ---
 
