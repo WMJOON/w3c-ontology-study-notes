@@ -29,8 +29,8 @@ tags: [학습자료, 온톨로지, 어휘, RDFS, V2]
 | **`rdfs:Class`** | "이것은 개념(종류)이다" | `ex:Competitor a rdfs:Class .` |
 | **`rdfs:subClassOf`** | 하위 클래스 ⊂ 상위 클래스 (계층 전파) | `ex:DirectCompetitor rdfs:subClassOf ex:Competitor .` |
 | **`rdfs:subPropertyOf`** | 하위 관계 ⊂ 상위 관계 | `ex:directCompetesWith rdfs:subPropertyOf ex:competesWith .` |
-| **`rdfs:domain`** | 이 관계의 **주어(출발점)**는 이 클래스다 | `ex:threatLevel rdfs:domain ex:Competitor .` |
-| **`rdfs:range`** | 이 관계의 **목적어(도착점)**는 이 클래스/자료형이다 | `ex:ownedBy rdfs:range ex:Company .` |
+| **`rdfs:domain`** | 이 관계의 **주어**(출발점)는 이 클래스다 | `ex:threatLevel rdfs:domain ex:Competitor .` |
+| **`rdfs:range`** | 이 관계의 **목적어**(도착점)는 이 클래스/자료형이다 | `ex:ownedBy rdfs:range ex:Company .` |
 | **`rdfs:label` / `rdfs:comment`** | 사람이 읽는 표시 이름 / 정의 설명 | `ex:Competitor rdfs:label "경쟁사"@ko ; rdfs:comment "..." .` |
 
 ---
@@ -60,7 +60,7 @@ RDFS를 처음 볼 때 **혼동하기 쉬운 지점**이다.
 
 - **착각**: `ex:ownedBy rdfs:domain ex:Company`를 적어 두면, `Company`가 아닌 개체에 `ownedBy`를 썼을 때 **에러가 날 것**이라고 생각한다.
 - **실제 동작 (추론!)**: RDFS는 에러를 내지 않는다. 대신 **"아, `ownedBy`의 주어로 쓰였으니 이 개체도 `Company`겠구나!"라고 새 타입을 자동으로 추론해 붙인다.**
-- 만약 "잘못된 타입이 들어오면 거부(에러)"하고 싶다면 RDFS가 아니라 **SHACL([26-V6-SHACL](06-SHACL-데이터_검증.md))**을 써야 한다.
+- 만약 "잘못된 타입이 들어오면 거부(에러)"하고 싶다면 RDFS가 아니라 **SHACL**([26-V6-SHACL](06-SHACL-데이터_검증.md))을 써야 한다.
 
 ---
 
@@ -79,11 +79,11 @@ RDFS를 처음 볼 때 **혼동하기 쉬운 지점**이다.
 **확인 및 해설**
 
 - **정답**: **② `ex:mystery-corp a ex:Company` 타입이 자동으로 붙는다.**
-- **이유**: `rdfs:domain`은 입력을 막는 제약 조건이 아니라, **"이 관계를 주어로 쓰면 그 주어는 `Company`로 간주한다"**는 추론 규칙이기 때문이다.
+- **이유**: `rdfs:domain`은 입력을 막는 제약 조건이 아니라, "**이 관계를 주어로 쓰면 그 주어는 `Company`로 간주한다**"는 추론 규칙이기 때문이다.
 - **설계 주의점**: `domain`/`range`를 너무 좁은 클래스에 걸어 두면, 의도치 않은 개체들에 엉뚱한 클래스 타입이 대량으로 붙는 부작용이 생긴다.
 
 > [!note] 개발·데이터 관점 짚고 가기
-> RDFS 추론만으로는 M4에서 본 **대칭(`Symmetric`)**이나 **전이(`Transitive`)** 관계를 표현할 수 없다. RDFS는 클래스·관계의 상하 계층과 `domain`/`range` 타입 추론까지만 담당하며, 더 풍부한 관계 공리는 다음 모듈인 **OWL**이 맡는다.
+> RDFS 추론만으로는 M4에서 본 **대칭**(`Symmetric`)이나 **전이(`Transitive`)** 관계를 표현할 수 없다. RDFS는 클래스·관계의 상하 계층과 `domain`/`range` 타입 추론까지만 담당하며, 더 풍부한 관계 공리는 다음 모듈인 **OWL**이 맡는다.
 
 
 ---

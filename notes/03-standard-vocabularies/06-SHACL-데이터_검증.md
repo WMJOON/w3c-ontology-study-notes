@@ -15,7 +15,7 @@ tags: [학습자료, 온톨로지, 어휘, SHACL, V6]
 > **소요 시간**: 약 10분 · **접두사**: `sh:` · **이전**: [25-V5-SPARQL](05-SPARQL-정보_조회.md) · **다음**: [27-V7-SKOS](07-SKOS-개념과_용어_관리.md)
 
 ## 한 줄 정의
-**SHACL**은 RDF 그래프가 우리가 정한 **필수값·개수·자료형·허용값·대상 클래스 규칙(Shape)**을 지키고 있는지 검사해 통과/위반 리포트를 내주는 표준 검증 어휘다.
+**SHACL**은 RDF 그래프가 우리가 정한 **필수값·개수·자료형·허용값·대상 클래스 규칙**(Shape)을 지키고 있는지 검사해 통과/위반 리포트를 내주는 표준 검증 어휘다.
 
 - **답하는 질문**: "현재 저장된 데이터에 빠진 값, 잘못된 타입, 정책 위반이 없는가?"
 - **비유**: 그래프 세계의 **JSON Schema + 자동화 품질 게이트(Linter)**.
@@ -85,7 +85,7 @@ ex:CompetitorShape  a  sh:NodeShape ;                        # 검사 규칙 묶
 - **참고**: `ex:competitor-a`는 `ex:DirectCompetitor`이지만, `DirectCompetitor ⊂ Competitor` 계층이 있으므로 `sh:targetClass ex:Competitor`의 검사 대상에 포함된다.
 
 > [!note] 개발·데이터 관점 짚고 가기: SHACL Core vs SHACL-SPARQL
-> 기본 제공 제약(`minCount`, `class`, `in`, `pattern` 등)을 **SHACL Core**라 하고, "모회사 체인에 자기 자신이 다시 나타나는 순환(Cycle)이 없어야 한다"처럼 복잡한 그래프 규칙은 SHACL 안에 SPARQL을 끼워 넣는 **SHACL-SPARQL(`sh:sparql`)**로 검사한다. CI 단계에서 `pyshacl` 등으로 자동 검증 게이트를 세우는 것이 일반적이다.
+> 기본 제공 제약(`minCount`, `class`, `in`, `pattern` 등)을 **SHACL Core**라 하고, "모회사 체인에 자기 자신이 다시 나타나는 순환(Cycle)이 없어야 한다"처럼 복잡한 그래프 규칙은 SHACL 안에 SPARQL을 끼워 넣는 **SHACL-SPARQL**(`sh:sparql`)로 검사한다. CI 단계에서 `pyshacl` 등으로 자동 검증 게이트를 세우는 것이 일반적이다.
 
 
 ---

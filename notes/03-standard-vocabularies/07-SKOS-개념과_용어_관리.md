@@ -77,7 +77,7 @@ ex:ai-chatbot        a               skos:Concept ;          # 하위 개념: AI
 > 고객 상담 VOC 분류표에 **"배송 지연" → 상위 카테고리 "주문/배송"** 항목이 있다.
 > 또 현장에서는 "배송 지연"을 `"택배 늦음"`, `"배달 지연"` 같은 동의어로도 부른다.
 >
-> **질문**: 이 VOC 분류표를 **OWL 클래스(`rdfs:subClassOf`)**로 만드는 것과 **SKOS(`skos:Concept` + `skos:broader`)**로 만드는 것 중 어느 쪽이 더 적합할까? 이유는?
+> **질문**: 이 VOC 분류표를 **OWL 클래스**(`rdfs:subClassOf`)로 만드는 것과 **SKOS**(`skos:Concept` + `skos:broader`)로 만드는 것 중 어느 쪽이 더 적합할까? 이유는?
 
 **확인 및 해설**
 

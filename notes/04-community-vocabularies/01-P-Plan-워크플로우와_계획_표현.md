@@ -16,10 +16,10 @@ tags: [학습자료, 온톨로지, 어휘, 커뮤니티어휘, P-Plan, PROV-O, �
 > **이전**: [C0. 커뮤니티 어휘 지도](00-INDEX-커뮤니티_어휘_지도.md) · **다음**: [부록. 용어사전과 참고자료](../01-concepts/appendix-용어사전_참고자료.md)
 
 ## 한 줄 정의
-**P-Plan**은 W3C 표준 [PROV-O](../03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md)가 비워 둔 **사전 계획(워크플로우의 단계 `Step`·입출력 슬롯 `Variable`·선후 순서)**을 표현하고, 이를 **실제 실행 이력(`prov:Activity`·`prov:Entity`)과 1:1로 연결**해 주는 커뮤니티 확장 어휘다.
+**P-Plan**은 W3C 표준 [PROV-O](../03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md)가 비워 둔 **사전 계획**(워크플로우의 단계 `Step`·입출력 슬롯 `Variable`·선후 순서)을 표현하고, 이를 **실제 실행 이력(`prov:Activity`·`prov:Entity`)과 1:1로 연결**해 주는 커뮤니티 확장 어휘다.
 
-- **답하는 질문**: "이 작업은 원래 **어떤 설계도(단계와 입출력 규칙)**에 따라 실행되었으며, 설계상 어떤 단계와 산출물에 해당하는가?"
-- **비유**: `PROV-O`가 **실제로 요리한 뒤 남긴 조리 일지**라면, `P-Plan`은 **레시피(공정표)**와 **조리 일지를 서로 연결하는 색인**이다.
+- **답하는 질문**: "이 작업은 원래 **어떤 설계도**(단계와 입출력 규칙)에 따라 실행되었으며, 설계상 어떤 단계와 산출물에 해당하는가?"
+- **비유**: `PROV-O`가 **실제로 요리한 뒤 남긴 조리 일지**라면, `P-Plan`은 **레시피**(공정표)와 **조리 일지를 서로 연결하는 색인**이다.
 
 > [!note] 공식 표준과의 구분
 > `P-Plan`은 W3C Recommendation(공식 표준)이 아니라, W3C PROV-O 작업에 참여했던 연구자들(Daniel Garijo, Yolanda Gil — OEG / USC ISI)이 제안한 **학술·커뮤니티 확장 어휘**다. 구조가 가볍고 PROV-O와 정합성이 높아 과학 워크플로우·AI 파이프라인 실무에서 사실상 대표적인 Plan 확장 모델로 널리 재사용된다. [P-Plan 공식 명세](https://vocab.linkeddata.es/p-plan/)
@@ -84,7 +84,7 @@ flowchart TB
 
 ## 2. 짧은 예시 읽기
 
-아래는 **설계도(`p-plan:`)**와 **실제 실행 기록(`prov:`)**을 한 번에 읽는 미니 예시다.
+아래는 **설계도**(`p-plan:`)와 **실제 실행 기록**(`prov:`)을 한 번에 읽는 미니 예시다.
 
 ```turtle
 @prefix p-plan: <http://purl.org/net/p-plan#> .
@@ -129,7 +129,7 @@ ex:report-v1 a prov:Entity , p-plan:Entity ;
 - *"어제 돌린 실행과 오늘 돌린 실행이 **같은 워크플로우의 같은 단계**를 돌린 것인가?"*
 - *"원자료에 오류가 발견되었을 때, **어느 설계 단계(`Step`)부터 다시 실행**해야 하고 그 뒤에 매달린 승인 단계는 무엇인가?"*
 
-`P-Plan`으로 **설계도(`Plan`·`Step`·`Variable`)**를 분리하고 `correspondsToStep`·`correspondsToVariable`로 연결해 두면,
+`P-Plan`으로 **설계도**(`Plan`·`Step`·`Variable`)를 분리하고 `correspondsToStep`·`correspondsToVariable`로 연결해 두면,
 1. **재실행 범위 계산**: 오염된 산출물(`prov:Entity`)에서 `prov:wasDerivedFrom+`로 영향 산출물을 찾고, `p-plan:correspondsToStep`과 `p-plan:isPrecededBy*`를 따라 **재실행해야 할 단계와 후속 승인 단계**를 정확히 뽑아낼 수 있다.
 2. **누락 검증(SHACL)**: "모든 실행 기록은 반드시 설계된 `p-plan:Step`에 연결되어야 한다"처럼 설계와 실행의 단절을 배포 전에 차단할 수 있다.
 
@@ -143,7 +143,7 @@ ex:report-v1 a prov:Entity , p-plan:Entity ;
 
 **확인 및 해설**
 
-- **정답**: 오염된 산출물에서 **`prov:wasGeneratedBy`**로 실제 실행(`?run`)을 찾고, 그 실행에서 **`p-plan:correspondsToStep`**을 따라가면 설계 단계(`?step`)에 도달한다.
+- **정답**: 오염된 산출물에서 `prov:wasGeneratedBy`로 실제 실행(`?run`)을 찾고, 그 실행에서 `p-plan:correspondsToStep`을 따라가면 설계 단계(`?step`)에 도달한다.
 - **SPARQL로 확인하는 모습**:
   ```sparql
   PREFIX prov:   <http://www.w3.org/ns/prov#>

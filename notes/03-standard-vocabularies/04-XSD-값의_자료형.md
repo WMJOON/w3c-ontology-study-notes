@@ -69,14 +69,14 @@ ex:competitor-a  ex:foundedYear   2018 ;                                   # xsd
 ---
 
 ## 4. 먼저 예측해보기 (Predict)
-> 어떤 담당자가 가격을 숫자(`xsd:integer`)로 넣지 않고 따옴표를 붙여 **문자열(`xsd:string`)**로 저장했다.
+> 어떤 담당자가 가격을 숫자(`xsd:integer`)로 넣지 않고 따옴표를 붙여 **문자열**(`xsd:string`)로 저장했다.
 > ```turtle
 > ex:competitor-a  ex:monthlyPrice  "90000" .
 > ex:competitor-b  ex:monthlyPrice  "120000" .
 > ```
 > 그리고 SPARQL에서 "월 가격이 10만 원보다 비싼 경쟁사"를 찾으려고 `FILTER(?price > "100000")`를 실행했다.
 >
-> **질문**: 이 질의는 **경쟁사 A(9만 원)**와 **경쟁사 B(12만 원)** 중 누구를 돌려줄까?
+> **질문**: 이 질의는 **경쟁사 A**(9만 원)와 **경쟁사 B(12만 원)** 중 누구를 돌려줄까?
 
 **확인 및 해설**
 
@@ -86,7 +86,7 @@ ex:competitor-a  ex:foundedYear   2018 ;                                   # xsd
 
 > [!note] 개발·데이터 관점 짚고 가기: 타임존과 `xsd:decimal`
 > - **`xsd:dateTime` 타임존**: `"2026-12-08T10:00:00"`처럼 타임존이 빠지면 서로 다른 서버·에이전트가 남긴 시각을 정확히 정렬할 수 없다. 항상 UTC(`Z`) 또는 오프셋(`+09:00`)을 붙인다.
-> - **`xsd:decimal` vs `xsd:double`**: 금액·할인율·비율 등 정확한 수치가 필요한 비즈니스 데이터는 이진 부동소수점 오차가 생기는 `xsd:double` 대신 **`xsd:decimal`**을 쓰는 것이 안전하다.
+> - **`xsd:decimal` vs `xsd:double`**: 금액·할인율·비율 등 정확한 수치가 필요한 비즈니스 데이터는 이진 부동소수점 오차가 생기는 `xsd:double` 대신 `xsd:decimal`을 쓰는 것이 안전하다.
 
 
 ---

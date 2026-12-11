@@ -23,7 +23,7 @@ Part 1(M0–M7)에서 온톨로지의 원리, 실제 미니 문법(Worked Exampl
 
 | 순서 | 표준 | 접두사 | 한 줄 역할 | 언제 꺼내 쓰나 | 공식 스펙 |
 |------|------|--------|------------|----------------|-----------|
-| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어(트리플)**로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) |
+| **V1** | [RDF](01-RDF-그래프_데이터_표현.md) | `rdf:` | 모든 사실을 **주어·술어·목적어**(트리플)로 적는 바닥 모델 | 모든 온톨로지 파일의 기본 뼈대 | [W3C RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) |
 | **V2** | [RDFS](02-RDFS-분류와_관계_계층.md) | `rdfs:` | **클래스·관계 계층**과 사람이 읽을 이름(`label`) 정의 | 기본 개념 계층과 문서화 | [W3C RDFS 1.1](https://www.w3.org/TR/rdf-schema/) |
 | **V3** | [OWL](03-OWL-공리와_추론.md) | `owl:` | `Class`·`ObjectProperty`·`DatatypeProperty`와 **추론 공리** 선언 | 관계 규칙으로 새 사실을 도출할 때 | [W3C OWL 2](https://www.w3.org/TR/owl2-overview/) |
 | **V4** | [XSD](04-XSD-값의_자료형.md) | `xsd:` | `DatatypeProperty` 리터럴의 **자료형(숫자·날짜·불리언·URI)** 표준 지정 | 비교·정렬·SHACL 타입 검증의 기준 | [W3C XSD 1.1](https://www.w3.org/TR/xmlschema11-2/) |
