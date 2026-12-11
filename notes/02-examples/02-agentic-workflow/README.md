@@ -18,6 +18,7 @@ Agentic Workflow를 포함한 AI System 전반에서는 **평가(Evaluation)와 
 | **2** | [02-오류전파_계산.md](docs/02-오류전파_계산.md) | 오류 전파 전이 폐포 식($\text{Affected}(s)$), RBox 공리 3단계, SPARQL 조회 두 가지 방식(`01`·`04`) |
 | **3** | [03-총_리스크_계산.md](docs/03-총_리스크_계산.md) | 재실행·후속 승인 단계 리소스 기반 총 리스크 산출식($\text{TotalRisk}(s)$)과 `SELECT DISTINCT` SPARQL 집계(`05`) |
 | **4** | [04-검증_결과와_시스템_승격.md](docs/04-검증_결과와_시스템_승격.md) | `pyshacl` 검증, OWL 2 RL 추론 전후 비교, `ModelAgent` → `SystemAgent` 승격, 결국 '판단'이 중요한 이유 |
+| **5** | [05-실패지점_탐색_그래프_통계모델.md](docs/05-실패지점_탐색_그래프_통계모델.md) | 실제 TTL 계보 그래프 위 **사전 취약 지점(SPOF: Betweenness·베이즈)** + **사후 근본 원인(RCA: DAG 인과 고립)** 탐색 모델 ([실행 코드](scripts/failure_localization.py)) |
 
 ---
 
@@ -34,3 +35,4 @@ Agentic Workflow를 포함한 AI System 전반에서는 **평가(Evaluation)와 
 | `queries/` | [03-사람_승인_경로.rq](queries/03-사람_승인_경로.rq) | 설계도에서 자동 검증(`Eval`) → 사람(`HumanAgent`) 승인(`Decision`)으로 이어지는 HITL 경로 조회 |
 | `queries/` | [04-추론된_오류_영향.rq](queries/04-추론된_오류_영향.rq) | OWL RBox 추론(관계 연쇄 + 전이) 후 `wf:impacts` 한 줄로 오류 전파 조회 |
 | `queries/` | [05-총_리스크_산출.rq](queries/05-총_리스크_산출.rq) | 재실행 단계 + 후속 승인 단계(`p-plan:isPrecededBy*`)의 소요 시간·실행 비용 합산 총 리스크 산출 |
+| `scripts/` | [failure_localization.py](scripts/failure_localization.py) | **그래프·통계 응용:** `workflow.ttl` + `artifacts.ttl`을 직접 읽어 SPOF 위험 순위와 `LaunchMetrics` 장애 근본 원인(CausalRCA) 산출 |
