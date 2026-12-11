@@ -106,7 +106,18 @@ ex:sub-b  ex:ownedBy  ex:parent-x .
 
 ## 5. 전체 어휘 한눈에 보기 (참고용)
 
-W3C OWL 2 네임스페이스(`http://www.w3.org/2002/07/owl#`)의 주요 어휘를 정리했다.
+W3C OWL 2 네임스페이스(`http://www.w3.org/2002/07/owl#`)의 주요 어휘와 **OWL 2 프로필별 지원 여부**를 정리했다.
+
+### OWL 2 프로필 구분 (DL · EL · QL · RL)
+
+OWL 2는 표현력과 추론 속도 사이의 균형을 맞추기 위해 **결정 가능한 최대 언어(DL)**와 목적별 **3대 경량 프로필(EL · QL · RL)**을 정의한다. *(RDF와 완전 호환되지만 추론 종료가 보장되지 않는 **OWL 2 Full**은 실무 추론에서 거의 쓰지 않는다.)*
+
+| 프로필 | 성격 | 핵심 강점 (언제 쓰나) | 대표 도구 · 사례 |
+|---|---|---|---|
+| **DL** *(Description Logic)* | 결정 가능한 최대 표현력 | `unionOf`, `complementOf`, `cardinality` 등 거의 모든 공리 지원 (대규모 데이터 추론은 무거움) | HermiT, Pellet, Protégé 설계 검증 |
+| **EL** *(Existential Logic)* | 경량 프로필 ① *(TBox 특화)* | 수십만 개의 **대규모 클래스 계층** 분류를 다항 시간에 처리 (`someValuesFrom`, `propertyChainAxiom` 지원) | SNOMED CT(의료), ELK |
+| **QL** *(Query Language)* | 경량 프로필 ② *(RDB 질의 특화)* | 데이터를 옮기지 않고 **SPARQL을 SQL로 재작성**해 대용량 RDB 조회 (`subClassOf`, `inverseOf` 등 최소 공리) | Ontop (OBDA) |
+| **RL** *(Rule Language)* | 경량 프로필 ③ *(규칙 추론 특화)* | **규칙 엔진 기반 정방향 추론(Materialization)**으로 대규모 ABox에 새 트리플 도출 (`Transitive`, `Symmetric`, `inverseOf`, `propertyChainAxiom`, `sameAs`, `hasKey` 지원) | Python `owlrl`, GraphDB, Jena |
 
 > **프로필 표기 범례**: `✅` 지원 · `⚠️` 제한적 지원 *(예: RL의 서브/슈퍼클래스 위치 제한·`maxCardinality` 0/1만 허용, EL의 데이터 속성 한정 `FunctionalProperty`·단일 개체 `oneOf`, QL의 `owl:Thing` 대상 `someValuesFrom`)* · `—` 미지원 *(OWL 2 Full 전용 포함)*
 
