@@ -60,7 +60,7 @@
 | `scripts/` | [build_workflow_graph.py](scripts/build_workflow_graph.py) | 로그 → KPI 결과·표본 그래프 |
 | `scripts/` | [check_workflow_graph.py](scripts/check_workflow_graph.py) | SHACL(정상·비정상) + KPI 재계산 대조 + SPARQL 07~11 (`pyoxigraph`) |
 | `scripts/` | [analyze_workflow.py](scripts/analyze_workflow.py) | 기술통계 · 베이즈 추정 · 상호작용 · 그래프 · 개입 · 전후 비교 |
-| `tests/` | [test_workflow_example.py](tests/test_workflow_example.py) | 회귀 테스트 13개 |
+| `tests/` | [test_workflow_example.py](tests/test_workflow_example.py) | 회귀 테스트 14개 |
 
 ### 신뢰 보정 KPI (이전 판, 그대로 유지)
 
