@@ -1,32 +1,27 @@
-# 4. 신뢰 보정 KPI 해석 예제 (`04-trust-calibration-kpi/`)
+# 4. Working Memory 기반 워크플로 최적화 예제 (`04-trust-calibration-kpi/`)
 
 > **상위 안내:** [실습 예제 안내](../README.md) · **이전 예제:** [3. 에이전트 작업 기억](../03-agent-memory/README.md) · **관련 본문:** [V8. PROV-O 표준 어휘](../../03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md)
 
-AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 재는 지표가 있습니다. **RAIR**는 AI가 맞을 때 제대로 따랐는지, **RSR**은 AI가 틀릴 때 자기 판단을 지켰는지를 봅니다. 그런데 운영 화면에 매일 뜨는 것은 이 지표가 아니라 **수용률** 같은 로그 수치입니다.
+에이전트 워크플로가 실패하면 모델을 탓하기 쉽습니다. 하지만 실패는 대개 특정 업무·단계·맥락·자원이 겹친 곳에서 납니다. 이 예제는 실행 이력을 남기고, 조합별 실패 확률을 추정하고, 실패가 어디서 생겨 어떻게 퍼지는지 그래프로 따라가고, 개선안을 사람이 승인한 뒤 같은 조건에서 효과를 비교합니다.
 
-수용률 80%는 "사용자가 AI에 과잉 의존한다"로도, "AI가 잘해서 받아들인다"로도 읽힙니다. 데이터만으로는 둘을 가를 수 없으므로 결국 사람이 해석합니다. 이 예제는 그 **해석을 근거·판단자·시점과 함께 개체로 남기고**, 나중에 정답이 들어왔을 때 해석이 맞았는지 묻는 방법을 보여 줍니다.
-
-- [3. 에이전트 작업 기억 예제](../03-agent-memory/README.md)는 워크플로우에서 생긴 결정·실패·조치·회고를 개체로 쌓고 SPARQL로 물었습니다.
-- 이 예제는 같은 방식을 **KPI 해석 과정**에 적용합니다. 관측, 해석 판단, 상태 추정, 정책, 개입, 결과를 개체로 쌓습니다.
+- [3. 에이전트 작업 기억 예제](../03-agent-memory/README.md)는 결정·실패·조치·회고를 개체로 쌓았습니다. 이 예제는 그 어휘(`wm:UserDecision`, `wm:IssueNote`, Episode → Pattern → Principle)를 **워크플로 실행 이력**에 붙입니다.
+- 이 폴더의 이전 판(신뢰 보정 KPI 해석)은 [`docs/trust-calibration/`](docs/trust-calibration/00-KPI_해설.md)으로 옮겼고, 데이터·스크립트는 그대로 동작합니다. 신뢰 보정은 이제 [04 문서](docs/04-인간개입과_신뢰보정.md)에서 인간 개입의 일부로 다룹니다.
 
 > [!NOTE]
-> 모든 수치는 **가상 데이터**입니다. 지표와 결과는 방법을 보여 주는 예시이고, 실제로는 각자의 업무 데이터에 대입해 맞는 지표를 다시 모델링해야 합니다([05 문서 7절](docs/05-행동지표_분석.md#7-실제-데이터에-적용할-때)). P2 기간 값(RAIR 36/40, RSR 24/30)은 「신뢰 보정과 신뢰 가능한 위임」 글의 가상 예시와 같습니다. 접두사 `tc:`는 이 예제를 위한 예시 어휘입니다.
+> 실행 로그 720건은 시드를 고정한 **가상 데이터**입니다. 생성 조건은 [01 문서](docs/01-실행이력_온톨로지.md#14-가상-데이터-생성-조건)에 공개했고, 분석은 심어 둔 구조를 되찾는지 확인하는 용도입니다. model_A·B·C는 가상 이름입니다. 실제로 쓸 때는 각자의 실행 로그에 대입해 지표를 다시 모델링해야 합니다. 폴더 이름은 외부 링크가 깨지지 않도록 그대로 두었습니다. 접두사 `tc:`·`wf:`는 이 예제를 위한 예시 어휘입니다.
 
 ---
 
-## 1. 핵심 아이디어: 온톨로지는 해석할 수 있도록 맥락을 고정한다
+## 1. 이 예제가 답하는 질문
 
-"수용률 80%"라는 숫자만으로는 아무것도 해석할 수 없습니다. 무엇을 셌는지, 어느 기간·어느 정의 버전인지, 누가 어떻게 읽었는지가 함께 있어야 합니다. 이 예제의 그래프는 그 맥락을 숫자에 붙여 둡니다.
-
-| 숫자 옆에 붙는 맥락 | 이 예제의 개체·속성 |
-|---|---|
-| 무엇을 셌나 | `tc:MetricDefinition` → `tc:OperandBinding` → `tc:ObservableProperty`(H·A·F·Y) |
-| 어느 기간, 어느 출처 | `tc:ObservationSet`(P1·P2·P3) → `tc:DataSource` |
-| 어떤 정의 버전 | `tc:definition` → `tc:rair_v1_0` / `tc:rair_v1_1` |
-| 계산이 성립하나 | `tc:Constraint` + SHACL (분모 0, 최초 판단 누락) |
-| 누가 언제 무엇을 근거로 읽었나 | `tc:InterpretationJudgment` + `prov:wasAttributedTo` · `prov:generatedAtTime` · `tc:rationale` |
-| 그 해석이 맞았나 | `tc:checkedAgainst` → `tc:MetricResult`, `tc:status` |
-| 숫자를 어디서 어떻게 가져왔나 | `prov:wasGeneratedBy` → `tc:QueryRun` → `prov:used` → `tc:EventDefinition` (분석 도구 이벤트 정의 버전) |
+| 질문 | 근거와 답 (가상 데이터 기준) | 문서 |
+|---|---|---|
+| 1. 어떤 조건에서 성공률이 낮아지나 | 맥락 누락(missing_fields) + gather 단계. 업무와 무관하게 gather 원천 실패 사후 평균 39~44%. 회귀에서도 맥락 누락이 가장 큰 위험 요인(+2.27) | [02](docs/02-조건부_실패확률_분석.md) |
+| 2. 어떤 자원이 어느 단계에 맞나 | 표 추출의 extract는 model_A보다 model_B(extract 원천 실패 11/109 대 0/89, 회귀 계수 −2.20). 표·코드 검증은 규칙 엔진이 LLM 자체 검증보다 재현율이 높음. 요약 검증은 규칙화가 안 돼 LLM 유지 | [02](docs/02-조건부_실패확률_분석.md), [05](docs/05-워크플로_개선과_효과검증.md) |
+| 3. 실패는 어디서 비롯돼 어떻게 퍼지나 | 평가된 실패의 대부분이 경보 없이 전달됨(v1 53건 중 44건). gather 결함이 데이터 의존을 따라 하류 4단계까지 닿음. 재작업은 verify → gather가 최다(72회) | [03](docs/03-실행그래프_분석.md) |
+| 4. 인간 개입은 언제 유효한가 | 경보가 난 실행끼리 비교할 때, v1에서는 사람 검토가 시스템 재실행보다 나았지만(17/17 대 30/39), v2에서는 시스템 재실행만으로 26/26. 사람의 가치는 시스템 역량에 따라 달라짐. RAIR는 최초 판단(H)이 없어 계산 불가로 남김 | [04](docs/04-인간개입과_신뢰보정.md) |
+| 5. 어떤 변경이 성과를 개선했나 | 맥락 구성을 맞춘 비교에서 표 추출 +18.3%p, 코드 수정 +11.2%p(P(v2>v1)≈1.00), 바꾸지 않은 요약은 차이 없음. 관측 비교이므로 확정은 동시 실험으로 | [05](docs/05-워크플로_개선과_효과검증.md) |
+| 6. 개선을 이후 실행·정책에 어떻게 반영하나 | 제안 → 사용자 승인(`wm:UserDecision`) → 정책 개정(되돌릴 버전 포함) → 새 버전 KPI로 재평가. 회고는 Episode → Pattern → Principle로 승격해 `wm:guardsStep`으로 단계에 붙임 | [05](docs/05-워크플로_개선과_효과검증.md), [06](docs/06-MSO_연동.md) |
 
 ---
 
@@ -34,53 +29,63 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 
 | 순서 | 문서 | 다루는 내용 |
 |---|---|---|
-| **0** | [00-KPI_해설.md](docs/00-KPI_해설.md) | **먼저 읽기:** 에피소드 기록(H·A·F), 네 칸 표, 수용률·RAIR·RSR을 P2 데이터로 계산하고 같은 수용률 80%가 정반대 상황일 수 있음을 비교 |
-| **1** | [01-root와_leaf_온톨로지_구조.md](docs/01-root와_leaf_온톨로지_구조.md) | root(지표 정의)와 leaf(수용률)의 차이, TBox 두 층, 판단을 관계가 아닌 개체로 두는 이유 |
-| **2** | [02-제약과_재계산.md](docs/02-제약과_재계산.md) | SHACL 품질 게이트(정상 PASS, 위반 예시 6개 적발), 에피소드에서 RAIR v1.0·v1.1·RSR 재계산과 저장값 대조 |
-| **3** | [03-판단_추적과_갱신.md](docs/03-판단_추적과_갱신.md) | SPARQL 4종: 미확인 판단, 개입의 출발 해석 역추적, 정의 버전 변경 뒤 유효성, 해석 규칙 승격 후보, 델타 |
-| **4** | [04-분석도구_연동.md](docs/04-분석도구_연동.md) | 제품 분석 도구(예: Mixpanel·Amplitude)에서 API로 leaf를 가져올 때 이벤트 정의·조회 실행을 남기는 법, 이벤트 정의 변경 영향 질의 |
-| **5** | [05-행동지표_분석.md](docs/05-행동지표_분석.md) | 누가 맞고 누가 틀렸나(네 가지 상황), 행동 지표를 알 수 있는 시점별로 정의하고, AI 실패와 과잉 의존을 따로 나눠 가장 연관된 지표를 통계·머신러닝으로 순위 매기기, 가설·정의는 사람이 정하는 영역 |
+| **0** | [00-워크플로_최적화_개요.md](docs/00-워크플로_최적화_개요.md) | 질문, 설계 원칙 6가지, 전체 흐름, 이전 판과의 관계와 경로 대응표 |
+| **1** | [01-실행이력_온톨로지.md](docs/01-실행이력_온톨로지.md) | 분석 단위(실행·턴·단계 실행·버전), 관계를 뜻별로 나누기, 로그 필드, 가상 데이터 생성 조건, SHACL |
+| **2** | [02-조건부_실패확률_분석.md](docs/02-조건부_실패확률_분석.md) | 평가 완료 분모와 커버리지, Beta-Binomial 신용구간, 결정 시점 변수만 쓴 상호작용 분석 |
+| **3** | [03-실행그래프_분석.md](docs/03-실행그래프_분석.md) | 상태 전이, 재작업 루프, 최초 오류 vs 발견 위치, 병목, 복구 경로, SPARQL 경로 질의 |
+| **4** | [04-인간개입과_신뢰보정.md](docs/04-인간개입과_신뢰보정.md) | 개입의 선택 편향, 경보 건끼리 비교, RAIR·RSR을 쓸 수 있는 조건, 신뢰 보정 문서 안내 |
+| **5** | [05-워크플로_개선과_효과검증.md](docs/05-워크플로_개선과_효과검증.md) | KPI 12종, 개선 제안의 필수 항목, 승인과 정책 개정, 같은 조건 비교, 회고에서 원칙으로 |
+| **6** | [06-MSO_연동.md](docs/06-MSO_연동.md) | MSO 스킬 역할 분담, 최적화 루프, 읽기 전용 경계, 남은 일 |
+| 부록 | [trust-calibration/](docs/trust-calibration/00-KPI_해설.md) | 이전 판: 신뢰 보정 KPI 해석 (00~05) |
 
 ---
 
 ## 3. 실습 파일 구성
 
+### 워크플로 최적화
+
 | 폴더 | 파일 | 역할 |
 |---|---|---|
-| `ontology/` | [tc-tbox.ttl](ontology/tc-tbox.ttl) | **TBox·RBox:** root 층(지표 정의·바인딩·계산 규칙·제약·관측 묶음·`MetricResult`), 폐루프 층(`ProxyMetric` → `InterpretationJudgment` → `StateEstimate` → `CalibrationPolicy` → `Intervention` → `Outcome`), 전이 관계 `tc:basedOn` |
-| `data/` | [metrics.ttl](data/metrics.ttl) | **ABox (root):** RAIR·RSR·수용률 정의, RAIR v1.1 개정(조언 전 잠금 조건), 제약 2종, 기간 P1~P3, 저장된 `MetricResult` 8개 |
-| `data/` | [episodes.ttl](data/episodes.ttl) | **ABox (관측):** 에피소드 325건 (H·A·F 정오와 수용 여부). [generate_episodes.py](scripts/generate_episodes.py)로 생성 |
-| `data/` | [judgments.ttl](data/judgments.ttl) | **ABox (해석):** leaf 관측 3개, 해석 판단 4개, 폐루프 두 갈래 |
-| `data/` | [analytics-catalog.ttl](data/analytics-catalog.ttl) | **ABox (수집):** 분석 도구(예시), 수용 이벤트 정의 v3·v4 |
-| `data/` | [analytics-responses/](data/analytics-responses/) | 조회 API 응답을 흉내 낸 가상 JSON 4개 |
-| `data/` | [analytics-runs.ttl](data/analytics-runs.ttl) | **ABox (수집, 생성 파일):** `QueryRun` 4개와 leaf 출처. [ingest_analytics.py](scripts/ingest_analytics.py)로 생성 |
-| `data/` | [behavior-indicators.ttl](data/behavior-indicators.ttl) | **ABox (행동 지표):** AI 실패 신호 후보 6개와 이벤트 규칙 |
-| `data/` | [behavior-events.csv](data/behavior-events.csv) | 에피소드별 행동 기록(가상, 표). [generate_behavior.py](scripts/generate_behavior.py)로 생성 |
-| `data/` | [indicator-assessment.ttl](data/indicator-assessment.ttl) | 지표 평가 결과(생성 파일). [rank_indicators.py](scripts/rank_indicators.py)로 생성 |
-| `data/` | [bad-examples.ttl](data/bad-examples.ttl) | 일부러 규칙을 어긴 예시 6개 (SHACL이 잡는지 확인용, 정상 데이터에는 미포함) |
-| `shapes/` | [tc-shapes.ttl](shapes/tc-shapes.ttl) | **SHACL:** 판단 필수 정보, 확인한 판단의 사후 결과 연결, `MetricResult` 값/미정의 택일, 분모 0·최초 판단 누락 금지, 규칙 승격 조건 |
-| `queries/` | [01-지표_재계산.rq](queries/01-지표_재계산.rq) | 기간별 RAIR·RSR·수용률 분자·분모와 H 누락 수 |
-| `queries/` | [02-미확인_판단_탐지.rq](queries/02-미확인_판단_탐지.rq) | 사후 결과가 나왔는데 아직 `Open`인 판단 |
-| `queries/` | [03-개입_출발_해석_역추적.rq](queries/03-개입_출발_해석_역추적.rq) | `tc:basedOn+`로 개입 결과에서 출발 해석과 leaf 관측까지 역추적 |
-| `queries/` | [04-정의버전_유효성_점검.rq](queries/04-정의버전_유효성_점검.rq) | 정의 v1.1에서 무효화·재검증된 결과와 거기 기댄 판단 |
-| `queries/` | [05-해석규칙_승격_후보.rq](queries/05-해석규칙_승격_후보.rq) | 여러 기간에서 지지된 가설 (무효 결과 제외 집계 포함) |
-| `queries/` | [06-이벤트정의_변경_영향.rq](queries/06-이벤트정의_변경_영향.rq) | 새 이벤트 정의가 적용된 기간을 옛 정의로 조회한 leaf와 거기 기댄 판단 |
-| `scripts/` | [analyze_trust_kpi.py](scripts/analyze_trust_kpi.py) | **통합 분석:** `pyshacl` 검증(rdflib) + `pyoxigraph` 저장소에서 SPARQL 6종 + 저장값 대조 + 델타 |
+| `ontology/` | [workflow-tbox.ttl](ontology/workflow-tbox.ttl) | **TBox·RBox:** 워크플로 정의·버전·실행·턴·단계 실행·자원·산출물·평가·실패·복구·제안·정책 개정. `p-plan`·`prov`·`wm:` 재사용 |
+| `data/` | [runs/execution-log.jsonl](data/runs/execution-log.jsonl) | 원시 실행 로그 (MSO auditlog 봉투). [generate_runs.py](scripts/generate_runs.py)로 생성 |
+| `data/` | [runs/ground-truth.json](data/runs/ground-truth.json) | 생성기가 심은 정답. **테스트만** 읽음 |
+| `data/` | [workflow-definition.ttl](data/workflow-definition.ttl) | 워크플로 정의·단계·버전 v1/v2·업무 유형·맥락·자원 |
+| `data/` | [workflow-metrics.ttl](data/workflow-metrics.ttl) | KPI 정의 14개 (12종, 단계 성공률은 단계별), 분모 기준과 계산 조건 |
+| `data/` | [workflow-kpis.ttl](data/workflow-kpis.ttl) | KPI 결과 112개와 로그 SHA-256 (생성 파일) |
+| `data/` | [workflow-traces.ttl](data/workflow-traces.ttl) | 표본 실행 20건의 전체 그래프 (생성 파일) |
+| `data/` | [workflow-optimization.ttl](data/workflow-optimization.ttl) | 개선 제안 5건, 사용자 승인, 정책 개정, 회고·패턴·원칙 |
+| `data/` | [workflow-bad-examples.ttl](data/workflow-bad-examples.ttl) | 일부러 규칙을 어긴 예시 6건 |
+| `shapes/` | [workflow-shapes.ttl](shapes/workflow-shapes.ttl) | **SHACL:** 실행 필수 정보, 분모 규칙, 독립 평가 조건, 제안 필수 항목, 승인·되돌림·승인 범위 |
+| `queries/` | [07](queries/07-실패_최초오류_역추적.rq) · [08](queries/08-재작업_루프_탐지.rq) · [09](queries/09-산출물_하류_영향.rq) · [10](queries/10-정책개정_근거_역추적.rq) · [11](queries/11-계산조건_점검.rq) | 최초 오류 역추적, 재작업 루프, 하류 영향, 개정 근거 역추적, 계산 조건 점검 |
+| `scripts/` | [build_workflow_graph.py](scripts/build_workflow_graph.py) | 로그 → KPI 결과·표본 그래프 |
+| `scripts/` | [check_workflow_graph.py](scripts/check_workflow_graph.py) | SHACL(정상·비정상) + KPI 재계산 대조 + SPARQL 07~11 (`pyoxigraph`) |
+| `scripts/` | [analyze_workflow.py](scripts/analyze_workflow.py) | 기술통계 · 베이즈 추정 · 상호작용 · 그래프 · 개입 · 전후 비교 |
+| `tests/` | [test_workflow_example.py](tests/test_workflow_example.py) | 회귀 테스트 13개 |
+
+### 신뢰 보정 KPI (이전 판, 그대로 유지)
+
+`ontology/tc-tbox.ttl`, `data/metrics.ttl`·`episodes.ttl`·`judgments.ttl`·`analytics-*`·`behavior-*`·`indicator-assessment.ttl`·`bad-examples.ttl`, `shapes/tc-shapes.ttl`, `queries/01~06`, `scripts/analyze_trust_kpi.py`·`generate_episodes.py`·`ingest_analytics.py`·`generate_behavior.py`·`rank_indicators.py`. 설명은 [trust-calibration/](docs/trust-calibration/00-KPI_해설.md) 문서에 있습니다.
 
 ---
 
 ### 직접 실행해보기
 
-```bash
-pip install rdflib pyshacl pyoxigraph
-python3 notes/02-examples/04-trust-calibration-kpi/scripts/generate_episodes.py   # 선택: 에피소드 재생성
-python3 notes/02-examples/04-trust-calibration-kpi/scripts/ingest_analytics.py    # 선택: API 응답 → analytics-runs.ttl
-python3 notes/02-examples/04-trust-calibration-kpi/scripts/analyze_trust_kpi.py
+의존성: Python 3.10+, `rdflib`, `pyshacl`, `pyoxigraph`, `numpy`, `scipy`, `scikit-learn`. 외부 모델이나 서버는 필요 없습니다.
 
-# 행동 지표 분석 (05 문서)
-pip install numpy scipy scikit-learn
-python3 notes/02-examples/04-trust-calibration-kpi/scripts/generate_behavior.py    # 선택: 행동 기록 재생성
-python3 notes/02-examples/04-trust-calibration-kpi/scripts/rank_indicators.py
+```bash
+pip install rdflib pyshacl pyoxigraph numpy scipy scikit-learn
+cd notes/02-examples/04-trust-calibration-kpi
+
+# 워크플로 최적화
+python3 scripts/generate_runs.py          # 선택: 로그 재생성 (시드 고정, 같은 결과)
+python3 scripts/build_workflow_graph.py   # 로그 → KPI 결과·표본 그래프
+python3 scripts/check_workflow_graph.py   # SHACL · KPI 대조 · SPARQL 07~11
+python3 scripts/analyze_workflow.py       # 통계·그래프 분석
+python3 -m unittest discover -s tests     # 회귀 테스트
+
+# 신뢰 보정 KPI (이전 판)
+python3 scripts/analyze_trust_kpi.py
+python3 scripts/rank_indicators.py
 ```
 
-SHACL 검증에는 `rdflib` 그래프가 필요해서 `rdflib`로 읽고, 반복 조회는 같은 TTL에서 만든 `pyoxigraph` 저장소에서 실행합니다.
+SHACL 검증과 추론 입력에는 `rdflib` 그래프가 필요해서 `rdflib`로 읽고, 반복 조회는 같은 TTL에서 만든 `pyoxigraph` 저장소에서 실행합니다.

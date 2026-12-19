@@ -1,6 +1,6 @@
 # 1. Root와 leaf: 신뢰 보정 KPI의 온톨로지 구조
 
-> **목차:** [신뢰 보정 KPI 해석 예제 안내](../README.md) · **이전:** [0. KPI 해설](00-KPI_해설.md) · **다음:** [2. 제약과 재계산](02-제약과_재계산.md)
+> **목차:** [신뢰 보정 KPI 해석 예제 안내](../../README.md) · **이전:** [0. KPI 해설](00-KPI_해설.md) · **다음:** [2. 제약과 재계산](02-제약과_재계산.md)
 
 ## 1.1 배경: 지표는 정해져 있는데 화면에는 다른 숫자가 뜬다
 
@@ -47,7 +47,7 @@ $$
 
 ## 1.2 두 층으로 나눠 보는 TBox
 
-[`ontology/tc-tbox.ttl`](../ontology/tc-tbox.ttl)은 두 층으로 이뤄져 있습니다.
+[`ontology/tc-tbox.ttl`](../../ontology/tc-tbox.ttl)은 두 층으로 이뤄져 있습니다.
 
 ### ① Root 층: 지표를 정의로 고정한다
 
@@ -97,7 +97,7 @@ flowchart LR
 | 지금도 유효한가 | 지우거나 덮어써야 함 | `tc:status`, `tc:revises` |
 | 두 사람의 해석이 다르면 | 충돌 | 두 개체를 나란히 보관 |
 
-그래서 [`data/judgments.ttl`](../data/judgments.ttl)의 판단은 모두 개체입니다.
+그래서 [`data/judgments.ttl`](../../data/judgments.ttl)의 판단은 모두 개체입니다.
 
 ```turtle
 tc:judgment_02 a tc:InterpretationJudgment ;
