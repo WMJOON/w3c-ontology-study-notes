@@ -1,0 +1,45 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix tc:     <https://example.org/trust-calibration#> .
+@prefix wf:     <https://example.org/workflow-optimization#> .
+
+# =============================================================================
+# ABox (정의 층): 워크플로 정의·버전·단계·업무 유형·맥락·실행 자원. 모든 이름은 가상.
+# =============================================================================
+
+wf:wf_document_task a wf:WorkflowDefinition ; rdfs:label "문서 업무 처리 워크플로"@ko .
+
+wf:step_gather  a wf:StepDefinition ; p-plan:isStepOfPlan wf:wf_document_task ; rdfs:label "gather: 맥락 수집"@ko .
+wf:step_extract a wf:StepDefinition ; p-plan:isStepOfPlan wf:wf_document_task ; rdfs:label "extract: 자료 추출"@ko ;
+    p-plan:isPrecededBy wf:step_gather .
+wf:step_draft   a wf:StepDefinition ; p-plan:isStepOfPlan wf:wf_document_task ; rdfs:label "draft: 초안 생성"@ko ;
+    p-plan:isPrecededBy wf:step_extract .
+wf:step_verify  a wf:StepDefinition ; p-plan:isStepOfPlan wf:wf_document_task ; rdfs:label "verify: 검증"@ko ;
+    p-plan:isPrecededBy wf:step_draft .
+wf:step_deliver a wf:StepDefinition ; p-plan:isStepOfPlan wf:wf_document_task ; rdfs:label "deliver: 전달"@ko ;
+    p-plan:isPrecededBy wf:step_verify .
+
+wf:wfv_v1 a wf:WorkflowVersion ; wf:versionOf wf:wf_document_task ;
+    rdfs:label "v1 초기 워크플로"@ko ;
+    wf:hasStep wf:step_gather , wf:step_extract , wf:step_draft , wf:step_verify , wf:step_deliver ;
+    rdfs:comment "모든 업무의 추출·검증을 model_A 가 맡음. 경보가 나면 처음부터 재실행. 경보 건의 30%를 사람이 검토."@ko .
+wf:wfv_v2 a wf:WorkflowVersion ; wf:versionOf wf:wf_document_task ;
+    rdfs:label "v2 개선 워크플로"@ko ; prov:wasRevisionOf wf:wfv_v1 ;
+    wf:hasStep wf:step_gather , wf:step_extract , wf:step_draft , wf:step_verify , wf:step_deliver ;
+    rdfs:comment "gather 에 누락 게이트, 표 추출은 model_B, 표 추출·코드 수정 검증은 규칙 엔진, 경보 위치부터 재실행, 두 번째 경보에서 사람에게 넘김."@ko .
+
+wf:task_report_summary   a wf:TaskType ; rdfs:label "보고서 요약"@ko .
+wf:task_table_extraction a wf:TaskType ; rdfs:label "표 추출"@ko .
+wf:task_code_fix         a wf:TaskType ; rdfs:label "코드 수정"@ko .
+
+wf:ctx_complete       a wf:TaskContext ; rdfs:label "입력 자료 완전"@ko .
+wf:ctx_missing_fields a wf:TaskContext ; rdfs:label "필수 항목 누락 (결정론적으로 확인 가능)"@ko .
+wf:ctx_legacy_format  a wf:TaskContext ; rdfs:label "구형 형식 자료"@ko .
+
+wf:res_model_A     a wf:ModelVersion ; rdfs:label "model_A (가상, 범용)"@ko .
+wf:res_model_B     a wf:ModelVersion ; rdfs:label "model_B (가상, 추출 특화)"@ko .
+wf:res_model_C     a wf:ModelVersion ; rdfs:label "model_C (가상, 소형·저비용)"@ko .
+wf:res_rule_engine a wf:RuleEngine   ; rdfs:label "규칙 엔진 (스키마 검사·테스트 실행)"@ko .
+wf:res_human       a wf:HumanReviewer ; rdfs:label "사람 검토자 (가상)"@ko .

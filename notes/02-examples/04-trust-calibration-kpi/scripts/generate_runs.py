@@ -33,7 +33,7 @@ STEPS = ["gather", "extract", "draft", "verify", "deliver"]
 CONTEXTS = [("complete", 0.70), ("missing_fields", 0.20), ("legacy_format", 0.10)]
 RUNS_PER_TASK = 120
 
-# 자원과 버전. model_A 는 11월 10일에 버전이 바뀌고 code_fix 초안 품질이 나빠진다(가상 회귀).
+# 자원과 버전. model_A 는 10월 25일에 버전이 바뀌고 code_fix 초안 품질이 나빠진다(가상 회귀).
 RESOURCES = {
     "model_A": {"kind": "model", "cost": 0.020, "sec": 9},
     "model_B": {"kind": "model", "cost": 0.015, "sec": 7},
@@ -41,7 +41,7 @@ RESOURCES = {
     "rule_engine": {"kind": "rule", "cost": 0.0005, "sec": 1},
     "human": {"kind": "human", "cost": 1.50, "sec": 600},
 }
-MODEL_A_SWITCH = datetime(2026, 11, 10, tzinfo=timezone.utc)
+MODEL_A_SWITCH = datetime(2026, 10, 25, tzinfo=timezone.utc)
 
 # 단계별 결함 발생 확률 (상류 결함이 없을 때). 키: (자원, 업무 유형)
 P_GATHER = {"complete": 0.02, "missing_fields": 0.70, "legacy_format": 0.30}   # model_C, v1

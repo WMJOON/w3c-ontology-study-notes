@@ -1,0 +1,72 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+@prefix wf:   <https://example.org/workflow-optimization#> .
+
+# =============================================================================
+# 워크플로 KPI 정의 (tc:MetricDefinition 재사용). 값은 data/workflow-kpis.ttl (생성 파일).
+# wf:denominatorBasis 가 관측 묶음의 분모 수와 맞는지 SHACL 이 검사한다.
+#   evaluated_runs   : 성공·실패가 판정된 실행. 미평가는 성공으로도 실패로도 세지 않는다.
+#   independent_runs : 실행 경로와 독립된 사후 평가가 붙은 실행 (조용한 실패의 분모)
+# =============================================================================
+
+tc:wf_ratio a tc:CalculationRule ; tc:formula "numerator / denominator" .
+
+tc:workflow_success_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Workflow Success Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "목적 달성: 평가 완료 실행 중 성공"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "성공 실행 수" ; wf:denominatorText "평가 완료 실행 수 (미평가 제외)" ; wf:denominatorBasis "evaluated_runs" .
+
+tc:step_success_rate_gather_v1_0 a tc:MetricDefinition ; rdfs:label "Step Success Rate (gather)"@en ; tc:version "1.0" ;
+    rdfs:comment "단계별 신뢰성: 평가 완료 실행 중 이 단계가 최초 오류가 아닌 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "최초 오류가 gather 가 아닌 실행 수" ; wf:denominatorText "평가 완료 실행 수" ; wf:denominatorBasis "evaluated_runs" .
+
+tc:step_success_rate_extract_v1_0 a tc:MetricDefinition ; rdfs:label "Step Success Rate (extract)"@en ; tc:version "1.0" ;
+    rdfs:comment "단계별 신뢰성: 평가 완료 실행 중 이 단계가 최초 오류가 아닌 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "최초 오류가 extract 가 아닌 실행 수" ; wf:denominatorText "평가 완료 실행 수" ; wf:denominatorBasis "evaluated_runs" .
+
+tc:step_success_rate_draft_v1_0 a tc:MetricDefinition ; rdfs:label "Step Success Rate (draft)"@en ; tc:version "1.0" ;
+    rdfs:comment "단계별 신뢰성: 평가 완료 실행 중 이 단계가 최초 오류가 아닌 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "최초 오류가 draft 가 아닌 실행 수" ; wf:denominatorText "평가 완료 실행 수" ; wf:denominatorBasis "evaluated_runs" .
+
+tc:silent_failure_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Silent Failure Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "조용한 실패: 경보 없이 전달됐는데 독립 평가에서 실패로 드러난 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "경보 없는 실패 수" ; wf:denominatorText "독립 사후 평가 실행 수" ; wf:denominatorBasis "independent_runs" ;
+    tc:requiresIndependentEvaluation true .
+
+tc:failure_detection_recall_v1_0 a tc:MetricDefinition ; rdfs:label "Failure Detection Recall"@en ; tc:version "1.0" ;
+    rdfs:comment "실패 탐지: 독립 평가에서 실패로 드러난 실행 중 실행 도중 경보가 난 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "경보가 난 실패 수" ; wf:denominatorText "독립 평가 실패 수" ; wf:denominatorBasis "independent_failures" ;
+    tc:requiresIndependentEvaluation true .
+
+tc:recovery_success_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Recovery Success Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "복구: 복구를 시도한 평가 완료 실행 중 최종 성공 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "최종 성공 수" ; wf:denominatorText "복구 시도가 있는 평가 완료 실행 수" ; wf:denominatorBasis "recovered_runs" .
+
+tc:rework_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Rework Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "재작업: 재시도가 한 번 이상 있는 실행 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "재시도 있는 실행 수" ; wf:denominatorText "전체 실행 수" ; wf:denominatorBasis "all_runs" .
+
+tc:human_intervention_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Human Intervention Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "인간 개입: 사람 검토가 들어간 실행 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "사람 개입 실행 수" ; wf:denominatorText "전체 실행 수" ; wf:denominatorBasis "all_runs" .
+
+tc:rair_v1_0 a tc:MetricDefinition ; rdfs:label "RAIR (워크플로 범위)"@en ; tc:version "1.0" ;
+    rdfs:comment "적절한 의존: AI가 맞을 때 사람이 따른 비율. 최초 인간 판단이 있어야 계산"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "H=0,A=1,F=1" ; wf:denominatorText "H=0,A=1" ; wf:denominatorBasis "initial_judgments" ;
+    tc:requiresInitialJudgment true .
+
+tc:execution_cost_per_run_v1_0 a tc:MetricDefinition ; rdfs:label "Execution Cost per Run"@en ; tc:version "1.0" ;
+    rdfs:comment "효율: 실행당 평균 비용 (가상 단위)"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "비용 합계" ; wf:denominatorText "전체 실행 수" ; wf:denominatorBasis "all_runs" .
+
+tc:decision_trace_coverage_v1_0 a tc:MetricDefinition ; rdfs:label "Decision Trace Coverage"@en ; tc:version "1.0" ;
+    rdfs:comment "추적 가능성: 자원·버전·입력 산출물이 모두 기록된 단계 실행 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "추적 정보가 완전한 단계 실행 수" ; wf:denominatorText "전체 단계 실행 수" ; wf:denominatorBasis "all_steps" .
+
+tc:evaluation_coverage_v1_0 a tc:MetricDefinition ; rdfs:label "Evaluation Coverage"@en ; tc:version "1.0" ;
+    rdfs:comment "평가 범위: 전체 실행 중 성공·실패가 판정된 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "평가 완료 실행 수" ; wf:denominatorText "전체 실행 수" ; wf:denominatorBasis "all_runs" .
+
+tc:failure_recurrence_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Failure Recurrence Rate"@en ; tc:version "1.0" ;
+    rdfs:comment "반복 실패: 같은 (업무, 실패 유형, 맥락) 실패가 이전에도 있었던 비율"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "반복 실패 수" ; wf:denominatorText "평가된 실패 수" ; wf:denominatorBasis "evaluated_failures" .

@@ -1,0 +1,376 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix wm:   <https://mso.dev/ontology/work-memory#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+@prefix wf:   <https://example.org/workflow-optimization#> .
+
+# 생성 파일: scripts/build_workflow_graph.py. 직접 고치지 않는다. 가상 데이터.
+
+tc:wset_v1 a tc:ObservationSet ; rdfs:label "실행 묶음 v1"@ko ;
+    wf:scope "version=v1" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 360 ; wf:evaluatedCount 312 ; wf:independentEvaluations 312 .
+
+tc:kpi_workflow_success_rate_v1 a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 259 ; tc:denominator 312 ; tc:value 0.8301 .
+
+tc:kpi_step_success_rate_gather_v1 a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 283 ; tc:denominator 312 ; tc:value 0.9071 .
+
+tc:kpi_step_success_rate_extract_v1 a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 296 ; tc:denominator 312 ; tc:value 0.9487 .
+
+tc:kpi_step_success_rate_draft_v1 a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 304 ; tc:denominator 312 ; tc:value 0.9744 .
+
+tc:kpi_silent_failure_rate_v1 a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 44 ; tc:denominator 312 ; tc:value 0.141 .
+
+tc:kpi_failure_detection_recall_v1 a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 9 ; tc:denominator 53 ; tc:value 0.1698 .
+
+tc:kpi_recovery_success_rate_v1 a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 42 ; tc:denominator 51 ; tc:value 0.8235 .
+
+tc:kpi_rework_rate_v1 a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 62 ; tc:denominator 360 ; tc:value 0.1722 .
+
+tc:kpi_human_intervention_rate_v1 a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 18 ; tc:denominator 360 ; tc:value 0.05 .
+
+tc:kpi_rair_v1 a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v1 a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator "53.073"^^xsd:decimal ; tc:denominator 360 ; tc:value 0.1474 .
+
+tc:kpi_decision_trace_coverage_v1 a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 2022 ; tc:denominator 2022 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v1 a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 312 ; tc:denominator 360 ; tc:value 0.8667 .
+
+tc:kpi_failure_recurrence_rate_v1 a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
+    tc:numerator 41 ; tc:denominator 53 ; tc:value 0.7736 .
+
+tc:wset_v1_report_summary a tc:ObservationSet ; rdfs:label "실행 묶음 v1_report_summary"@ko ;
+    wf:scope "version=v1 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 98 ; wf:independentEvaluations 98 .
+
+tc:kpi_workflow_success_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 85 ; tc:denominator 98 ; tc:value 0.8673 .
+
+tc:kpi_step_success_rate_gather_v1_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 88 ; tc:denominator 98 ; tc:value 0.898 .
+
+tc:kpi_step_success_rate_extract_v1_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 97 ; tc:denominator 98 ; tc:value 0.9898 .
+
+tc:kpi_step_success_rate_draft_v1_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 96 ; tc:denominator 98 ; tc:value 0.9796 .
+
+tc:kpi_silent_failure_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 10 ; tc:denominator 98 ; tc:value 0.102 .
+
+tc:kpi_failure_detection_recall_v1_report_summary a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 3 ; tc:denominator 13 ; tc:value 0.2308 .
+
+tc:kpi_recovery_success_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 4 ; tc:denominator 7 ; tc:value 0.5714 .
+
+tc:kpi_rework_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 9 ; tc:denominator 120 ; tc:value 0.075 .
+
+tc:kpi_human_intervention_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 3 ; tc:denominator 120 ; tc:value 0.025 .
+
+tc:kpi_rair_v1_report_summary a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v1_report_summary a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator "12.498"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.1041 .
+
+tc:kpi_decision_trace_coverage_v1_report_summary a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 627 ; tc:denominator 627 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v1_report_summary a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 98 ; tc:denominator 120 ; tc:value 0.8167 .
+
+tc:kpi_failure_recurrence_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
+    tc:numerator 9 ; tc:denominator 13 ; tc:value 0.6923 .
+
+tc:wset_v1_table_extraction a tc:ObservationSet ; rdfs:label "실행 묶음 v1_table_extraction"@ko ;
+    wf:scope "version=v1 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 109 ; wf:independentEvaluations 109 .
+
+tc:kpi_workflow_success_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 86 ; tc:denominator 109 ; tc:value 0.789 .
+
+tc:kpi_step_success_rate_gather_v1_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 99 ; tc:denominator 109 ; tc:value 0.9083 .
+
+tc:kpi_step_success_rate_extract_v1_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 98 ; tc:denominator 109 ; tc:value 0.8991 .
+
+tc:kpi_step_success_rate_draft_v1_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 107 ; tc:denominator 109 ; tc:value 0.9817 .
+
+tc:kpi_silent_failure_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 20 ; tc:denominator 109 ; tc:value 0.1835 .
+
+tc:kpi_failure_detection_recall_v1_table_extraction a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 3 ; tc:denominator 23 ; tc:value 0.1304 .
+
+tc:kpi_recovery_success_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 20 ; tc:denominator 23 ; tc:value 0.8696 .
+
+tc:kpi_rework_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 27 ; tc:denominator 120 ; tc:value 0.225 .
+
+tc:kpi_human_intervention_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 10 ; tc:denominator 120 ; tc:value 0.0833 .
+
+tc:kpi_rair_v1_table_extraction a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v1_table_extraction a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator "23.817"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.1985 .
+
+tc:kpi_decision_trace_coverage_v1_table_extraction a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 686 ; tc:denominator 686 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v1_table_extraction a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 109 ; tc:denominator 120 ; tc:value 0.9083 .
+
+tc:kpi_failure_recurrence_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
+    tc:numerator 18 ; tc:denominator 23 ; tc:value 0.7826 .
+
+tc:wset_v1_code_fix a tc:ObservationSet ; rdfs:label "실행 묶음 v1_code_fix"@ko ;
+    wf:scope "version=v1 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 105 ; wf:independentEvaluations 105 .
+
+tc:kpi_workflow_success_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 88 ; tc:denominator 105 ; tc:value 0.8381 .
+
+tc:kpi_step_success_rate_gather_v1_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 96 ; tc:denominator 105 ; tc:value 0.9143 .
+
+tc:kpi_step_success_rate_extract_v1_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 101 ; tc:denominator 105 ; tc:value 0.9619 .
+
+tc:kpi_step_success_rate_draft_v1_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 101 ; tc:denominator 105 ; tc:value 0.9619 .
+
+tc:kpi_silent_failure_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 14 ; tc:denominator 105 ; tc:value 0.1333 .
+
+tc:kpi_failure_detection_recall_v1_code_fix a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 3 ; tc:denominator 17 ; tc:value 0.1765 .
+
+tc:kpi_recovery_success_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 18 ; tc:denominator 21 ; tc:value 0.8571 .
+
+tc:kpi_rework_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 26 ; tc:denominator 120 ; tc:value 0.2167 .
+
+tc:kpi_human_intervention_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 5 ; tc:denominator 120 ; tc:value 0.0417 .
+
+tc:kpi_rair_v1_code_fix a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v1_code_fix a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator "16.758"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.1396 .
+
+tc:kpi_decision_trace_coverage_v1_code_fix a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 709 ; tc:denominator 709 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v1_code_fix a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 105 ; tc:denominator 120 ; tc:value 0.875 .
+
+tc:kpi_failure_recurrence_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
+    tc:numerator 14 ; tc:denominator 17 ; tc:value 0.8235 .
+
+tc:wset_v2 a tc:ObservationSet ; rdfs:label "실행 묶음 v2"@ko ;
+    wf:scope "version=v2" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 360 ; wf:evaluatedCount 267 ; wf:independentEvaluations 267 .
+
+tc:kpi_workflow_success_rate_v2 a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 250 ; tc:denominator 267 ; tc:value 0.9363 .
+
+tc:kpi_step_success_rate_gather_v2 a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 259 ; tc:denominator 267 ; tc:value 0.97 .
+
+tc:kpi_step_success_rate_extract_v2 a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 262 ; tc:denominator 267 ; tc:value 0.9813 .
+
+tc:kpi_step_success_rate_draft_v2 a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 263 ; tc:denominator 267 ; tc:value 0.985 .
+
+tc:kpi_silent_failure_rate_v2 a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 17 ; tc:denominator 267 ; tc:value 0.0637 .
+
+tc:kpi_failure_detection_recall_v2 a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 0 ; tc:denominator 17 ; tc:value 0.0 .
+
+tc:kpi_recovery_success_rate_v2 a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 29 ; tc:denominator 29 ; tc:value 1.0 .
+
+tc:kpi_rework_rate_v2 a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 44 ; tc:denominator 360 ; tc:value 0.1222 .
+
+tc:kpi_human_intervention_rate_v2 a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 9 ; tc:denominator 360 ; tc:value 0.025 .
+
+tc:kpi_rair_v2 a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v2 a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator "33.0755"^^xsd:decimal ; tc:denominator 360 ; tc:value 0.0919 .
+
+tc:kpi_decision_trace_coverage_v2 a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 1952 ; tc:denominator 1952 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v2 a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 267 ; tc:denominator 360 ; tc:value 0.7417 .
+
+tc:kpi_failure_recurrence_rate_v2 a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 7 ; tc:denominator 17 ; tc:value 0.4118 .
+
+tc:wset_v2_report_summary a tc:ObservationSet ; rdfs:label "실행 묶음 v2_report_summary"@ko ;
+    wf:scope "version=v2 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 92 ; wf:independentEvaluations 92 .
+
+tc:kpi_workflow_success_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 80 ; tc:denominator 92 ; tc:value 0.8696 .
+
+tc:kpi_step_success_rate_gather_v2_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 87 ; tc:denominator 92 ; tc:value 0.9457 .
+
+tc:kpi_step_success_rate_extract_v2_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 88 ; tc:denominator 92 ; tc:value 0.9565 .
+
+tc:kpi_step_success_rate_draft_v2_report_summary a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 89 ; tc:denominator 92 ; tc:value 0.9674 .
+
+tc:kpi_silent_failure_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 12 ; tc:denominator 92 ; tc:value 0.1304 .
+
+tc:kpi_failure_detection_recall_v2_report_summary a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 0 ; tc:denominator 12 ; tc:value 0.0 .
+
+tc:kpi_recovery_success_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 8 ; tc:denominator 8 ; tc:value 1.0 .
+
+tc:kpi_rework_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 11 ; tc:denominator 120 ; tc:value 0.0917 .
+
+tc:kpi_human_intervention_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 1 ; tc:denominator 120 ; tc:value 0.0083 .
+
+tc:kpi_rair_v2_report_summary a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v2_report_summary a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator "9.8785"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.0823 .
+
+tc:kpi_decision_trace_coverage_v2_report_summary a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 645 ; tc:denominator 645 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v2_report_summary a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 92 ; tc:denominator 120 ; tc:value 0.7667 .
+
+tc:kpi_failure_recurrence_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
+    tc:numerator 6 ; tc:denominator 12 ; tc:value 0.5 .
+
+tc:wset_v2_table_extraction a tc:ObservationSet ; rdfs:label "실행 묶음 v2_table_extraction"@ko ;
+    wf:scope "version=v2 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 89 ; wf:independentEvaluations 89 .
+
+tc:kpi_workflow_success_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 88 ; tc:denominator 89 ; tc:value 0.9888 .
+
+tc:kpi_step_success_rate_gather_v2_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 88 ; tc:denominator 89 ; tc:value 0.9888 .
+
+tc:kpi_step_success_rate_extract_v2_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 89 ; tc:denominator 89 ; tc:value 1.0 .
+
+tc:kpi_step_success_rate_draft_v2_table_extraction a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 89 ; tc:denominator 89 ; tc:value 1.0 .
+
+tc:kpi_silent_failure_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 1 ; tc:denominator 89 ; tc:value 0.0112 .
+
+tc:kpi_failure_detection_recall_v2_table_extraction a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 0 ; tc:denominator 1 ; tc:value 0.0 .
+
+tc:kpi_recovery_success_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 6 ; tc:denominator 6 ; tc:value 1.0 .
+
+tc:kpi_rework_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 9 ; tc:denominator 120 ; tc:value 0.075 .
+
+tc:kpi_human_intervention_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 3 ; tc:denominator 120 ; tc:value 0.025 .
+
+tc:kpi_rair_v2_table_extraction a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v2_table_extraction a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator "9.54"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.0795 .
+
+tc:kpi_decision_trace_coverage_v2_table_extraction a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 631 ; tc:denominator 631 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v2_table_extraction a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 89 ; tc:denominator 120 ; tc:value 0.7417 .
+
+tc:kpi_failure_recurrence_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
+    tc:numerator 0 ; tc:denominator 1 ; tc:value 0.0 .
+
+tc:wset_v2_code_fix a tc:ObservationSet ; rdfs:label "실행 묶음 v2_code_fix"@ko ;
+    wf:scope "version=v2 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:runCount 120 ; wf:evaluatedCount 86 ; wf:independentEvaluations 86 .
+
+tc:kpi_workflow_success_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 82 ; tc:denominator 86 ; tc:value 0.9535 .
+
+tc:kpi_step_success_rate_gather_v2_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_gather_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 84 ; tc:denominator 86 ; tc:value 0.9767 .
+
+tc:kpi_step_success_rate_extract_v2_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_extract_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 85 ; tc:denominator 86 ; tc:value 0.9884 .
+
+tc:kpi_step_success_rate_draft_v2_code_fix a tc:MetricResult ; tc:definition tc:step_success_rate_draft_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 85 ; tc:denominator 86 ; tc:value 0.9884 .
+
+tc:kpi_silent_failure_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 4 ; tc:denominator 86 ; tc:value 0.0465 .
+
+tc:kpi_failure_detection_recall_v2_code_fix a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 0 ; tc:denominator 4 ; tc:value 0.0 .
+
+tc:kpi_recovery_success_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 15 ; tc:denominator 15 ; tc:value 1.0 .
+
+tc:kpi_rework_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:rework_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 24 ; tc:denominator 120 ; tc:value 0.2 .
+
+tc:kpi_human_intervention_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:human_intervention_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 5 ; tc:denominator 120 ; tc:value 0.0417 .
+
+tc:kpi_rair_v2_code_fix a tc:MetricResult ; tc:definition tc:rair_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:undefinedReason "최초 인간 판단(H) 기록이 없어 계산 불가" .
+
+tc:kpi_execution_cost_per_run_v2_code_fix a tc:MetricResult ; tc:definition tc:execution_cost_per_run_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator "13.657"^^xsd:decimal ; tc:denominator 120 ; tc:value 0.1138 .
+
+tc:kpi_decision_trace_coverage_v2_code_fix a tc:MetricResult ; tc:definition tc:decision_trace_coverage_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 676 ; tc:denominator 676 ; tc:value 1.0 .
+
+tc:kpi_evaluation_coverage_v2_code_fix a tc:MetricResult ; tc:definition tc:evaluation_coverage_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 86 ; tc:denominator 120 ; tc:value 0.7167 .
+
+tc:kpi_failure_recurrence_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:failure_recurrence_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
+    tc:numerator 1 ; tc:denominator 4 ; tc:value 0.25 .

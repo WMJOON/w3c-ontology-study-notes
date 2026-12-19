@@ -153,3 +153,12 @@ wf:scope a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:label "측정 범위 (예: version=v1, task=extraction)"@ko .
 wf:fromLog a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:label "집계에 쓴 실행 로그 파일과 SHA-256"@ko .
+wf:numeratorText a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:string .
+wf:denominatorText a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:string .
+wf:denominatorBasis a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:string ;
+    rdfs:label "분모를 무엇으로 세는가 (evaluated_runs · independent_runs · all_runs …)"@ko .
+wf:runCount a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range xsd:integer .
+wf:evaluatedCount a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range xsd:integer ;
+    rdfs:label "성공·실패가 판정된 실행 수"@ko .
+wf:independentEvaluations a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range xsd:integer ;
+    rdfs:label "독립 사후 평가가 붙은 실행 수"@ko .

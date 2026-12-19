@@ -1658,20 +1658,20 @@
  "run-0277": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": false,
+  "alarmed": true,
   "status": "success"
  },
  "run-0278": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": false,
+  "alarmed": true,
   "status": "unevaluated"
  },
  "run-0279": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": true,
-  "status": "unevaluated"
+  "alarmed": false,
+  "status": "success"
  },
  "run-0280": {
   "defect_delivered": false,
@@ -1683,37 +1683,37 @@
   "defect_delivered": false,
   "origin_step": null,
   "alarmed": false,
-  "status": "unevaluated"
+  "status": "success"
  },
  "run-0282": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": false,
+  "alarmed": true,
   "status": "success"
  },
  "run-0283": {
-  "defect_delivered": false,
-  "origin_step": null,
+  "defect_delivered": true,
+  "origin_step": "gather",
   "alarmed": false,
-  "status": "success"
+  "status": "failure"
  },
  "run-0284": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": true,
-  "status": "unevaluated"
+  "alarmed": false,
+  "status": "success"
  },
  "run-0285": {
   "defect_delivered": false,
   "origin_step": null,
   "alarmed": false,
-  "status": "success"
+  "status": "unevaluated"
  },
  "run-0286": {
-  "defect_delivered": false,
-  "origin_step": null,
+  "defect_delivered": true,
+  "origin_step": "gather",
   "alarmed": false,
-  "status": "success"
+  "status": "unevaluated"
  },
  "run-0287": {
   "defect_delivered": true,
@@ -1724,7 +1724,7 @@
  "run-0288": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": false,
+  "alarmed": true,
   "status": "success"
  },
  "run-0289": {
@@ -1746,15 +1746,15 @@
   "status": "success"
  },
  "run-0292": {
-  "defect_delivered": true,
-  "origin_step": "draft",
+  "defect_delivered": false,
+  "origin_step": null,
   "alarmed": false,
-  "status": "failure"
+  "status": "success"
  },
  "run-0293": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": false,
+  "alarmed": true,
   "status": "success"
  },
  "run-0294": {
@@ -1767,7 +1767,7 @@
   "defect_delivered": false,
   "origin_step": null,
   "alarmed": false,
-  "status": "unevaluated"
+  "status": "success"
  },
  "run-0296": {
   "defect_delivered": false,
@@ -1776,15 +1776,15 @@
   "status": "success"
  },
  "run-0297": {
-  "defect_delivered": true,
-  "origin_step": "extract",
+  "defect_delivered": false,
+  "origin_step": null,
   "alarmed": false,
-  "status": "unevaluated"
+  "status": "success"
  },
  "run-0298": {
   "defect_delivered": false,
   "origin_step": null,
-  "alarmed": true,
+  "alarmed": false,
   "status": "success"
  },
  "run-0299": {
