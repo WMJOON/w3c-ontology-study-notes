@@ -6,6 +6,24 @@
 
 ---
 
+## [v0.5.2] - 2026-12-19
+
+### Added
+- **4번 예제에 분석 도구 연동(수집 층) 추가: 해설 [`04-분석도구_연동.md`](../notes/02-examples/04-trust-calibration-kpi/docs/04-분석도구_연동.md)**
+  - **이유:** 실무에서 수용률 같은 leaf는 제품 분석 도구(예: Mixpanel·Amplitude)에서 API로 가져옵니다. 이벤트 정의 버전(`EventDefinition`)과 조회 실행(`QueryRun`, `prov:Activity`)을 남겨 숫자가 어떻게 얻어졌는지까지 맥락을 고정하기 위함입니다.
+  - **구성:** 가상 API 응답 JSON과 적재 스크립트, 이벤트 정의 변경 영향 질의(06), 조회 실행 SHACL
+- **4번 예제에 행동 지표 순위 분석 추가: 해설 [`05-행동지표_분석.md`](../notes/02-examples/04-trust-calibration-kpi/docs/05-행동지표_분석.md)**
+  - **이유:** 출처 확인 후 수정, 되돌림 같은 행동 지표 중 AI 실패·과잉 의존과 가장 연관된 지표를 찾는 방법(Fisher 검정+BH 보정, 단일 지표 AUC, permutation importance)을 보여 주기 위함입니다.
+  - **구성:** 지표 정의 TTL(가설·이벤트 규칙·시점), 가상 행동 기록, AI 실패와 과잉 의존을 나눈 분석 3종, 네 가지 상황(누가 맞고 누가 틀렸나), 가설·정의는 사람이 정하는 영역이라는 설명, 실제 데이터에 적용하는 절차
+
+### Fixed
+- **RAIR v1.1의 조언 전 잠금 조건을 실제 계산에 반영**
+  - **이유:** v1.1이 v1.0과 같은 피연산자를 써서 "v1.1에서 무효화"가 데이터로 뒷받침되지 않았습니다. 에피소드에 `tc:hLocked`를 두고 v1.1 전용 피연산자·SHACL·재계산을 추가했습니다(P3: 38/40 → 30/32).
+- **가상 행동 데이터의 정합성과 데이터 누수**
+  - **이유:** 행동을 수용 여부와 무관하게 생성해 수용하지 않은 에피소드에서도 '바로 적용'이 나왔습니다. 생성 규칙과 정합성 검사를 고쳤고, 지표에 알 수 있는 시점(결정 전·순간·뒤)을 표시해 실시간 예측에는 결정 전 지표만 쓰도록 분리했습니다.
+
+---
+
 ## [v0.5.1] - 2026-12-19
 
 ### Added
@@ -103,6 +121,7 @@
 - **`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**
   - **이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다.
 
+[v0.5.2]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.5.1...v0.5.2
 [v0.5.1]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.5...v0.5.1
 [v0.5]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.4...v0.5
 [v0.4]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.3...v0.4
