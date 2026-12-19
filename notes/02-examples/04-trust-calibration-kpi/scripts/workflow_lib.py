@@ -27,7 +27,7 @@ def log_sha256(path=LOG):
 
 def load(path=LOG):
     runs, steps = [], defaultdict(list)
-    for line in path.open(encoding="utf-8"):
+    for line in path.read_text(encoding="utf-8").splitlines():
         rec = json.loads(line)
         m = rec["metadata"]
         if rec["type"] == "workflow-run":

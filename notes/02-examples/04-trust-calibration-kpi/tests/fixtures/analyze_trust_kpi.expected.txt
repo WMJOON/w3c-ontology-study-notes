@@ -1,0 +1,61 @@
+
+[SHACL] 정상 데이터: PASS
+
+[SHACL] 정상 + bad-examples.ttl: FAIL
+  ✗ tc:bad_judgment            판단한 사람(prov:wasAttributedTo)이 필수입니다.
+  ✗ tc:bad_judgment            판단 시점(prov:generatedAtTime, xsd:dateTime)이 하나 필요합니다.
+  ✗ tc:bad_judgment            확인을 마친 판단은 근거가 된 사후 결과(tc:checkedAgainst)를 가리켜야 합니다.
+  ✗ tc:bad_query_run           조회 실행에 사용한 이벤트 정의(prov:used)가 없음
+  ✗ tc:bad_query_run           응답 해시(sha256:...)가 없거나 형식이 틀림
+  ✗ tc:bad_rair11_without_lock 조언 전 잠금 조건을 쓰는 지표는 최초 판단마다 잠금 여부(tc:hLocked)가 기록된 묶음에서만 계산합니다.
+  ✗ tc:bad_rair11_without_lock MetricResult 는 (값·분자·분모) 또는 미정의 사유 중 정확히 하나를 가져야 합니다.
+  ✗ tc:bad_rair_without_h      최초 판단 없는 로그로는 RAIR 계산 불가: H가 빠진 에피소드가 있는 묶음으로 값을 만들 수 없습니다.
+  ✗ tc:bad_rair_without_h      MetricResult 는 (값·분자·분모) 또는 미정의 사유 중 정확히 하나를 가져야 합니다.
+  ✗ tc:bad_rule                해석 규칙은 지지된(Supported) 판단 2개 이상에서만 승격합니다.
+  ✗ tc:bad_zero_denominator    분모가 0이면 미정의, 0%로 대체하지 않음: 분모 0인 결과에는 값을 넣을 수 없습니다.
+  ✗ tc:bad_zero_denominator    MetricResult 는 (값·분자·분모) 또는 미정의 사유 중 정확히 하나를 가져야 합니다.
+
+[01] 에피소드에서 다시 센 값 (Constraint 적용)
+  set         n     수용률   H없음      RAIR v1.0      RAIR v1.1            RSR
+  tc:set_P1   50   80.0%    50          계산 불가          계산 불가          계산 불가
+  tc:set_P2  140   80.0%     0   36/40=90.00%   36/40=90.00%   24/30=80.00%
+  tc:set_P3  135   80.0%     0   38/40=95.00%   30/32=93.75%   25/30=83.33%
+
+  저장된 MetricResult 와 대조
+  ✓ tc:result_rair11_P2 저장=0.9        재계산=0.9000
+  ✓ tc:result_rair11_P3 저장=0.9375     재계산=0.9375
+  ✓ tc:result_rair_P1  저장=계산 불가      재계산=계산 불가
+  ✓ tc:result_rair_P2  저장=0.9        재계산=0.9000
+  ✓ tc:result_rair_P3  저장=0.95       재계산=0.9500
+  ✓ tc:result_rsr_P1   저장=계산 불가      재계산=계산 불가
+  ✓ tc:result_rsr_P2   저장=0.8        재계산=0.8000
+  ✓ tc:result_rsr_P3   저장=0.8333     재계산=0.8333
+  불일치 0건
+
+[02] 사후 결과가 나왔는데 아직 Open 인 판단
+  judgment | label | who | set | availableResults
+  tc:judgment_03 | P3 수용률 80% → AI가 잘해서 수용 (검토자 B) | tc:reviewer_B | tc:set_P3 | RAIR v1.1 P3, RSR P3, RAIR P3
+
+[03] 개입 결과 → 출발 해석 역추적
+  outcome | outcomeLabel | judgment | status | obsLabel | flag
+  tc:outcome_01 | P2부터 H 기록 가능, 처리 시간 +12% (가상) | tc:judgment_01 | tc:Weakened | 수용률 P1 = 80% | 재검토
+  tc:outcome_02 | 확인 시간 -30% (가상) | tc:judgment_03 | tc:Open | 수용률 P3 = 80% | 유지
+  tc:outcome_02 | 확인 시간 -30% (가상) | tc:judgment_04 | tc:Supported | 수용률 P3 = 80% | 유지
+
+[04] 정의 버전 변경 뒤 유효성
+  result | relation | newDef | judgment
+  tc:result_rair_P3 | invalidatedBy | tc:rair_v1_1 | tc:judgment_04
+  tc:result_rair_P2 | verifiedIn | tc:rair_v1_1 | -
+
+[05] 해석 규칙 승격 후보
+  hypothesis | supportedPeriods | validPeriods
+  tc:CompetentAIHypothesis | 2 | 1
+
+[06] 이벤트 정의 변경 뒤 옛 정의로 조회한 leaf
+  metric | value | usedVersion | newerVersion | run | executedAt | judgment | rerun | rerunValue
+  tc:metric_obs_03 | 0.8 | v3 | v4 | tc:run_P3 | 2026-12-16T09:00:00+09:00 | tc:judgment_03 | tc:metric_obs_P3_v4 | 0.7407
+  tc:metric_obs_03 | 0.8 | v3 | v4 | tc:run_P3 | 2026-12-16T09:00:00+09:00 | tc:judgment_04 | tc:metric_obs_P3_v4 | 0.7407
+
+[델타] 같은 정의 버전 안에서 이전 MetricResult 대비
+  tc:result_rair_P3 90.00% → 95.00%  Δ +5.00pp  ※ tc:rair_v1_1 에서 무효화된 결과
+  tc:result_rsr_P3 80.00% → 83.33%  Δ +3.33pp
