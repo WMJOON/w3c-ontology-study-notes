@@ -54,6 +54,8 @@ def pick_sample(runs):
         ("v1 맥락 누락 실패", lambda r: r["workflow_version"] == "v1" and r["first_error_step"] == "gather", 3),
         ("v1 조용한 실패", lambda r: r["workflow_version"] == "v1" and r["eval_status"] == "failure"
          and r["detected_step"] is None and r["first_error_step"] == "extract", 2),
+        ("v1 경보 뒤에도 남은 실패", lambda r: r["workflow_version"] == "v1" and r["eval_status"] == "failure"
+         and r["detected_step"] == "verify", 2),
         ("v1 사람 검토", lambda r: r["workflow_version"] == "v1" and r["human_intervention"], 2),
         ("v1 전체 재실행 복구", lambda r: r["workflow_version"] == "v1" and r["recovery"]
          and r["recovery"][0]["restart_from"] == "gather" and r["eval_status"] == "success", 2),

@@ -1,0 +1,24 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX wf:   <https://example.org/workflow-optimization#>
+
+# 07. 실패가 발견된 위치에서 데이터 의존(prov:used / prov:wasGeneratedBy)을 거슬러 올라가
+#     최초 오류 위치까지 몇 단계 실행을 지나는지 센다(hops). 발견되지 않은 실패(조용한 실패)는 전달 단계에서 센다.
+#     시간 순서(wf:precedes)가 아니라 산출물 의존으로 따라간다.
+SELECT ?run ?failureType ?originStep ?endStep (COUNT(DISTINCT ?mid) AS ?hops)
+WHERE {
+  ?fe a wf:FailureEvent ; wf:failureType ?failureType ; wf:firstErrorAt ?origin .
+  ?origin wf:partOfRun ?run ; wf:executesStep ?os .
+  BIND(STRAFTER(STR(?os), "step_") AS ?originStep)
+  # 끝점: 발견된 곳. 발견되지 않았으면 전달 단계 (조용한 실패: 고객에게까지 갔다)
+  # (UNION 블록 안의 FILTER NOT EXISTS 는 바깥 변수를 못 보므로 OPTIONAL + COALESCE 로 쓴다)
+  ?deliver wf:partOfRun ?run ; wf:executesStep wf:step_deliver .
+  OPTIONAL { ?fe wf:detectedAt ?det }
+  BIND(COALESCE(?det, ?deliver) AS ?end)
+  BIND(IF(BOUND(?det), "발견", "발견 안 됨") AS ?kind)
+  ?end wf:executesStep ?es ; (prov:used/prov:wasGeneratedBy)+ ?origin .
+  ?end (prov:used/prov:wasGeneratedBy)* ?mid .
+  ?mid (prov:used/prov:wasGeneratedBy)+ ?origin .
+  BIND(CONCAT(STRAFTER(STR(?es), "step_"), " (", ?kind, ")") AS ?endStep)
+}
+GROUP BY ?run ?failureType ?originStep ?endStep
+ORDER BY ?endStep ?run

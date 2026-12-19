@@ -34,8 +34,8 @@ tc:silent_failure_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Silent Failure R
     tc:requiresIndependentEvaluation true .
 
 tc:failure_detection_recall_v1_0 a tc:MetricDefinition ; rdfs:label "Failure Detection Recall"@en ; tc:version "1.0" ;
-    rdfs:comment "실패 탐지: 독립 평가에서 실패로 드러난 실행 중 실행 도중 경보가 난 비율"@ko ; tc:hasRule tc:wf_ratio ;
-    wf:numeratorText "경보가 난 실패 수" ; wf:denominatorText "독립 평가 실패 수" ; wf:denominatorBasis "independent_failures" ;
+    rdfs:comment "실패 탐지: 첫 검증 시점의 초안에 결함이 있었던 실행 중 그 검증에서 경보가 난 비율 (독립 평가가 첫 초안도 판정)"@ko ; tc:hasRule tc:wf_ratio ;
+    wf:numeratorText "첫 검증에서 경보가 난 결함 실행 수" ; wf:denominatorText "독립 평가에서 첫 초안에 결함이 있던 실행 수" ; wf:denominatorBasis "independent_first_pass_defects" ;
     tc:requiresIndependentEvaluation true .
 
 tc:recovery_success_rate_v1_0 a tc:MetricDefinition ; rdfs:label "Recovery Success Rate"@en ; tc:version "1.0" ;

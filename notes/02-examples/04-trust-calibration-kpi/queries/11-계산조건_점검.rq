@@ -1,0 +1,18 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+PREFIX wf:   <https://example.org/workflow-optimization#>
+
+# 11. 계산 조건이 붙은 지표(독립 평가 필요, 최초 인간 판단 필요)가 묶음마다 계산됐는지, 왜 안 됐는지.
+SELECT ?set ?metric ?condition ?value ?reason ?independentEvals ?evaluated ?runs
+WHERE {
+  ?r a tc:MetricResult ; tc:definition ?def ; tc:fromSet ?set .
+  ?def rdfs:label ?metric .
+  { ?def tc:requiresIndependentEvaluation true . BIND("독립 사후 평가" AS ?condition) }
+  UNION
+  { ?def tc:requiresInitialJudgment true . BIND("최초 인간 판단" AS ?condition) }
+  ?set wf:runCount ?runs ; wf:evaluatedCount ?evaluated ; wf:independentEvaluations ?independentEvals .
+  OPTIONAL { ?r tc:value ?value }
+  OPTIONAL { ?r tc:undefinedReason ?reason }
+  FILTER (?set IN (tc:wset_v1, tc:wset_v2))
+}
+ORDER BY ?set ?metric

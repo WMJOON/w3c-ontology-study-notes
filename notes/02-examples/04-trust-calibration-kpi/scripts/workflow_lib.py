@@ -17,7 +17,7 @@ ORIGIN_STEPS = ["gather", "extract", "draft"]
 # 실시간 예측 입력으로 쓸 수 있는 필드 (실행 시작 시점에 알 수 있음)
 DECISION_TIME_FIELDS = ["task_type", "context_ref", "workflow_version", "extract_resource", "model_A_version"]
 # 실행 뒤에만 생기는 필드. 실시간 예측 입력에 쓰면 누수
-POST_HOC_FIELDS = ["alarm_count", "retry_count", "human_intervention", "recovery", "detected_step",
+POST_HOC_FIELDS = ["alarm_count", "first_pass_alarm", "first_pass_defect", "retry_count", "human_intervention", "recovery", "detected_step",
                    "first_error_step", "eval_status", "duration", "execution_cost"]
 
 
@@ -74,7 +74,8 @@ def kpis(runs):
         out[f"step_success_rate_{s}"] = (sum(r["first_error_step"] != s for r in ev), len(ev))
     if ind:
         out["silent_failure_rate"] = (sum(r["detected_step"] is None for r in ind_fail), len(ind))
-        out["failure_detection_recall"] = (sum(r["alarm_count"] > 0 for r in ind_fail), len(ind_fail))
+        fp = [r for r in ind if r["first_pass_defect"]]
+        out["failure_detection_recall"] = (sum(r["first_pass_alarm"] for r in fp), len(fp))
     else:
         out["silent_failure_rate"] = ("독립 사후 평가가 없어 계산 불가",)
         out["failure_detection_recall"] = ("독립 사후 평가가 없어 계산 불가",)

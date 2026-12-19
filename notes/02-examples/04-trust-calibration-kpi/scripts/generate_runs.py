@@ -117,6 +117,7 @@ class Sim:
         steps_out, last_exec = [], {}
         art_defect = {s: False for s in STEPS}     # 각 단계 산출물에 결함이 있나 (정답)
         retry, alarms, first_alarm_exec = 0, 0, None
+        first_pass = {}                             # 첫 검증 시점의 결함·경보
         recovery, intervention, human_used = [], "none", False
 
         def exec_step(step, res, retry_of=None, note=""):
@@ -164,6 +165,8 @@ class Sim:
             vm = exec_step("verify", vres)
             defect = art_defect["draft"]
             alarm = self.p(RECALL[(vres, task)]) if defect else self.p(FALSE_ALARM[vres])
+            if not first_pass:
+                first_pass = {"defect": defect, "alarm": alarm}
             if not alarm:
                 break
             alarms += 1
@@ -213,7 +216,10 @@ class Sim:
                 "failure_type": ({"gather": "context_missing", "extract": "extraction_error",
                                   "draft": "generation_error"}.get(final_origin) if status == "failure" else None),
                 "intervention_type": intervention, "human_intervention": human_used,
-                "alarm_count": alarms, "retry_count": retry, "recovery": recovery,
+                "alarm_count": alarms, "first_pass_alarm": first_pass["alarm"],
+                # 독립 평가는 최종 산출물과 함께 첫 검증 시점의 초안도 판정한다 (탐지 재현율 계산용)
+                "first_pass_defect": first_pass["defect"] if basis == "independent" else None,
+                "retry_count": retry, "recovery": recovery,
                 "turn_count": st["turn"], "execution_cost": round(st["cost"], 4),
                 "duration": round((st["t"] - start).total_seconds(), 1)}
         self.emit("workflow-run", f"{run_id} {task} {version} → {status}", meta, st["t"])

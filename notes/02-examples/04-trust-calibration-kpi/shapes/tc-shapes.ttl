@@ -51,7 +51,7 @@ tc:MetricResultShape a sh:NodeShape ;
     sh:xone (
         [ sh:and (
             [ sh:path tc:value ; sh:minCount 1 ; sh:maxCount 1 ]
-            [ sh:path tc:numerator ; sh:datatype xsd:integer ; sh:minCount 1 ]
+            [ sh:path tc:numerator ; sh:minCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ]
             [ sh:path tc:denominator ; sh:datatype xsd:integer ; sh:minCount 1 ] ) ]
         [ sh:path tc:undefinedReason ; sh:minCount 1 ]
     ) ;

@@ -1,0 +1,15 @@
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+PREFIX wf:     <https://example.org/workflow-optimization#>
+
+# 08. 시간상 바로 다음 단계 실행(wf:precedes)이 정의상 앞선 단계로 돌아간 곳 = 재작업 루프.
+#     실행 그래프는 순환할 수 있으므로 DAG 로 가정하지 않고, 정의 그래프(p-plan:isPrecededBy)와 대조한다.
+SELECT ?run ?fromStep ?toStep (COUNT(*) AS ?loops)
+WHERE {
+  ?a wf:precedes ?b ; wf:partOfRun ?run ; wf:executesStep ?sa .
+  ?b wf:executesStep ?sb .
+  FILTER (?sa = ?sb || EXISTS { ?sa p-plan:isPrecededBy+ ?sb })
+  BIND(STRAFTER(STR(?sa), "step_") AS ?fromStep)
+  BIND(STRAFTER(STR(?sb), "step_") AS ?toStep)
+}
+GROUP BY ?run ?fromStep ?toStep
+ORDER BY DESC(?loops) ?run

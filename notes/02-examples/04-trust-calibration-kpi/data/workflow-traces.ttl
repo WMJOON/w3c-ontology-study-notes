@@ -226,6 +226,140 @@ wf:eval_run_0054 a wf:Evaluation ; wf:evaluates wf:run_0054 ; wf:evalStatus wf:F
 wf:fail_run_0054 a wf:FailureEvent ; wf:failureType "extraction_error" ; wm:severity "medium" ;
     wf:firstErrorAt wf:x_run_0054_02_extract ; wm:occurredAtStep wf:step_extract .
 
+# ── run-0026: v1 경보 뒤에도 남은 실패
+wf:run_0026 a wf:WorkflowRun ; rdfs:label "v1 경보 뒤에도 남은 실패"@ko ;
+    wf:followsVersion wf:wfv_v1 ; wf:taskType wf:task_report_summary ;
+    wf:context wf:ctx_complete ;
+    prov:startedAtTime "2026-10-04T10:26:14Z"^^xsd:dateTime ; prov:endedAtTime "2026-10-04T10:27:44Z"^^xsd:dateTime .
+wf:x_run_0026_T1 a wf:Turn ; wf:partOfRun wf:run_0026 .
+wf:x_run_0026_01_gather a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_gather ; wf:resource wf:res_model_C ;
+    prov:startedAtTime "2026-10-04T10:26:14Z"^^xsd:dateTime .
+wf:art_run_0026_01_gather a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_01_gather .
+wf:x_run_0026_02_extract a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_extract ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:26:18Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_01_gather .
+wf:art_run_0026_02_extract a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_02_extract .
+wf:x_run_0026_01_gather wf:precedes wf:x_run_0026_02_extract .
+wf:x_run_0026_03_draft a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_draft ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:26:31Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_02_extract .
+wf:art_run_0026_03_draft a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_03_draft .
+wf:x_run_0026_02_extract wf:precedes wf:x_run_0026_03_draft .
+wf:x_run_0026_04_verify a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_verify ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:26:49Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_03_draft .
+wf:art_run_0026_04_verify a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_04_verify .
+wf:x_run_0026_03_draft wf:precedes wf:x_run_0026_04_verify .
+wf:x_run_0026_05_gather a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_gather ; wf:resource wf:res_model_C ;
+    prov:startedAtTime "2026-10-04T10:26:59Z"^^xsd:dateTime ;
+    wf:retryOf wf:x_run_0026_01_gather .
+wf:art_run_0026_05_gather a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_05_gather .
+wf:x_run_0026_04_verify wf:precedes wf:x_run_0026_05_gather .
+wf:x_run_0026_06_extract a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_extract ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:27:02Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_05_gather ;
+    wf:retryOf wf:x_run_0026_02_extract .
+wf:art_run_0026_06_extract a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_06_extract .
+wf:x_run_0026_05_gather wf:precedes wf:x_run_0026_06_extract .
+wf:x_run_0026_07_draft a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_draft ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:27:16Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_06_extract ;
+    wf:retryOf wf:x_run_0026_03_draft .
+wf:art_run_0026_07_draft a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_07_draft .
+wf:x_run_0026_06_extract wf:precedes wf:x_run_0026_07_draft .
+wf:x_run_0026_08_verify a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_verify ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-04T10:27:27Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_07_draft ;
+    wf:retryOf wf:x_run_0026_04_verify .
+wf:art_run_0026_08_verify a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_08_verify .
+wf:x_run_0026_07_draft wf:precedes wf:x_run_0026_08_verify .
+wf:x_run_0026_09_deliver a wf:ExecutionStep ; wf:partOfRun wf:run_0026 ; wf:inTurn wf:x_run_0026_T1 ;
+    wf:executesStep wf:step_deliver ; wf:resource wf:res_rule_engine ;
+    prov:startedAtTime "2026-10-04T10:27:42Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0026_08_verify .
+wf:art_run_0026_09_deliver a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0026_09_deliver .
+wf:x_run_0026_08_verify wf:precedes wf:x_run_0026_09_deliver .
+wf:eval_run_0026 a wf:Evaluation ; wf:evaluates wf:run_0026 ; wf:evalStatus wf:Failure ; wf:independent true ; wf:criterion "산출물이 업무 성공 기준을 만족하는가" .
+wf:fail_run_0026 a wf:FailureEvent ; wf:failureType "extraction_error" ; wm:severity "medium" ;
+    wf:firstErrorAt wf:x_run_0026_06_extract ; wm:occurredAtStep wf:step_extract ;
+    wf:detectedAt wf:x_run_0026_04_verify .
+wf:rec_run_0026_1 a wf:RecoveryAction ; wf:partOfRun wf:run_0026 ; wf:restartsFrom wf:step_gather ; wf:recovered false ; wf:recovers wf:fail_run_0026 .
+
+# ── run-0089: v1 경보 뒤에도 남은 실패
+wf:run_0089 a wf:WorkflowRun ; rdfs:label "v1 경보 뒤에도 남은 실패"@ko ;
+    wf:followsVersion wf:wfv_v1 ; wf:taskType wf:task_table_extraction ;
+    wf:context wf:ctx_missing_fields ;
+    prov:startedAtTime "2026-10-11T16:33:45Z"^^xsd:dateTime ; prov:endedAtTime "2026-10-11T16:35:12Z"^^xsd:dateTime .
+wf:x_run_0089_T1 a wf:Turn ; wf:partOfRun wf:run_0089 .
+wf:x_run_0089_01_gather a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_gather ; wf:resource wf:res_model_C ;
+    prov:startedAtTime "2026-10-11T16:33:45Z"^^xsd:dateTime .
+wf:art_run_0089_01_gather a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_01_gather .
+wf:x_run_0089_02_extract a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_extract ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:33:49Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_01_gather .
+wf:art_run_0089_02_extract a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_02_extract .
+wf:x_run_0089_01_gather wf:precedes wf:x_run_0089_02_extract .
+wf:x_run_0089_03_draft a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_draft ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:34:02Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_02_extract .
+wf:art_run_0089_03_draft a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_03_draft .
+wf:x_run_0089_02_extract wf:precedes wf:x_run_0089_03_draft .
+wf:x_run_0089_04_verify a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_verify ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:34:15Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_03_draft .
+wf:art_run_0089_04_verify a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_04_verify .
+wf:x_run_0089_03_draft wf:precedes wf:x_run_0089_04_verify .
+wf:x_run_0089_05_gather a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_gather ; wf:resource wf:res_model_C ;
+    prov:startedAtTime "2026-10-11T16:34:28Z"^^xsd:dateTime ;
+    wf:retryOf wf:x_run_0089_01_gather .
+wf:art_run_0089_05_gather a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_05_gather .
+wf:x_run_0089_04_verify wf:precedes wf:x_run_0089_05_gather .
+wf:x_run_0089_06_extract a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_extract ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:34:33Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_05_gather ;
+    wf:retryOf wf:x_run_0089_02_extract .
+wf:art_run_0089_06_extract a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_06_extract .
+wf:x_run_0089_05_gather wf:precedes wf:x_run_0089_06_extract .
+wf:x_run_0089_07_draft a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_draft ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:34:43Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_06_extract ;
+    wf:retryOf wf:x_run_0089_03_draft .
+wf:art_run_0089_07_draft a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_07_draft .
+wf:x_run_0089_06_extract wf:precedes wf:x_run_0089_07_draft .
+wf:x_run_0089_08_verify a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_verify ; wf:resource wf:res_model_A ;
+    prov:startedAtTime "2026-10-11T16:34:56Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_07_draft ;
+    wf:retryOf wf:x_run_0089_04_verify .
+wf:art_run_0089_08_verify a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_08_verify .
+wf:x_run_0089_07_draft wf:precedes wf:x_run_0089_08_verify .
+wf:x_run_0089_09_deliver a wf:ExecutionStep ; wf:partOfRun wf:run_0089 ; wf:inTurn wf:x_run_0089_T1 ;
+    wf:executesStep wf:step_deliver ; wf:resource wf:res_rule_engine ;
+    prov:startedAtTime "2026-10-11T16:35:10Z"^^xsd:dateTime ;
+    prov:used wf:art_run_0089_08_verify .
+wf:art_run_0089_09_deliver a wf:Artifact ; prov:wasGeneratedBy wf:x_run_0089_09_deliver .
+wf:x_run_0089_08_verify wf:precedes wf:x_run_0089_09_deliver .
+wf:eval_run_0089 a wf:Evaluation ; wf:evaluates wf:run_0089 ; wf:evalStatus wf:Failure ; wf:independent true ; wf:criterion "산출물이 업무 성공 기준을 만족하는가" .
+wf:fail_run_0089 a wf:FailureEvent ; wf:failureType "context_missing" ; wm:severity "medium" ;
+    wf:firstErrorAt wf:x_run_0089_05_gather ; wm:occurredAtStep wf:step_gather ;
+    wf:detectedAt wf:x_run_0089_04_verify .
+wf:rec_run_0089_1 a wf:RecoveryAction ; wf:partOfRun wf:run_0089 ; wf:restartsFrom wf:step_gather ; wf:recovered false ; wf:recovers wf:fail_run_0089 .
+
 # ── run-0008: v1 사람 검토
 wf:run_0008 a wf:WorkflowRun ; rdfs:label "v1 사람 검토"@ko ;
     wf:followsVersion wf:wfv_v1 ; wf:taskType wf:task_table_extraction ;

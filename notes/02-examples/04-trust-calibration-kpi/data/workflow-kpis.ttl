@@ -8,7 +8,7 @@
 # 생성 파일: scripts/build_workflow_graph.py. 직접 고치지 않는다. 가상 데이터.
 
 tc:wset_v1 a tc:ObservationSet ; rdfs:label "실행 묶음 v1"@ko ;
-    wf:scope "version=v1" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v1" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 360 ; wf:evaluatedCount 312 ; wf:independentEvaluations 312 .
 
 tc:kpi_workflow_success_rate_v1 a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
@@ -27,7 +27,7 @@ tc:kpi_silent_failure_rate_v1 a tc:MetricResult ; tc:definition tc:silent_failur
     tc:numerator 44 ; tc:denominator 312 ; tc:value 0.141 .
 
 tc:kpi_failure_detection_recall_v1 a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1 ;
-    tc:numerator 9 ; tc:denominator 53 ; tc:value 0.1698 .
+    tc:numerator 44 ; tc:denominator 88 ; tc:value 0.5 .
 
 tc:kpi_recovery_success_rate_v1 a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1 ;
     tc:numerator 42 ; tc:denominator 51 ; tc:value 0.8235 .
@@ -54,7 +54,7 @@ tc:kpi_failure_recurrence_rate_v1 a tc:MetricResult ; tc:definition tc:failure_r
     tc:numerator 41 ; tc:denominator 53 ; tc:value 0.7736 .
 
 tc:wset_v1_report_summary a tc:ObservationSet ; rdfs:label "실행 묶음 v1_report_summary"@ko ;
-    wf:scope "version=v1 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v1 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 98 ; wf:independentEvaluations 98 .
 
 tc:kpi_workflow_success_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
@@ -73,7 +73,7 @@ tc:kpi_silent_failure_rate_v1_report_summary a tc:MetricResult ; tc:definition t
     tc:numerator 10 ; tc:denominator 98 ; tc:value 0.102 .
 
 tc:kpi_failure_detection_recall_v1_report_summary a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
-    tc:numerator 3 ; tc:denominator 13 ; tc:value 0.2308 .
+    tc:numerator 4 ; tc:denominator 14 ; tc:value 0.2857 .
 
 tc:kpi_recovery_success_rate_v1_report_summary a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_report_summary ;
     tc:numerator 4 ; tc:denominator 7 ; tc:value 0.5714 .
@@ -100,7 +100,7 @@ tc:kpi_failure_recurrence_rate_v1_report_summary a tc:MetricResult ; tc:definiti
     tc:numerator 9 ; tc:denominator 13 ; tc:value 0.6923 .
 
 tc:wset_v1_table_extraction a tc:ObservationSet ; rdfs:label "실행 묶음 v1_table_extraction"@ko ;
-    wf:scope "version=v1 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v1 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 109 ; wf:independentEvaluations 109 .
 
 tc:kpi_workflow_success_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
@@ -119,7 +119,7 @@ tc:kpi_silent_failure_rate_v1_table_extraction a tc:MetricResult ; tc:definition
     tc:numerator 20 ; tc:denominator 109 ; tc:value 0.1835 .
 
 tc:kpi_failure_detection_recall_v1_table_extraction a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
-    tc:numerator 3 ; tc:denominator 23 ; tc:value 0.1304 .
+    tc:numerator 22 ; tc:denominator 42 ; tc:value 0.5238 .
 
 tc:kpi_recovery_success_rate_v1_table_extraction a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_table_extraction ;
     tc:numerator 20 ; tc:denominator 23 ; tc:value 0.8696 .
@@ -146,7 +146,7 @@ tc:kpi_failure_recurrence_rate_v1_table_extraction a tc:MetricResult ; tc:defini
     tc:numerator 18 ; tc:denominator 23 ; tc:value 0.7826 .
 
 tc:wset_v1_code_fix a tc:ObservationSet ; rdfs:label "실행 묶음 v1_code_fix"@ko ;
-    wf:scope "version=v1 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v1 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 105 ; wf:independentEvaluations 105 .
 
 tc:kpi_workflow_success_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
@@ -165,7 +165,7 @@ tc:kpi_silent_failure_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:sile
     tc:numerator 14 ; tc:denominator 105 ; tc:value 0.1333 .
 
 tc:kpi_failure_detection_recall_v1_code_fix a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
-    tc:numerator 3 ; tc:denominator 17 ; tc:value 0.1765 .
+    tc:numerator 18 ; tc:denominator 32 ; tc:value 0.5625 .
 
 tc:kpi_recovery_success_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v1_code_fix ;
     tc:numerator 18 ; tc:denominator 21 ; tc:value 0.8571 .
@@ -192,7 +192,7 @@ tc:kpi_failure_recurrence_rate_v1_code_fix a tc:MetricResult ; tc:definition tc:
     tc:numerator 14 ; tc:denominator 17 ; tc:value 0.8235 .
 
 tc:wset_v2 a tc:ObservationSet ; rdfs:label "실행 묶음 v2"@ko ;
-    wf:scope "version=v2" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v2" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 360 ; wf:evaluatedCount 267 ; wf:independentEvaluations 267 .
 
 tc:kpi_workflow_success_rate_v2 a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
@@ -211,7 +211,7 @@ tc:kpi_silent_failure_rate_v2 a tc:MetricResult ; tc:definition tc:silent_failur
     tc:numerator 17 ; tc:denominator 267 ; tc:value 0.0637 .
 
 tc:kpi_failure_detection_recall_v2 a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2 ;
-    tc:numerator 0 ; tc:denominator 17 ; tc:value 0.0 .
+    tc:numerator 24 ; tc:denominator 41 ; tc:value 0.5854 .
 
 tc:kpi_recovery_success_rate_v2 a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
     tc:numerator 29 ; tc:denominator 29 ; tc:value 1.0 .
@@ -238,7 +238,7 @@ tc:kpi_failure_recurrence_rate_v2 a tc:MetricResult ; tc:definition tc:failure_r
     tc:numerator 7 ; tc:denominator 17 ; tc:value 0.4118 .
 
 tc:wset_v2_report_summary a tc:ObservationSet ; rdfs:label "실행 묶음 v2_report_summary"@ko ;
-    wf:scope "version=v2 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v2 task=report_summary" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 92 ; wf:independentEvaluations 92 .
 
 tc:kpi_workflow_success_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
@@ -257,7 +257,7 @@ tc:kpi_silent_failure_rate_v2_report_summary a tc:MetricResult ; tc:definition t
     tc:numerator 12 ; tc:denominator 92 ; tc:value 0.1304 .
 
 tc:kpi_failure_detection_recall_v2_report_summary a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
-    tc:numerator 0 ; tc:denominator 12 ; tc:value 0.0 .
+    tc:numerator 4 ; tc:denominator 16 ; tc:value 0.25 .
 
 tc:kpi_recovery_success_rate_v2_report_summary a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_report_summary ;
     tc:numerator 8 ; tc:denominator 8 ; tc:value 1.0 .
@@ -284,7 +284,7 @@ tc:kpi_failure_recurrence_rate_v2_report_summary a tc:MetricResult ; tc:definiti
     tc:numerator 6 ; tc:denominator 12 ; tc:value 0.5 .
 
 tc:wset_v2_table_extraction a tc:ObservationSet ; rdfs:label "실행 묶음 v2_table_extraction"@ko ;
-    wf:scope "version=v2 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v2 task=table_extraction" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 89 ; wf:independentEvaluations 89 .
 
 tc:kpi_workflow_success_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
@@ -303,7 +303,7 @@ tc:kpi_silent_failure_rate_v2_table_extraction a tc:MetricResult ; tc:definition
     tc:numerator 1 ; tc:denominator 89 ; tc:value 0.0112 .
 
 tc:kpi_failure_detection_recall_v2_table_extraction a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
-    tc:numerator 0 ; tc:denominator 1 ; tc:value 0.0 .
+    tc:numerator 6 ; tc:denominator 7 ; tc:value 0.8571 .
 
 tc:kpi_recovery_success_rate_v2_table_extraction a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_table_extraction ;
     tc:numerator 6 ; tc:denominator 6 ; tc:value 1.0 .
@@ -330,7 +330,7 @@ tc:kpi_failure_recurrence_rate_v2_table_extraction a tc:MetricResult ; tc:defini
     tc:numerator 0 ; tc:denominator 1 ; tc:value 0.0 .
 
 tc:wset_v2_code_fix a tc:ObservationSet ; rdfs:label "실행 묶음 v2_code_fix"@ko ;
-    wf:scope "version=v2 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:0be862e9e5631157b0a59757b9c726b9cf0fcaed0995e0beab0e36a3eaa9d14d" ;
+    wf:scope "version=v2 task=code_fix" ; wf:fromLog "data/runs/execution-log.jsonl sha256:ac1b9de0ac110e3c3b77e6ee41595fb0d03e7a3774781f212452a24b5d951f67" ;
     wf:runCount 120 ; wf:evaluatedCount 86 ; wf:independentEvaluations 86 .
 
 tc:kpi_workflow_success_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
@@ -349,7 +349,7 @@ tc:kpi_silent_failure_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:sile
     tc:numerator 4 ; tc:denominator 86 ; tc:value 0.0465 .
 
 tc:kpi_failure_detection_recall_v2_code_fix a tc:MetricResult ; tc:definition tc:failure_detection_recall_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
-    tc:numerator 0 ; tc:denominator 4 ; tc:value 0.0 .
+    tc:numerator 14 ; tc:denominator 18 ; tc:value 0.7778 .
 
 tc:kpi_recovery_success_rate_v2_code_fix a tc:MetricResult ; tc:definition tc:recovery_success_rate_v1_0 ; tc:fromSet tc:wset_v2_code_fix ;
     tc:numerator 15 ; tc:denominator 15 ; tc:value 1.0 .

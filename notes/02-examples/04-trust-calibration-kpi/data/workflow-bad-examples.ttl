@@ -1,0 +1,38 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix wm:   <https://mso.dev/ontology/work-memory#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+@prefix wf:   <https://example.org/workflow-optimization#> .
+
+# 일부러 규칙을 어긴 예시. 정상 데이터에는 넣지 않는다 (SHACL 이 잡는지 확인용).
+
+# 1) 버전·업무 유형이 없는 실행
+wf:bad_run a wf:WorkflowRun ; wf:context wf:ctx_complete .
+
+# 2) 미평가를 분모에 넣은 성공률 (분모 = 전체 실행 수)
+tc:bad_wsr_with_unevaluated a tc:MetricResult ;
+    tc:definition tc:workflow_success_rate_v1_0 ; tc:fromSet tc:wset_v2 ;
+    tc:numerator 250 ; tc:denominator 360 ; tc:value 0.6944 .
+
+# 3) 독립 평가가 없는 묶음으로 계산한 조용한 실패율
+tc:wset_bad_no_eval a tc:ObservationSet ; wf:runCount 40 ; wf:evaluatedCount 0 ; wf:independentEvaluations 0 .
+tc:bad_silent_failure a tc:MetricResult ;
+    tc:definition tc:silent_failure_rate_v1_0 ; tc:fromSet tc:wset_bad_no_eval ;
+    tc:numerator 0 ; tc:denominator 0 ; tc:value 0.0 .
+
+# 4) 개선 전 성과와 검증 방법이 없는 제안
+wf:bad_proposal a wf:OptimizationProposal ;
+    prov:wasAttributedTo wf:optimizer ; wf:targetsStep wf:step_draft ;
+    tc:basedOn tc:kpi_rework_rate_v1 ;
+    wf:failureCondition "초안 재작업이 많음" ; wf:proposedChange "더 큰 모델로 교체" ;
+    wf:expectedEffect "재작업 감소" ; wf:expectedCost "모델 비용 증가" .
+
+# 5) 승인 없이 반영한 정책 개정, 되돌릴 버전도 없음
+wf:bad_revision a wf:PolicyRevision ;
+    wf:implements wf:bad_proposal ; wf:producesVersion wf:wfv_v2 .
+
+# 6) 승인 결정이 검토하지 않은 제안(요약 전량 검토는 보류됨)까지 반영한 개정
+wf:bad_revision_scope a wf:PolicyRevision ;
+    wf:approvedBy wf:ud_v2 ; wf:implements wf:prop_context_gate , wf:bad_proposal ;
+    wf:producesVersion wf:wfv_v2 ; wf:rollbackTo wf:wfv_v1 .

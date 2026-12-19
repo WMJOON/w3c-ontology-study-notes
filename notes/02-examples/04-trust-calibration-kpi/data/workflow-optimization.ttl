@@ -1,0 +1,112 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix wm:   <https://mso.dev/ontology/work-memory#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+@prefix wf:   <https://example.org/workflow-optimization#> .
+
+# =============================================================================
+# ABox (최적화 층): 개선 제안 → 사용자 승인 → 정책 개정 → 효과 측정
+# 제안은 분석이 만들고(읽기 전용), 반영은 사람이 승인한 뒤에만 한다. 모든 내용은 가상.
+# 근거(tc:basedOn)는 data/workflow-kpis.ttl 의 MetricResult 를 가리킨다.
+# =============================================================================
+
+wf:optimizer a prov:SoftwareAgent ; rdfs:label "워크플로 최적화 분석 (읽기 전용)"@ko .
+wf:owner a prov:Person ; rdfs:label "워크플로 담당자 (가상)"@ko .
+
+# ─── 개선 제안 ───
+wf:prop_context_gate a wf:OptimizationProposal ;
+    rdfs:label "gather 에 필수 항목 누락 게이트 추가"@ko ;
+    prov:wasAttributedTo wf:optimizer ; prov:generatedAtTime "2026-11-12T10:00:00+09:00"^^xsd:dateTime ;
+    wf:targetsStep wf:step_gather ;
+    wf:baseline tc:kpi_step_success_rate_gather_v1 ;
+    tc:basedOn tc:kpi_step_success_rate_gather_v1 , tc:kpi_silent_failure_rate_v1 ;
+    wf:failureCondition "missing_fields 맥락에서 gather 가 최초 오류인 실패가 많고(사후 평균 약 39~44%), 대부분 경보 없이 전달됨" ;
+    wf:proposedChange "필수 항목 누락은 규칙으로 먼저 확인하고, 누락이면 모델 실행 전에 사용자에게 되묻는다" ;
+    wf:expectedEffect "missing_fields 맥락의 gather 원천 실패 감소" ;
+    wf:expectedCost "되묻기 턴 1회 추가 (사용자 응답 대기)" ;
+    wf:verificationMethod "같은 기간에 게이트 유무를 나눠 돌려 missing_fields 실행의 실패율 비교" .
+
+wf:prop_route_extraction a wf:OptimizationProposal ;
+    rdfs:label "표 추출 업무의 extract 단계를 model_B 로 배치"@ko ;
+    prov:wasAttributedTo wf:optimizer ; prov:generatedAtTime "2026-11-12T10:00:00+09:00"^^xsd:dateTime ;
+    wf:targetsStep wf:step_extract ;
+    wf:baseline tc:kpi_workflow_success_rate_v1_table_extraction ;
+    tc:basedOn tc:kpi_workflow_success_rate_v1_table_extraction , tc:kpi_step_success_rate_extract_v1 ;
+    wf:failureCondition "table_extraction 에서 model_A 의 extract 원천 실패가 맥락이 완전해도 남음" ;
+    wf:proposedChange "table_extraction 의 extract 자원을 model_B 로 바꾼다 (다른 업무는 유지)" ;
+    wf:expectedEffect "table_extraction 성공률 상승" ;
+    wf:expectedCost "model_B 운영 추가 (단가는 model_A 보다 낮음)" ;
+    wf:verificationMethod "table_extraction 만 놓고 맥락 구성을 맞춘 성공률 비교, 이후 동시 실험" .
+
+wf:prop_rule_verify a wf:OptimizationProposal ;
+    rdfs:label "표 추출·코드 수정 검증을 규칙 엔진으로 교체"@ko ;
+    prov:wasAttributedTo wf:optimizer ; prov:generatedAtTime "2026-11-12T10:00:00+09:00"^^xsd:dateTime ;
+    wf:targetsStep wf:step_verify ;
+    wf:baseline tc:kpi_failure_detection_recall_v1 ;
+    tc:basedOn tc:kpi_failure_detection_recall_v1 , tc:kpi_silent_failure_rate_v1 ;
+    wf:failureCondition "LLM 자체 검증의 실패 탐지 재현율이 낮아 조용한 실패가 많음" ;
+    wf:proposedChange "스키마 검사(표 추출)와 테스트 실행(코드 수정)으로 검증. 보고서 요약은 규칙화할 수 없어 유지" ;
+    wf:expectedEffect "탐지 재현율 상승, 조용한 실패 감소, 검증 비용 감소" ;
+    wf:expectedCost "검증 규칙·테스트 작성과 유지" ;
+    wf:verificationMethod "업무 유형별 탐지 재현율과 조용한 실패율을 독립 평가 기준으로 비교" .
+
+wf:prop_local_restart a wf:OptimizationProposal ;
+    rdfs:label "경보가 짚은 단계부터 재실행"@ko ;
+    prov:wasAttributedTo wf:optimizer ; prov:generatedAtTime "2026-11-12T10:00:00+09:00"^^xsd:dateTime ;
+    wf:targetsStep wf:step_verify ;
+    wf:baseline tc:kpi_recovery_success_rate_v1 ;
+    tc:basedOn tc:kpi_recovery_success_rate_v1 , tc:kpi_rework_rate_v1 , tc:kpi_execution_cost_per_run_v1 ;
+    wf:failureCondition "경보가 나면 처음부터 다시 실행해 비용이 들고, 맥락 누락은 다시 해도 그대로라 복구가 실패함" ;
+    wf:proposedChange "규칙 엔진이 결함 위치를 짚으면 그 단계부터 재실행, 두 번째 경보에서 사람에게 넘김" ;
+    wf:expectedEffect "복구 성공률 상승, 재작업 비용 감소" ;
+    wf:expectedCost "결함 위치 판정 규칙" ;
+    wf:verificationMethod "경보가 난 실행끼리 복구 성공률과 실행당 비용 비교" .
+
+# 근거가 부족해 보류한 제안 (승인되지 않음)
+wf:prop_summary_review a wf:OptimizationProposal ;
+    rdfs:label "보고서 요약 전량 사람 검토"@ko ;
+    prov:wasAttributedTo wf:optimizer ; prov:generatedAtTime "2026-11-12T10:00:00+09:00"^^xsd:dateTime ;
+    wf:targetsStep wf:step_verify ;
+    wf:baseline tc:kpi_workflow_success_rate_v1_report_summary ;
+    tc:basedOn tc:kpi_workflow_success_rate_v1_report_summary ;
+    wf:failureCondition "report_summary 의 조용한 실패가 규칙화되지 않는 검증 단계에서 남음" ;
+    wf:proposedChange "보고서 요약은 모두 사람이 검토" ;
+    wf:expectedEffect "조용한 실패 감소" ;
+    wf:expectedCost "실행당 사람 비용 1.5 (모델 비용의 약 70배)" ;
+    wf:verificationMethod "표본 업무에서 사람 검토 유무 비교" .
+
+# ─── 사용자 승인 (03 예제의 wm:UserDecision 재사용) ───
+wf:ud_v2 a wm:UserDecision ;
+    rdfs:label "v2 개정 승인: 제안 4건 채택, 요약 전량 검토는 보류"@ko ;
+    prov:wasAttributedTo wf:owner ; prov:generatedAtTime "2026-11-14T15:00:00+09:00"^^xsd:dateTime ;
+    tc:basedOn wf:prop_context_gate , wf:prop_route_extraction , wf:prop_rule_verify ,
+               wf:prop_local_restart , wf:prop_summary_review ;
+    tc:rationale "비용 대비 효과가 분명한 4건만 채택. 요약 전량 검토는 비용이 커서 보류하고, 조용한 실패 표본 조사부터." ;
+    wm:status "active" .
+
+# ─── 정책 개정 ───
+wf:rev_v2 a wf:PolicyRevision ;
+    rdfs:label "v1 → v2 정책 개정"@ko ;
+    wf:approvedBy wf:ud_v2 ;
+    wf:implements wf:prop_context_gate , wf:prop_route_extraction , wf:prop_rule_verify , wf:prop_local_restart ;
+    wf:producesVersion wf:wfv_v2 ;
+    wf:rollbackTo wf:wfv_v1 ;
+    prov:startedAtTime "2026-11-16T00:00:00+09:00"^^xsd:dateTime ;
+    wf:effectResult tc:kpi_workflow_success_rate_v2_table_extraction ,
+                    tc:kpi_workflow_success_rate_v2_code_fix ,
+                    tc:kpi_workflow_success_rate_v2_report_summary ,
+                    tc:kpi_failure_detection_recall_v2 , tc:kpi_silent_failure_rate_v2 .
+
+# ─── 회고와 원칙 (03 예제의 승격 사다리 재사용) ───
+wf:ep_context_missing a wm:Episode ;
+    rdfs:label "v1 맥락 누락 실패 회고"@ko ;
+    tc:basedOn tc:kpi_step_success_rate_gather_v1 ;
+    wm:showsPattern wf:pt_context_propagation .
+wf:pt_context_propagation a wm:Pattern ;
+    rdfs:label "맥락 누락은 경보 없이 하류로 전파된다"@ko ;
+    wm:crystallizedIn wf:pr_deterministic_gate .
+wf:pr_deterministic_gate a wm:Principle ;
+    rdfs:label "결정론적으로 확인할 수 있는 누락은 모델 전에 규칙으로 막는다"@ko ;
+    wm:guardsStep wf:step_gather ;
+    wm:status "active" .

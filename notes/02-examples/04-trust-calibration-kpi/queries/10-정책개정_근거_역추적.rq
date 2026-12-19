@@ -1,0 +1,18 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+PREFIX wf:   <https://example.org/workflow-optimization#>
+PREFIX wm:   <https://mso.dev/ontology/work-memory#>
+
+# 10. 정책 개정 → 승인 결정 → 반영한 제안 → 근거 지표 → 관측 묶음 → 원본 로그.
+#     어떤 관측이 정책 변경의 근거였는지, 승인되지 않은 제안은 무엇인지 함께 본다.
+SELECT ?revision ?decision ?proposal ?adopted ?evidence ?value ?log
+WHERE {
+  ?revision a wf:PolicyRevision ; wf:approvedBy ?decision .
+  ?decision tc:basedOn ?proposal .
+  ?proposal a wf:OptimizationProposal ; tc:basedOn ?evidence .
+  BIND(EXISTS { ?revision wf:implements ?proposal } AS ?adopted)
+  ?evidence tc:fromSet ?set .
+  OPTIONAL { ?evidence tc:value ?value }
+  ?set wf:fromLog ?log .
+}
+ORDER BY DESC(?adopted) ?proposal ?evidence
