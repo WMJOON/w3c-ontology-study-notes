@@ -93,7 +93,9 @@ class PlantedStructure(unittest.TestCase):
     def setUpClass(cls):
         cls.ev = wl.evaluated(wl.load())
 
-    def test_model_b_extracts_better(self):
+    def test_v2_table_extraction_fewer_extract_origin_failures(self):
+        # v2 의 표 추출은 model_B·규칙 검증·국소 재시작이 한꺼번에 바뀌었다.
+        # 이 테스트는 "합친 효과"만 확인하며 model_B 단독 효과를 증명하지 않는다.
         tbl = [r for r in self.ev if r["task_type"] == "table_extraction"]
         a = [r for r in tbl if r["extract_resource"] == "model_A"]
         b = [r for r in tbl if r["extract_resource"] == "model_B"]
@@ -115,6 +117,16 @@ class PlantedStructure(unittest.TestCase):
         self.assertGreater(rate(mf, f), 3 * rate(cp, f))
         origins = [r["first_error_step"] for r in v1 if r["first_error_step"]]
         self.assertEqual(max(set(origins), key=origins.count), "gather")
+
+
+class GraphQueries(unittest.TestCase):
+    def test_q07_covers_every_failure_origin(self):
+        s = cg.store()
+        _, rows = cg.run_query(s, "07-실패_최초오류_역추적.rq")
+        n = len(list(s.query("PREFIX wf: <https://example.org/workflow-optimization#> "
+                             "SELECT ?fe WHERE { ?fe a wf:FailureEvent ; wf:firstErrorAt ?o }")))
+        self.assertGreater(n, 0)
+        self.assertEqual(len(rows), n)
 
 
 class Leakage(unittest.TestCase):

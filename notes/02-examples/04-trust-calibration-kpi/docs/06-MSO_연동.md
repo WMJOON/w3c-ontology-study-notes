@@ -15,9 +15,16 @@
 
 ## 6.2 최적화 루프
 
-```
-Execute → Observe → Evaluate → Analyze → Propose → Approve → Revise → Execute
- 실행      로그       독립 평가    분석      제안       사용자 승인   정책 개정
+```mermaid
+flowchart LR
+  E["Execute<br>실행"] --> O["Observe<br>로그·KPI"]
+  O --> V["Evaluate<br>독립 평가"]
+  V --> A["Analyze<br>분석"]
+  A --> P["Propose<br>개선 제안"]
+  P --> H{{"Approve<br>사용자 승인"}}
+  H --> R["Revise<br>정책 개정"]
+  R --> E
+  R -.->|개선 안 되면 rollbackTo| E
 ```
 
 | 단계 | 산출물 | 누가 |

@@ -3,7 +3,7 @@ PREFIX wf:   <https://example.org/workflow-optimization#>
 
 # 09. 최초 오류가 난 단계 실행의 산출물을 직접·간접으로 입력으로 쓴 하류 단계 실행.
 #     실패가 어디까지 번졌는지, 어디서부터 다시 실행해야 하는지 본다.
-SELECT ?run ?originStep (GROUP_CONCAT(DISTINCT ?downStep; separator=" → ") AS ?affected) (COUNT(DISTINCT ?down) AS ?n)
+SELECT ?run ?originStep (GROUP_CONCAT(DISTINCT ?downStep; separator=", ") AS ?affected) (COUNT(DISTINCT ?down) AS ?n)
 WHERE {
   ?fe a wf:FailureEvent ; wf:firstErrorAt ?origin .
   ?origin wf:partOfRun ?run ; wf:executesStep ?os .
