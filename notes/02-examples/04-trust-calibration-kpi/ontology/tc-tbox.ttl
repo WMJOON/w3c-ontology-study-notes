@@ -150,8 +150,8 @@ tc:signalOf a owl:ObjectProperty ; rdfs:domain tc:BehaviorIndicator ;
 tc:assesses a owl:ObjectProperty ; rdfs:domain tc:IndicatorAssessment ; rdfs:range tc:BehaviorIndicator .
 tc:target a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:string .
 tc:rank a owl:DatatypeProperty ; rdfs:range xsd:integer .
-tc:rateWhenFail a owl:DatatypeProperty ; rdfs:range xsd:decimal .
-tc:rateWhenOk a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+tc:ratePositive a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "양성 집단(AI 실패 또는 과잉 의존)에서 이 행동이 나온 비율"@ko .
+tc:rateNegative a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "음성 집단에서 이 행동이 나온 비율"@ko .
 tc:pValueAdjusted a owl:DatatypeProperty ; rdfs:range xsd:double ;
     rdfs:label "Fisher 정확 검정 p 값 (Benjamini-Hochberg 보정)"@ko .
 tc:singleAuc a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
@@ -160,3 +160,15 @@ tc:permutationImportance a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
     rdfs:label "전체 모델에서 이 지표를 섞었을 때 AUC 감소량"@ko .
 tc:modelAuc a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:decimal ;
     rdfs:label "모든 지표를 함께 쓴 모델의 교차검증 AUC"@ko .
+
+# RAIR v1.1: 최초 판단이 조언 전에 잠긴 에피소드만 센다
+tc:hLocked a owl:DatatypeProperty ; rdfs:domain tc:Episode ; rdfs:range xsd:boolean ;
+    rdfs:label "최초 판단 H 가 AI 조언 표시 전에 잠겼는가"@ko .
+tc:requiresLockedJudgment a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:boolean ;
+    rdfs:label "조언 전에 잠긴 최초 판단만 인정하는 지표인가"@ko .
+tc:phase a owl:DatatypeProperty ; rdfs:domain tc:BehaviorIndicator ; rdfs:range xsd:string ;
+    rdfs:label "행동을 알 수 있는 시점 (pre_decision · at_decision · post_decision)"@ko .
+tc:featurePhases a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:string ;
+    rdfs:label "분석에 입력으로 쓴 지표의 시점"@ko .
+tc:population a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:string ;
+    rdfs:label "분석 대상 에피소드 집단"@ko .

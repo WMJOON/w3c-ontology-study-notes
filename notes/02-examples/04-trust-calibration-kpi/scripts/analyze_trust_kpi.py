@@ -86,9 +86,9 @@ def main():
     print("\n[01] 에피소드에서 다시 센 값 (Constraint 적용)")
     _, rows = run(s, "01-지표_재계산.rq")
     recomputed = {}
-    print(f"  {'set':8} {'n':>4} {'수용률':>7} {'H없음':>5} {'RAIR':>14} {'RSR':>14}")
-    for st, n, acc, miss, rd, rn, sd, sn in rows:
-        n, acc, miss, rd, rn, sd, sn = (int(x.value) for x in (n, acc, miss, rd, rn, sd, sn))
+    print(f"  {'set':8} {'n':>4} {'수용률':>7} {'H없음':>5} {'RAIR v1.0':>14} {'RAIR v1.1':>14} {'RSR':>14}")
+    for st, n, acc, miss, rd, rn, ld, ln, sd, sn in rows:
+        n, acc, miss, rd, rn, ld, ln, sd, sn = (int(x.value) for x in (n, acc, miss, rd, rn, ld, ln, sd, sn))
         def fmt(k, nu, de):
             if miss > 0:
                 recomputed[(short(st), k)] = "계산 불가"
@@ -96,7 +96,7 @@ def main():
             r = ratio(nu, de)
             recomputed[(short(st), k)] = r if r is not None else "미정의"
             return f"{nu}/{de}={r:.2%}" if r is not None else "미정의(분모0)"
-        print(f"  {short(st):8} {n:>4} {acc/n:>7.1%} {miss:>5} {fmt('rair', rn, rd):>14} {fmt('rsr', sn, sd):>14}")
+        print(f"  {short(st):8} {n:>4} {acc/n:>7.1%} {miss:>5} {fmt('rair', rn, rd):>14} {fmt('rair11', ln, ld):>14} {fmt('rsr', sn, sd):>14}")
 
     print("\n  저장된 MetricResult 와 대조")
     q = f"""PREFIX tc: <{TC}>
@@ -105,7 +105,8 @@ def main():
       OPTIONAL {{ ?r tc:value ?v }} OPTIONAL {{ ?r tc:undefinedReason ?reason }} }} ORDER BY ?r"""
     mismatch = 0
     for row in s.query(q):
-        key = (short(row["set"]), "rair" if "rair" in row["def"].value else "rsr")
+        d = row["def"].value
+        key = (short(row["set"]), "rair11" if d.endswith("rair_v1_1") else "rair" if "rair" in d else "rsr")
         exp = recomputed.get(key)
         got = num(row["v"]) if row["v"] is not None else "계산 불가"
         ok = (exp == got) if not isinstance(exp, Decimal) else (isinstance(got, Decimal) and abs(exp - got) < Decimal("0.0001"))

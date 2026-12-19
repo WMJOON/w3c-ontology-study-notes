@@ -36,10 +36,10 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 |---|---|---|
 | **0** | [00-KPI_해설.md](docs/00-KPI_해설.md) | **먼저 읽기:** 에피소드 기록(H·A·F), 네 칸 표, 수용률·RAIR·RSR을 P2 데이터로 계산하고 같은 수용률 80%가 정반대 상황일 수 있음을 비교 |
 | **1** | [01-root와_leaf_온톨로지_구조.md](docs/01-root와_leaf_온톨로지_구조.md) | root(지표 정의)와 leaf(수용률)의 차이, TBox 두 층, 판단을 관계가 아닌 개체로 두는 이유 |
-| **2** | [02-제약과_재계산.md](docs/02-제약과_재계산.md) | SHACL 품질 게이트(정상 PASS, 위반 4종 적발), 에피소드에서 RAIR·RSR 재계산과 저장값 대조 |
+| **2** | [02-제약과_재계산.md](docs/02-제약과_재계산.md) | SHACL 품질 게이트(정상 PASS, 위반 예시 6개 적발), 에피소드에서 RAIR v1.0·v1.1·RSR 재계산과 저장값 대조 |
 | **3** | [03-판단_추적과_갱신.md](docs/03-판단_추적과_갱신.md) | SPARQL 4종: 미확인 판단, 개입의 출발 해석 역추적, 정의 버전 변경 뒤 유효성, 해석 규칙 승격 후보, 델타 |
 | **4** | [04-분석도구_연동.md](docs/04-분석도구_연동.md) | 제품 분석 도구(예: Mixpanel·Amplitude)에서 API로 leaf를 가져올 때 이벤트 정의·조회 실행을 남기는 법, 이벤트 정의 변경 영향 질의 |
-| **5** | [05-행동지표_분석.md](docs/05-행동지표_분석.md) | 출처 확인 후 수정·되돌림 같은 행동 지표를 정의하고, AI 실패와 가장 연관된 지표를 통계·머신러닝으로 순위 매기기 |
+| **5** | [05-행동지표_분석.md](docs/05-행동지표_분석.md) | 행동 지표를 알 수 있는 시점별로 정의하고, AI 실패와 과잉 의존을 따로 나눠 가장 연관된 지표를 통계·머신러닝으로 순위 매기기 |
 
 ---
 
@@ -48,7 +48,7 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 | 폴더 | 파일 | 역할 |
 |---|---|---|
 | `ontology/` | [tc-tbox.ttl](ontology/tc-tbox.ttl) | **TBox·RBox:** root 층(지표 정의·바인딩·계산 규칙·제약·관측 묶음·`MetricResult`), 폐루프 층(`ProxyMetric` → `InterpretationJudgment` → `StateEstimate` → `CalibrationPolicy` → `Intervention` → `Outcome`), 전이 관계 `tc:basedOn` |
-| `data/` | [metrics.ttl](data/metrics.ttl) | **ABox (root):** RAIR·RSR·수용률 정의, RAIR v1.1 개정, 제약 2종, 기간 P1~P3, 저장된 `MetricResult` 6개 |
+| `data/` | [metrics.ttl](data/metrics.ttl) | **ABox (root):** RAIR·RSR·수용률 정의, RAIR v1.1 개정(조언 전 잠금 조건), 제약 2종, 기간 P1~P3, 저장된 `MetricResult` 8개 |
 | `data/` | [episodes.ttl](data/episodes.ttl) | **ABox (관측):** 에피소드 325건 (H·A·F 정오와 수용 여부). [generate_episodes.py](scripts/generate_episodes.py)로 생성 |
 | `data/` | [judgments.ttl](data/judgments.ttl) | **ABox (해석):** leaf 관측 3개, 해석 판단 4개, 폐루프 두 갈래 |
 | `data/` | [analytics-catalog.ttl](data/analytics-catalog.ttl) | **ABox (수집):** 분석 도구(예시), 수용 이벤트 정의 v3·v4 |
@@ -57,7 +57,7 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 | `data/` | [behavior-indicators.ttl](data/behavior-indicators.ttl) | **ABox (행동 지표):** AI 실패 신호 후보 6개와 이벤트 규칙 |
 | `data/` | [behavior-events.csv](data/behavior-events.csv) | 에피소드별 행동 기록(가상, 표). [generate_behavior.py](scripts/generate_behavior.py)로 생성 |
 | `data/` | [indicator-assessment.ttl](data/indicator-assessment.ttl) | 지표 평가 결과(생성 파일). [rank_indicators.py](scripts/rank_indicators.py)로 생성 |
-| `data/` | [bad-examples.ttl](data/bad-examples.ttl) | 일부러 규칙을 어긴 예시 5개 (SHACL이 잡는지 확인용, 정상 데이터에는 미포함) |
+| `data/` | [bad-examples.ttl](data/bad-examples.ttl) | 일부러 규칙을 어긴 예시 6개 (SHACL이 잡는지 확인용, 정상 데이터에는 미포함) |
 | `shapes/` | [tc-shapes.ttl](shapes/tc-shapes.ttl) | **SHACL:** 판단 필수 정보, 확인한 판단의 사후 결과 연결, `MetricResult` 값/미정의 택일, 분모 0·최초 판단 누락 금지, 규칙 승격 조건 |
 | `queries/` | [01-지표_재계산.rq](queries/01-지표_재계산.rq) | 기간별 RAIR·RSR·수용률 분자·분모와 H 누락 수 |
 | `queries/` | [02-미확인_판단_탐지.rq](queries/02-미확인_판단_탐지.rq) | 사후 결과가 나왔는데 아직 `Open`인 판단 |

@@ -60,9 +60,15 @@ tc:op_acc_den a tc:OperandBinding ; tc:role "denominator" ; tc:condition "all" ;
 tc:rair_v1_1 a tc:MetricDefinition ;
     rdfs:label "RAIR v1.1 (조언 전 잠금 기록만 인정)"@ko ; tc:version "1.1" ;
     tc:requiresInitialJudgment true ;
+    tc:requiresLockedJudgment true ;
     tc:nextVersionOf tc:rair_v1_0 ;
     tc:hasRule tc:rule_ratio ;
-    tc:hasOperand tc:op_rair_num , tc:op_rair_den .
+    tc:hasOperand tc:op_rair11_num , tc:op_rair11_den .
+tc:HLocked a tc:ObservableProperty ; rdfs:label "최초 판단이 조언 전에 잠겼는가"@ko .
+tc:op_rair11_num a tc:OperandBinding ; tc:role "numerator" ; tc:condition "H=0, A=1, F=1, hLocked=true" ;
+    tc:boundTo tc:H , tc:A , tc:F , tc:Y , tc:HLocked .
+tc:op_rair11_den a tc:OperandBinding ; tc:role "denominator" ; tc:condition "H=0, A=1, hLocked=true" ;
+    tc:boundTo tc:H , tc:A , tc:Y , tc:HLocked .
 
 # ─── 출처와 관측 묶음 ───
 tc:src_service_log a tc:DataSource ; rdfs:label "실서비스 수용 로그 (가상)"@ko .
@@ -104,3 +110,15 @@ tc:result_rsr_P3 a tc:MetricResult ; rdfs:label "RSR P3"@ko ;
     tc:definition tc:rsr_v1_0 ; tc:fromSet tc:set_P3 ;
     tc:numerator 25 ; tc:denominator 30 ; tc:value 0.8333 ;
     tc:previousResult tc:result_rsr_P2 .
+
+# ─── RAIR v1.1 로 다시 계산한 결과 ───
+tc:result_rair11_P2 a tc:MetricResult ; rdfs:label "RAIR v1.1 P2"@ko ;
+    tc:definition tc:rair_v1_1 ; tc:fromSet tc:set_P2 ;
+    tc:numerator 36 ; tc:denominator 40 ; tc:value 0.90 ;
+    prov:wasRevisionOf tc:result_rair_P2 ;
+    rdfs:comment "P2 는 모든 최초 판단이 조언 전에 잠김. v1.0 과 같은 값."@ko .
+tc:result_rair11_P3 a tc:MetricResult ; rdfs:label "RAIR v1.1 P3"@ko ;
+    tc:definition tc:rair_v1_1 ; tc:fromSet tc:set_P3 ;
+    tc:numerator 30 ; tc:denominator 32 ; tc:value 0.9375 ;
+    prov:wasRevisionOf tc:result_rair_P3 ;
+    rdfs:comment "조언을 본 뒤 H 를 기록한 8건을 제외."@ko .

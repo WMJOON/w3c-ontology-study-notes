@@ -4,43 +4,95 @@
 
 # 생성 파일: scripts/rank_indicators.py. 직접 고치지 않는다. 가상 데이터 분석 결과.
 
-tc:analysis_indicators a tc:IndicatorAnalysis ;
-    tc:target "ai_fail (A=0)" ;
-    prov:endedAtTime "2026-12-19T11:30:29+00:00"^^xsd:dateTime ;
-    tc:modelAuc 0.8603 .
+tc:analysis_ai_fail_all a tc:IndicatorAnalysis ;
+    tc:target "ai_fail" ; tc:signalOf tc:AIFailure ;
+    tc:population "전체 에피소드" ;
+    tc:featurePhases "at_decision post_decision pre_decision" ;
+    prov:endedAtTime "2026-12-19T11:36:47+00:00"^^xsd:dateTime ;
+    tc:modelAuc 0.7817 .
 
-tc:assessment_source_then_edit a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_source_then_edit ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 1 ; tc:rateWhenFail 0.5139 ; tc:rateWhenOk 0.0514 ;
-    tc:pValueAdjusted "2.29209e-17"^^xsd:double ;
-    tc:singleAuc 0.7319 ; tc:permutationImportance 0.1767 .
+tc:assessment_ai_fail_all_source_then_edit a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_then_edit ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 1 ; tc:rateWhenFail 0.4028 ; tc:rateWhenOk 0.0198 ;
+    tc:pValueAdjusted "4.09419e-16"^^xsd:double ;
+    tc:singleAuc 0.6911 ; tc:permutationImportance 0.1581 .
 
-tc:assessment_undo_5min a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_undo_5min ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 2 ; tc:rateWhenFail 0.3472 ; tc:rateWhenOk 0.0593 ;
-    tc:pValueAdjusted "9.60273e-09"^^xsd:double ;
-    tc:singleAuc 0.6442 ; tc:permutationImportance 0.0794 .
+tc:assessment_ai_fail_all_undo_5min a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_undo_5min ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 2 ; tc:rateWhenFail 0.0972 ; tc:rateWhenOk 0.0356 ;
+    tc:pValueAdjusted "0.0682226"^^xsd:double ;
+    tc:singleAuc 0.5307 ; tc:permutationImportance 0.0576 .
 
-tc:assessment_quick_accept a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_quick_accept ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 3 ; tc:rateWhenFail 0.3472 ; tc:rateWhenOk 0.5375 ;
-    tc:pValueAdjusted "0.00746954"^^xsd:double ;
-    tc:singleAuc 0.5947 ; tc:permutationImportance 0.0399 .
+tc:assessment_ai_fail_all_regenerate a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_regenerate ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 3 ; tc:rateWhenFail 0.2361 ; tc:rateWhenOk 0.0356 ;
+    tc:pValueAdjusted "2.56161e-06"^^xsd:double ;
+    tc:singleAuc 0.5994 ; tc:permutationImportance 0.0469 .
 
-tc:assessment_regenerate a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_regenerate ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 4 ; tc:rateWhenFail 0.2639 ; tc:rateWhenOk 0.0711 ;
-    tc:pValueAdjusted "5.91913e-05"^^xsd:double ;
-    tc:singleAuc 0.5969 ; tc:permutationImportance 0.0241 .
+tc:assessment_ai_fail_all_quick_accept a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_quick_accept ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 4 ; tc:rateWhenFail 0.1806 ; tc:rateWhenOk 0.4229 ;
+    tc:pValueAdjusted "0.000238332"^^xsd:double ;
+    tc:singleAuc 0.6209 ; tc:permutationImportance 0.0186 .
 
-tc:assessment_source_only a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_source_only ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 5 ; tc:rateWhenFail 0.2083 ; tc:rateWhenOk 0.1462 ;
-    tc:pValueAdjusted "0.247736"^^xsd:double ;
-    tc:singleAuc 0.5300 ; tc:permutationImportance -0.0004 .
+tc:assessment_ai_fail_all_source_opened a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_opened ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 5 ; tc:rateWhenFail 0.5278 ; tc:rateWhenOk 0.2609 ;
+    tc:pValueAdjusted "9.36212e-05"^^xsd:double ;
+    tc:singleAuc 0.6335 ; tc:permutationImportance -0.0076 .
 
-tc:assessment_long_dwell a tc:IndicatorAssessment ;
-    tc:assesses tc:ind_long_dwell ; prov:wasGeneratedBy tc:analysis_indicators ;
-    tc:rank 6 ; tc:rateWhenFail 0.2917 ; tc:rateWhenOk 0.2964 ;
+tc:assessment_ai_fail_all_long_dwell a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_long_dwell ; prov:wasGeneratedBy tc:analysis_ai_fail_all ;
+    tc:rank 6 ; tc:rateWhenFail 0.3750 ; tc:rateWhenOk 0.3360 ;
+    tc:pValueAdjusted "0.575007"^^xsd:double ;
+    tc:singleAuc 0.4620 ; tc:permutationImportance -0.0117 .
+
+tc:analysis_ai_fail_realtime a tc:IndicatorAnalysis ;
+    tc:target "ai_fail" ; tc:signalOf tc:AIFailure ;
+    tc:population "전체 에피소드" ;
+    tc:featurePhases "pre_decision" ;
+    prov:endedAtTime "2026-12-19T11:36:47+00:00"^^xsd:dateTime ;
+    tc:modelAuc 0.7006 .
+
+tc:assessment_ai_fail_realtime_source_opened a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_opened ; prov:wasGeneratedBy tc:analysis_ai_fail_realtime ;
+    tc:rank 1 ; tc:rateWhenFail 0.5278 ; tc:rateWhenOk 0.2609 ;
+    tc:pValueAdjusted "7.02159e-05"^^xsd:double ;
+    tc:singleAuc 0.6335 ; tc:permutationImportance 0.0946 .
+
+tc:assessment_ai_fail_realtime_regenerate a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_regenerate ; prov:wasGeneratedBy tc:analysis_ai_fail_realtime ;
+    tc:rank 2 ; tc:rateWhenFail 0.2361 ; tc:rateWhenOk 0.0356 ;
+    tc:pValueAdjusted "2.56161e-06"^^xsd:double ;
+    tc:singleAuc 0.5994 ; tc:permutationImportance 0.0769 .
+
+tc:assessment_ai_fail_realtime_long_dwell a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_long_dwell ; prov:wasGeneratedBy tc:analysis_ai_fail_realtime ;
+    tc:rank 3 ; tc:rateWhenFail 0.3750 ; tc:rateWhenOk 0.3360 ;
+    tc:pValueAdjusted "0.575007"^^xsd:double ;
+    tc:singleAuc 0.4620 ; tc:permutationImportance 0.0143 .
+
+tc:analysis_over_reliance a tc:IndicatorAnalysis ;
+    tc:target "over_reliance" ; tc:signalOf tc:OverReliance ;
+    tc:population "AI가 틀린 에피소드 (A=0)" ;
+    tc:featurePhases "pre_decision" ;
+    prov:endedAtTime "2026-12-19T11:36:47+00:00"^^xsd:dateTime ;
+    tc:modelAuc 0.7492 .
+
+tc:assessment_over_reliance_source_opened a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_opened ; prov:wasGeneratedBy tc:analysis_over_reliance ;
+    tc:rank 1 ; tc:rateWhenFail 0.1176 ; tc:rateWhenOk 0.6545 ;
+    tc:pValueAdjusted "0.000481379"^^xsd:double ;
+    tc:singleAuc 0.7773 ; tc:permutationImportance 0.2553 .
+
+tc:assessment_over_reliance_regenerate a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_regenerate ; prov:wasGeneratedBy tc:analysis_over_reliance ;
+    tc:rank 2 ; tc:rateWhenFail 0.0588 ; tc:rateWhenOk 0.2909 ;
+    tc:pValueAdjusted "0.0843482"^^xsd:double ;
+    tc:singleAuc 0.6121 ; tc:permutationImportance 0.0409 .
+
+tc:assessment_over_reliance_long_dwell a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_long_dwell ; prov:wasGeneratedBy tc:analysis_over_reliance ;
+    tc:rank 3 ; tc:rateWhenFail 0.3529 ; tc:rateWhenOk 0.3818 ;
     tc:pValueAdjusted "1"^^xsd:double ;
-    tc:singleAuc 0.4474 ; tc:permutationImportance -0.0051 .
+    tc:singleAuc 0.3758 ; tc:permutationImportance -0.0562 .

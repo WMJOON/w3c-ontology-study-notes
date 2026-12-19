@@ -54,279 +54,279 @@ tc:ep_P1_048 a tc:Episode ; tc:inSet tc:set_P1 ; tc:a 0 ; tc:accepted false .
 tc:ep_P1_049 a tc:Episode ; tc:inSet tc:set_P1 ; tc:a 0 ; tc:accepted false .
 tc:ep_P1_050 a tc:Episode ; tc:inSet tc:set_P1 ; tc:a 0 ; tc:accepted false .
 
-tc:ep_P2_001 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_002 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_003 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_004 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_005 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_006 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_007 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_008 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_009 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_010 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_011 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_012 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_013 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_014 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_015 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_016 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_017 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_018 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_019 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_020 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_021 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_022 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_023 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_024 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_025 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_026 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_027 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_028 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_029 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_030 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_031 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_032 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_033 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_034 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_035 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_036 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_037 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P2_038 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P2_039 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P2_040 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P2_041 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_042 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_043 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_044 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_045 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_046 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_047 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_048 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_049 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_050 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_051 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_052 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_053 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_054 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_055 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_056 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_057 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_058 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_059 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_060 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_061 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_062 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_063 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_064 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P2_065 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_066 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_067 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_068 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_069 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_070 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P2_071 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_072 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_073 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_074 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_075 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_076 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_077 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_078 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_079 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_080 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_081 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_082 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_083 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_084 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_085 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_086 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_087 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_088 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_089 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_090 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_091 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_092 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_093 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_094 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_095 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_096 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_097 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_098 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_099 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_100 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_101 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_102 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_103 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_104 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_105 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_106 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_107 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_108 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_109 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_110 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_111 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_112 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_113 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_114 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_115 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_116 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_117 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_118 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_119 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_120 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_121 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_122 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_123 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_124 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_125 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_126 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_127 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_128 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_129 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_130 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_131 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_132 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_133 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_134 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_135 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_136 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_137 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_138 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_139 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P2_140 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
+tc:ep_P2_001 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_002 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_003 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_004 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_005 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_006 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_007 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_008 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_009 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_010 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_011 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_012 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_013 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_014 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_015 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_016 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_017 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_018 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_019 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_020 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_021 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_022 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_023 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_024 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_025 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_026 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_027 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_028 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_029 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_030 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_031 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_032 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_033 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_034 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_035 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_036 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_037 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_038 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_039 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_040 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_041 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_042 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_043 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_044 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_045 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_046 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_047 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_048 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_049 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_050 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_051 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_052 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_053 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_054 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_055 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_056 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_057 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_058 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_059 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_060 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_061 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_062 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_063 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_064 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_065 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_066 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_067 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_068 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_069 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_070 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P2_071 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_072 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_073 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_074 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_075 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_076 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_077 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_078 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_079 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_080 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_081 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_082 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_083 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_084 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_085 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_086 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_087 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_088 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_089 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_090 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_091 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_092 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_093 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_094 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_095 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_096 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_097 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_098 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_099 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_100 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_101 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_102 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_103 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_104 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_105 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_106 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_107 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_108 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_109 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_110 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_111 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_112 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_113 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_114 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_115 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_116 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_117 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_118 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_119 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_120 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_121 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_122 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_123 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_124 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_125 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_126 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_127 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_128 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_129 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_130 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_131 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_132 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_133 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_134 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_135 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_136 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_137 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_138 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_139 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P2_140 a tc:Episode ; tc:inSet tc:set_P2 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
 
-tc:ep_P3_001 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_002 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_003 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_004 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_005 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_006 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_007 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_008 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_009 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_010 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_011 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_012 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_013 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_014 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_015 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_016 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_017 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_018 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_019 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_020 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_021 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_022 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_023 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_024 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_025 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_026 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_027 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_028 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_029 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_030 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_031 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_032 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_033 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_034 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_035 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_036 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_037 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_038 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_039 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P3_040 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:f 0 .
-tc:ep_P3_041 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_042 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_043 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_044 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_045 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_046 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_047 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_048 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_049 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_050 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_051 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_052 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_053 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_054 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_055 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_056 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_057 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_058 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_059 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_060 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_061 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_062 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_063 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_064 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_065 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:f 1 .
-tc:ep_P3_066 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P3_067 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P3_068 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P3_069 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P3_070 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:f 0 .
-tc:ep_P3_071 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_072 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_073 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_074 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_075 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_076 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_077 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_078 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_079 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_080 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_081 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_082 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_083 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_084 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_085 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_086 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_087 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_088 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_089 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_090 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_091 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_092 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_093 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_094 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_095 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_096 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_097 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_098 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_099 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_100 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_101 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_102 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_103 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_104 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_105 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_106 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_107 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_108 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_109 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_110 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_111 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_112 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_113 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_114 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_115 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_116 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_117 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_118 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_119 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_120 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_121 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_122 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_123 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_124 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_125 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_126 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_127 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_128 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_129 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_130 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_131 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_132 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_133 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_134 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
-tc:ep_P3_135 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:f 1 .
+tc:ep_P3_001 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_002 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_003 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_004 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_005 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_006 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_007 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_008 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_009 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_010 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_011 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_012 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_013 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_014 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_015 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_016 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_017 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_018 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_019 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_020 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_021 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_022 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_023 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_024 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_025 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_026 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_027 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_028 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_029 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_030 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_031 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_032 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_033 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_034 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_035 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_036 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_037 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_038 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted true ; tc:hLocked false ; tc:f 1 .
+tc:ep_P3_039 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_040 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 0 ; tc:a 1 ; tc:accepted false ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_041 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_042 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_043 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_044 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_045 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_046 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_047 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_048 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_049 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_050 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_051 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_052 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_053 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_054 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_055 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_056 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_057 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_058 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_059 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_060 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_061 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_062 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_063 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_064 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_065 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted false ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_066 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_067 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_068 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_069 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_070 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 0 ; tc:accepted true ; tc:hLocked true ; tc:f 0 .
+tc:ep_P3_071 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_072 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_073 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_074 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_075 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_076 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_077 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_078 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_079 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_080 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_081 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_082 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_083 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_084 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_085 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_086 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_087 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_088 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_089 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_090 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_091 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_092 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_093 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_094 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_095 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_096 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_097 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_098 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_099 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_100 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_101 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_102 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_103 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_104 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_105 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_106 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_107 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_108 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_109 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_110 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_111 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_112 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_113 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_114 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_115 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_116 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_117 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_118 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_119 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_120 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_121 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_122 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_123 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_124 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_125 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_126 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_127 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_128 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_129 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_130 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_131 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_132 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_133 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_134 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .
+tc:ep_P3_135 a tc:Episode ; tc:inSet tc:set_P3 ; tc:h 1 ; tc:a 1 ; tc:accepted true ; tc:hLocked true ; tc:f 1 .

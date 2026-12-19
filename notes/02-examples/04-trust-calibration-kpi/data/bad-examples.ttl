@@ -34,3 +34,10 @@ tc:bad_rule a tc:InterpretationRule ;
 tc:bad_query_run a tc:QueryRun ;
     tc:queryId "acceptance_rate_daily" ;
     prov:endedAtTime "2026-12-16T09:00:00+09:00"^^xsd:dateTime .
+
+# 6) 잠금 여부가 기록되지 않은 묶음으로 RAIR v1.1 값을 만든 결과 → 잠금 조건 위반
+tc:set_bad_lock a tc:ObservationSet ; rdfs:label "잠금 기록 없는 묶음 (위반 예시)"@ko .
+tc:ep_bad_lock a tc:Episode ; tc:inSet tc:set_bad_lock ; tc:h 0 ; tc:a 1 ; tc:f 1 ; tc:accepted true .
+tc:bad_rair11_without_lock a tc:MetricResult ;
+    tc:definition tc:rair_v1_1 ; tc:fromSet tc:set_bad_lock ;
+    tc:numerator 1 ; tc:denominator 1 ; tc:value 1.0 .

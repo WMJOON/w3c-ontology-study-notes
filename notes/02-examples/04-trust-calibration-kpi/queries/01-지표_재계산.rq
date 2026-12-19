@@ -3,6 +3,7 @@ PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX tc:   <https://example.org/trust-calibration#>
 
 # 01. 관측 묶음(기간)별로 RAIR·RSR·수용률의 분자·분모를 에피소드에서 다시 센다.
+#     rair11* 은 RAIR v1.1: 조언 전에 잠긴(hLocked=true) 최초 판단만 센다.
 #     H 가 빠진 에피소드 수(missingH)가 1 이상이면 RAIR·RSR 은 계산 불가(Constraint).
 SELECT ?set
        (COUNT(?ep) AS ?n)
@@ -10,12 +11,15 @@ SELECT ?set
        (SUM(IF(!BOUND(?h), 1, 0)) AS ?missingH)
        (SUM(IF(BOUND(?h) && ?h = 0 && ?a = 1, 1, 0)) AS ?rairDen)
        (SUM(IF(BOUND(?h) && ?h = 0 && ?a = 1 && ?f = 1, 1, 0)) AS ?rairNum)
+       (SUM(IF(BOUND(?h) && ?h = 0 && ?a = 1 && BOUND(?lk) && ?lk, 1, 0)) AS ?rair11Den)
+       (SUM(IF(BOUND(?h) && ?h = 0 && ?a = 1 && ?f = 1 && BOUND(?lk) && ?lk, 1, 0)) AS ?rair11Num)
        (SUM(IF(BOUND(?h) && ?h = 1 && ?a = 0, 1, 0)) AS ?rsrDen)
        (SUM(IF(BOUND(?h) && ?h = 1 && ?a = 0 && ?f = 1, 1, 0)) AS ?rsrNum)
 WHERE {
   ?ep a tc:Episode ; tc:inSet ?set ; tc:a ?a ; tc:accepted ?acc .
   OPTIONAL { ?ep tc:h ?h }
   OPTIONAL { ?ep tc:f ?f }
+  OPTIONAL { ?ep tc:hLocked ?lk }
 }
 GROUP BY ?set
 ORDER BY ?set

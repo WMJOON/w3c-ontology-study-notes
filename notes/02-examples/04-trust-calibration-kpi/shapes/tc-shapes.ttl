@@ -73,6 +73,16 @@ tc:MetricResultShape a sh:NodeShape ;
               ?def tc:requiresInitialJudgment true .
               ?ep a tc:Episode ; tc:inSet ?set .
               FILTER NOT EXISTS { ?ep tc:h ?h . }
+            }""" ] ;
+    sh:sparql [
+        sh:message "조언 전 잠금 조건을 쓰는 지표는 최초 판단마다 잠금 여부(tc:hLocked)가 기록된 묶음에서만 계산합니다."@ko ;
+        sh:prefixes tc:prefixes ;
+        sh:select """
+            SELECT $this ?ep WHERE {
+              $this tc:value ?v ; tc:definition ?def ; tc:fromSet ?set .
+              ?def tc:requiresLockedJudgment true .
+              ?ep a tc:Episode ; tc:inSet ?set ; tc:h ?h .
+              FILTER NOT EXISTS { ?ep tc:hLocked ?l . }
             }""" ] .
 
 tc:EpisodeShape a sh:NodeShape ;
@@ -81,7 +91,8 @@ tc:EpisodeShape a sh:NodeShape ;
     sh:property [ sh:path tc:h ; sh:in ( 0 1 ) ; sh:maxCount 1 ] ;
     sh:property [ sh:path tc:a ; sh:in ( 0 1 ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path tc:f ; sh:in ( 0 1 ) ; sh:maxCount 1 ] ;
-    sh:property [ sh:path tc:accepted ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+    sh:property [ sh:path tc:accepted ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path tc:hLocked ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
 
 tc:RuleShape a sh:NodeShape ;
     sh:targetClass tc:InterpretationRule ;
