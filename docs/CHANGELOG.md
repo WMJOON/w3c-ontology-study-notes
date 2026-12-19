@@ -6,6 +6,14 @@
 
 ---
 
+## [v0.5.1] - 2026-12-19
+
+### Added
+- **4번 예제에 KPI 해설 문서 [`00-KPI_해설.md`](../notes/02-examples/04-trust-calibration-kpi/docs/00-KPI_해설.md) 추가 (먼저 읽기)**
+  - **이유:** 온톨로지 구조를 보기 전에 수용률·RAIR·RSR이 각각 무엇을 재는지 알아야 예제를 따라올 수 있어서, 에피소드 기록(H·A·F), 네 칸 표, P2 데이터 계산, 수용률이 같아도 RSR이 80%와 20%로 갈리는 두 세계 비교, 계산이 막히는 두 경우를 정리했습니다.
+
+---
+
 ## [v0.5] - 2026-12-19
 
 ### Added
@@ -95,6 +103,7 @@
 - **`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**
   - **이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다.
 
+[v0.5.1]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.5...v0.5.1
 [v0.5]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.4...v0.5
 [v0.4]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.3...v0.4
 [v0.3]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.2...v0.3
