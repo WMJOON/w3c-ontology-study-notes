@@ -6,7 +6,7 @@
 
 ---
 
-## [Unreleased] - 2026-12-19
+## [v0.5.3] - 2026-12-19
 
 ### Changed
 - **4번 예제를 "Working Memory 기반 워크플로 최적화"로 재편: [`README`](../notes/02-examples/04-trust-calibration-kpi/README.md)**
