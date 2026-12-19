@@ -6,6 +6,26 @@
 
 ---
 
+## [v0.5] - 2026-12-19
+
+### Added
+- **실습 예제 3. 에이전트 작업 기억 (`notes/02-examples/03-agent-memory/`) 신설**
+  - **이유:** 2번 예제가 다룬 작업 흐름(`Workflow`)·산출물 공급망(`Artifact Stream`)에 이어, MSO의 세 번째 계층인 작업 기억(`Work-Memory`)을 워크플로우와 연결해 실패 기억이 회고·패턴·운영 원칙으로 승격되는 과정을 실습하기 위함입니다.
+  - **구성:** `wm:` 기억 7종 TBox·RBox(전이 인과 `wm:causedBy`), `P-Plan` 4단계 워크플로우 ABox, SHACL 품질 게이트, SPARQL 4종(실패 유발 결정 역추적·미회고 조치 탐지·릴리스 유효성·단계별 집계), 베이즈 장애율 분석 스크립트, 해설 문서 3편
+- **실습 예제 4. 신뢰 보정 KPI 해석 (`notes/02-examples/04-trust-calibration-kpi/`) 신설**
+  - **이유:** 운영에서 보는 leaf 신호(수용률)를 RAIR·RSR 같은 root 지표로 읽는 일은 데이터만으로 갈리지 않는 인과 해석입니다. 그 해석을 근거·판단자·시점과 함께 `PROV-O` 판단 개체로 남기고, 사후 정답으로 확인·갱신하는 방법을 3번 예제와 같은 형식으로 보여 주기 위함입니다.
+  - **구성:** `tc:` 예시 어휘 TBox(지표 정의 층 + 관측 → 해석 판단 → 상태 추정 → 정책 → 개입 → 결과 폐루프 층), 가상 에피소드 325건, SHACL 제약(분모가 0이면 미정의·최초 판단 없는 로그로는 RAIR 계산 불가·규칙 승격 조건)과 위반 예시 4종, SPARQL 5종(재계산·미확인 판단·개입 역추적·정의 버전 유효성·해석 규칙 승격 후보), `pyshacl` + `pyoxigraph` 분석 스크립트, 해설 문서 3편
+- **2번 에이전틱 워크플로우 예제에 실패 지점(SPOF)·근본 원인(CausalRCA) 탐색 모델 추가**
+  - **이유:** 오류 전파와 총 리스크 계산에 더해, 그래프·통계로 어느 단계가 단일 실패 지점인지와 근본 원인 후보를 찾는 방법을 보여 주기 위함입니다.
+- **`notes/` 및 하위 폴더(`01-concepts`·`03-standard-vocabularies`·`04-community-vocabularies`)별 README 추가**
+  - **이유:** 폴더 단위로 들어왔을 때도 해당 파트의 문서 목록과 읽는 순서를 바로 확인할 수 있게 하기 위함입니다.
+
+### Fixed
+- **GitHub 렌더링 오류 일괄 보정 (볼드-구두점+한글 73건, 단행 `$$` 블록 다행화 및 알파벳 매크로)**
+  - **이유:** GFM에서 `**…**` 바로 뒤에 한글이 붙거나 한 줄짜리 `$$` 수식을 쓰면 강조·수식이 깨져 보이는 문제를 해소하기 위함입니다.
+
+---
+
 ## [v0.4] - 2026-12-11
 
 ### Added
@@ -75,6 +95,7 @@
 - **`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**
   - **이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다.
 
+[v0.5]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.4...v0.5
 [v0.4]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.3...v0.4
 [v0.3]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.2...v0.3
 [v0.2]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.1...v0.2
