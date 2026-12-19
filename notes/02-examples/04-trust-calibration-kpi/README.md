@@ -1,4 +1,4 @@
-# 4. Working Memory 기반 워크플로 최적화 예제 (`04-trust-calibration-kpi/`)
+# 4. Work Memory 기반 워크플로 최적화 예제 (`04-trust-calibration-kpi/`)
 
 > **상위 안내:** [실습 예제 안내](../README.md) · **이전 예제:** [3. 에이전트 작업 기억](../03-agent-memory/README.md) · **관련 본문:** [V8. PROV-O 표준 어휘](../../03-standard-vocabularies/08-PROV-O-출처와_이력_관리.md)
 

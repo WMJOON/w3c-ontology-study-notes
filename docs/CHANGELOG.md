@@ -9,7 +9,7 @@
 ## [v0.5.3] - 2026-12-19
 
 ### Changed
-- **4번 예제를 "Working Memory 기반 워크플로 최적화"로 재편: [`README`](../notes/02-examples/04-trust-calibration-kpi/README.md)**
+- **4번 예제를 "Work Memory 기반 워크플로 최적화"로 재편: [`README`](../notes/02-examples/04-trust-calibration-kpi/README.md)**
   - **이유:** 실패를 모델 탓으로 돌리지 않고 업무·단계·맥락·자원 조합에서 찾아, 사람이 승인한 개선을 같은 조건에서 검증하는 흐름을 보여 주기 위함입니다.
   - **구성:** 실행 이력 TBox(`wf:`, `p-plan`·`prov`·`wm:` 재사용), 시드 고정 가상 실행 로그 720건(MSO auditlog 봉투), KPI 12종과 결과 112개(로그 SHA-256 포함), Beta-Binomial 조건부 실패 확률, 결정 시점 변수만 쓴 상호작용 분석, 실행 그래프 SPARQL 07~11, 개선 제안·승인·정책 개정 SHACL, 맥락 보정 전후 비교, 회귀 테스트 14개, 해설 문서 00~06
 - **이전 신뢰 보정 KPI 문서를 `docs/trust-calibration/`으로 이전**
