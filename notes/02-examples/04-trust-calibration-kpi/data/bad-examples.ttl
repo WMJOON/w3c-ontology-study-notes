@@ -29,3 +29,8 @@ tc:bad_judgment a tc:InterpretationJudgment ;
 tc:bad_rule a tc:InterpretationRule ;
     rdfs:label "수용률 80%면 적절한 의존"@ko ;
     tc:generalizedFrom tc:judgment_02 .
+
+# 5) 이벤트 정의·응답 해시 없이 값만 가져온 조회 실행 → QueryRunShape 위반
+tc:bad_query_run a tc:QueryRun ;
+    tc:queryId "acceptance_rate_daily" ;
+    prov:endedAtTime "2026-12-16T09:00:00+09:00"^^xsd:dateTime .

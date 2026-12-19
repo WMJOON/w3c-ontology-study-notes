@@ -1,0 +1,19 @@
+# 06. 이벤트 정의 변경 영향
+# 분석 도구에서 가져온 leaf(ProxyMetric) 중, 해당 기간이 끝나기 전에 새 이벤트 정의가
+# 적용됐는데도 옛 정의로 조회한 값을 찾는다. 그 값에 기댄 해석 판단과 새 정의로 다시 뽑은 값도 함께 보인다.
+PREFIX tc:   <https://example.org/trust-calibration#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?metric ?value ?usedVersion ?newerVersion ?run ?executedAt ?judgment ?rerun ?rerunValue
+WHERE {
+  ?metric a tc:ProxyMetric ; tc:value ?value ; tc:inSet ?set ; prov:wasGeneratedBy ?run .
+  ?set tc:periodEnd ?end .
+  ?run prov:used ?old ; prov:endedAtTime ?executedAt .
+  ?old tc:planVersion ?usedVersion .
+  ?newer prov:wasRevisionOf ?old ; tc:planVersion ?newerVersion ; tc:validFrom ?from .
+  FILTER (?from <= ?end)
+  OPTIONAL { ?judgment a tc:InterpretationJudgment ; tc:basedOn ?metric . }
+  OPTIONAL { ?rerun prov:wasRevisionOf ?metric ; tc:value ?rerunValue ;
+                    prov:wasGeneratedBy/prov:used ?newer . }
+}
+ORDER BY ?metric ?judgment

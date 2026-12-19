@@ -1,0 +1,19 @@
+{
+  "_note": "가상 응답. 특정 분석 도구의 실제 API 형식이 아니라 예시용 공통 형태.",
+  "tool": "example-product-analytics",
+  "query_id": "acceptance_rate_daily",
+  "params": {
+    "base_event": "ai_suggestion_shown",
+    "event": "ai_suggestion_accepted",
+    "plan_version": "v3",
+    "from": "2026-12-01",
+    "to": "2026-12-15",
+    "timezone": "Asia/Seoul"
+  },
+  "executed_at": "2026-12-16T09:00:00+09:00",
+  "result": {
+    "numerator": 108,
+    "denominator": 135
+  },
+  "maps_to": "metric_obs_03"
+}

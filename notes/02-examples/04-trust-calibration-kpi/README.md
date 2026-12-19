@@ -26,6 +26,7 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 | 계산이 성립하나 | `tc:Constraint` + SHACL (분모 0, 최초 판단 누락) |
 | 누가 언제 무엇을 근거로 읽었나 | `tc:InterpretationJudgment` + `prov:wasAttributedTo` · `prov:generatedAtTime` · `tc:rationale` |
 | 그 해석이 맞았나 | `tc:checkedAgainst` → `tc:MetricResult`, `tc:status` |
+| 숫자를 어디서 어떻게 가져왔나 | `prov:wasGeneratedBy` → `tc:QueryRun` → `prov:used` → `tc:EventDefinition` (분석 도구 이벤트 정의 버전) |
 
 ---
 
@@ -37,6 +38,8 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 | **1** | [01-root와_leaf_온톨로지_구조.md](docs/01-root와_leaf_온톨로지_구조.md) | root(지표 정의)와 leaf(수용률)의 차이, TBox 두 층, 판단을 관계가 아닌 개체로 두는 이유 |
 | **2** | [02-제약과_재계산.md](docs/02-제약과_재계산.md) | SHACL 품질 게이트(정상 PASS, 위반 4종 적발), 에피소드에서 RAIR·RSR 재계산과 저장값 대조 |
 | **3** | [03-판단_추적과_갱신.md](docs/03-판단_추적과_갱신.md) | SPARQL 4종: 미확인 판단, 개입의 출발 해석 역추적, 정의 버전 변경 뒤 유효성, 해석 규칙 승격 후보, 델타 |
+| **4** | [04-분석도구_연동.md](docs/04-분석도구_연동.md) | 제품 분석 도구(예: Mixpanel·Amplitude)에서 API로 leaf를 가져올 때 이벤트 정의·조회 실행을 남기는 법, 이벤트 정의 변경 영향 질의 |
+| **5** | [05-행동지표_분석.md](docs/05-행동지표_분석.md) | 출처 확인 후 수정·되돌림 같은 행동 지표를 정의하고, AI 실패와 가장 연관된 지표를 통계·머신러닝으로 순위 매기기 |
 
 ---
 
@@ -48,14 +51,21 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 | `data/` | [metrics.ttl](data/metrics.ttl) | **ABox (root):** RAIR·RSR·수용률 정의, RAIR v1.1 개정, 제약 2종, 기간 P1~P3, 저장된 `MetricResult` 6개 |
 | `data/` | [episodes.ttl](data/episodes.ttl) | **ABox (관측):** 에피소드 325건 (H·A·F 정오와 수용 여부). [generate_episodes.py](scripts/generate_episodes.py)로 생성 |
 | `data/` | [judgments.ttl](data/judgments.ttl) | **ABox (해석):** leaf 관측 3개, 해석 판단 4개, 폐루프 두 갈래 |
-| `data/` | [bad-examples.ttl](data/bad-examples.ttl) | 일부러 규칙을 어긴 예시 4개 (SHACL이 잡는지 확인용, 정상 데이터에는 미포함) |
+| `data/` | [analytics-catalog.ttl](data/analytics-catalog.ttl) | **ABox (수집):** 분석 도구(예시), 수용 이벤트 정의 v3·v4 |
+| `data/` | [analytics-responses/](data/analytics-responses/) | 조회 API 응답을 흉내 낸 가상 JSON 4개 |
+| `data/` | [analytics-runs.ttl](data/analytics-runs.ttl) | **ABox (수집, 생성 파일):** `QueryRun` 4개와 leaf 출처. [ingest_analytics.py](scripts/ingest_analytics.py)로 생성 |
+| `data/` | [behavior-indicators.ttl](data/behavior-indicators.ttl) | **ABox (행동 지표):** AI 실패 신호 후보 6개와 이벤트 규칙 |
+| `data/` | [behavior-events.csv](data/behavior-events.csv) | 에피소드별 행동 기록(가상, 표). [generate_behavior.py](scripts/generate_behavior.py)로 생성 |
+| `data/` | [indicator-assessment.ttl](data/indicator-assessment.ttl) | 지표 평가 결과(생성 파일). [rank_indicators.py](scripts/rank_indicators.py)로 생성 |
+| `data/` | [bad-examples.ttl](data/bad-examples.ttl) | 일부러 규칙을 어긴 예시 5개 (SHACL이 잡는지 확인용, 정상 데이터에는 미포함) |
 | `shapes/` | [tc-shapes.ttl](shapes/tc-shapes.ttl) | **SHACL:** 판단 필수 정보, 확인한 판단의 사후 결과 연결, `MetricResult` 값/미정의 택일, 분모 0·최초 판단 누락 금지, 규칙 승격 조건 |
 | `queries/` | [01-지표_재계산.rq](queries/01-지표_재계산.rq) | 기간별 RAIR·RSR·수용률 분자·분모와 H 누락 수 |
 | `queries/` | [02-미확인_판단_탐지.rq](queries/02-미확인_판단_탐지.rq) | 사후 결과가 나왔는데 아직 `Open`인 판단 |
 | `queries/` | [03-개입_출발_해석_역추적.rq](queries/03-개입_출발_해석_역추적.rq) | `tc:basedOn+`로 개입 결과에서 출발 해석과 leaf 관측까지 역추적 |
 | `queries/` | [04-정의버전_유효성_점검.rq](queries/04-정의버전_유효성_점검.rq) | 정의 v1.1에서 무효화·재검증된 결과와 거기 기댄 판단 |
 | `queries/` | [05-해석규칙_승격_후보.rq](queries/05-해석규칙_승격_후보.rq) | 여러 기간에서 지지된 가설 (무효 결과 제외 집계 포함) |
-| `scripts/` | [analyze_trust_kpi.py](scripts/analyze_trust_kpi.py) | **통합 분석:** `pyshacl` 검증(rdflib) + `pyoxigraph` 저장소에서 SPARQL 5종 + 저장값 대조 + 델타 |
+| `queries/` | [06-이벤트정의_변경_영향.rq](queries/06-이벤트정의_변경_영향.rq) | 새 이벤트 정의가 적용된 기간을 옛 정의로 조회한 leaf와 거기 기댄 판단 |
+| `scripts/` | [analyze_trust_kpi.py](scripts/analyze_trust_kpi.py) | **통합 분석:** `pyshacl` 검증(rdflib) + `pyoxigraph` 저장소에서 SPARQL 6종 + 저장값 대조 + 델타 |
 
 ---
 
@@ -64,7 +74,13 @@ AI에게 일을 맡길 때 사람의 신뢰가 AI의 실제 역량에 맞는지 
 ```bash
 pip install rdflib pyshacl pyoxigraph
 python3 notes/02-examples/04-trust-calibration-kpi/scripts/generate_episodes.py   # 선택: 에피소드 재생성
+python3 notes/02-examples/04-trust-calibration-kpi/scripts/ingest_analytics.py    # 선택: API 응답 → analytics-runs.ttl
 python3 notes/02-examples/04-trust-calibration-kpi/scripts/analyze_trust_kpi.py
+
+# 행동 지표 분석 (05 문서)
+pip install numpy scipy scikit-learn
+python3 notes/02-examples/04-trust-calibration-kpi/scripts/generate_behavior.py    # 선택: 행동 기록 재생성
+python3 notes/02-examples/04-trust-calibration-kpi/scripts/rank_indicators.py
 ```
 
 SHACL 검증에는 `rdflib` 그래프가 필요해서 `rdflib`로 읽고, 반복 조회는 같은 TTL에서 만든 `pyoxigraph` 저장소에서 실행합니다.

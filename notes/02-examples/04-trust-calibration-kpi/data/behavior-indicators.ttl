@@ -1,0 +1,33 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# ABox (행동 지표): AI 실패(A=0)를 드러낼 수 있는 행동 신호 후보
+# 이벤트 이름은 예시다. 분석 도구에서 정의한 이벤트로 바꿔 쓴다. 모든 값은 가상.
+# =============================================================================
+
+tc:AIFailure a tc:StateEstimate ; rdfs:label "AI 제안이 틀림 (A=0)"@ko .
+
+tc:ind_source_then_edit a tc:BehaviorIndicator ;
+    rdfs:label "출처 확인 후 값 수정"@ko ; tc:column "source_then_edit" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "source_opened → 같은 제안에서 value_edited (적용 전후 무관)" .
+
+tc:ind_source_only a tc:BehaviorIndicator ;
+    rdfs:label "출처 확인만 하고 그대로 적용"@ko ; tc:column "source_only" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "source_opened 있고 value_edited 없음" .
+
+tc:ind_undo_5min a tc:BehaviorIndicator ;
+    rdfs:label "적용 후 5분 안에 되돌림"@ko ; tc:column "undo_5min" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "ai_suggestion_accepted 후 300초 안에 suggestion_reverted" .
+
+tc:ind_regenerate a tc:BehaviorIndicator ;
+    rdfs:label "다시 생성 요청"@ko ; tc:column "regenerate" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "같은 입력으로 ai_suggestion_regenerated" .
+
+tc:ind_long_dwell a tc:BehaviorIndicator ;
+    rdfs:label "제안을 30초 넘게 봄"@ko ; tc:column "long_dwell" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "ai_suggestion_shown 부터 다음 행동까지 30초 초과" .
+
+tc:ind_quick_accept a tc:BehaviorIndicator ;
+    rdfs:label "3초 안에 바로 적용"@ko ; tc:column "quick_accept" ; tc:signalOf tc:AIFailure ;
+    tc:eventRule "ai_suggestion_shown 부터 accepted 까지 3초 이하" .

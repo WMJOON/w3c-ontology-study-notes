@@ -3,9 +3,9 @@
 1) SHACL 품질 게이트 (rdflib + pyshacl)
    - 정상 데이터가 통과하는지
    - data/bad-examples.ttl 을 넣으면 4가지 위반을 잡는지
-2) SPARQL 5종 (pyoxigraph 파생 저장소에서 조회)
+2) SPARQL 6종 (pyoxigraph 파생 저장소에서 조회)
    - 01 지표 재계산 → 저장된 MetricResult 와 대조 (Constraint 적용)
-   - 02 미확인 판단 · 03 개입 출발 해석 역추적 · 04 정의 버전 유효성 · 05 해석 규칙 승격 후보
+   - 02 미확인 판단 · 03 개입 출발 해석 역추적 · 04 정의 버전 유효성 · 05 해석 규칙 승격 후보 · 06 이벤트 정의 변경 영향
 3) 같은 정의 버전 안에서 MetricResult 이전 대비 델타
 필요 패키지: rdflib, pyshacl, pyoxigraph. 모든 수치는 가상 데이터.
 """
@@ -19,7 +19,8 @@ from rdflib import Graph
 BASE = Path(__file__).resolve().parent.parent
 TC = "https://example.org/trust-calibration#"
 GOOD = [BASE / "ontology/tc-tbox.ttl", BASE / "data/metrics.ttl",
-        BASE / "data/episodes.ttl", BASE / "data/judgments.ttl"]
+        BASE / "data/episodes.ttl", BASE / "data/judgments.ttl",
+        BASE / "data/analytics-catalog.ttl", BASE / "data/analytics-runs.ttl"]
 BAD = BASE / "data/bad-examples.ttl"
 SHAPES = BASE / "shapes/tc-shapes.ttl"
 
@@ -116,7 +117,8 @@ def main():
     for name, title in [("02-미확인_판단_탐지.rq", "[02] 사후 결과가 나왔는데 아직 Open 인 판단"),
                         ("03-개입_출발_해석_역추적.rq", "[03] 개입 결과 → 출발 해석 역추적"),
                         ("04-정의버전_유효성_점검.rq", "[04] 정의 버전 변경 뒤 유효성"),
-                        ("05-해석규칙_승격_후보.rq", "[05] 해석 규칙 승격 후보")]:
+                        ("05-해석규칙_승격_후보.rq", "[05] 해석 규칙 승격 후보"),
+                        ("06-이벤트정의_변경_영향.rq", "[06] 이벤트 정의 변경 뒤 옛 정의로 조회한 leaf")]:
         vars_, rows = run(s, name)
         print(f"\n{title}")
         print("  " + " | ".join(vars_))

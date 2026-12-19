@@ -1,0 +1,31 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# ABox (수집 층): 분석 도구와 이벤트 정의(트래킹 플랜)
+# 도구 이름은 예시 자리표시자다. 실제로는 Mixpanel·Amplitude 같은 제품 분석 도구가 들어간다.
+# 모든 값은 가상 데이터.
+# =============================================================================
+
+tc:src_analytics a tc:AnalyticsSource ;
+    rdfs:label "제품 분석 도구 (예시: Mixpanel·Amplitude 등)"@ko .
+
+# 수용 이벤트 v3: '적용' 버튼을 누르면 수용으로 센다.
+tc:evt_accept_v3 a tc:EventDefinition ;
+    rdfs:label "ai_suggestion_accepted v3"@ko ;
+    tc:eventName "ai_suggestion_accepted" ; tc:planVersion "v3" ;
+    tc:validFrom "2026-10-01"^^xsd:date ; tc:eventOf tc:src_analytics ;
+    rdfs:comment "적용 버튼 클릭 시 발생."@ko .
+
+# 수용 이벤트 v4: 적용 후 5분 안에 되돌리면 수용에서 뺀다.
+tc:evt_accept_v4 a tc:EventDefinition ;
+    rdfs:label "ai_suggestion_accepted v4"@ko ;
+    tc:eventName "ai_suggestion_accepted" ; tc:planVersion "v4" ;
+    tc:validFrom "2026-12-01"^^xsd:date ; tc:eventOf tc:src_analytics ;
+    prov:wasRevisionOf tc:evt_accept_v3 ;
+    rdfs:comment "적용 후 5분 안에 되돌리지 않은 경우만 발생 (되돌리기 이벤트로 취소)."@ko .
+
+# 관측 속성 '수용'을 어떤 이벤트로 재는가
+tc:Accepted tc:measuredBy tc:evt_accept_v3 , tc:evt_accept_v4 .

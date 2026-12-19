@@ -1,0 +1,46 @@
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# 생성 파일: scripts/rank_indicators.py. 직접 고치지 않는다. 가상 데이터 분석 결과.
+
+tc:analysis_indicators a tc:IndicatorAnalysis ;
+    tc:target "ai_fail (A=0)" ;
+    prov:endedAtTime "2026-12-19T11:30:29+00:00"^^xsd:dateTime ;
+    tc:modelAuc 0.8603 .
+
+tc:assessment_source_then_edit a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_then_edit ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 1 ; tc:rateWhenFail 0.5139 ; tc:rateWhenOk 0.0514 ;
+    tc:pValueAdjusted "2.29209e-17"^^xsd:double ;
+    tc:singleAuc 0.7319 ; tc:permutationImportance 0.1767 .
+
+tc:assessment_undo_5min a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_undo_5min ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 2 ; tc:rateWhenFail 0.3472 ; tc:rateWhenOk 0.0593 ;
+    tc:pValueAdjusted "9.60273e-09"^^xsd:double ;
+    tc:singleAuc 0.6442 ; tc:permutationImportance 0.0794 .
+
+tc:assessment_quick_accept a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_quick_accept ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 3 ; tc:rateWhenFail 0.3472 ; tc:rateWhenOk 0.5375 ;
+    tc:pValueAdjusted "0.00746954"^^xsd:double ;
+    tc:singleAuc 0.5947 ; tc:permutationImportance 0.0399 .
+
+tc:assessment_regenerate a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_regenerate ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 4 ; tc:rateWhenFail 0.2639 ; tc:rateWhenOk 0.0711 ;
+    tc:pValueAdjusted "5.91913e-05"^^xsd:double ;
+    tc:singleAuc 0.5969 ; tc:permutationImportance 0.0241 .
+
+tc:assessment_source_only a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_source_only ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 5 ; tc:rateWhenFail 0.2083 ; tc:rateWhenOk 0.1462 ;
+    tc:pValueAdjusted "0.247736"^^xsd:double ;
+    tc:singleAuc 0.5300 ; tc:permutationImportance -0.0004 .
+
+tc:assessment_long_dwell a tc:IndicatorAssessment ;
+    tc:assesses tc:ind_long_dwell ; prov:wasGeneratedBy tc:analysis_indicators ;
+    tc:rank 6 ; tc:rateWhenFail 0.2917 ; tc:rateWhenOk 0.2964 ;
+    tc:pValueAdjusted "1"^^xsd:double ;
+    tc:singleAuc 0.4474 ; tc:permutationImportance -0.0051 .

@@ -107,3 +107,56 @@ tc:periodEnd a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range
 tc:rationale a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "판단 근거 서술"@ko .
 tc:requiresInitialJudgment a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:boolean ;
     rdfs:label "최초 판단 H가 있어야 계산되는 지표인가"@ko .
+
+# =============================================================================
+# 수집 층: 제품 분석 도구(예: Mixpanel·Amplitude)에서 leaf 를 API 로 가져오는 경로
+# 원시 이벤트는 분석 도구에 두고, 그래프에는 이벤트 정의·조회 실행·집계값만 남긴다.
+# =============================================================================
+tc:AnalyticsSource a owl:Class ; rdfs:subClassOf tc:DataSource ;
+    rdfs:label "제품 분석 도구 (이벤트 정본)"@ko .
+tc:EventDefinition a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "이벤트 정의 (트래킹 플랜 버전)"@ko .
+tc:QueryRun a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "분석 도구 조회 실행 (API 호출 1회)"@ko .
+
+tc:measuredBy a owl:ObjectProperty ; rdfs:domain tc:ObservableProperty ; rdfs:range tc:EventDefinition ;
+    rdfs:label "관측 속성을 어떤 이벤트 정의로 측정하나"@ko .
+tc:eventOf a owl:ObjectProperty ; rdfs:domain tc:EventDefinition ; rdfs:range tc:AnalyticsSource .
+tc:querySource a owl:ObjectProperty ; rdfs:domain tc:QueryRun ; rdfs:range tc:AnalyticsSource .
+tc:eventName a owl:DatatypeProperty ; rdfs:domain tc:EventDefinition ; rdfs:range xsd:string .
+tc:planVersion a owl:DatatypeProperty ; rdfs:domain tc:EventDefinition ; rdfs:range xsd:string .
+tc:validFrom a owl:DatatypeProperty ; rdfs:domain tc:EventDefinition ; rdfs:range xsd:date .
+tc:queryId a owl:DatatypeProperty ; rdfs:domain tc:QueryRun ; rdfs:range xsd:string .
+tc:queryParams a owl:DatatypeProperty ; rdfs:domain tc:QueryRun ; rdfs:range xsd:string .
+tc:responseHash a owl:DatatypeProperty ; rdfs:domain tc:QueryRun ; rdfs:range xsd:string ;
+    rdfs:label "응답 본문 SHA-256 (같은 조회를 다시 했을 때 값이 바뀌었는지 확인)"@ko .
+
+# =============================================================================
+# 행동 지표 층: AI 실패를 드러낼 수 있는 행동 신호 후보와 그 평가
+# 지표 정의는 그래프에 두고, 에피소드별 행동 기록은 표(CSV·웨어하우스)에 둔다.
+# =============================================================================
+tc:BehaviorIndicator a owl:Class ; rdfs:label "행동 지표 후보"@ko .
+tc:IndicatorAssessment a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "행동 지표 평가 결과 (분석 1회분)"@ko .
+tc:IndicatorAnalysis a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "행동 지표 분석 실행"@ko .
+
+tc:column a owl:DatatypeProperty ; rdfs:domain tc:BehaviorIndicator ; rdfs:range xsd:string ;
+    rdfs:label "행동 기록 표의 열 이름"@ko .
+tc:eventRule a owl:DatatypeProperty ; rdfs:domain tc:BehaviorIndicator ; rdfs:range xsd:string ;
+    rdfs:label "어떤 이벤트 조합을 이 지표로 세나"@ko .
+tc:signalOf a owl:ObjectProperty ; rdfs:domain tc:BehaviorIndicator ;
+    rdfs:label "이 지표가 드러낸다고 가정한 상태"@ko .
+tc:assesses a owl:ObjectProperty ; rdfs:domain tc:IndicatorAssessment ; rdfs:range tc:BehaviorIndicator .
+tc:target a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:string .
+tc:rank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+tc:rateWhenFail a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+tc:rateWhenOk a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+tc:pValueAdjusted a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Fisher 정확 검정 p 값 (Benjamini-Hochberg 보정)"@ko .
+tc:singleAuc a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:label "이 지표 하나로 AI 실패를 가를 때 AUC (교차검증)"@ko .
+tc:permutationImportance a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:label "전체 모델에서 이 지표를 섞었을 때 AUC 감소량"@ko .
+tc:modelAuc a owl:DatatypeProperty ; rdfs:domain tc:IndicatorAnalysis ; rdfs:range xsd:decimal ;
+    rdfs:label "모든 지표를 함께 쓴 모델의 교차검증 AUC"@ko .

@@ -89,3 +89,16 @@ tc:RuleShape a sh:NodeShape ;
         sh:qualifiedValueShape [ sh:path tc:status ; sh:hasValue tc:Supported ] ;
         sh:qualifiedMinCount 2 ;
         sh:message "해석 규칙은 지지된(Supported) 판단 2개 이상에서만 승격합니다."@ko ] .
+
+# ─── 수집 층: 분석 도구 조회 실행 ───
+# 조회 한 번은 어떤 이벤트 정의로, 언제, 무슨 쿼리로, 어떤 응답을 받았는지 모두 남아야 한다.
+tc:QueryRunShape a sh:NodeShape ;
+    sh:targetClass tc:QueryRun ;
+    sh:property [ sh:path prov:used ; sh:class tc:EventDefinition ; sh:minCount 1 ;
+                  sh:message "조회 실행에 사용한 이벤트 정의(prov:used)가 없음" ] ;
+    sh:property [ sh:path tc:queryId ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "쿼리 ID 가 없음" ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "조회 실행 시각(prov:endedAtTime)이 없음" ] ;
+    sh:property [ sh:path tc:responseHash ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^sha256:[0-9a-f]{64}$" ;
+                  sh:message "응답 해시(sha256:...)가 없거나 형식이 틀림" ] .

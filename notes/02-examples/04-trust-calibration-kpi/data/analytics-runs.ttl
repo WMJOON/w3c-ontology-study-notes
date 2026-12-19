@@ -1,0 +1,46 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# 생성 파일: scripts/ingest_analytics.py 가 data/analytics-responses/*.json 에서 만든다. 직접 고치지 않는다.
+
+tc:run_P1 a tc:QueryRun ;
+    tc:querySource tc:src_analytics ; tc:queryId "acceptance_rate_daily" ;
+    tc:queryParams "{\"base_event\": \"ai_suggestion_shown\", \"event\": \"ai_suggestion_accepted\", \"from\": \"2026-10-01\", \"plan_version\": \"v3\", \"timezone\": \"Asia/Seoul\", \"to\": \"2026-10-31\"}" ;
+    prov:used tc:evt_accept_v3 ;
+    prov:endedAtTime "2026-11-01T09:00:00+09:00"^^xsd:dateTime ;
+    tc:responseHash "sha256:2eac95a73f0e62fcea2c61a84fca48ab3f49918779d56f596c88f6ac9602d137" .
+
+tc:metric_obs_01 prov:wasGeneratedBy tc:run_P1 .
+
+tc:run_P2 a tc:QueryRun ;
+    tc:querySource tc:src_analytics ; tc:queryId "acceptance_rate_daily" ;
+    tc:queryParams "{\"base_event\": \"ai_suggestion_shown\", \"event\": \"ai_suggestion_accepted\", \"from\": \"2026-11-01\", \"plan_version\": \"v3\", \"timezone\": \"Asia/Seoul\", \"to\": \"2026-11-30\"}" ;
+    prov:used tc:evt_accept_v3 ;
+    prov:endedAtTime "2026-12-01T09:00:00+09:00"^^xsd:dateTime ;
+    tc:responseHash "sha256:8156321e6a541820f6dc43bde3f3ed8db4c546fad4392a2ffbf56c8002ecbce2" .
+
+tc:metric_obs_02 prov:wasGeneratedBy tc:run_P2 .
+
+tc:run_P3 a tc:QueryRun ;
+    tc:querySource tc:src_analytics ; tc:queryId "acceptance_rate_daily" ;
+    tc:queryParams "{\"base_event\": \"ai_suggestion_shown\", \"event\": \"ai_suggestion_accepted\", \"from\": \"2026-12-01\", \"plan_version\": \"v3\", \"timezone\": \"Asia/Seoul\", \"to\": \"2026-12-15\"}" ;
+    prov:used tc:evt_accept_v3 ;
+    prov:endedAtTime "2026-12-16T09:00:00+09:00"^^xsd:dateTime ;
+    tc:responseHash "sha256:259313c5f5f59c8329de984926d493eb6ed443b3c6953f5321e568f15f685c30" .
+
+tc:metric_obs_03 prov:wasGeneratedBy tc:run_P3 .
+
+tc:run_P3_v4 a tc:QueryRun ;
+    tc:querySource tc:src_analytics ; tc:queryId "acceptance_rate_daily_v4" ;
+    tc:queryParams "{\"base_event\": \"ai_suggestion_shown\", \"event\": \"ai_suggestion_accepted\", \"from\": \"2026-12-01\", \"plan_version\": \"v4\", \"timezone\": \"Asia/Seoul\", \"to\": \"2026-12-15\"}" ;
+    prov:used tc:evt_accept_v4 ;
+    prov:endedAtTime "2026-12-18T09:00:00+09:00"^^xsd:dateTime ;
+    tc:responseHash "sha256:abb7a168e4eb12b9c15cbd0dc91e9fcb67c795cedb970ca099a5fbe11787c951" .
+
+tc:metric_obs_P3_v4 a tc:ProxyMetric ;
+    rdfs:label "수용률 P3 = 74.07% (이벤트 v4)"@ko ;
+    tc:definition tc:acceptance_v1_0 ; tc:inSet tc:set_P3 ; tc:value 0.7407 ;
+    prov:wasGeneratedBy tc:run_P3_v4 ;
+    prov:wasRevisionOf tc:metric_obs_03 .
