@@ -1,0 +1,18 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+
+# 02. 사후 정답(값이 있는 MetricResult)이 같은 기간에 나왔는데 아직 Open 인 판단.
+#     (03-agent-memory 의 '해결했지만 회고 없는 조치' 탐지와 같은 FILTER 패턴)
+SELECT ?judgment ?label ?who ?set (GROUP_CONCAT(DISTINCT ?resultLabel; separator=", ") AS ?availableResults)
+WHERE {
+  ?judgment a tc:InterpretationJudgment ;
+            rdfs:label ?label ;
+            tc:status tc:Open ;
+            prov:wasAttributedTo ?who ;
+            tc:basedOn ?obs .
+  ?obs tc:inSet ?set .
+  ?result a tc:MetricResult ; tc:fromSet ?set ; tc:value ?v ; rdfs:label ?resultLabel .
+  FILTER NOT EXISTS { ?judgment tc:checkedAgainst ?result . }
+}
+GROUP BY ?judgment ?label ?who ?set

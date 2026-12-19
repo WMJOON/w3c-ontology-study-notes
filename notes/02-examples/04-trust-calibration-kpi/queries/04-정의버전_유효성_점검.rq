@@ -1,0 +1,16 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+
+# 04. 지표 정의가 새 버전으로 바뀐 뒤 무효화(invalidatedBy)·재검증(verifiedIn)된 결과와,
+#     무효화된 결과에 기대어 닫힌 판단을 함께 찾는다.
+SELECT ?result ?relation ?newDef ?judgment
+WHERE {
+  {
+    ?result tc:invalidatedBy ?newDef . BIND("invalidatedBy" AS ?relation)
+    OPTIONAL { ?judgment tc:checkedAgainst ?result }
+  } UNION {
+    ?result tc:verifiedIn ?newDef . BIND("verifiedIn" AS ?relation)
+  }
+}
+ORDER BY ?relation ?result

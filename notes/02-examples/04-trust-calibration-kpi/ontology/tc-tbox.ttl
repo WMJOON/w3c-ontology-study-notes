@@ -1,0 +1,109 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# 신뢰 보정 KPI 해석 온톨로지 (TBox · RBox) — 예시 어휘 tc:
+# 1) root: 지표 정의·계산·제약·관측·결과
+# 2) 폐루프: 관측 → 해석 판단 → 상태 추정 → 정책 → 개입 → 결과
+# 3) 판단 갱신·정의 버전에 따른 무효화/재검증
+# 모든 개체 값은 가상 데이터를 전제로 한다.
+# =============================================================================
+
+# ─── 1. Root: 지표 정의 층 ────────────────────────────────────────────────
+tc:MetricDefinition a owl:Class ; rdfs:label "지표 정의"@ko ;
+    rdfs:comment "RAIR·RSR처럼 정의로 고정된 root KPI. 버전마다 개체 하나."@ko .
+tc:OperandBinding a owl:Class ; rdfs:label "피연산자 바인딩"@ko ;
+    rdfs:comment "식의 분자·분모 역할을 관측 속성 조건에 묶는다."@ko .
+tc:ObservableProperty a owl:Class ; rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "관측 속성"@ko .
+tc:CalculationRule a owl:Class ; rdfs:label "계산 규칙"@ko .
+tc:Constraint a owl:Class ; rdfs:label "계산 제약"@ko ;
+    rdfs:comment "계산이 성립하는 조건. 어기면 값을 만들지 않고 미정의로 기록한다."@ko .
+tc:DataSource a owl:Class ; rdfs:label "데이터 출처"@ko .
+tc:ObservationSet a owl:Class ; rdfs:label "관측 묶음"@ko ;
+    rdfs:comment "기간·범위로 묶은 관측 집합."@ko .
+tc:Episode a owl:Class ; rdfs:subClassOf sosa:Observation ;
+    rdfs:label "에피소드 관측"@ko ;
+    rdfs:comment "한 번의 AI 조언 상황. H·A·F 정오(1/0)를 가진다. H가 없을 수 있다."@ko .
+tc:MetricResult a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "지표 결과"@ko ;
+    rdfs:comment "특정 정의 버전과 관측 묶음에서 나온 결과. 계산 불가면 값 대신 미정의 사유를 가진다."@ko .
+
+# ─── 2. 폐루프 층 ─────────────────────────────────────────────────────────
+tc:LoopNode a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "폐루프 노드"@ko .
+tc:ProxyMetric a owl:Class ; rdfs:subClassOf tc:LoopNode, sosa:Observation ;
+    rdfs:label "leaf 신호 관측 (ProxyMetric)"@ko .
+tc:InterpretationJudgment a owl:Class ; rdfs:subClassOf tc:LoopNode ;
+    rdfs:label "해석 판단"@ko ;
+    rdfs:comment "leaf 신호를 root 개념으로 읽은 사람의 판단. 근거·판단자·시점 필수."@ko .
+tc:StateEstimate a owl:Class ; rdfs:subClassOf tc:LoopNode ; rdfs:label "상태 추정"@ko .
+tc:CalibrationPolicy a owl:Class ; rdfs:subClassOf tc:LoopNode ; rdfs:label "보정 정책"@ko .
+tc:Intervention a owl:Class ; rdfs:subClassOf tc:LoopNode ; rdfs:label "개입"@ko .
+tc:Outcome a owl:Class ; rdfs:subClassOf tc:LoopNode ; rdfs:label "결과"@ko .
+tc:InterpretationRule a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "해석 규칙"@ko ;
+    rdfs:comment "여러 기간에 걸쳐 지지된 판단에서 승격한 규칙."@ko .
+tc:Hypothesis a owl:Class ; rdfs:label "해석 가설 유형"@ko .
+tc:JudgmentStatus a owl:Class ; rdfs:label "판단 상태"@ko .
+
+tc:Open a tc:JudgmentStatus ; rdfs:label "확인 전"@ko .
+tc:Supported a tc:JudgmentStatus ; rdfs:label "지지됨"@ko .
+tc:Weakened a tc:JudgmentStatus ; rdfs:label "약화됨"@ko .
+tc:Rejected a tc:JudgmentStatus ; rdfs:label "기각됨"@ko .
+
+tc:OverRelianceHypothesis a tc:Hypothesis ; rdfs:label "과잉 의존"@ko .
+tc:CompetentAIHypothesis a tc:Hypothesis ; rdfs:label "AI가 잘해서 수용"@ko .
+
+# ─── 3. 관계 (RBox) ──────────────────────────────────────────────────────
+tc:hasOperand a owl:ObjectProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range tc:OperandBinding .
+tc:boundTo a owl:ObjectProperty ; rdfs:domain tc:OperandBinding ; rdfs:range tc:ObservableProperty .
+tc:hasRule a owl:ObjectProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range tc:CalculationRule .
+tc:hasConstraint a owl:ObjectProperty ; rdfs:domain tc:CalculationRule ; rdfs:range tc:Constraint .
+tc:inSet a owl:ObjectProperty ; rdfs:range tc:ObservationSet ; rdfs:label "관측 묶음에 속함"@ko .
+tc:fromSource a owl:ObjectProperty ; rdfs:domain tc:ObservationSet ; rdfs:range tc:DataSource .
+tc:definition a owl:ObjectProperty ; rdfs:range tc:MetricDefinition ;
+    rdfs:label "계산에 쓴 지표 정의 (MetricResult·ProxyMetric 공용)"@ko .
+tc:fromSet a owl:ObjectProperty ; rdfs:domain tc:MetricResult ; rdfs:range tc:ObservationSet .
+tc:previousResult a owl:ObjectProperty ; rdfs:domain tc:MetricResult ; rdfs:range tc:MetricResult ;
+    rdfs:label "이전 결과 (델타 기준)"@ko .
+tc:nextVersionOf a owl:ObjectProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range tc:MetricDefinition .
+
+tc:basedOn a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain tc:LoopNode ; rdfs:range tc:LoopNode ;
+    rdfs:label "폐루프 상류 노드에 근거함 (전이)"@ko .
+tc:concludes a owl:ObjectProperty ; rdfs:domain tc:InterpretationJudgment ; rdfs:range tc:StateEstimate .
+tc:hypothesis a owl:ObjectProperty ; rdfs:domain tc:InterpretationJudgment ; rdfs:range tc:Hypothesis .
+tc:status a owl:ObjectProperty ; rdfs:domain tc:InterpretationJudgment ; rdfs:range tc:JudgmentStatus .
+tc:checkedAgainst a owl:ObjectProperty ; rdfs:domain tc:InterpretationJudgment ; rdfs:range tc:MetricResult ;
+    rdfs:label "사후 정답 결과로 확인됨"@ko .
+tc:revises a owl:ObjectProperty ; rdfs:domain tc:InterpretationJudgment ; rdfs:range tc:InterpretationJudgment ;
+    rdfs:subPropertyOf prov:wasRevisionOf ; rdfs:label "이전 판단을 갱신함"@ko .
+tc:generalizedFrom a owl:ObjectProperty ; rdfs:domain tc:InterpretationRule ; rdfs:range tc:InterpretationJudgment .
+tc:invalidatedBy a owl:ObjectProperty ; rdfs:range tc:MetricDefinition ;
+    rdfs:label "새 정의 버전으로 무효화됨"@ko .
+tc:verifiedIn a owl:ObjectProperty ; rdfs:range tc:MetricDefinition ;
+    rdfs:label "새 정의 버전에서 재검증됨"@ko .
+
+# ─── 4. 속성 ─────────────────────────────────────────────────────────────
+tc:h a owl:DatatypeProperty ; rdfs:domain tc:Episode ; rdfs:range xsd:integer ; rdfs:label "최초 인간 판단 정오"@ko .
+tc:a a owl:DatatypeProperty ; rdfs:domain tc:Episode ; rdfs:range xsd:integer ; rdfs:label "AI 판단 정오"@ko .
+tc:f a owl:DatatypeProperty ; rdfs:domain tc:Episode ; rdfs:range xsd:integer ; rdfs:label "최종 인간 판단 정오"@ko .
+tc:accepted a owl:DatatypeProperty ; rdfs:domain tc:Episode ; rdfs:range xsd:boolean ; rdfs:label "AI 제안 수용 여부 (leaf)"@ko .
+tc:value a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+tc:numerator a owl:DatatypeProperty ; rdfs:domain tc:MetricResult ; rdfs:range xsd:integer .
+tc:denominator a owl:DatatypeProperty ; rdfs:domain tc:MetricResult ; rdfs:range xsd:integer .
+tc:undefinedReason a owl:DatatypeProperty ; rdfs:domain tc:MetricResult ; rdfs:range xsd:string .
+tc:version a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:string .
+tc:formula a owl:DatatypeProperty ; rdfs:domain tc:CalculationRule ; rdfs:range xsd:string .
+tc:condition a owl:DatatypeProperty ; rdfs:domain tc:OperandBinding ; rdfs:range xsd:string .
+tc:role a owl:DatatypeProperty ; rdfs:domain tc:OperandBinding ; rdfs:range xsd:string .
+tc:periodStart a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range xsd:date .
+tc:periodEnd a owl:DatatypeProperty ; rdfs:domain tc:ObservationSet ; rdfs:range xsd:date .
+tc:rationale a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "판단 근거 서술"@ko .
+tc:requiresInitialJudgment a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:boolean ;
+    rdfs:label "최초 판단 H가 있어야 계산되는 지표인가"@ko .

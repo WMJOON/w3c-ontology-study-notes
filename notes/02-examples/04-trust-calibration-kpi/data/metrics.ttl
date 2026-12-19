@@ -1,0 +1,106 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# ABox (Root 층): 지표 정의 · 계산 규칙 · 제약 · 관측 묶음 · 지표 결과
+# 모든 수치는 가상 데이터. P2 값은 선행 글의 가상 예시(RAIR 36/40, RSR 24/30)와 같다.
+# =============================================================================
+
+# ─── 관측 속성 ───
+tc:H a tc:ObservableProperty ; rdfs:label "H: 최초 인간 판단 정오 (1/0)"@ko .
+tc:A a tc:ObservableProperty ; rdfs:label "A: AI 판단 정오 (1/0)"@ko .
+tc:F a tc:ObservableProperty ; rdfs:label "F: 최종 인간 판단 정오 (1/0)"@ko .
+tc:Y a tc:ObservableProperty ; rdfs:label "Y: 정오 판정 기준 (정답 라벨·루브릭)"@ko .
+tc:Accepted a tc:ObservableProperty ; rdfs:label "AI 제안 수용 여부 (leaf)"@ko .
+
+# ─── 제약 ───
+tc:c_zero_denominator a tc:Constraint ;
+    rdfs:label "분모가 0이면 미정의, 0%로 대체하지 않음"@ko .
+tc:c_needs_initial_judgment a tc:Constraint ;
+    rdfs:label "최초 판단 없는 로그로는 RAIR 계산 불가"@ko .
+
+# ─── 계산 규칙 ───
+tc:rule_ratio a tc:CalculationRule ;
+    rdfs:label "조건부 비율"@ko ;
+    tc:formula "numerator / denominator" ;
+    tc:hasConstraint tc:c_zero_denominator , tc:c_needs_initial_judgment .
+
+# ─── 지표 정의 (root) ───
+tc:rair_v1_0 a tc:MetricDefinition ;
+    rdfs:label "RAIR v1.0"@ko ; tc:version "1.0" ;
+    tc:requiresInitialJudgment true ;
+    tc:hasRule tc:rule_ratio ;
+    tc:hasOperand tc:op_rair_num , tc:op_rair_den .
+tc:op_rair_num a tc:OperandBinding ; tc:role "numerator" ; tc:condition "H=0, A=1, F=1" ;
+    tc:boundTo tc:H , tc:A , tc:F , tc:Y .
+tc:op_rair_den a tc:OperandBinding ; tc:role "denominator" ; tc:condition "H=0, A=1" ;
+    tc:boundTo tc:H , tc:A , tc:Y .
+
+tc:rsr_v1_0 a tc:MetricDefinition ;
+    rdfs:label "RSR v1.0"@ko ; tc:version "1.0" ;
+    tc:requiresInitialJudgment true ;
+    tc:hasRule tc:rule_ratio ;
+    tc:hasOperand tc:op_rsr_num , tc:op_rsr_den .
+tc:op_rsr_num a tc:OperandBinding ; tc:role "numerator" ; tc:condition "H=1, A=0, F=1" ;
+    tc:boundTo tc:H , tc:A , tc:F , tc:Y .
+tc:op_rsr_den a tc:OperandBinding ; tc:role "denominator" ; tc:condition "H=1, A=0" ;
+    tc:boundTo tc:H , tc:A , tc:Y .
+
+tc:acceptance_v1_0 a tc:MetricDefinition ;
+    rdfs:label "수용률 v1.0 (leaf)"@ko ; tc:version "1.0" ;
+    tc:requiresInitialJudgment false ;
+    tc:hasRule tc:rule_ratio ;
+    tc:hasOperand tc:op_acc_num , tc:op_acc_den .
+tc:op_acc_num a tc:OperandBinding ; tc:role "numerator" ; tc:condition "accepted=true" ; tc:boundTo tc:Accepted .
+tc:op_acc_den a tc:OperandBinding ; tc:role "denominator" ; tc:condition "all" ; tc:boundTo tc:Accepted .
+
+# v1.1: 최초 판단은 AI 조언을 보기 '전에' 잠근 기록만 인정 (가상 개정)
+tc:rair_v1_1 a tc:MetricDefinition ;
+    rdfs:label "RAIR v1.1 (조언 전 잠금 기록만 인정)"@ko ; tc:version "1.1" ;
+    tc:requiresInitialJudgment true ;
+    tc:nextVersionOf tc:rair_v1_0 ;
+    tc:hasRule tc:rule_ratio ;
+    tc:hasOperand tc:op_rair_num , tc:op_rair_den .
+
+# ─── 출처와 관측 묶음 ───
+tc:src_service_log a tc:DataSource ; rdfs:label "실서비스 수용 로그 (가상)"@ko .
+tc:src_experiment a tc:DataSource ; rdfs:label "최초 판단 기록 실험 도구 (가상)"@ko .
+
+tc:set_P1 a tc:ObservationSet ; rdfs:label "P1 2026-10 (가상)"@ko ;
+    tc:periodStart "2026-10-01"^^xsd:date ; tc:periodEnd "2026-10-31"^^xsd:date ;
+    tc:fromSource tc:src_service_log .
+tc:set_P2 a tc:ObservationSet ; rdfs:label "P2 2026-11 (가상)"@ko ;
+    tc:periodStart "2026-11-01"^^xsd:date ; tc:periodEnd "2026-11-30"^^xsd:date ;
+    tc:fromSource tc:src_experiment .
+tc:set_P3 a tc:ObservationSet ; rdfs:label "P3 2026-12 (가상)"@ko ;
+    tc:periodStart "2026-12-01"^^xsd:date ; tc:periodEnd "2026-12-15"^^xsd:date ;
+    tc:fromSource tc:src_experiment .
+
+# ─── 지표 결과 (MetricResult) ───
+tc:result_rair_P1 a tc:MetricResult ; rdfs:label "RAIR P1"@ko ;
+    tc:definition tc:rair_v1_0 ; tc:fromSet tc:set_P1 ;
+    tc:undefinedReason "최초 판단 없는 로그로는 RAIR 계산 불가" .
+tc:result_rsr_P1 a tc:MetricResult ; rdfs:label "RSR P1"@ko ;
+    tc:definition tc:rsr_v1_0 ; tc:fromSet tc:set_P1 ;
+    tc:undefinedReason "최초 판단 없는 로그로는 RSR 계산 불가" .
+
+tc:result_rair_P2 a tc:MetricResult ; rdfs:label "RAIR P2"@ko ;
+    tc:definition tc:rair_v1_0 ; tc:fromSet tc:set_P2 ;
+    tc:numerator 36 ; tc:denominator 40 ; tc:value 0.90 ;
+    tc:verifiedIn tc:rair_v1_1 .
+tc:result_rsr_P2 a tc:MetricResult ; rdfs:label "RSR P2"@ko ;
+    tc:definition tc:rsr_v1_0 ; tc:fromSet tc:set_P2 ;
+    tc:numerator 24 ; tc:denominator 30 ; tc:value 0.80 .
+
+tc:result_rair_P3 a tc:MetricResult ; rdfs:label "RAIR P3"@ko ;
+    tc:definition tc:rair_v1_0 ; tc:fromSet tc:set_P3 ;
+    tc:numerator 38 ; tc:denominator 40 ; tc:value 0.95 ;
+    tc:previousResult tc:result_rair_P2 ;
+    tc:invalidatedBy tc:rair_v1_1 ;
+    rdfs:comment "P3 도구는 최초 판단을 조언 표시 후에도 수정할 수 있었음 (가상). v1.1 기준에서 무효."@ko .
+tc:result_rsr_P3 a tc:MetricResult ; rdfs:label "RSR P3"@ko ;
+    tc:definition tc:rsr_v1_0 ; tc:fromSet tc:set_P3 ;
+    tc:numerator 25 ; tc:denominator 30 ; tc:value 0.8333 ;
+    tc:previousResult tc:result_rsr_P2 .

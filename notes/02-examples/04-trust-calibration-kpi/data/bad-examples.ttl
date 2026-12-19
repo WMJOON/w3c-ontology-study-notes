@@ -1,0 +1,31 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# 일부러 규칙을 어긴 예시. 검증 스크립트가 이 파일을 별도로 넣어 SHACL 이 잡는지 확인한다.
+# 정상 데이터(data/*.ttl 중 이 파일 제외)에는 포함하지 않는다.
+# =============================================================================
+
+# ✗ 분모 0인데 0%를 넣음
+tc:bad_zero_denominator a tc:MetricResult ;
+    tc:definition tc:rsr_v1_0 ; tc:fromSet tc:set_P2 ;
+    tc:numerator 0 ; tc:denominator 0 ; tc:value 0.0 .
+
+# ✗ 최초 판단이 없는 P1 묶음으로 RAIR 값을 만듦
+tc:bad_rair_without_h a tc:MetricResult ;
+    tc:definition tc:rair_v1_0 ; tc:fromSet tc:set_P1 ;
+    tc:numerator 34 ; tc:denominator 40 ; tc:value 0.85 .
+
+# ✗ 판단자·시점 없이 '지지됨'으로 닫았고, 사후 결과도 가리키지 않음
+tc:bad_judgment a tc:InterpretationJudgment ;
+    tc:basedOn tc:metric_obs_02 ;
+    tc:hypothesis tc:CompetentAIHypothesis ;
+    tc:rationale "느낌상 괜찮음" ;
+    tc:status tc:Supported .
+
+# ✗ 지지된 판단 하나만으로 규칙 승격
+tc:bad_rule a tc:InterpretationRule ;
+    rdfs:label "수용률 80%면 적절한 의존"@ko ;
+    tc:generalizedFrom tc:judgment_02 .

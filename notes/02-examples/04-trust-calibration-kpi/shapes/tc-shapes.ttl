@@ -1,0 +1,91 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# 신뢰 보정 KPI 해석 SHACL 품질 게이트
+# 1) 판단은 근거·판단자·시점·가설·상태가 필수
+# 2) 확인을 마친 판단(Supported/Weakened/Rejected)은 사후 결과를 가리켜야 함
+# 3) MetricResult 는 값 또는 미정의 사유 중 하나만
+# 4) Constraint: 분모 0 이면 값 금지, 최초 판단이 빠진 묶음이면 값 금지
+# 5) 해석 규칙은 지지된 판단 2개 이상에서만 승격
+# =============================================================================
+
+tc:prefixes a owl:Ontology ;
+    sh:declare [ sh:prefix "tc" ; sh:namespace "https://example.org/trust-calibration#"^^xsd:anyURI ] .
+
+tc:JudgmentShape a sh:NodeShape ;
+    sh:targetClass tc:InterpretationJudgment ;
+    sh:property [ sh:path tc:basedOn ; sh:class tc:ProxyMetric ; sh:minCount 1 ;
+        sh:message "판단은 해석 대상 leaf 관측(ProxyMetric)을 tc:basedOn 으로 가리켜야 합니다."@ko ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ;
+        sh:message "판단한 사람(prov:wasAttributedTo)이 필수입니다."@ko ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "판단 시점(prov:generatedAtTime, xsd:dateTime)이 하나 필요합니다."@ko ] ;
+    sh:property [ sh:path tc:rationale ; sh:minCount 1 ;
+        sh:message "판단 근거(tc:rationale)가 필수입니다."@ko ] ;
+    sh:property [ sh:path tc:hypothesis ; sh:class tc:Hypothesis ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "어떤 해석 가설인지(tc:hypothesis) 하나를 지정해야 합니다."@ko ] ;
+    sh:property [ sh:path tc:status ; sh:in ( tc:Open tc:Supported tc:Weakened tc:Rejected ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "판단 상태는 Open/Supported/Weakened/Rejected 중 하나입니다."@ko ] ;
+    sh:sparql [
+        sh:message "확인을 마친 판단은 근거가 된 사후 결과(tc:checkedAgainst)를 가리켜야 합니다."@ko ;
+        sh:prefixes tc:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this tc:status ?s .
+              FILTER (?s != tc:Open)
+              FILTER NOT EXISTS { $this tc:checkedAgainst ?r . }
+            }""" ] .
+
+tc:MetricResultShape a sh:NodeShape ;
+    sh:targetClass tc:MetricResult ;
+    sh:property [ sh:path tc:definition ; sh:class tc:MetricDefinition ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "MetricResult 는 지표 정의 버전 하나를 가리켜야 합니다."@ko ] ;
+    sh:property [ sh:path tc:fromSet ; sh:class tc:ObservationSet ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "MetricResult 는 입력 관측 묶음(기간) 하나를 가리켜야 합니다."@ko ] ;
+    sh:xone (
+        [ sh:and (
+            [ sh:path tc:value ; sh:minCount 1 ; sh:maxCount 1 ]
+            [ sh:path tc:numerator ; sh:datatype xsd:integer ; sh:minCount 1 ]
+            [ sh:path tc:denominator ; sh:datatype xsd:integer ; sh:minCount 1 ] ) ]
+        [ sh:path tc:undefinedReason ; sh:minCount 1 ]
+    ) ;
+    sh:message "MetricResult 는 (값·분자·분모) 또는 미정의 사유 중 정확히 하나를 가져야 합니다."@ko ;
+    sh:sparql [
+        sh:message "분모가 0이면 미정의, 0%로 대체하지 않음: 분모 0인 결과에는 값을 넣을 수 없습니다."@ko ;
+        sh:prefixes tc:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+              $this tc:denominator ?d ; tc:value ?v .
+              FILTER (?d = 0)
+            }""" ] ;
+    sh:sparql [
+        sh:message "최초 판단 없는 로그로는 RAIR 계산 불가: H가 빠진 에피소드가 있는 묶음으로 값을 만들 수 없습니다."@ko ;
+        sh:prefixes tc:prefixes ;
+        sh:select """
+            SELECT $this ?ep WHERE {
+              $this tc:value ?v ; tc:definition ?def ; tc:fromSet ?set .
+              ?def tc:requiresInitialJudgment true .
+              ?ep a tc:Episode ; tc:inSet ?set .
+              FILTER NOT EXISTS { ?ep tc:h ?h . }
+            }""" ] .
+
+tc:EpisodeShape a sh:NodeShape ;
+    sh:targetClass tc:Episode ;
+    sh:property [ sh:path tc:inSet ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path tc:h ; sh:in ( 0 1 ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path tc:a ; sh:in ( 0 1 ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path tc:f ; sh:in ( 0 1 ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path tc:accepted ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+tc:RuleShape a sh:NodeShape ;
+    sh:targetClass tc:InterpretationRule ;
+    sh:property [ sh:path tc:generalizedFrom ; sh:minCount 2 ;
+        sh:qualifiedValueShape [ sh:path tc:status ; sh:hasValue tc:Supported ] ;
+        sh:qualifiedMinCount 2 ;
+        sh:message "해석 규칙은 지지된(Supported) 판단 2개 이상에서만 승격합니다."@ko ] .

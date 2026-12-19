@@ -1,0 +1,14 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+
+# 03. 개입 결과(Outcome)에서 tc:basedOn+ 로 거슬러 올라가 출발점이 된 해석 판단과 leaf 관측을 찾는다.
+#     판단 상태가 Open/Supported 가 아니면 그 개입·정책은 재검토 대상.
+SELECT ?outcome ?outcomeLabel ?judgment ?status ?obsLabel
+       (IF(?status IN (tc:Weakened, tc:Rejected), "재검토", "유지") AS ?flag)
+WHERE {
+  ?outcome a tc:Outcome ; rdfs:label ?outcomeLabel ; tc:basedOn+ ?judgment .
+  ?judgment a tc:InterpretationJudgment ; tc:status ?status ; tc:basedOn ?obs .
+  ?obs a tc:ProxyMetric ; rdfs:label ?obsLabel .
+}
+ORDER BY ?outcome ?judgment

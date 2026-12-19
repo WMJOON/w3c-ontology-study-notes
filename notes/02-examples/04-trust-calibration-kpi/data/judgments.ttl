@@ -1,0 +1,79 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tc:   <https://example.org/trust-calibration#> .
+
+# =============================================================================
+# ABox (해석 층): leaf 관측 · 해석 판단 · 폐루프(추정 → 정책 → 개입 → 결과) · 해석 규칙
+# 판단자·시점·근거는 PROV-O 로 적는다. 모든 값은 가상 데이터.
+# =============================================================================
+
+tc:reviewer_A a prov:Agent ; rdfs:label "검토자 A (가상)"@ko .
+tc:reviewer_B a prov:Agent ; rdfs:label "검토자 B (가상)"@ko .
+tc:reviewer_C a prov:Agent ; rdfs:label "검토자 C (가상)"@ko .
+
+# ─── leaf 관측 (ProxyMetric) ───
+tc:metric_obs_01 a tc:ProxyMetric ; rdfs:label "수용률 P1 = 80%"@ko ;
+    tc:definition tc:acceptance_v1_0 ; tc:inSet tc:set_P1 ; tc:value 0.80 .
+tc:metric_obs_02 a tc:ProxyMetric ; rdfs:label "수용률 P2 = 80%"@ko ;
+    tc:definition tc:acceptance_v1_0 ; tc:inSet tc:set_P2 ; tc:value 0.80 .
+tc:metric_obs_03 a tc:ProxyMetric ; rdfs:label "수용률 P3 = 80%"@ko ;
+    tc:definition tc:acceptance_v1_0 ; tc:inSet tc:set_P3 ; tc:value 0.80 .
+
+# ─── 해석 판단 ───
+tc:judgment_01 a tc:InterpretationJudgment ;
+    rdfs:label "P1 수용률 80% → 과잉 의존 가능성"@ko ;
+    tc:basedOn tc:metric_obs_01 ;
+    tc:hypothesis tc:OverRelianceHypothesis ;
+    tc:concludes tc:estimate_01 ;
+    tc:rationale "AI 오답 구간에서 수용이 줄었다는 기록이 없음. 최초 판단이 없어 RAIR·RSR 확인 불가." ;
+    prov:wasAttributedTo tc:reviewer_A ;
+    prov:generatedAtTime "2026-11-03T10:00:00+09:00"^^xsd:dateTime ;
+    tc:status tc:Weakened ;
+    tc:checkedAgainst tc:result_rsr_P2 .
+
+tc:judgment_02 a tc:InterpretationJudgment ;
+    rdfs:label "P2 수용률 80% → AI가 잘해서 수용"@ko ;
+    tc:basedOn tc:metric_obs_02 ;
+    tc:revises tc:judgment_01 ;
+    tc:hypothesis tc:CompetentAIHypothesis ;
+    tc:concludes tc:estimate_02 ;
+    tc:rationale "RSR 80%: AI 오답 구간에서도 80%가 최초 판단을 지킴. 과잉 의존 해석을 약화." ;
+    prov:wasAttributedTo tc:reviewer_A ;
+    prov:generatedAtTime "2026-12-02T10:00:00+09:00"^^xsd:dateTime ;
+    tc:status tc:Supported ;
+    tc:checkedAgainst tc:result_rair_P2 , tc:result_rsr_P2 .
+
+tc:judgment_03 a tc:InterpretationJudgment ;
+    rdfs:label "P3 수용률 80% → AI가 잘해서 수용 (검토자 B)"@ko ;
+    tc:basedOn tc:metric_obs_03 ;
+    tc:hypothesis tc:CompetentAIHypothesis ;
+    tc:concludes tc:estimate_03 ;
+    tc:rationale "P2와 같은 수용률. 정답 확정 전 잠정 판단." ;
+    prov:wasAttributedTo tc:reviewer_B ;
+    prov:generatedAtTime "2026-12-10T10:00:00+09:00"^^xsd:dateTime ;
+    tc:status tc:Open .
+
+tc:judgment_04 a tc:InterpretationJudgment ;
+    rdfs:label "P3 수용률 80% → AI가 잘해서 수용 (검토자 C)"@ko ;
+    tc:basedOn tc:metric_obs_03 ;
+    tc:hypothesis tc:CompetentAIHypothesis ;
+    tc:concludes tc:estimate_03 ;
+    tc:rationale "RAIR 95%로 상승." ;
+    prov:wasAttributedTo tc:reviewer_C ;
+    prov:generatedAtTime "2026-12-17T10:00:00+09:00"^^xsd:dateTime ;
+    tc:status tc:Supported ;
+    tc:checkedAgainst tc:result_rair_P3 .
+
+# ─── 폐루프: 추정 → 정책 → 개입 → 결과 ───
+tc:estimate_01 a tc:StateEstimate ; rdfs:label "과잉 의존 가능성"@ko ; tc:basedOn tc:judgment_01 .
+tc:estimate_02 a tc:StateEstimate ; rdfs:label "적절한 의존"@ko ; tc:basedOn tc:judgment_02 .
+tc:estimate_03 a tc:StateEstimate ; rdfs:label "적절한 의존"@ko ; tc:basedOn tc:judgment_03 , tc:judgment_04 .
+
+tc:policy_01 a tc:CalibrationPolicy ; rdfs:label "AI 조언 전 독립 판단 유도"@ko ; tc:basedOn tc:estimate_01 .
+tc:intervention_01 a tc:Intervention ; rdfs:label "조언 전 최초 판단 입력 화면 도입"@ko ; tc:basedOn tc:policy_01 .
+tc:outcome_01 a tc:Outcome ; rdfs:label "P2부터 H 기록 가능, 처리 시간 +12% (가상)"@ko ; tc:basedOn tc:intervention_01 .
+
+tc:policy_02 a tc:CalibrationPolicy ; rdfs:label "저위험 과업 사전 확인 단계 축소"@ko ; tc:basedOn tc:estimate_03 .
+tc:intervention_02 a tc:Intervention ; rdfs:label "저위험 과업 확인 팝업 제거"@ko ; tc:basedOn tc:policy_02 .
+tc:outcome_02 a tc:Outcome ; rdfs:label "확인 시간 -30% (가상)"@ko ; tc:basedOn tc:intervention_02 .

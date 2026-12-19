@@ -68,6 +68,7 @@ Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이�
 | **1** | [시장조사 예제 (`01-market-research/`)](notes/02-examples/01-market-research/README.md) | 가상 경쟁사 요금제·경쟁 관계 `ABox` 데이터와 `SPARQL` 쿼리 5종 (OWA) |
 | **2** | [에이전틱 워크플로우 예제 (`02-agentic-workflow/`)](notes/02-examples/02-agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크·SPOF/CausalRCA 분석 `docs/` 5편 (CWA + Provenance) |
 | **3** | [에이전트 작업 기억 예제 (`03-agent-memory/`)](notes/02-examples/03-agent-memory/README.md) | 결정·이슈·조치·회고·패턴·원칙 개체(Individual) 선언 및 실패 기억 `SHACL`·`SPARQL`·베이즈 분석 |
+| **4** | [신뢰 보정 KPI 해석 예제 (`04-trust-calibration-kpi/`)](notes/02-examples/04-trust-calibration-kpi/README.md) | 수용률(leaf)을 RAIR·RSR(root)로 읽은 해석을 `PROV-O` 판단 개체로 기록하고 `SHACL` 제약·`SPARQL` 판단 추적·`pyoxigraph` 조회 |
 
 ### Part 2. 표준 어휘 레퍼런스 (`notes/03-standard-vocabularies/`)
 

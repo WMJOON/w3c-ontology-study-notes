@@ -1,0 +1,22 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX tc:   <https://example.org/trust-calibration#>
+
+# 05. 같은 가설이 서로 다른 기간에서 지지(Supported)된 횟수. 2개 기간 이상이면 해석 규칙 후보.
+#     무효화된 결과에만 기대어 지지된 판단은 따로 센다(validPeriods).
+SELECT ?hypothesis
+       (COUNT(DISTINCT ?set) AS ?supportedPeriods)
+       (COUNT(DISTINCT ?validSet) AS ?validPeriods)
+WHERE {
+  ?j a tc:InterpretationJudgment ; tc:status tc:Supported ;
+     tc:hypothesis ?hypothesis ; tc:basedOn ?obs .
+  ?obs tc:inSet ?set .
+  OPTIONAL {
+    ?j tc:checkedAgainst ?r .
+    FILTER NOT EXISTS { ?r tc:invalidatedBy ?d }
+  }
+  # OPTIONAL 안에서는 바깥의 ?set 이 보이지 않으므로 밖에서 묶는다 (식 오류 → 미결합)
+  BIND(IF(BOUND(?r), ?set, 1/0) AS ?validSet)
+}
+GROUP BY ?hypothesis
+ORDER BY DESC(?supportedPeriods)
