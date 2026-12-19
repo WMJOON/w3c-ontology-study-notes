@@ -1,0 +1,155 @@
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix wm:     <https://mso.dev/ontology/work-memory#> .
+@prefix tc:     <https://example.org/trust-calibration#> .
+@prefix wf:     <https://example.org/workflow-optimization#> .
+
+# =============================================================================
+# 워크플로 실행 이력 온톨로지 (TBox · RBox)
+#
+# 03 예제의 Work-Memory(wm:)와 이 폴더의 신뢰 보정 어휘(tc:)를 재사용하고,
+# 대응하는 개념이 없는 것만 wf: 로 새로 만든다.
+#
+#   재사용                         새로 만듦 (wf:)
+#   wm:Decision / UserDecision     WorkflowDefinition ⊂ p-plan:Plan
+#   wm:IssueNote                   WorkflowVersion, WorkflowRun, Turn, ExecutionStep
+#   wm:TroubleShooting             StepDefinition ⊂ p-plan:Step
+#   wm:Episode / Pattern / Principle  TaskType, TaskContext
+#   wm:ReleaseNote                 ExecutionResource, ModelVersion
+#   wm:causedBy (인과)             Artifact, Evaluation
+#   tc:Intervention, tc:Outcome    FailureEvent ⊂ wm:IssueNote
+#   tc:MetricDefinition·MetricResult  RecoveryAction
+#   tc:Constraint, tc:basedOn(근거)   OptimizationProposal, PolicyRevision
+#
+# 관계 네 종류를 섞지 않는다.
+#   시간 순서    wf:precedes            (먼저 일어났다)
+#   데이터 의존  prov:used / prov:wasGeneratedBy  (산출물을 입력으로 썼다)
+#   판단 근거    tc:basedOn             (이것을 보고 판단했다)
+#   인과         wm:causedBy            (이것 때문에 실패했다. 분석·검토를 거쳐서만 단다)
+# 시간 순서만으로 인과를 달지 않는다.
+# =============================================================================
+
+<https://example.org/workflow-optimization> a owl:Ontology ;
+    rdfs:label "워크플로 실행 이력과 최적화 (예시 어휘)"@ko ;
+    owl:imports <https://mso.dev/ontology/work-memory> , <https://example.org/trust-calibration> .
+
+# ─── 1. 정의 층: 무엇을 하기로 했나 ───────────────────────────────────────────
+wf:WorkflowDefinition a owl:Class ; rdfs:subClassOf p-plan:Plan ;
+    rdfs:label "워크플로 정의"@ko .
+wf:WorkflowVersion a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "워크플로 정의 버전"@ko .
+wf:StepDefinition a owl:Class ; rdfs:subClassOf p-plan:Step ;
+    rdfs:label "워크플로 단계 정의"@ko .
+wf:TaskType a owl:Class ; rdfs:label "업무 유형"@ko .
+
+# ─── 2. 실행 층: 실제로 무슨 일이 있었나 ──────────────────────────────────────
+wf:WorkflowRun a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "워크플로 실행 (업무 목적 하나)"@ko .
+wf:Turn a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "대화 턴 (사용자 요청과 에이전트 응답)"@ko .
+wf:ExecutionStep a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "실행 단계 (턴 안의 단계 실행 한 번)"@ko .
+wf:TaskContext a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "업무 맥락 (입력 자료와 환경)"@ko .
+wf:Artifact a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "산출물 (중간·최종)"@ko .
+
+wf:ExecutionResource a owl:Class ; rdfs:subClassOf prov:Agent ;
+    rdfs:label "실행 자원 (모델·도구·규칙 엔진·사람)"@ko .
+wf:ModelVersion a owl:Class ; rdfs:subClassOf wf:ExecutionResource , prov:SoftwareAgent ;
+    rdfs:label "모델과 버전"@ko .
+wf:RuleEngine a owl:Class ; rdfs:subClassOf wf:ExecutionResource , prov:SoftwareAgent ;
+    rdfs:label "규칙 엔진 (결정론적 검증)"@ko .
+wf:HumanReviewer a owl:Class ; rdfs:subClassOf wf:ExecutionResource , prov:Person ;
+    rdfs:label "사람 검토자"@ko .
+
+# ─── 3. 평가·실패·복구 층 ─────────────────────────────────────────────────────
+wf:Evaluation a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "성공 기준에 따른 평가"@ko .
+wf:EvalStatus a owl:Class ; rdfs:label "평가 상태"@ko .
+wf:Success a wf:EvalStatus ; rdfs:label "성공"@ko .
+wf:Failure a wf:EvalStatus ; rdfs:label "실패"@ko .
+wf:Unevaluated a wf:EvalStatus ; rdfs:label "미평가 (성공·실패 어느 쪽으로도 세지 않음)"@ko .
+
+wf:FailureEvent a owl:Class ; rdfs:subClassOf wm:IssueNote ;
+    rdfs:label "발견된 실패 (실행 중 생긴 IssueNote)"@ko .
+wf:RecoveryAction a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "재실행·복구 행동"@ko .
+# 개입은 tc:Intervention 을 그대로 쓴다 (사람 또는 시스템의 개입).
+
+# ─── 4. 최적화 층 ─────────────────────────────────────────────────────────────
+wf:OptimizationProposal a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "분석에 근거한 개선 제안 (승인 전)"@ko .
+wf:PolicyRevision a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "위임·검증·실행 정책 개정 (승인된 제안의 반영)"@ko .
+
+# ─── RBox: 구조 ───────────────────────────────────────────────────────────────
+wf:versionOf a owl:ObjectProperty ; rdfs:domain wf:WorkflowVersion ; rdfs:range wf:WorkflowDefinition .
+wf:hasStep a owl:ObjectProperty ; rdfs:domain wf:WorkflowVersion ; rdfs:range wf:StepDefinition .
+wf:followsVersion a owl:ObjectProperty ; rdfs:domain wf:WorkflowRun ; rdfs:range wf:WorkflowVersion .
+wf:taskType a owl:ObjectProperty ; rdfs:range wf:TaskType .
+wf:context a owl:ObjectProperty ; rdfs:domain wf:WorkflowRun ; rdfs:range wf:TaskContext .
+wf:partOfRun a owl:ObjectProperty ; rdfs:range wf:WorkflowRun ;
+    rdfs:label "실행에 속함 (턴·단계 → 실행)"@ko .
+wf:inTurn a owl:ObjectProperty ; rdfs:domain wf:ExecutionStep ; rdfs:range wf:Turn .
+wf:executesStep a owl:ObjectProperty ; rdfs:subPropertyOf p-plan:correspondsToStep ;
+    rdfs:domain wf:ExecutionStep ; rdfs:range wf:StepDefinition .
+wf:resource a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasAssociatedWith ;
+    rdfs:domain wf:ExecutionStep ; rdfs:range wf:ExecutionResource .
+
+# ─── RBox: 서로 다른 네 관계 ──────────────────────────────────────────────────
+wf:precedes a owl:ObjectProperty ; rdfs:domain prov:Activity ; rdfs:range prov:Activity ;
+    rdfs:label "시간상 먼저 일어남 (인과 아님)"@ko .
+wf:retryOf a owl:ObjectProperty ; rdfs:domain wf:ExecutionStep ; rdfs:range wf:ExecutionStep ;
+    rdfs:label "이 단계 실행은 저 실행의 재시도 (실행 그래프에 순환·재작업을 만든다)"@ko .
+# 데이터 의존: prov:used, prov:wasGeneratedBy (PROV-O 그대로)
+# 판단 근거:   tc:basedOn
+# 인과:        wm:causedBy (FailureEvent ⊂ wm:IssueNote 이므로 실패 사이에 쓸 수 있다)
+
+# ─── RBox: 평가·실패·복구 ─────────────────────────────────────────────────────
+wf:evaluates a owl:ObjectProperty ; rdfs:domain wf:Evaluation ;
+    rdfs:label "평가 대상 (실행 또는 단계)"@ko .
+wf:evalStatus a owl:ObjectProperty ; rdfs:domain wf:Evaluation ; rdfs:range wf:EvalStatus .
+wf:independent a owl:DatatypeProperty ; rdfs:domain wf:Evaluation ; rdfs:range xsd:boolean ;
+    rdfs:label "실행 경로와 독립된 사후 평가인가 (조용한 실패 계산 조건)"@ko .
+wf:criterion a owl:DatatypeProperty ; rdfs:domain wf:Evaluation ; rdfs:range xsd:string .
+
+wf:firstErrorAt a owl:ObjectProperty ; rdfs:domain wf:FailureEvent ; rdfs:range wf:ExecutionStep ;
+    rdfs:label "최초 오류가 생긴 단계 실행 (사후 분석으로 확정)"@ko .
+wf:detectedAt a owl:ObjectProperty ; rdfs:domain wf:FailureEvent ; rdfs:range wf:ExecutionStep ;
+    rdfs:label "실패가 발견된 단계 실행. 발견되지 않았으면 없음 (조용한 실패)"@ko .
+wf:failureType a owl:DatatypeProperty ; rdfs:domain wf:FailureEvent ; rdfs:range xsd:string .
+wf:recovers a owl:ObjectProperty ; rdfs:domain wf:RecoveryAction ; rdfs:range wf:FailureEvent .
+wf:restartsFrom a owl:ObjectProperty ; rdfs:domain wf:RecoveryAction ; rdfs:range wf:StepDefinition ;
+    rdfs:label "재실행을 시작한 단계 (전체 재실행이 아니라 영향받은 단계부터)"@ko .
+wf:recovered a owl:DatatypeProperty ; rdfs:domain wf:RecoveryAction ; rdfs:range xsd:boolean .
+
+# ─── RBox: 최적화 ─────────────────────────────────────────────────────────────
+wf:targetsStep a owl:ObjectProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range wf:StepDefinition .
+wf:proposedChange a owl:DatatypeProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range xsd:string .
+wf:failureCondition a owl:DatatypeProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range xsd:string .
+wf:expectedEffect a owl:DatatypeProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range xsd:string .
+wf:expectedCost a owl:DatatypeProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range xsd:string .
+wf:verificationMethod a owl:DatatypeProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range xsd:string .
+wf:baseline a owl:ObjectProperty ; rdfs:domain wf:OptimizationProposal ; rdfs:range tc:MetricResult ;
+    rdfs:label "개선 전 성과"@ko .
+wf:approvedBy a owl:ObjectProperty ; rdfs:domain wf:PolicyRevision ; rdfs:range wm:UserDecision ;
+    rdfs:label "개정을 승인한 사용자 결정"@ko .
+wf:implements a owl:ObjectProperty ; rdfs:domain wf:PolicyRevision ; rdfs:range wf:OptimizationProposal .
+wf:producesVersion a owl:ObjectProperty ; rdfs:subPropertyOf prov:generated ;
+    rdfs:domain wf:PolicyRevision ; rdfs:range wf:WorkflowVersion .
+wf:effectResult a owl:ObjectProperty ; rdfs:domain wf:PolicyRevision ; rdfs:range tc:MetricResult ;
+    rdfs:label "개정 뒤 같은 조건에서 잰 성과"@ko .
+wf:rollbackTo a owl:ObjectProperty ; rdfs:domain wf:PolicyRevision ; rdfs:range wf:WorkflowVersion ;
+    rdfs:label "개선되지 않으면 되돌릴 버전"@ko .
+
+# ─── 지표 정의 확장 (tc:MetricDefinition 재사용) ──────────────────────────────
+tc:requiresIndependentEvaluation a owl:DatatypeProperty ; rdfs:domain tc:MetricDefinition ; rdfs:range xsd:boolean ;
+    rdfs:label "독립 사후 평가가 있어야 계산되는 지표인가 (예: 조용한 실패율)"@ko .
+wf:scope a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "측정 범위 (예: version=v1, task=extraction)"@ko .
+wf:fromLog a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "집계에 쓴 실행 로그 파일과 SHA-256"@ko .
