@@ -1,0 +1,1397 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-13 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-13/p1>,
+        <https://example.org/data/component/note-13/s12>,
+        <https://example.org/data/component/note-13/s2>,
+        <https://example.org/data/component/note-13/s5>,
+        <https://example.org/data/component/note-13/s50>,
+        <https://example.org/data/component/note-13/s55>,
+        <https://example.org/data/component/note-13/s66>,
+        <https://example.org/data/component/note-13/s70>,
+        <https://example.org/data/component/note-13/s73> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-13/code29> a dds:Component ;
+    dds:codeLanguage "text" ;
+    dds:hasContent """철수 ── 부모 ──> 영희      # 사실 선언: 철수의 부모는 영희다.
+영희 ── 자식 ──> 철수      # 사실 선언: 영희의 자식은 철수다.
+부모 ── 역관계 ──> 자식    # 관계 선언: 부모 관계와 자식 관계는 서로 반대 방향이다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-13/code33> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix ex: <https://example.org/family#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# 관계에 대한 선언: 두 관계는 서로 반대 방향이다.
+ex:hasParent a owl:ObjectProperty ;
+    owl:inverseOf ex:hasChild .
+ex:hasChild a owl:ObjectProperty .
+
+# 개별 사실 선언: 한 방향만 적는다.
+ex:Cheolsu ex:hasParent ex:Younghee ."""@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-13/code52> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix ex: <https://example.org/market#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# 이 사례에서는 경쟁 관계가 대칭이라고 약속한다.
+ex:competesWith a owl:ObjectProperty, owl:SymmetricProperty .
+
+# 확인한 사실을 한 방향으로 기록한다.
+ex:A ex:competesWith ex:B ."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-13/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/l7-i1>,
+        <https://example.org/data/component/note-13/l7-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-13/l7-i1> a dds:Component ;
+    dds:hasContent "**일반적인 약속:** 모든 직접경쟁사는 경쟁사다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l7-i2> a dds:Component ;
+    dds:hasContent "**확인한 내용:** A사는 직접경쟁사다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l74> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/l74-i1>,
+        <https://example.org/data/component/note-13/l74-i2>,
+        <https://example.org/data/component/note-13/l74-i3>,
+        <https://example.org/data/component/note-13/l74-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/note-13/l74-i1> a dds:Component ;
+    dds:hasContent "모든 직접경쟁사가 경쟁사이고 A사가 직접경쟁사라면 어떤 결론이 따라오는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l74-i2> a dds:Component ;
+    dds:hasContent "A→B가 있을 때 B→A가 따라오려면 이 예시에서 어떤 공리가 필요한가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l74-i3> a dds:Component ;
+    dds:hasContent "공리에서 결론이 따라온다면, 모든 시스템의 검색 결과에 그 결론이 자동으로 나타나는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l74-i4> a dds:Component ;
+    dds:hasContent "“철수의 부모는 영희다”와 “영희의 자식은 철수다”를 모두 직접 선언해 두는 대신, 무엇을 선언하면 한 방향만 적어도 될까?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l76> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/l76-i1>,
+        <https://example.org/data/component/note-13/l76-i2>,
+        <https://example.org/data/component/note-13/l76-i3>,
+        <https://example.org/data/component/note-13/l76-i4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/note-13/l76-i1> a dds:Component ;
+    dds:hasContent "A사는 경쟁사다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l76-i2> a dds:Component ;
+    dds:hasContent "해당 관계가 대칭이라는 `공리`가 필요하다. 다른 별도 근거가 있다면 그 근거로 결론을 얻을 수도 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l76-i3> a dds:Component ;
+    dds:hasContent "아니다. 도구의 추론 지원 범위, 실행 여부와 조회 설정을 확인해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/l76-i4> a dds:Component ;
+    dds:hasContent "부모 관계와 자식 관계가 서로 역관계라는 관계 선언(`owl:inverseOf`)을 한 번 해 두면 된다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-13/p1> a dds:Component ;
+    dds:hasContent """---
+title: M4. 관계형 추론 — 사실과 공리에서 결론 찾기
+module: M4
+parent: "../../docs/04-목차.md"
+prev: "03-2-실무_도구와_라이브러리.md"
+next: "04-1-정보가_없을_때.md"
+estimated_time: 20분
+status: draft
+updated: 2026-12-15
+tags: [학습자료, 온톨로지, 강의, M4]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p10> a dds:Component ;
+    dds:hasContent "선언의 관점으로 다시 말하면, 이 장의 질문은 하나다. **무엇을 선언했을 때, 선언하지 않은 무엇이 따라오는가?** 직접 선언한 문장과 따라오는 문장을 끝까지 구분하면서 읽어 보자."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p11> a dds:Component ;
+    dds:hasContent "여기서 `함의`는 입력한 문장과 정해진 의미에서 따라오는 결론이다. 이 결론이 실제 검색 결과에 보이는지는 사용하는 도구가 해당 추론을 지원하는지, 실행했는지, 질의에 반영하도록 설정했는지에 달려 있다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p13> a dds:Component ;
+    dds:hasContent "다음은 자주 살펴볼 수 있는 공리의 예시다. 모두 설명을 위해 만든 가상의 관계이며, OWL의 공리 전체를 나열한 것은 아니다. 같은 사실을 선언해 두어도, 분류나 관계에 대해 어떤 `공리`를 **함께 선언하는지**에 따라 따라오는 결론이 달라진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p15> a dds:Component ;
+    dds:hasContent "**RDFS 어휘: `rdfs:subClassOf` (`TBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p17> a dds:Component ;
+    dds:hasContent "여기서 `D`는 직접경쟁사, `C`는 경쟁사, `M`은 시장 참여자, `A`는 A사다. `⊑`는 왼쪽 `분류`에 속하는 모든 대상이 오른쪽 `분류`에도 속한다는 뜻이다. `D(A)`는 A사가 직접경쟁사라는 뜻이다. 직접경쟁사 → 경쟁사 → 시장 참여자 순서로 더 넓은 `분류`에 속한다. 이 관계는 `rdfs:subClassOf`로 표현할 수 있다. [W3C RDF Schema 명세](https://www.w3.org/TR/rdf-schema/)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p19> a dds:Component ;
+    dds:hasContent "**OWL 어휘: `owl:SymmetricProperty` (`RBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p21> a dds:Component ;
+    dds:hasContent "여기서 `R`은 경쟁 관계이고, `R⁻`는 그 역방향 관계다. `R ⊑ R⁻`는 `R`의 모든 관계가 역방향으로도 성립한다는 뜻이다. 관계가 대칭이라는 약속이 있어야 이 예시의 역방향 결론이 따라온다. 이름이 `경쟁한다`라는 이유만으로 모든 모델에서 자동으로 대칭이 되는 것은 아니다. OWL에서는 대칭 속성을 `owl:SymmetricProperty`로 표현할 수 있다. [W3C OWL 2 입문서](https://www.w3.org/TR/owl2-primer/)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p23> a dds:Component ;
+    dds:hasContent "**OWL 어휘: `owl:TransitiveProperty` (`RBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p25> a dds:Component ;
+    dds:hasContent "여기서 `R`은 앞의 경쟁 관계와 별개로 이 사례에서 정의한 지배 관계다. `R ∘ R`은 `R` 관계 두 개를 이어 읽는다는 뜻이다. `R ∘ R ⊑ R`은 그렇게 이어지는 관계도 `R`에 속한다는 뜻이며, A→B와 B→X가 있을 때 A→X가 따라온다. **직접 소유 관계나 법적 지배를 항상 전이적이라고 일반화하지 않는다.** 어떤 관계를 어떤 범위에서 모델링하는지 먼저 확인해야 한다. OWL의 전이 속성은 `owl:TransitiveProperty`로 표현할 수 있다. [W3C OWL 2 입문서](https://www.w3.org/TR/owl2-primer/)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p27> a dds:Component ;
+    dds:hasContent "**OWL 어휘: `owl:inverseOf` (`RBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p28> a dds:Component ;
+    dds:hasContent "[2장](02-0-온톨로지의_뼈대.md#먼저-가장-단순한-선언)의 가족 예시로 먼저 보자. 화살표는 “주어의 ○○는 목적어다”로 읽는다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p3> a dds:Component ;
+    dds:hasContent "> **소요 시간:** 약 20분 · [이전: 실무 도구와 라이브러리](03-2-실무_도구와_라이브러리.md) · [다음: 정보가 없을 때](04-1-정보가_없을_때.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p30> a dds:Component ;
+    dds:hasContent "세 줄 모두 같은 모양의 선언이다. 다만 앞의 두 줄은 개별 사람에 대한 선언이고, 셋째 줄은 **관계에 대한 선언**이다. 셋째 줄을 선언해 두면 무엇이 달라질까?"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p32> a dds:Component ;
+    dds:hasContent "이제 사실은 **한 방향만 선언해도** 반대 방향이 따라온다. 두 방향을 모두 직접 선언할 수도 있지만, 그러면 한쪽만 고치거나 지웠을 때 두 선언이 서로 어긋날 수 있다. 역관계를 한 번 선언해 두면 반대 방향을 따로 관리하지 않아도 된다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p34> a dds:Component ;
+    dds:hasContent "이 두 선언에서 `ex:Younghee ex:hasChild ex:Cheolsu`가 따라온다. 관계 이름을 `hasParent`, `hasChild`처럼 지은 것만으로는 역관계가 생기지 않는다. `owl:inverseOf`로 **선언해야** 한다. 이름과 방향을 정하는 기준은 [관계 이름과 IRI 설계](07-1-관계_이름과_IRI_설계.md)에서 더 다룬다."@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p35> a dds:Component ;
+    dds:hasContent "시장조사 사례에서도 같다. 이 사례에서 `R`은 “A가 H의 자회사다”, `S`는 “H가 A를 자회사로 둔다”는 관계다."@ko ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p37> a dds:Component ;
+    dds:hasContent "`S⁻`는 `S`의 방향을 뒤집은 관계이고, `≡`는 양쪽 관계가 같다는 뜻이다. 하나의 관계가 스스로 반대 방향에도 성립하는 **대칭**과 달리, 여기서는 이름이 다른 두 관계를 연결한다."@ko ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p39> a dds:Component ;
+    dds:hasContent "**OWL 어휘: `owl:disjointWith` (`TBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p4> a dds:Component ;
+    dds:hasContent "앞 장에서 공통 분류(`TBox`), 관계 규칙(`RBox`), 개별 사실(`ABox`)을 나누고 파일·저장 형식으로 관리하는 방법을 살펴봤다. 이번에는 같은 시장을 조사하면서 확인한 기업의 분류와 관계(`TBox`·`RBox` 공리 + `ABox` 사실)에서 **무엇이 따라오는지** 살펴본다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p40> a dds:Component ;
+    dds:hasContent "이번에는 대상을 더 나누어 보자. 가상의 구독 상태에서 `C`는 **활성 구독**, `D`는 **해지된 구독**이며, 같은 시점에 하나의 구독이 두 상태에 동시에 속하지 않도록 정의했다고 가정한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p42> a dds:Component ;
+    dds:hasContent "`⊓`는 두 분류의 교집합, `⊥`는 어떤 개체도 속할 수 없는 빈 분류를 나타낸다. 이 공리는 새로운 관계를 추가하기보다 **함께 성립할 수 없는 주장**을 드러낸다. 시점이 다르면 같은 구독의 상태가 바뀔 수 있으므로, 실제 모델에서는 적용 범위와 시점을 표현해야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p44> a dds:Component ;
+    dds:hasContent "**OWL 어휘: `owl:propertyChainAxiom` (`RBox`)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p45> a dds:Component ;
+    dds:hasContent "두 관계를 차례로 따라가 새로운 관계를 정의할 수도 있다. `R`은 “기업이 제품을 제공한다”, `S`는 “제품에 요금제가 있다”, `T`는 “기업이 요금제를 제공한다”는 관계로 정해 보자."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p47> a dds:Component ;
+    dds:hasContent "`R ∘ S`는 이 표에서 `R`을 먼저, `S`를 다음에 따라간다는 뜻으로 사용했다. 이 결론은 **그렇게 해석하기로 공리를 정했을 때** 따라온다. 실제 조사에서는 요금제의 판매 주체와 제공 시점을 확인해야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p48> a dds:Component ;
+    dds:hasContent "역관계, 분류 간 배타, 관계 연쇄의 OWL 표현과 의미는 [W3C OWL 2 입문서](https://www.w3.org/TR/owl2-primer/)와 [W3C OWL 2 직접 의미론](https://www.w3.org/TR/owl2-direct-semantics/)을 참고한다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p49> a dds:Component ;
+    dds:hasContent "각 표는 자연어 문장과 함께 `기술 논리`(Description Logic, `DL`)로 분류와 관계의 포함을 간결하게 나타낸 것이다. OWL 2의 직접 의미론에서 분류 포함, 역관계와 관계 연쇄가 어떻게 해석되는지 확인할 수 있다. [W3C OWL 2 직접 의미론](https://www.w3.org/TR/owl2-direct-semantics/)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p51> a dds:Component ;
+    dds:hasContent "먼저 대칭 관계 하나만 코드로 살펴보자. `@prefix`, `a`, `;`, `.`은 [2장의 표기법 표](02-0-온톨로지의_뼈대.md#트리플을-turtle로-적어-보기)에서 확인할 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p54> a dds:Component ;
+    dds:hasContent "마지막 문장은 입력 코드에 직접 적지 않았지만 앞의 약속과 사실에서 따라온다. **논리적으로 따라오는 것**과 **추론 결과가 저장·조회되는 것**은 구분한다. 쉼표 `,`는 같은 주어와 술어에 이어지는 두 목적어를 나열한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p57> a dds:Component ;
+    dds:hasContent "A사가 B사와 경쟁한다는 사실은 그대로 두고, 경쟁 관계가 대칭이라는 공리만 제거한다. 다른 사실이나 공리가 역방향 관계를 제공하지 않는다고 가정하자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p58> a dds:Component ;
+    dds:hasContent "**질문:** B사가 A사와 경쟁한다는 관계를 반드시 결론 낼 수 있을까?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p59> a dds:Component ;
+    dds:hasContent "**답 확인**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p6> a dds:Component ;
+    dds:hasContent "우리 팀이 경쟁사를 조사하면서 아래 두 문장을 기록했다고 가정하자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p60> a dds:Component ;
+    dds:hasContent "아니다. A→B라는 사실만으로 B→A가 따라온다고 보장할 수 없다. 직접 패턴을 조회하면 역방향 결과도 나타나지 않는다. 이전에 추론 결과를 저장했다면 결과를 다시 계산하거나 갱신해야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p62> a dds:Component ;
+    dds:hasContent "A→B, B→X라는 지배 관계 사실은 그대로 두고, 해당 관계가 전이적이라는 공리만 제거한다. 다른 근거는 없다고 가정하자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p63> a dds:Component ;
+    dds:hasContent "**질문:** A→X라는 관계를 반드시 결론 낼 수 있을까?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p64> a dds:Component ;
+    dds:hasContent "**답 확인**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p65> a dds:Component ;
+    dds:hasContent "아니다. 직접 기록된 A→B와 B→X는 남지만, 이 사실만으로 A→X가 자동으로 따라오지는 않는다. 다만 질의에서 경로를 직접 탐색하도록 작성할 수 있으며, 이는 전이 공리에 따른 함의와 구분해 살펴봐야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p67> a dds:Component ;
+    dds:hasContent "도구에 따라 추론 결과를 미리 계산해 저장하거나, 질문할 때 필요한 결과를 계산할 수 있다. 실제 지원 범위와 결과는 구현·규칙·설정에 따라 확인해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p69> a dds:Component ;
+    dds:hasContent "어떤 방식을 택하든 입력 사실이나 `공리`가 현실을 잘못 표현한다면 그 전제로부터 계산한 결과도 실무 판단에 부적절할 수 있다. 추론 결과가 나온 이유와 원래 자료를 함께 확인하자."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p71> a dds:Component ;
+    dds:hasContent "A사와 B사가 같은 모회사를 둔다는 정보는 두 기업의 관계를 조사하는 단서다. 하지만 **같은 모회사라는 사실만으로 두 기업이 협력하거나 역량을 공유한다고 단정할 수는 없다.** 협력과 접근 가능 범위는 별도로 확인해야 한다. [시장 리서치 예시](04-2-ex_2-경쟁사_시장조사.md#22-지주사자회사와-경쟁사-역량-추정)를 참고하자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p72> a dds:Component ;
+    dds:hasContent "경쟁 관계와 협력 관계를 어떤 범위에서 배타적으로 정의할지도 별도 판단이다. 같은 두 기업이 서로 다른 시장이나 시점에는 경쟁과 협력을 모두 할 수 있기 때문이다. [경쟁과 협력 예시](04-2-ex_2-경쟁사_시장조사.md#21-경쟁과-협력-관계와-배타-공리-구분하기)에서 범위를 살펴본다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p75> a dds:Component ;
+    dds:hasContent "**답 확인**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p77> a dds:Component ;
+    dds:hasContent "[다음: 정보가 없을 때 — CWA와 OWA](04-1-정보가_없을_때.md)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p8> a dds:Component ;
+    dds:hasContent "**생각해 보기:** 경쟁사 목록을 만들 때 A사를 포함할 수 있을까?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/p9> a dds:Component ;
+    dds:hasContent "두 문장이 참이라면 그렇다. **A사는 경쟁사다**라는 결론이 따라온다. 일반적인 약속을 `공리`, 개별 대상에 관해 적은 문장을 `사실 주장`, 그 문장들에서 따라오는 결론을 `함의`라고 부른다. OWL에서는 개별 사실을 나타내는 문장도 형식적으로 공리에 속한다. [W3C OWL 2 입문서](https://www.w3.org/TR/owl2-primer/)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-13/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p13>,
+        <https://example.org/data/component/note-13/s12-h>,
+        <https://example.org/data/component/note-13/s14>,
+        <https://example.org/data/component/note-13/s18>,
+        <https://example.org/data/component/note-13/s22>,
+        <https://example.org/data/component/note-13/s26>,
+        <https://example.org/data/component/note-13/s38>,
+        <https://example.org/data/component/note-13/s43> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s12-h> a dds:Component ;
+    dds:hasContent "4.2 선언을 하나 더하면 달라지는 결론"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p15>,
+        <https://example.org/data/component/note-13/p17>,
+        <https://example.org/data/component/note-13/s14-h>,
+        <https://example.org/data/component/note-13/t16> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s14-h> a dds:Component ;
+    dds:hasContent "① 분류의 계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p19>,
+        <https://example.org/data/component/note-13/p21>,
+        <https://example.org/data/component/note-13/s18-h>,
+        <https://example.org/data/component/note-13/t20> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s18-h> a dds:Component ;
+    dds:hasContent "② 대칭 관계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p3>,
+        <https://example.org/data/component/note-13/p4>,
+        <https://example.org/data/component/note-13/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s2-h> a dds:Component ;
+    dds:hasContent "M4. 관계형 추론: 사실과 공리에서 결론 찾기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p23>,
+        <https://example.org/data/component/note-13/p25>,
+        <https://example.org/data/component/note-13/s22-h>,
+        <https://example.org/data/component/note-13/t24> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s22-h> a dds:Component ;
+    dds:hasContent "③ 전이 관계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/code29>,
+        <https://example.org/data/component/note-13/code33>,
+        <https://example.org/data/component/note-13/p27>,
+        <https://example.org/data/component/note-13/p28>,
+        <https://example.org/data/component/note-13/p30>,
+        <https://example.org/data/component/note-13/p32>,
+        <https://example.org/data/component/note-13/p34>,
+        <https://example.org/data/component/note-13/p35>,
+        <https://example.org/data/component/note-13/p37>,
+        <https://example.org/data/component/note-13/s26-h>,
+        <https://example.org/data/component/note-13/t31>,
+        <https://example.org/data/component/note-13/t36> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s26-h> a dds:Component ;
+    dds:hasContent "④ 역관계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p39>,
+        <https://example.org/data/component/note-13/p40>,
+        <https://example.org/data/component/note-13/p42>,
+        <https://example.org/data/component/note-13/s38-h>,
+        <https://example.org/data/component/note-13/t41> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s38-h> a dds:Component ;
+    dds:hasContent "⑤ 분류 간 배타"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p44>,
+        <https://example.org/data/component/note-13/p45>,
+        <https://example.org/data/component/note-13/p47>,
+        <https://example.org/data/component/note-13/p48>,
+        <https://example.org/data/component/note-13/p49>,
+        <https://example.org/data/component/note-13/s43-h>,
+        <https://example.org/data/component/note-13/t46> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s43-h> a dds:Component ;
+    dds:hasContent "⑥ 관계 연쇄"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/l7>,
+        <https://example.org/data/component/note-13/p10>,
+        <https://example.org/data/component/note-13/p11>,
+        <https://example.org/data/component/note-13/p6>,
+        <https://example.org/data/component/note-13/p8>,
+        <https://example.org/data/component/note-13/p9>,
+        <https://example.org/data/component/note-13/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s5-h> a dds:Component ;
+    dds:hasContent "4.1 질문 하나에서 시작하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/code52>,
+        <https://example.org/data/component/note-13/p51>,
+        <https://example.org/data/component/note-13/p54>,
+        <https://example.org/data/component/note-13/s50-h>,
+        <https://example.org/data/component/note-13/t53> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s50-h> a dds:Component ;
+    dds:hasContent "4.3 Turtle로 대칭 관계 읽기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s55> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/s55-h>,
+        <https://example.org/data/component/note-13/s56>,
+        <https://example.org/data/component/note-13/s61> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s55-h> a dds:Component ;
+    dds:hasContent "4.4 공리를 빼면 무엇이 달라질까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s56> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p57>,
+        <https://example.org/data/component/note-13/p58>,
+        <https://example.org/data/component/note-13/p59>,
+        <https://example.org/data/component/note-13/p60>,
+        <https://example.org/data/component/note-13/s56-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s56-h> a dds:Component ;
+    dds:hasContent "연습 ① 대칭 공리를 빼기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s61> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p62>,
+        <https://example.org/data/component/note-13/p63>,
+        <https://example.org/data/component/note-13/p64>,
+        <https://example.org/data/component/note-13/p65>,
+        <https://example.org/data/component/note-13/s61-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s61-h> a dds:Component ;
+    dds:hasContent "연습 ② 전이 공리를 빼기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s66> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p67>,
+        <https://example.org/data/component/note-13/p69>,
+        <https://example.org/data/component/note-13/s66-h>,
+        <https://example.org/data/component/note-13/t68> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s66-h> a dds:Component ;
+    dds:hasContent "4.5 추론 결과를 언제 계산할까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s70> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/p71>,
+        <https://example.org/data/component/note-13/p72>,
+        <https://example.org/data/component/note-13/s70-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s70-h> a dds:Component ;
+    dds:hasContent "4.6 시장조사에서 조심할 결론"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/s73> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/l74>,
+        <https://example.org/data/component/note-13/l76>,
+        <https://example.org/data/component/note-13/p75>,
+        <https://example.org/data/component/note-13/p77>,
+        <https://example.org/data/component/note-13/s73-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-13/s73-h> a dds:Component ;
+    dds:hasContent "4.7 스스로 확인하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-13/t16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t16-r1>,
+        <https://example.org/data/component/note-13/t16-r2>,
+        <https://example.org/data/component/note-13/t16-r3>,
+        <https://example.org/data/component/note-13/t16-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t16-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t16-r1-c1>,
+        <https://example.org/data/component/note-13/t16-r1-c2>,
+        <https://example.org/data/component/note-13/t16-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t16-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t16-r2-c1>,
+        <https://example.org/data/component/note-13/t16-r2-c2>,
+        <https://example.org/data/component/note-13/t16-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t16-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r2-c2> a dds:Component ;
+    dds:hasContent "모든 직접경쟁사(`D`)는 경쟁사(`C`)다. 모든 경쟁사(`C`)는 시장 참여자(`M`)다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r2-c3> a dds:Component ;
+    dds:hasContent "`D ⊑ C`, `C ⊑ M`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t16-r3-c1>,
+        <https://example.org/data/component/note-13/t16-r3-c2>,
+        <https://example.org/data/component/note-13/t16-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t16-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r3-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 직접경쟁사(`D`)다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r3-c3> a dds:Component ;
+    dds:hasContent "`D(A)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t16-r4-c1>,
+        <https://example.org/data/component/note-13/t16-r4-c2>,
+        <https://example.org/data/component/note-13/t16-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t16-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r4-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 경쟁사(`C`)이며 시장 참여자(`M`)다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t16-r4-c3> a dds:Component ;
+    dds:hasContent "`C(A)`, `M(A)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t20-r1>,
+        <https://example.org/data/component/note-13/t20-r2>,
+        <https://example.org/data/component/note-13/t20-r3>,
+        <https://example.org/data/component/note-13/t20-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t20-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t20-r1-c1>,
+        <https://example.org/data/component/note-13/t20-r1-c2>,
+        <https://example.org/data/component/note-13/t20-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t20-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t20-r2-c1>,
+        <https://example.org/data/component/note-13/t20-r2-c2>,
+        <https://example.org/data/component/note-13/t20-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t20-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r2-c2> a dds:Component ;
+    dds:hasContent "이 사례에서 경쟁 관계(`R`)는 대칭이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r2-c3> a dds:Component ;
+    dds:hasContent "`R ⊑ R⁻`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t20-r3-c1>,
+        <https://example.org/data/component/note-13/t20-r3-c2>,
+        <https://example.org/data/component/note-13/t20-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t20-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r3-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 B사(`B`)와 경쟁한다(`R`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r3-c3> a dds:Component ;
+    dds:hasContent "`R(A, B)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t20-r4-c1>,
+        <https://example.org/data/component/note-13/t20-r4-c2>,
+        <https://example.org/data/component/note-13/t20-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t20-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r4-c2> a dds:Component ;
+    dds:hasContent "B사(`B`)도 A사(`A`)와 경쟁한다(`R`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t20-r4-c3> a dds:Component ;
+    dds:hasContent "`R(B, A)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t24-r1>,
+        <https://example.org/data/component/note-13/t24-r2>,
+        <https://example.org/data/component/note-13/t24-r3>,
+        <https://example.org/data/component/note-13/t24-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t24-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t24-r1-c1>,
+        <https://example.org/data/component/note-13/t24-r1-c2>,
+        <https://example.org/data/component/note-13/t24-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t24-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t24-r2-c1>,
+        <https://example.org/data/component/note-13/t24-r2-c2>,
+        <https://example.org/data/component/note-13/t24-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t24-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r2-c2> a dds:Component ;
+    dds:hasContent "이 사례에서 **직접·간접 지배를 포함한 관계**(`R`)는 전이적이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r2-c3> a dds:Component ;
+    dds:hasContent "`R ∘ R ⊑ R`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t24-r3-c1>,
+        <https://example.org/data/component/note-13/t24-r3-c2>,
+        <https://example.org/data/component/note-13/t24-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t24-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r3-c2> a dds:Component ;
+    dds:hasContent "자회사 A(`A`)는 B(`B`)의 지배 아래 있고, B(`B`)는 모회사 X(`X`)의 지배 아래 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r3-c3> a dds:Component ;
+    dds:hasContent "`R(A, B)`, `R(B, X)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t24-r4-c1>,
+        <https://example.org/data/component/note-13/t24-r4-c2>,
+        <https://example.org/data/component/note-13/t24-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t24-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r4-c2> a dds:Component ;
+    dds:hasContent "자회사 A(`A`)는 모회사 X(`X`)의 간접 지배 아래 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t24-r4-c3> a dds:Component ;
+    dds:hasContent "`R(A, X)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t31-r1>,
+        <https://example.org/data/component/note-13/t31-r2>,
+        <https://example.org/data/component/note-13/t31-r3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t31-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t31-r1-c1>,
+        <https://example.org/data/component/note-13/t31-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t31-r1-c1> a dds:Component ;
+    dds:hasContent "선언한 것"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31-r1-c2> a dds:Component ;
+    dds:hasContent "따라오는 것"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t31-r2-c1>,
+        <https://example.org/data/component/note-13/t31-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t31-r2-c1> a dds:Component ;
+    dds:hasContent "철수의 부모는 영희다. + 부모와 자식은 역관계다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31-r2-c2> a dds:Component ;
+    dds:hasContent "영희의 자식은 철수다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t31-r3-c1>,
+        <https://example.org/data/component/note-13/t31-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t31-r3-c1> a dds:Component ;
+    dds:hasContent "영희의 자식은 철수다. + 부모와 자식은 역관계다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t31-r3-c2> a dds:Component ;
+    dds:hasContent "철수의 부모는 영희다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t36-r1>,
+        <https://example.org/data/component/note-13/t36-r2>,
+        <https://example.org/data/component/note-13/t36-r3>,
+        <https://example.org/data/component/note-13/t36-r4> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t36-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t36-r1-c1>,
+        <https://example.org/data/component/note-13/t36-r1-c2>,
+        <https://example.org/data/component/note-13/t36-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t36-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t36-r2-c1>,
+        <https://example.org/data/component/note-13/t36-r2-c2>,
+        <https://example.org/data/component/note-13/t36-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t36-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r2-c2> a dds:Component ;
+    dds:hasContent "자회사 관계(`R`)와 자회사를 두는 관계(`S`)는 서로 역관계다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r2-c3> a dds:Component ;
+    dds:hasContent "`R ≡ S⁻`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t36-r3-c1>,
+        <https://example.org/data/component/note-13/t36-r3-c2>,
+        <https://example.org/data/component/note-13/t36-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t36-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r3-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 H사(`H`)의 자회사다(`R`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r3-c3> a dds:Component ;
+    dds:hasContent "`R(A, H)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t36-r4-c1>,
+        <https://example.org/data/component/note-13/t36-r4-c2>,
+        <https://example.org/data/component/note-13/t36-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t36-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r4-c2> a dds:Component ;
+    dds:hasContent "H사(`H`)는 A사(`A`)를 자회사로 둔다(`S`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t36-r4-c3> a dds:Component ;
+    dds:hasContent "`S(H, A)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t41-r1>,
+        <https://example.org/data/component/note-13/t41-r2>,
+        <https://example.org/data/component/note-13/t41-r3>,
+        <https://example.org/data/component/note-13/t41-r4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t41-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t41-r1-c1>,
+        <https://example.org/data/component/note-13/t41-r1-c2>,
+        <https://example.org/data/component/note-13/t41-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t41-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t41-r2-c1>,
+        <https://example.org/data/component/note-13/t41-r2-c2>,
+        <https://example.org/data/component/note-13/t41-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t41-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r2-c2> a dds:Component ;
+    dds:hasContent "활성 구독(`C`)과 해지된 구독(`D`)은 겹치지 않는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r2-c3> a dds:Component ;
+    dds:hasContent "`C ⊓ D ⊑ ⊥`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t41-r3-c1>,
+        <https://example.org/data/component/note-13/t41-r3-c2>,
+        <https://example.org/data/component/note-13/t41-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t41-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r3-c2> a dds:Component ;
+    dds:hasContent "구독 A(`A`)가 활성 구독(`C`)이면서 해지된 구독(`D`)이라고 기록했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r3-c3> a dds:Component ;
+    dds:hasContent "`C(A)`, `D(A)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t41-r4-c1>,
+        <https://example.org/data/component/note-13/t41-r4-c2>,
+        <https://example.org/data/component/note-13/t41-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t41-r4-c1> a dds:Component ;
+    dds:hasContent "결과"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r4-c2> a dds:Component ;
+    dds:hasContent "세 문장을 모두 참으로 해석할 수 없어 **비일관성**이 생긴다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t41-r4-c3> a dds:Component ;
+    dds:hasContent "`⊥(A)`에 해당"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t46-r1>,
+        <https://example.org/data/component/note-13/t46-r2>,
+        <https://example.org/data/component/note-13/t46-r3>,
+        <https://example.org/data/component/note-13/t46-r4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t46-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t46-r1-c1>,
+        <https://example.org/data/component/note-13/t46-r1-c2>,
+        <https://example.org/data/component/note-13/t46-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t46-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r1-c2> a dds:Component ;
+    dds:hasContent "문장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r1-c3> a dds:Component ;
+    dds:hasContent "기술 논리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t46-r2-c1>,
+        <https://example.org/data/component/note-13/t46-r2-c2>,
+        <https://example.org/data/component/note-13/t46-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t46-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r2-c2> a dds:Component ;
+    dds:hasContent "기업이 제품을 제공하고(`R`) 그 제품에 요금제가 있다면(`S`), 기업이 그 요금제를 제공한다(`T`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r2-c3> a dds:Component ;
+    dds:hasContent "`R ∘ S ⊑ T`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t46-r3-c1>,
+        <https://example.org/data/component/note-13/t46-r3-c2>,
+        <https://example.org/data/component/note-13/t46-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t46-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r3-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 팀보드(`TeamBoard`)를 제공하고(`R`), 팀보드에는 기본형 요금제(`Basic`)가 있다(`S`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r3-c3> a dds:Component ;
+    dds:hasContent "`R(A, TeamBoard)`, `S(TeamBoard, Basic)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t46-r4-c1>,
+        <https://example.org/data/component/note-13/t46-r4-c2>,
+        <https://example.org/data/component/note-13/t46-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t46-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r4-c2> a dds:Component ;
+    dds:hasContent "A사(`A`)는 기본형 요금제(`Basic`)를 제공한다(`T`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t46-r4-c3> a dds:Component ;
+    dds:hasContent "`T(A, Basic)`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t53-r1>,
+        <https://example.org/data/component/note-13/t53-r2>,
+        <https://example.org/data/component/note-13/t53-r3>,
+        <https://example.org/data/component/note-13/t53-r4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t53-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t53-r1-c1>,
+        <https://example.org/data/component/note-13/t53-r1-c2>,
+        <https://example.org/data/component/note-13/t53-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t53-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r1-c2> a dds:Component ;
+    dds:hasContent "표현"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r1-c3> a dds:Component ;
+    dds:hasContent "읽는 법"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t53-r2-c1>,
+        <https://example.org/data/component/note-13/t53-r2-c2>,
+        <https://example.org/data/component/note-13/t53-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t53-r2-c1> a dds:Component ;
+    dds:hasContent "`공리`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r2-c2> a dds:Component ;
+    dds:hasContent "`ex:competesWith a owl:SymmetricProperty`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r2-c3> a dds:Component ;
+    dds:hasContent "경쟁 관계는 대칭이다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t53-r3-c1>,
+        <https://example.org/data/component/note-13/t53-r3-c2>,
+        <https://example.org/data/component/note-13/t53-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t53-r3-c1> a dds:Component ;
+    dds:hasContent "`사실 주장`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r3-c2> a dds:Component ;
+    dds:hasContent "`ex:A ex:competesWith ex:B`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r3-c3> a dds:Component ;
+    dds:hasContent "A사는 B사와 경쟁한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t53-r4-c1>,
+        <https://example.org/data/component/note-13/t53-r4-c2>,
+        <https://example.org/data/component/note-13/t53-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t53-r4-c1> a dds:Component ;
+    dds:hasContent "`함의`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r4-c2> a dds:Component ;
+    dds:hasContent "`ex:B ex:competesWith ex:A`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t53-r4-c3> a dds:Component ;
+    dds:hasContent "B사도 A사와 경쟁한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t68-r1>,
+        <https://example.org/data/component/note-13/t68-r2>,
+        <https://example.org/data/component/note-13/t68-r3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-13/t68-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t68-r1-c1>,
+        <https://example.org/data/component/note-13/t68-r1-c2>,
+        <https://example.org/data/component/note-13/t68-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t68-r1-c1> a dds:Component ;
+    dds:hasContent "방식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r1-c2> a dds:Component ;
+    dds:hasContent "언제 계산하나?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r1-c3> a dds:Component ;
+    dds:hasContent "확인할 점"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t68-r2-c1>,
+        <https://example.org/data/component/note-13/t68-r2-c2>,
+        <https://example.org/data/component/note-13/t68-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t68-r2-c1> a dds:Component ;
+    dds:hasContent "정방향 계산·저장"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r2-c2> a dds:Component ;
+    dds:hasContent "원본 데이터나 공리를 바탕으로 결과를 미리 계산한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r2-c3> a dds:Component ;
+    dds:hasContent "원본이나 공리가 바뀌면 결과를 어떻게 갱신할까?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-13/t68-r3-c1>,
+        <https://example.org/data/component/note-13/t68-r3-c2>,
+        <https://example.org/data/component/note-13/t68-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-13/t68-r3-c1> a dds:Component ;
+    dds:hasContent "질의 시점 계산"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r3-c2> a dds:Component ;
+    dds:hasContent "질문을 처리할 때 필요한 결과를 계산한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-13/t68-r3-c3> a dds:Component ;
+    dds:hasContent "해당 질의와 공리를 지원하며 응답 비용은 적절한가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

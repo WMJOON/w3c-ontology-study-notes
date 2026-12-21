@@ -1,0 +1,695 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-12d a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-12d/p1>,
+        <https://example.org/data/component/note-12d/s13>,
+        <https://example.org/data/component/note-12d/s17>,
+        <https://example.org/data/component/note-12d/s2>,
+        <https://example.org/data/component/note-12d/s20>,
+        <https://example.org/data/component/note-12d/s4>,
+        <https://example.org/data/component/note-12d/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-12d/code14> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix ex: <https://example.org/market#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Basic ex:monthlyPrice "10000"^^xsd:decimal .
+ex:TeamBoard ex:subscriberCount "1250"^^xsd:integer .
+ex:A ex:postalAddress "서울특별시 예시구 1"^^xsd:string .
+ex:TeamBoard ex:website "https://example.org/teamboard"^^xsd:anyURI .
+ex:TeamBoard ex:researchedOn "2026-12-09"^^xsd:date ."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-12d/l18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/l18-i1>,
+        <https://example.org/data/component/note-12d/l18-i2>,
+        <https://example.org/data/component/note-12d/l18-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-12d/l18-i1> a dds:Component ;
+    dds:hasContent "**가격:** `xsd:decimal`은 숫자의 종류를 알려 줄 뿐, 통화·과금 기간·세금 포함 여부를 자동으로 알려 주지 않는다. 이 사례의 `monthlyPrice`는 월 가격이라는 뜻으로 정한 이름이며, 통화는 별도로 기록한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-12d/l18-i2> a dds:Component ;
+    dds:hasContent "**구독자 수:** `xsd:integer`만으로는 값이 0 이상인지, 사용자 수인지 계정 수인지, 언제 측정한 수치인지 결정되지 않는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-12d/l18-i3> a dds:Component ;
+    dds:hasContent "**주소:** 위 주소는 사람이 읽는 우편 주소이므로 문자열로 적었다. 웹 주소를 IRI로 연결하거나 `xsd:anyURI` 리터럴로 기록하는 방법은 별도 설계 선택이며, 둘은 같은 RDF 용어가 아니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-12d/p1> a dds:Component ;
+    dds:hasContent """---
+title: M2b. 값의 종류 구분하기 — 가격·구독자 수·주소·날짜
+module: M2b
+parent: "../../docs/04-목차.md"
+prev: "02-1-빠진_가격정보_확인.md"
+next: "03-0-공통_의미와_개별_사실.md"
+estimated_time: 8분
+status: draft
+updated: 2026-12-09
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p11> a dds:Component ;
+    dds:hasContent "`^^` 뒤의 IRI는 값에 붙인 자료형을 나타낸다. 예를 들어 `\"1250\"^^xsd:integer`는 문자열처럼 보이는 `1250`을 **정수 자료형의 리터럴**로 표현한다. 숫자나 문자열 리터럴은 Turtle에서 일부 자료형 표기를 생략할 수도 있다. [W3C Turtle 명세](https://www.w3.org/TR/turtle/)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p12> a dds:Component ;
+    dds:hasContent "자료형 종류와 추가 예시는 [표준 어휘 지도의 XSD 목록](../standard-vocabularies/00-INDEX-표준_어휘_지도.md#4-xsd-자료형-목록)에서 찾아볼 수 있다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p16> a dds:Component ;
+    dds:hasContent "`ex:`와 `xsd:`는 각각 앞에서 선언한 접두사다. 이 예시의 `ex:` 주소는 가상 식별자이며 자료의 출처가 아니다. 접두사와 IRI는 [앞 장의 표기법 표](02-0-온톨로지의_뼈대.md#트리플을-turtle로-적어-보기)를 참고한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p19> a dds:Component ;
+    dds:hasContent "자료형을 적는 일과 “가격이 반드시 있어야 한다” 또는 “구독자 수가 0 이상이어야 한다”는 `검증 조건`을 정하는 일도 구분한다. [앞 장](02-1-빠진_가격정보_확인.md)에서는 가격과 통화가 빠졌는지 검사했다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p21> a dds:Component ;
+    dds:hasContent "**질문:** `\"1250\"^^xsd:integer`만 보고 이것이 구독자 수인지 월 가격인지 알 수 있을까?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p22> a dds:Component ;
+    dds:hasContent "**답 확인:** 알 수 없다. 자료형은 정수 값이라는 것을 나타내며, 의미는 `ex:subscriberCount`나 `ex:monthlyPrice`처럼 연결한 속성과 모델의 정의를 함께 살펴야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p23> a dds:Component ;
+    dds:hasContent "[다음: 공통 의미와 개별 사실](03-0-공통_의미와_개별_사실.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p3> a dds:Component ;
+    dds:hasContent "> **소요 시간:** 약 8분 · [이전: 빠진 가격 정보 확인](02-1-빠진_가격정보_확인.md) · [다음: 공통 의미와 개별 사실](03-0-공통_의미와_개별_사실.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p5> a dds:Component ;
+    dds:hasContent "앞에서 만든 가상의 시장조사 자료에 팀보드 기본형의 월 가격이 **1만 원**이라고 적었다. 조사 과정에서 제품의 구독자 수와 회사 주소도 기록한다고 가정하자. 아래 값은 설명을 위한 가상의 값이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p7> a dds:Component ;
+    dds:hasContent "값을 **어떤 종류로 해석할지** 나타내는 것이 `자료형`(datatype)이다. 예를 들어 구독자 수를 숫자가 아닌 글자로만 저장하면 숫자 비교를 할 때 별도 변환이 필요할 수 있다. 반대로 `1250`이 숫자라고 해서 그것이 구독자 수인지 월 가격인지는 알 수 없다. 그 뜻은 연결된 **속성**이 알려 준다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/p9> a dds:Component ;
+    dds:hasContent "`XSD`(XML Schema Definition)는 문자열·정수·십진수·날짜 등의 자료형을 정의한다. RDF에서도 이러한 자료형을 리터럴에 사용할 수 있다. [W3C XSD 자료형 명세](https://www.w3.org/TR/xmlschema11-2/)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-12d/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/code14>,
+        <https://example.org/data/component/note-12d/p16>,
+        <https://example.org/data/component/note-12d/s13-h>,
+        <https://example.org/data/component/note-12d/t15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s13-h> a dds:Component ;
+    dds:hasContent "3. 트리플에 넣으면 어떻게 보일까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/l18>,
+        <https://example.org/data/component/note-12d/p19>,
+        <https://example.org/data/component/note-12d/s17-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s17-h> a dds:Component ;
+    dds:hasContent "4. 자료형만으로 알 수 없는 것"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/p3>,
+        <https://example.org/data/component/note-12d/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s2-h> a dds:Component ;
+    dds:hasContent "M2b. 값의 종류 구분하기: 가격·구독자 수·주소·날짜"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/p21>,
+        <https://example.org/data/component/note-12d/p22>,
+        <https://example.org/data/component/note-12d/p23>,
+        <https://example.org/data/component/note-12d/s20-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s20-h> a dds:Component ;
+    dds:hasContent "5. 스스로 확인하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/p5>,
+        <https://example.org/data/component/note-12d/p7>,
+        <https://example.org/data/component/note-12d/s4-h>,
+        <https://example.org/data/component/note-12d/t6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s4-h> a dds:Component ;
+    dds:hasContent "1. 같은 값도 어떤 종류인지 알아야 한다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/p11>,
+        <https://example.org/data/component/note-12d/p12>,
+        <https://example.org/data/component/note-12d/p9>,
+        <https://example.org/data/component/note-12d/s8-h>,
+        <https://example.org/data/component/note-12d/t10> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-12d/s8-h> a dds:Component ;
+    dds:hasContent "2. XSD 자료형을 붙여 보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-12d/t10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r1>,
+        <https://example.org/data/component/note-12d/t10-r2>,
+        <https://example.org/data/component/note-12d/t10-r3>,
+        <https://example.org/data/component/note-12d/t10-r4>,
+        <https://example.org/data/component/note-12d/t10-r5>,
+        <https://example.org/data/component/note-12d/t10-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-12d/t10-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r1-c1>,
+        <https://example.org/data/component/note-12d/t10-r1-c2>,
+        <https://example.org/data/component/note-12d/t10-r1-c3>,
+        <https://example.org/data/component/note-12d/t10-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r1-c1> a dds:Component ;
+    dds:hasContent "항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r1-c2> a dds:Component ;
+    dds:hasContent "Turtle 예시"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r1-c3> a dds:Component ;
+    dds:hasContent "자료형"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r1-c4> a dds:Component ;
+    dds:hasContent "뜻"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r2-c1>,
+        <https://example.org/data/component/note-12d/t10-r2-c2>,
+        <https://example.org/data/component/note-12d/t10-r2-c3>,
+        <https://example.org/data/component/note-12d/t10-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r2-c1> a dds:Component ;
+    dds:hasContent "월 가격"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r2-c2> a dds:Component ;
+    dds:hasContent "`\"10000\"^^xsd:decimal`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r2-c3> a dds:Component ;
+    dds:hasContent "`xsd:decimal`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r2-c4> a dds:Component ;
+    dds:hasContent "십진수 값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r3-c1>,
+        <https://example.org/data/component/note-12d/t10-r3-c2>,
+        <https://example.org/data/component/note-12d/t10-r3-c3>,
+        <https://example.org/data/component/note-12d/t10-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r3-c1> a dds:Component ;
+    dds:hasContent "구독자 수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r3-c2> a dds:Component ;
+    dds:hasContent "`\"1250\"^^xsd:integer`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r3-c3> a dds:Component ;
+    dds:hasContent "`xsd:integer`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r3-c4> a dds:Component ;
+    dds:hasContent "정수 값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r4-c1>,
+        <https://example.org/data/component/note-12d/t10-r4-c2>,
+        <https://example.org/data/component/note-12d/t10-r4-c3>,
+        <https://example.org/data/component/note-12d/t10-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r4-c1> a dds:Component ;
+    dds:hasContent "회사 주소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r4-c2> a dds:Component ;
+    dds:hasContent "`\"서울특별시 예시구 1\"^^xsd:string`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r4-c3> a dds:Component ;
+    dds:hasContent "`xsd:string`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r4-c4> a dds:Component ;
+    dds:hasContent "문자열 값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r5-c1>,
+        <https://example.org/data/component/note-12d/t10-r5-c2>,
+        <https://example.org/data/component/note-12d/t10-r5-c3>,
+        <https://example.org/data/component/note-12d/t10-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r5-c1> a dds:Component ;
+    dds:hasContent "제품 웹 주소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r5-c2> a dds:Component ;
+    dds:hasContent "`\"https://example.org/teamboard\"^^xsd:anyURI`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r5-c3> a dds:Component ;
+    dds:hasContent "`xsd:anyURI`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r5-c4> a dds:Component ;
+    dds:hasContent "URI를 값으로 적은 리터럴"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t10-r6-c1>,
+        <https://example.org/data/component/note-12d/t10-r6-c2>,
+        <https://example.org/data/component/note-12d/t10-r6-c3>,
+        <https://example.org/data/component/note-12d/t10-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t10-r6-c1> a dds:Component ;
+    dds:hasContent "조사일"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r6-c2> a dds:Component ;
+    dds:hasContent "`\"2026-12-09\"^^xsd:date`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r6-c3> a dds:Component ;
+    dds:hasContent "`xsd:date`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t10-r6-c4> a dds:Component ;
+    dds:hasContent "날짜 값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r1>,
+        <https://example.org/data/component/note-12d/t15-r2>,
+        <https://example.org/data/component/note-12d/t15-r3>,
+        <https://example.org/data/component/note-12d/t15-r4>,
+        <https://example.org/data/component/note-12d/t15-r5>,
+        <https://example.org/data/component/note-12d/t15-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-12d/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r1-c1>,
+        <https://example.org/data/component/note-12d/t15-r1-c2>,
+        <https://example.org/data/component/note-12d/t15-r1-c3>,
+        <https://example.org/data/component/note-12d/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r1-c1> a dds:Component ;
+    dds:hasContent "주어"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r1-c2> a dds:Component ;
+    dds:hasContent "술어"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r1-c3> a dds:Component ;
+    dds:hasContent "목적어"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r1-c4> a dds:Component ;
+    dds:hasContent "읽는 법"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r2-c1>,
+        <https://example.org/data/component/note-12d/t15-r2-c2>,
+        <https://example.org/data/component/note-12d/t15-r2-c3>,
+        <https://example.org/data/component/note-12d/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r2-c1> a dds:Component ;
+    dds:hasContent "`ex:Basic`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r2-c2> a dds:Component ;
+    dds:hasContent "`ex:monthlyPrice`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r2-c3> a dds:Component ;
+    dds:hasContent "`\"10000\"^^xsd:decimal`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r2-c4> a dds:Component ;
+    dds:hasContent "기본형 요금제의 월 가격은 10000이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r3-c1>,
+        <https://example.org/data/component/note-12d/t15-r3-c2>,
+        <https://example.org/data/component/note-12d/t15-r3-c3>,
+        <https://example.org/data/component/note-12d/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r3-c1> a dds:Component ;
+    dds:hasContent "`ex:TeamBoard`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r3-c2> a dds:Component ;
+    dds:hasContent "`ex:subscriberCount`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`\"1250\"^^xsd:integer`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r3-c4> a dds:Component ;
+    dds:hasContent "팀보드의 구독자 수는 1250이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r4-c1>,
+        <https://example.org/data/component/note-12d/t15-r4-c2>,
+        <https://example.org/data/component/note-12d/t15-r4-c3>,
+        <https://example.org/data/component/note-12d/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r4-c1> a dds:Component ;
+    dds:hasContent "`ex:A`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r4-c2> a dds:Component ;
+    dds:hasContent "`ex:postalAddress`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r4-c3> a dds:Component ;
+    dds:hasContent "`\"서울특별시 예시구 1\"^^xsd:string`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r4-c4> a dds:Component ;
+    dds:hasContent "A사의 우편 주소는 해당 문자열이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r5-c1>,
+        <https://example.org/data/component/note-12d/t15-r5-c2>,
+        <https://example.org/data/component/note-12d/t15-r5-c3>,
+        <https://example.org/data/component/note-12d/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r5-c1> a dds:Component ;
+    dds:hasContent "`ex:TeamBoard`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r5-c2> a dds:Component ;
+    dds:hasContent "`ex:website`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r5-c3> a dds:Component ;
+    dds:hasContent "`\"https://example.org/teamboard\"^^xsd:anyURI`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r5-c4> a dds:Component ;
+    dds:hasContent "팀보드 웹 주소를 값으로 기록한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t15-r6-c1>,
+        <https://example.org/data/component/note-12d/t15-r6-c2>,
+        <https://example.org/data/component/note-12d/t15-r6-c3>,
+        <https://example.org/data/component/note-12d/t15-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t15-r6-c1> a dds:Component ;
+    dds:hasContent "`ex:TeamBoard`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r6-c2> a dds:Component ;
+    dds:hasContent "`ex:researchedOn`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r6-c3> a dds:Component ;
+    dds:hasContent "`\"2026-12-09\"^^xsd:date`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t15-r6-c4> a dds:Component ;
+    dds:hasContent "팀보드를 조사한 날짜다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r1>,
+        <https://example.org/data/component/note-12d/t6-r2>,
+        <https://example.org/data/component/note-12d/t6-r3>,
+        <https://example.org/data/component/note-12d/t6-r4>,
+        <https://example.org/data/component/note-12d/t6-r5>,
+        <https://example.org/data/component/note-12d/t6-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-12d/t6-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r1-c1>,
+        <https://example.org/data/component/note-12d/t6-r1-c2>,
+        <https://example.org/data/component/note-12d/t6-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r1-c1> a dds:Component ;
+    dds:hasContent "항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r1-c2> a dds:Component ;
+    dds:hasContent "가상 값"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r1-c3> a dds:Component ;
+    dds:hasContent "값을 읽는 방법"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r2-c1>,
+        <https://example.org/data/component/note-12d/t6-r2-c2>,
+        <https://example.org/data/component/note-12d/t6-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r2-c1> a dds:Component ;
+    dds:hasContent "월 가격"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r2-c2> a dds:Component ;
+    dds:hasContent "10000"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r2-c3> a dds:Component ;
+    dds:hasContent "계산과 비교에 쓰는 금액"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r3-c1>,
+        <https://example.org/data/component/note-12d/t6-r3-c2>,
+        <https://example.org/data/component/note-12d/t6-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r3-c1> a dds:Component ;
+    dds:hasContent "구독자 수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r3-c2> a dds:Component ;
+    dds:hasContent "1250"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r3-c3> a dds:Component ;
+    dds:hasContent "사람 또는 계정 수를 세는 정수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r4-c1>,
+        <https://example.org/data/component/note-12d/t6-r4-c2>,
+        <https://example.org/data/component/note-12d/t6-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r4-c1> a dds:Component ;
+    dds:hasContent "회사 주소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r4-c2> a dds:Component ;
+    dds:hasContent "서울특별시 예시구 1"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r4-c3> a dds:Component ;
+    dds:hasContent "도로명 등을 담은 문자열"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r5-c1>,
+        <https://example.org/data/component/note-12d/t6-r5-c2>,
+        <https://example.org/data/component/note-12d/t6-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r5-c1> a dds:Component ;
+    dds:hasContent "제품 웹 주소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r5-c2> a dds:Component ;
+    dds:hasContent "https://example.org/teamboard"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r5-c3> a dds:Component ;
+    dds:hasContent "웹 주소를 나타내는 값"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-12d/t6-r6-c1>,
+        <https://example.org/data/component/note-12d/t6-r6-c2>,
+        <https://example.org/data/component/note-12d/t6-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-12d/t6-r6-c1> a dds:Component ;
+    dds:hasContent "조사일"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r6-c2> a dds:Component ;
+    dds:hasContent "2026-12-09"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-12d/t6-r6-c3> a dds:Component ;
+    dds:hasContent "자료를 확인한 날짜"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

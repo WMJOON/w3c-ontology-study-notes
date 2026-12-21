@@ -1,0 +1,557 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-05 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-05/p1>,
+        <https://example.org/data/component/note-05/s10>,
+        <https://example.org/data/component/note-05/s16>,
+        <https://example.org/data/component/note-05/s2>,
+        <https://example.org/data/component/note-05/s20>,
+        <https://example.org/data/component/note-05/s26>,
+        <https://example.org/data/component/note-05/s6> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-05/l12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l12-i1>,
+        <https://example.org/data/component/note-05/l12-i2>,
+        <https://example.org/data/component/note-05/l12-i3>,
+        <https://example.org/data/component/note-05/l12-i4>,
+        <https://example.org/data/component/note-05/l12-i5>,
+        <https://example.org/data/component/note-05/l12-i6>,
+        <https://example.org/data/component/note-05/l12-i7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l12-i1> a dds:Component ;
+    dds:hasContent "**표준 어휘 레퍼런스(`notes/03-standard-vocabularies/`) 13개 어휘 문서 하단에 전체 어휘 참고표 추가**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i2> a dds:Component ;
+    dds:hasContent "**이유:** 기존에는 입문자용 핵심 어휘 6~8개만 수록되어 있어, 실무 `.ttl`·질의문·검증 문서에서 낯선 표준 어휘를 만났을 때 문서 내에서 바로 찾아보기 어려웠습니다. `RDF`·`RDFS`·`OWL`·`XSD`·`SPARQL`·`SHACL`·`SKOS`·`PROV-O`·`ORG`·`ODRL`·`WAC`·`DCMI`·`OWL-Time` 13편 하단에 범주별 전체 어휘 표와 공식 스펙 링크를 보강했습니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i3> a dds:Component ;
+    dds:hasContent "**Part 2b. 커뮤니티 · 확장 어휘 (`notes/04-community-vocabularies/`) 폴더 신설 및 `P-Plan` 레퍼런스 추가**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i4> a dds:Component ;
+    dds:hasContent "**이유:** `P-Plan`은 W3C 공식 표준(Recommendation)이 아니라 `PROV-O`의 학술·커뮤니티 확장 어휘이므로, 공식 표준 어휘(`03-standard-vocabularies/`)와 혼동되지 않도록 별도 폴더로 분리해 위상과 사용법을 안내하기 위함입니다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i5> a dds:Component ;
+    dds:hasContent "**구성:**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i6> a dds:Component ;
+    dds:hasContent "[00-INDEX-커뮤니티_어휘_지도.md](../notes/04-community-vocabularies/00-INDEX-커뮤니티_어휘_지도.md) (`C0`): 공식 표준과 커뮤니티 확장 어휘 구분 기준, 표기 원칙, 주요 커뮤니티 어휘 목록(`P-Plan`, `PAV`, `FOAF`, `BIBO`, `OPMW`)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l12-i7> a dds:Component ;
+    dds:hasContent "[01-P-Plan-워크플로우와_계획_표현.md](../notes/04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md) (`C1`): 설계 층(`Plan`·`Step`·`Variable`)과 실행 층(`PROV-O`) 연결 구조, 핵심 어휘 9개, Turtle 예시, SPARQL 예측 문제, 주의사항"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l14-i1>,
+        <https://example.org/data/component/note-05/l14-i2>,
+        <https://example.org/data/component/note-05/l14-i3>,
+        <https://example.org/data/component/note-05/l14-i4>,
+        <https://example.org/data/component/note-05/l14-i5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l14-i1> a dds:Component ;
+    dds:hasContent "**`notes/` 하위 폴더에 학습 순서 넘버링(`01`~`04`) 적용 및 작업·공개 저장소 구조 1:1 통일**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l14-i2> a dds:Component ;
+    dds:hasContent "**이유:** 알파벳 정렬 시 `community-vocabularies`가 `concepts`보다 앞에 노출되어 학습 흐름과 어긋나는 문제를 해소하고, 루트 `examples/`를 `notes/02-examples/`로 통합해 작업 저장소와 공개 저장소(`published/notes/`)의 폴더 구조를 일치시키기 위함입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l14-i3> a dds:Component ;
+    dds:hasContent "**변경 매핑:** `01-concepts/` · `02-examples/` · `03-standard-vocabularies/` · `04-community-vocabularies/` (전체 내부 상대 링크 일괄 갱신 및 깨진 링크 0건 검증)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l14-i4> a dds:Component ;
+    dds:hasContent "**에이전틱 워크플로우 예제([01-워크플로우와_산출물_흐름.md](../notes/02-examples/02-agentic-workflow/docs/01-워크플로우와_산출물_흐름.md))의 `P-Plan` 표기 교정**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l14-i5> a dds:Component ;
+    dds:hasContent "**이유:** `W3C 표준 어휘(P-Plan + PROV-O)`로 적혀 있던 문구를 `W3C 표준 어휘(PROV-O)와 그 커뮤니티 확장 어휘(P-Plan)`로 바로잡아 공식 표준과 커뮤니티 어휘의 경계를 일관되게 유지하기 위함입니다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l18-i1>,
+        <https://example.org/data/component/note-05/l18-i2>,
+        <https://example.org/data/component/note-05/l18-i3>,
+        <https://example.org/data/component/note-05/l18-i4>,
+        <https://example.org/data/component/note-05/l18-i5>,
+        <https://example.org/data/component/note-05/l18-i6>,
+        <https://example.org/data/component/note-05/l18-i7>,
+        <https://example.org/data/component/note-05/l18-i8>,
+        <https://example.org/data/component/note-05/l18-i9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l18-i1> a dds:Component ;
+    dds:hasContent "**실전 실습 예제 `examples/02-agentic-workflow/` (공개 저장소 `notes/examples/02-agentic-workflow/`) 신설**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i2> a dds:Component ;
+    dds:hasContent "**이유:** 기존 시장조사 예제(`01-market-research/`, OWA)와 대조되는 **CWA + Provenance(출처·이력)** 실전 사례를 추가해, AI 에이전트와 사람이 협업하는 워크플로우에서 앞단 산출물의 오류·의미 편향(Semantic Bias)이 어떻게 후속 판단 편향(Decision Bias)으로 전파되고 리스크를 키우는지 직접 확인·검증할 수 있도록 하기 위함입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i3> a dds:Component ;
+    dds:hasContent "**구성 (실무 4종 세트 + 계산식별 `docs/` 4편):**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i4> a dds:Component ;
+    dds:hasContent "`ontology/` ([workflow-tbox.ttl](../notes/02-examples/02-agentic-workflow/ontology/workflow-tbox.ttl)): `P-Plan`(설계 층) + W3C `PROV-O`(실행·출처 층) 기반 클래스 계층, 배타 공리, 역관계(`owl:inverseOf`)·관계 연쇄(`owl:propertyChainAxiom`)·전이 공리(`wf:impacts`), 단계별 리소스 속성(`wf:effortHours`, `wf:computeCostUSD`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i5> a dds:Component ;
+    dds:hasContent "`data/` ([workflow.ttl](../notes/02-examples/02-agentic-workflow/data/workflow.ttl), [artifacts.ttl](../notes/02-examples/02-agentic-workflow/data/artifacts.ttl)): Workflow A(병렬 리서치·비교 보고서) → Workflow B(사업 기획안·경영진 승인) → Workflow C(사업 실행·성과 모니터링) 3단 워크플로우와 10개 산출물 계보"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i6> a dds:Component ;
+    dds:hasContent "`shapes/` ([workflow-shapes.ttl](../notes/02-examples/02-agentic-workflow/shapes/workflow-shapes.ttl)): 설계–실행 연결(`p-plan:correspondsToStep`·`correspondsToVariable`), 검증 기준(`wf:criteria`), 담당 주체(`prov:wasAssociatedWith`) 누락을 차단하는 SHACL 규칙"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i7> a dds:Component ;
+    dds:hasContent "`queries/`: 오류 전파 범위(`01`), 원인 역추적(`02`), HITL 사람 승인 경로(`03`), OWL 2 RL 추론 전(0건)·후(6건) 대조(`04`), 재실행·후속 승인 단계 합산 총 리스크 산출(`05` — 8단계 · 17.5시간 · \\$24.5)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i8> a dds:Component ;
+    dds:hasContent "`docs/`: [01-워크플로우와_산출물_흐름.md](../notes/02-examples/02-agentic-workflow/docs/01-워크플로우와_산출물_흐름.md) · [02-오류전파_계산.md](../notes/02-examples/02-agentic-workflow/docs/02-오류전파_계산.md) · [03-총_리스크_계산.md](../notes/02-examples/02-agentic-workflow/docs/03-총_리스크_계산.md) · [04-검증_결과와_시스템_승격.md](../notes/02-examples/02-agentic-workflow/docs/04-검증_결과와_시스템_승격.md)"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l18-i9> a dds:Component ;
+    dds:hasContent "**설계 배경:** 작성자가 운영 중인 [Multi-Swarm Orchestrator (MSO)](https://github.com/WMJOON/multi-swarm-orchestrator) 스킬셋의 3계층(작업 흐름 · 산출물 공급망 · 작업 기억) 중 앞의 2계층을 학습용으로 축약해 옮겼습니다."@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l22-i1>,
+        <https://example.org/data/component/note-05/l22-i2>,
+        <https://example.org/data/component/note-05/l22-i3>,
+        <https://example.org/data/component/note-05/l22-i4>,
+        <https://example.org/data/component/note-05/l22-i5>,
+        <https://example.org/data/component/note-05/l22-i6>,
+        <https://example.org/data/component/note-05/l22-i7>,
+        <https://example.org/data/component/note-05/l22-i8> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l22-i1> a dds:Component ;
+    dds:hasContent "**Part 2. 표준 어휘 레퍼런스 (`notes/03-standard-vocabularies/`) 15개 문서 정식 편입 (`00-INDEX` ~ `14-OWL-Time`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i2> a dds:Component ;
+    dds:hasContent "**이유:** `v0.1`에서 공개한 Part 1(기초 개념)만으로는 실무 `.ttl`·질의문·검증 문서를 리뷰할 때 표준 어휘를 바로 찾아보기 어려워, 자주 반복되는 핵심 어휘 레퍼런스를 공개 저장소에서 함께 제공하기 위함입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i3> a dds:Component ;
+    dds:hasContent "**실습 예제 (`examples/` → `published/notes/examples/`) 폴더 신설 (`concepts/`와 `standard-vocabularies/` 사이 배치)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i4> a dds:Component ;
+    dds:hasContent "**이유:** 개념 학습(Part 1) 직후 가상 시장조사 데이터(`요금제.ttl`, `경쟁관계.ttl`)와 SPARQL 쿼리 5종을 직접 확인한 뒤 표준 어휘 레퍼런스(Part 2)로 넘어가도록 학습 흐름을 연결하고, 본문 내 깨져 있던 예제 링크를 해소하기 위함입니다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i5> a dds:Component ;
+    dds:hasContent "**3장 ([공통 의미와 개별 사실 나누기](../notes/01-concepts/03-0-공통_의미와_개별_사실.md))에 `RBox` 설명 별도 절(3.3) 신설**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i6> a dds:Component ;
+    dds:hasContent "**이유:** 실무 파일 분리 기준은 아직 명확하지 않더라도, 개념을 이해하고 보니 분류 규칙(`TBox`)과 관계 규칙(`RBox`)을 분리해서 바라보는 편이 훨씬 명확하며 4장에서 다루는 대칭·전이·역관계·관계 연쇄 추론을 이해하기 쉬워지기 때문입니다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i7> a dds:Component ;
+    dds:hasContent "**변경 이력 문서 (`docs/CHANGELOG.md`) 신설**"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l22-i8> a dds:Component ;
+    dds:hasContent "**이유:** 공개 저장소 독자가 버전별로 무엇이 왜 추가·변경되었는지 한눈에 파악할 수 있도록 변경 기록과 이유를 체계적으로 남기기 위함입니다."@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l24-i1>,
+        <https://example.org/data/component/note-05/l24-i2>,
+        <https://example.org/data/component/note-05/l24-i3>,
+        <https://example.org/data/component/note-05/l24-i4>,
+        <https://example.org/data/component/note-05/l24-i5>,
+        <https://example.org/data/component/note-05/l24-i6>,
+        <https://example.org/data/component/note-05/l24-i7>,
+        <https://example.org/data/component/note-05/l24-i8> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l24-i1> a dds:Component ;
+    dds:hasContent "**4장 ([관계형 추론의 동작](../notes/01-concepts/04-0-관계형_추론의_동작.md)) 6개 공리에 `TBox` / `RBox` 구분 병기**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i2> a dds:Component ;
+    dds:hasContent "**이유:** 3장에서 분리한 `TBox`·`RBox` 개념을 4장의 실제 추론 공리(분류 계층·배타 = `TBox`, 대칭·전이·역관계·연쇄 = `RBox`)에 바로 연결해 일관된 멘탈 모델을 유지하기 위함입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i3> a dds:Component ;
+    dds:hasContent "**부록 ([용어 사전 및 참고 자료](../notes/01-concepts/appendix-용어사전_참고자료.md))에 `RBox` 항목 추가 및 `TBox` 설명 보완**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i4> a dds:Component ;
+    dds:hasContent "**이유:** 본문에서 `TBox`·`RBox`·`ABox` 3축을 도입한 만큼 용어 대조표에서도 세 개념을 나란히 참조할 수 있도록 맞추기 위함입니다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i5> a dds:Component ;
+    dds:hasContent "**[표준 어휘 지도](../notes/03-standard-vocabularies/00-INDEX-표준_어휘_지도.md)의 `한눈에 보는 8가지 표준 스택` 다이어그램 섹션을 문서 하단(4절)으로 이동**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i6> a dds:Component ;
+    dds:hasContent "**이유:** 상단에 길고 복잡한 `drawio` 다이어그램 블록이 먼저 노출되어 첫인상이 부담스러웠기 때문에, 읽기 쉬운 어휘 트랙 표를 앞쪽에 배치하고 스택 다이어그램은 참고용으로 맨 아래로 내렸습니다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i7> a dds:Component ;
+    dds:hasContent "**공개 저장소 `README.md` 목차 확장 및 내부 상대 링크 정리**"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l24-i8> a dds:Component ;
+    dds:hasContent "**이유:** Part 1 · 실습 예제 · Part 2 구조를 첫 화면에서 바로 탐색할 수 있게 하고, 상위 작업 저장소 전용 경로(`../../docs/04-목차.md`, `../../notes/02-examples/`)로 인해 공개 저장소에서 깨지던 링크를 0건으로 정리하기 위함입니다."@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l28-i1>,
+        <https://example.org/data/component/note-05/l28-i2>,
+        <https://example.org/data/component/note-05/l28-i3>,
+        <https://example.org/data/component/note-05/l28-i4>,
+        <https://example.org/data/component/note-05/l28-i5>,
+        <https://example.org/data/component/note-05/l28-i6> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l28-i1> a dds:Component ;
+    dds:hasContent "**Part 1. 온톨로지 기초 (`notes/01-concepts/`) 21개 문서 초기 공개 (1~7장 및 부록)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28-i2> a dds:Component ;
+    dds:hasContent "**이유:** 작업용 저장소(기획 문서·DDS·work-memory 등)와 분리해 대외 공개 가능한 기초 학습 노트를 먼저 독립 배포하기 위함입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28-i3> a dds:Component ;
+    dds:hasContent "**비개발 직군 눈높이에 맞춘 `README.md` 개편 및 시작하기 안내(M0) 통합**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28-i4> a dds:Component ;
+    dds:hasContent "**이유:** 기획·PM·리서치·운영 등 비개발 직군 독자가 저장소 첫 화면에서 이 노트의 목적, 읽는 방법, 전체 목차를 부담 없이 파악할 수 있도록 진입 장벽을 낮추기 위함입니다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28-i5> a dds:Component ;
+    dds:hasContent "**`v0.1` 안내 문구, 작성자 LinkedIn 링크 및 GitHub Release 발행**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l28-i6> a dds:Component ;
+    dds:hasContent "**이유:** 초판 학습 노트로서 피드백과 오류 제보를 받을 창구를 열고, 첫 공개 시점의 스냅샷을 `v0.1` 태그로 고정하기 위함입니다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l8-i1>,
+        <https://example.org/data/component/note-05/l8-i2>,
+        <https://example.org/data/component/note-05/l8-i3>,
+        <https://example.org/data/component/note-05/l8-i4>,
+        <https://example.org/data/component/note-05/l8-i5>,
+        <https://example.org/data/component/note-05/l8-i6>,
+        <https://example.org/data/component/note-05/l8-i7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-05/l8-i1> a dds:Component ;
+    dds:hasContent "**Part 1 개념 노트를 \"선언\" 관점으로 재서술** ([M2](../notes/01-concepts/02-0-온톨로지의_뼈대.md) · [M3](../notes/01-concepts/03-0-공통_의미와_개별_사실.md) · [M4](../notes/01-concepts/04-0-관계형_추론의_동작.md))"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i2> a dds:Component ;
+    dds:hasContent "**이유:** 트리플·TBox/RBox/ABox·공리를 각각 다른 개념으로 처음 만나면 입문자가 한꺼번에 받아들이기 어렵습니다. \"온톨로지에 적는 모든 문장은 선언이고, 선언에는 개별 대상·분류·관계에 대한 것이 있으며, 선언하지 않았지만 따라오는 문장이 함의다\"라는 하나의 틀로 묶으면 더 직관적이라고 판단했습니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i3> a dds:Component ;
+    dds:hasContent "**구성:** M2 §2.2에 한 방향 사실 선언(철수의 부모는 영희다 / 영희의 자식은 철수다)을 도입 예시로 추가하고, §2.3을 \"약속도 선언한다\"로 다시 썼습니다. M3 §3.1을 \"무엇에 대한 선언인가\"로 다시 정리했습니다. M4 §4.2 ④ 역관계에 `ex:hasParent owl:inverseOf ex:hasChild` 예시와 \"두 방향을 모두 직접 선언하면 서로 어긋날 수 있다\"는 점을 추가했습니다. 앵커 사례(시장조사)는 유지하고 가족 예시는 짧은 도입으로만 씁니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i4> a dds:Component ;
+    dds:hasContent "**[부록 용어사전](../notes/01-concepts/appendix-용어사전_참고자료.md)과 `용어집.ttl`에 `선언(Statement)` 항목 추가**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i5> a dds:Component ;
+    dds:hasContent "**이유:** 이 필기노트는 \"선언\"을 넓은 뜻(참이라고 적어 둔 모든 문장)으로 씁니다. OWL 명세의 좁은 용어 `Declaration`(이름의 종류를 알리는 문장)과 혼동하지 않도록 구분을 명시했습니다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i6> a dds:Component ;
+    dds:hasContent "**[목차](04-목차.md)의 M2·M3·M4 세부 설명을 새 서술에 맞게 갱신**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/l8-i7> a dds:Component ;
+    dds:hasContent "**이유:** 본문 절 제목과 흐름이 바뀌어 목차 설명과 어긋나지 않게 하기 위함입니다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-05/p1> a dds:Component ;
+    dds:hasContent """---
+title: 변경 이력 (CHANGELOG)
+parent: "04-목차.md"
+status: active
+updated: 2026-12-15
+tags: [변경이력, 릴리즈, 공개저장소]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p29> a dds:Component ;
+    dds:hasContent """[v0.4]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.3...v0.4
+[v0.3]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.2...v0.3
+[v0.2]: https://github.com/WMJOON/w3c-ontology-study-notes/compare/v0.1...v0.2
+[v0.1]: https://github.com/WMJOON/w3c-ontology-study-notes/releases/tag/v0.1"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p3> a dds:Component ;
+    dds:hasContent "> **목차:** [전체 목차](04-목차.md) · **공개 저장소 릴리즈:** [GitHub Releases](https://github.com/WMJOON/w3c-ontology-study-notes/releases)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p4> a dds:Component ;
+    dds:hasContent "이 문서는 **W3C 온톨로지 기초 필기노트 (`w3c-ontology-study-notes`)** 공개 저장소(`published/`)의 주요 변경 사항을 버전별로 기록합니다. 모든 항목은 **변경 내용**과 **변경 이유**를 함께 남깁니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p5> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/p9> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-05/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/s10-h>,
+        <https://example.org/data/component/note-05/s11>,
+        <https://example.org/data/component/note-05/s13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s10-h> a dds:Component ;
+    dds:hasContent "[v0.4] - 2026-12-11"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l12>,
+        <https://example.org/data/component/note-05/s11-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s11-h> a dds:Component ;
+    dds:hasContent "Added"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l14>,
+        <https://example.org/data/component/note-05/p15>,
+        <https://example.org/data/component/note-05/s13-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s13-h> a dds:Component ;
+    dds:hasContent "Changed"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/s16-h>,
+        <https://example.org/data/component/note-05/s17> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s16-h> a dds:Component ;
+    dds:hasContent "[v0.3] - 2026-12-10"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l18>,
+        <https://example.org/data/component/note-05/p19>,
+        <https://example.org/data/component/note-05/s17-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s17-h> a dds:Component ;
+    dds:hasContent "Added"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/p3>,
+        <https://example.org/data/component/note-05/p4>,
+        <https://example.org/data/component/note-05/p5>,
+        <https://example.org/data/component/note-05/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s2-h> a dds:Component ;
+    dds:hasContent "변경 이력 (CHANGELOG)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/s20-h>,
+        <https://example.org/data/component/note-05/s21>,
+        <https://example.org/data/component/note-05/s23> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s20-h> a dds:Component ;
+    dds:hasContent "[v0.2] - 2026-12-10"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l22>,
+        <https://example.org/data/component/note-05/s21-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s21-h> a dds:Component ;
+    dds:hasContent "Added"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l24>,
+        <https://example.org/data/component/note-05/p25>,
+        <https://example.org/data/component/note-05/s23-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s23-h> a dds:Component ;
+    dds:hasContent "Changed"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/s26-h>,
+        <https://example.org/data/component/note-05/s27> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s26-h> a dds:Component ;
+    dds:hasContent "[v0.1] - 2026-12-10"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l28>,
+        <https://example.org/data/component/note-05/p29>,
+        <https://example.org/data/component/note-05/s27-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s27-h> a dds:Component ;
+    dds:hasContent "Added"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/s6-h>,
+        <https://example.org/data/component/note-05/s7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s6-h> a dds:Component ;
+    dds:hasContent "[Unreleased] - 2026-12-15"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-05/s7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-05/l8>,
+        <https://example.org/data/component/note-05/p9>,
+        <https://example.org/data/component/note-05/s7-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-05/s7-h> a dds:Component ;
+    dds:hasContent "Changed"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+

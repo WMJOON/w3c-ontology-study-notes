@@ -1,0 +1,405 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-33 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-33/p1>,
+        <https://example.org/data/component/note-33/s11>,
+        <https://example.org/data/component/note-33/s2>,
+        <https://example.org/data/component/note-33/s4>,
+        <https://example.org/data/component/note-33/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-33/code9> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix source: <https://example.org/source/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+source:Report1 dcterms:title "제품 출시 보고서"@ko ;
+    dcterms:issued "2026-01-12"^^xsd:date ;
+    dcterms:modified "2026-01-15"^^xsd:date ."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-33/p1> a dds:Component ;
+    dds:hasContent """---
+title: V13. 문서의 발행과 변경 기록 — DCMI
+module: V13
+parent: "../../docs/04-목차.md"
+prev: "12-GUIDE-표준_어휘_재사용.md"
+next: "14-OWL-Time-시점과_기간_다루기.md"
+estimated_time: 8분
+status: draft
+updated: 2026-12-09
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p10> a dds:Component ;
+    dds:hasContent "보고서의 발행일과 수정일을 각각 기록했다. `source:` IRI와 날짜는 설명을 위한 가상 예시다. 실제 자료의 공개 출처로 사용하려면 주소에 접근해 발행일과 내용을 직접 확인해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p13> a dds:Component ;
+    dds:hasContent "세 어휘는 함께 사용할 수 있다. 자료의 발행일을 조사 활동의 시각이나 사건 발생일과 자동으로 동일하게 보지는 않는다. [W3C PROV-O](https://www.w3.org/TR/prov-o/), [W3C OWL-Time](https://www.w3.org/TR/owl-time/)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p14> a dds:Component ;
+    dds:hasContent "**확인해 보기:** 1월 10일 발생한 제품 출시를 1월 12일 발행된 보고서에서 2월 1일 읽었다면 `dcterms:issued`로 적을 날짜는?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p15> a dds:Component ;
+    dds:hasContent "**답 확인:** 보고서의 공식 발행일인 **1월 12일**이다. 사건 발생일과 우리 관측일은 각각 별도로 기록한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p16> a dds:Component ;
+    dds:hasContent "[다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p3> a dds:Component ;
+    dds:hasContent "> **소요 시간:** 약 8분 · [이전: 표준 어휘 재사용](12-GUIDE-표준_어휘_재사용.md) · [다음: 시점과 기간 다루기](14-OWL-Time-시점과_기간_다루기.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p5> a dds:Component ;
+    dds:hasContent "시장조사에서 보고서를 확인했다고 하자. 이때 보고서 **자체가 언제 발행되고 변경됐는지** 기록하고 싶을 수 있다. `DCMI`의 `Dublin Core Metadata Terms`는 자료를 설명하는 데 쓸 수 있는 어휘를 제공한다. [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/p7> a dds:Component ;
+    dds:hasContent "생성일·발행일·수정일은 서로 다를 수 있다. 실제로 확인한 시점만 기록하고, 발행일이 없다고 생성일로 대신하지 않는다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-33/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/p13>,
+        <https://example.org/data/component/note-33/p14>,
+        <https://example.org/data/component/note-33/p15>,
+        <https://example.org/data/component/note-33/p16>,
+        <https://example.org/data/component/note-33/s11-h>,
+        <https://example.org/data/component/note-33/t12> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-33/s11-h> a dds:Component ;
+    dds:hasContent "PROV-O, OWL-Time과 무엇이 다를까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-33/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/p3>,
+        <https://example.org/data/component/note-33/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-33/s2-h> a dds:Component ;
+    dds:hasContent "V13. 문서의 발행과 변경 기록"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-33/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/p5>,
+        <https://example.org/data/component/note-33/p7>,
+        <https://example.org/data/component/note-33/s4-h>,
+        <https://example.org/data/component/note-33/t6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-33/s4-h> a dds:Component ;
+    dds:hasContent "언제 필요할까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-33/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/code9>,
+        <https://example.org/data/component/note-33/p10>,
+        <https://example.org/data/component/note-33/s8-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-33/s8-h> a dds:Component ;
+    dds:hasContent "가상의 자료에 발행일 적기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-33/t12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t12-r1>,
+        <https://example.org/data/component/note-33/t12-r2>,
+        <https://example.org/data/component/note-33/t12-r3>,
+        <https://example.org/data/component/note-33/t12-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-33/t12-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t12-r1-c1>,
+        <https://example.org/data/component/note-33/t12-r1-c2>,
+        <https://example.org/data/component/note-33/t12-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t12-r1-c1> a dds:Component ;
+    dds:hasContent "질문"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r1-c2> a dds:Component ;
+    dds:hasContent "우선 살펴볼 어휘"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r1-c3> a dds:Component ;
+    dds:hasContent "관점"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t12-r2-c1>,
+        <https://example.org/data/component/note-33/t12-r2-c2>,
+        <https://example.org/data/component/note-33/t12-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t12-r2-c1> a dds:Component ;
+    dds:hasContent "보고서는 언제 발행됐나?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r2-c2> a dds:Component ;
+    dds:hasContent "`dcterms:issued`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r2-c3> a dds:Component ;
+    dds:hasContent "자료 자체의 메타데이터"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t12-r3-c1>,
+        <https://example.org/data/component/note-33/t12-r3-c2>,
+        <https://example.org/data/component/note-33/t12-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t12-r3-c1> a dds:Component ;
+    dds:hasContent "우리 조사는 언제 시작하고 끝났나?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r3-c2> a dds:Component ;
+    dds:hasContent "`prov:startedAtTime`, `prov:endedAtTime`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r3-c3> a dds:Component ;
+    dds:hasContent "조사 활동의 이력"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t12-r4-c1>,
+        <https://example.org/data/component/note-33/t12-r4-c2>,
+        <https://example.org/data/component/note-33/t12-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t12-r4-c1> a dds:Component ;
+    dds:hasContent "요금제 유효기간과 프로모션 기간은 어떻게 연결되는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r4-c2> a dds:Component ;
+    dds:hasContent "`time:Interval`, 기간 관계 어휘"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t12-r4-c3> a dds:Component ;
+    dds:hasContent "시점·기간과 그 관계"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r1>,
+        <https://example.org/data/component/note-33/t6-r2>,
+        <https://example.org/data/component/note-33/t6-r3>,
+        <https://example.org/data/component/note-33/t6-r4>,
+        <https://example.org/data/component/note-33/t6-r5>,
+        <https://example.org/data/component/note-33/t6-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-33/t6-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r1-c1>,
+        <https://example.org/data/component/note-33/t6-r1-c2>,
+        <https://example.org/data/component/note-33/t6-r1-c3>,
+        <https://example.org/data/component/note-33/t6-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r1-c1> a dds:Component ;
+    dds:hasContent "표기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r1-c2> a dds:Component ;
+    dds:hasContent "영문명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r1-c3> a dds:Component ;
+    dds:hasContent "한글 설명"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r1-c4> a dds:Component ;
+    dds:hasContent "살펴볼 질문"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r2-c1>,
+        <https://example.org/data/component/note-33/t6-r2-c2>,
+        <https://example.org/data/component/note-33/t6-r2-c3>,
+        <https://example.org/data/component/note-33/t6-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r2-c1> a dds:Component ;
+    dds:hasContent "`dcterms:created`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r2-c2> a dds:Component ;
+    dds:hasContent "Date Created"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r2-c3> a dds:Component ;
+    dds:hasContent "생성일"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r2-c4> a dds:Component ;
+    dds:hasContent "자료는 언제 만들어졌는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r3-c1>,
+        <https://example.org/data/component/note-33/t6-r3-c2>,
+        <https://example.org/data/component/note-33/t6-r3-c3>,
+        <https://example.org/data/component/note-33/t6-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r3-c1> a dds:Component ;
+    dds:hasContent "`dcterms:issued`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r3-c2> a dds:Component ;
+    dds:hasContent "Date Issued"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r3-c3> a dds:Component ;
+    dds:hasContent "발행일"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r3-c4> a dds:Component ;
+    dds:hasContent "자료는 언제 공식 발행됐는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r4-c1>,
+        <https://example.org/data/component/note-33/t6-r4-c2>,
+        <https://example.org/data/component/note-33/t6-r4-c3>,
+        <https://example.org/data/component/note-33/t6-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r4-c1> a dds:Component ;
+    dds:hasContent "`dcterms:modified`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r4-c2> a dds:Component ;
+    dds:hasContent "Date Modified"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r4-c3> a dds:Component ;
+    dds:hasContent "수정일"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r4-c4> a dds:Component ;
+    dds:hasContent "자료는 언제 변경됐는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r5-c1>,
+        <https://example.org/data/component/note-33/t6-r5-c2>,
+        <https://example.org/data/component/note-33/t6-r5-c3>,
+        <https://example.org/data/component/note-33/t6-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r5-c1> a dds:Component ;
+    dds:hasContent "`dcterms:title`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r5-c2> a dds:Component ;
+    dds:hasContent "Title"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r5-c3> a dds:Component ;
+    dds:hasContent "제목"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r5-c4> a dds:Component ;
+    dds:hasContent "자료의 이름은 무엇인가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-33/t6-r6-c1>,
+        <https://example.org/data/component/note-33/t6-r6-c2>,
+        <https://example.org/data/component/note-33/t6-r6-c3>,
+        <https://example.org/data/component/note-33/t6-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-33/t6-r6-c1> a dds:Component ;
+    dds:hasContent "`dcterms:creator`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r6-c2> a dds:Component ;
+    dds:hasContent "Creator"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r6-c3> a dds:Component ;
+    dds:hasContent "작성자"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-33/t6-r6-c4> a dds:Component ;
+    dds:hasContent "자료 작성에 주된 책임이 있는 주체는 누구인가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

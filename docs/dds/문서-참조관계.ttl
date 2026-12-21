@@ -1,0 +1,53 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix doc: <https://example.org/data/doc/> .
+
+# docs/, notes/, examples/ 43개 문서의 본문 링크 및 frontmatter(parent·prev·next)에서 추출한 문서 간 참조 관계.
+# note-00은 docs/04-목차.md의 기존 DDS 식별자다.
+
+doc:note-00 dcterms:references doc:note-01, doc:note-02, doc:note-03, doc:note-10, doc:note-11, doc:note-12, doc:note-12a, doc:note-12b, doc:note-12c, doc:note-12d, doc:note-13, doc:note-13a, doc:note-14, doc:note-14a, doc:note-15, doc:note-15a, doc:note-15b, doc:note-15c, doc:note-16, doc:note-17a, doc:note-17b, doc:note-18, doc:note-18a, doc:note-18b, doc:note-18c, doc:note-20, doc:note-21, doc:note-22, doc:note-23, doc:note-24, doc:note-25, doc:note-26, doc:note-27, doc:note-28, doc:note-29, doc:note-30, doc:note-31, doc:note-32, doc:note-33, doc:note-34 .
+doc:note-02 dcterms:references doc:note-01 .
+doc:note-03 dcterms:references doc:note-01, doc:note-02 .
+doc:note-05 dcterms:references doc:note-00, doc:note-13, doc:note-15a, doc:note-16, doc:note-20 .
+doc:note-10 dcterms:references doc:note-00, doc:note-11 .
+doc:note-11 dcterms:references doc:note-00, doc:note-10, doc:note-12 .
+doc:note-12 dcterms:references doc:note-00, doc:note-11, doc:note-12b, doc:note-12c .
+doc:note-12a dcterms:references doc:note-12, doc:note-12b, doc:note-13a .
+doc:note-12b dcterms:references doc:note-12, doc:note-12a, doc:note-13a, doc:note-14 .
+doc:note-12c dcterms:references doc:note-00, doc:note-12, doc:note-12d .
+doc:note-12d dcterms:references doc:note-00, doc:note-12, doc:note-12c, doc:note-15a, doc:note-20 .
+doc:note-13 dcterms:references doc:note-00, doc:note-12, doc:note-12b, doc:note-13a, doc:note-15c .
+doc:note-13a dcterms:references doc:note-00, doc:note-12a, doc:note-12b, doc:note-13 .
+doc:note-14 dcterms:references doc:note-00, doc:note-12b, doc:note-12c, doc:note-13, doc:note-14a, doc:note-15a .
+doc:note-14a dcterms:references doc:note-00, doc:note-12c, doc:note-12d, doc:note-14, doc:note-15 .
+doc:note-15 dcterms:references doc:note-00, doc:note-14a, doc:note-15a, doc:note-15b, doc:note-17a, doc:note-17b, doc:note-18 .
+doc:note-15a dcterms:references doc:note-00, doc:note-12d, doc:note-13, doc:note-15b, doc:note-15c .
+doc:note-15b dcterms:references doc:note-15a, doc:note-15c .
+doc:note-15c dcterms:references doc:note-13, doc:note-15a, doc:note-15b .
+doc:note-16 dcterms:references doc:note-00, doc:note-34 .
+doc:note-17a dcterms:references doc:note-15, doc:note-17b .
+doc:note-17b dcterms:references doc:note-15, doc:note-17a, doc:note-18 .
+doc:note-18 dcterms:references doc:note-00, doc:note-17b, doc:note-18a, doc:note-18b, doc:note-18c, doc:note-20 .
+doc:note-18a dcterms:references doc:note-18, doc:note-18b .
+doc:note-18b dcterms:references doc:note-18, doc:note-18a, doc:note-18c, doc:note-33, doc:note-34 .
+doc:note-18c dcterms:references doc:note-17b, doc:note-18b, doc:note-20 .
+doc:note-19 dcterms:references doc:note-00, doc:note-11, doc:note-14, doc:note-14a, doc:note-15a, doc:note-18c, doc:note-20 .
+doc:note-20 dcterms:references doc:note-00, doc:note-18c, doc:note-21, doc:note-22, doc:note-23, doc:note-24, doc:note-25, doc:note-26, doc:note-27, doc:note-28, doc:note-29, doc:note-30, doc:note-31, doc:note-32, doc:note-33, doc:note-34 .
+doc:note-21 dcterms:references doc:note-00, doc:note-20, doc:note-22, doc:note-24 .
+doc:note-22 dcterms:references doc:note-00, doc:note-21, doc:note-23, doc:note-26 .
+doc:note-23 dcterms:references doc:note-00, doc:note-12, doc:note-22, doc:note-24, doc:note-27 .
+doc:note-24 dcterms:references doc:note-00, doc:note-23, doc:note-25 .
+doc:note-25 dcterms:references doc:note-00, doc:note-24, doc:note-26 .
+doc:note-26 dcterms:references doc:note-00, doc:note-25, doc:note-27 .
+doc:note-27 dcterms:references doc:note-00, doc:note-26, doc:note-28 .
+doc:note-28 dcterms:references doc:note-00, doc:note-27, doc:note-29 .
+doc:note-29 dcterms:references doc:note-00, doc:note-28, doc:note-30 .
+doc:note-30 dcterms:references doc:note-00, doc:note-29, doc:note-31 .
+doc:note-31 dcterms:references doc:note-00, doc:note-30, doc:note-32 .
+doc:note-32 dcterms:references doc:note-00, doc:note-20, doc:note-31, doc:note-33 .
+doc:note-33 dcterms:references doc:note-00, doc:note-32, doc:note-34 .
+doc:note-34 dcterms:references doc:note-00, doc:note-16, doc:note-33 .
+
+# 2026-12-15 선언 관점 재서술로 추가된 본문 링크.
+doc:note-15a dcterms:references doc:note-12 .
+doc:note-12 dcterms:references doc:note-13 .
+doc:note-13 dcterms:references doc:note-18a .

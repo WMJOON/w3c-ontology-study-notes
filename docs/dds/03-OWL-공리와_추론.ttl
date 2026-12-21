@@ -1,0 +1,471 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-23 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-23/p1>,
+        <https://example.org/data/component/note-23/s12>,
+        <https://example.org/data/component/note-23/s16>,
+        <https://example.org/data/component/note-23/s19>,
+        <https://example.org/data/component/note-23/s2>,
+        <https://example.org/data/component/note-23/s4>,
+        <https://example.org/data/component/note-23/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-23/code14> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/copilot#> .
+
+# ── [1] TBox: 클래스 · 관계 · 속성 선언과 공리 ──────────────────
+ex:DirectCompetitor      a owl:Class ; owl:disjointWith ex:SubstituteCompetitor .
+ex:SubstituteCompetitor  a owl:Class .
+
+ex:competesWith  a owl:ObjectProperty , owl:SymmetricProperty .    # 대칭 관계
+ex:ownedBy       a owl:ObjectProperty , owl:TransitiveProperty .   # 전이 관계
+ex:owns          a owl:ObjectProperty ; owl:inverseOf ex:ownedBy . # 역관계
+ex:threatLevel   a owl:DatatypeProperty .                          # 값 속성 (→ V4 XSD)
+
+# ── [2] ABox: 직접 입력한 사실 ──────────────────────────────────
+ex:sub-a  ex:ownedBy  ex:sub-b .
+ex:sub-b  ex:ownedBy  ex:parent-x .
+
+# ── [3] 추론기가 자동으로 도출하는 함의 ─────────────────────────
+# ex:sub-a    ex:ownedBy  ex:parent-x .  ← owl:TransitiveProperty
+# ex:sub-b    ex:owns     ex:sub-a .     ← owl:inverseOf
+# ex:parent-x ex:owns     ex:sub-b .     ← owl:inverseOf
+# ex:parent-x ex:owns     ex:sub-a .     ← 전이 + 역관계 결합"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-23/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/l22-i1>,
+        <https://example.org/data/component/note-23/l22-i2>,
+        <https://example.org/data/component/note-23/l22-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-23/l22-i1> a dds:Component ;
+    dds:hasContent "**결과**: **논리적 비일관성(Inconsistency / 모순)**이 탐지된다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-23/l22-i2> a dds:Component ;
+    dds:hasContent "**이유**: `owl:disjointWith`는 \"두 집합의 교집합은 공집합이다\"라는 공리다. 한 개체가 두 클래스에 동시에 속하면 논리 모순이 발생하므로, 추론기가 모델에 오류가 있음을 경고한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-23/l22-i3> a dds:Component ;
+    dds:hasContent "**리뷰 포인트**: 기획자가 \"우리 기준에서 직접경쟁사와 대체경쟁사는 절대 중복 분류되면 안 됩니다(MECE)\"라고 정했다면, 개발자의 TTL에 `owl:disjointWith`가 들어가 있는지 확인하면 된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-23/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/l6-i1>,
+        <https://example.org/data/component/note-23/l6-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-23/l6-i1> a dds:Component ;
+    dds:hasContent "**답하는 질문**: \"이 관계는 어떤 논리적 성질을 가지며, 어떤 개념들은 서로 같거나 절대 겹칠 수 없는가?\""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-23/l6-i2> a dds:Component ;
+    dds:hasContent "**비유**: 온톨로지의 **추론 엔진 규칙서**."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-23/p1> a dds:Component ;
+    dds:hasContent """---
+title: V3. OWL — 관계의 성질과 추론 공리
+module: V3
+parent: "../../docs/04-목차.md"
+prev: "[22-V2-RDFS](02-RDFS-분류와_관계_계층.md)"
+next: "[24-V4-XSD](04-XSD-값의_자료형.md)"
+estimated_time: 12분
+status: draft
+updated: 2026-12-08
+tags: [학습자료, 온톨로지, 어휘, OWL, V3]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p11> a dds:Component ;
+    dds:hasContent """> [!note] 공리로 읽는 OWL
+> 클래스·속성 선언은 이름의 종류를 밝힌다. `subClassOf`, 대칭·전이·역관계는 의미를 정하고, 개별 개체의 타입과 관계는 사실을 주장한다. OWL 2 형식에서는 이 셋이 모두 공리의 종류다. 함의는 이 공리들이 함께 성립할 때 따라오는 결론이다. [W3C OWL 2 구조 명세](https://www.w3.org/TR/owl2-syntax/)"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p13> a dds:Component ;
+    dds:hasContent "[M2](../concepts/02-0-온톨로지의_뼈대.md)에서 본 `owl:Class`·`owl:ObjectProperty`·`owl:DatatypeProperty` 선언 위에, OWL 공리가 실제로 어떻게 쓰이고 어떤 새 사실을 만들어 내는지 한 번에 보자."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p17> a dds:Component ;
+    dds:hasContent """외부 데이터와 매핑할 때 "비슷해 보인다"는 이유만으로 `owl:sameAs`를 붙이면 큰 사고가 난다. `owl:sameAs`는 **"두 개체의 모든 속성과 관계가 완전히 하나로 합쳐진다"**는 가장 강한 동치 선언이기 때문이다.
+- 두 기업이 단순히 관련이 있거나 비슷한 개념이라면 `owl:sameAs` 대신 `skos:closeMatch`([27-V7-SKOS](07-SKOS-개념과_용어_관리.md))나 별도 매핑 관계를 써야 한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p20> a dds:Component ;
+    dds:hasContent """> 모델에 아래 공리가 선언되어 있다.
+> ```turtle
+> ex:DirectCompetitor  owl:disjointWith  ex:SubstituteCompetitor .
+> ```
+> 그런데 데이터 담당자가 어떤 회사에 실수로 두 타입을 모두 붙였다.
+> ```turtle
+> ex:competitor-z  a  ex:DirectCompetitor , ex:SubstituteCompetitor .
+> ```
+> **질문**: OWL 추론기(비일관성 검사)를 돌리면 어떤 결과가 나올까?"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p21> a dds:Component ;
+    dds:hasContent "**확인 및 해설**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p23> a dds:Component ;
+    dds:hasContent """> [!note] 개발·데이터 관점 짚고 가기: OWL 2 프로필 (RL · QL · EL)
+> OWL 2 전체(OWL Full / DL)를 다 쓰면 추론 계산량이 기하급수적으로 커진다. 그래서 실무에서는 목적에 맞게 제약된 **OWL 2 프로필**을 선택한다.
+> - **OWL 2 RL (Rule Language)**: 규칙 기반 정방향 추론(Materialization)에 최적화. Python `owlrl` 등 경량 추론기에서 가장 널리 쓰인다.
+> - **OWL 2 QL**: RDB 위에서 질의를 SQL로 재작성(Query Rewriting)할 때 적합.
+> - **OWL 2 EL**: 수십만 개의 대규모 클래스 계층(예: 의료 온톨로지 SNOMED CT)을 빠르게 분류할 때 적합."""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p24> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p25> a dds:Component ;
+    dds:hasContent "> **다음 어휘로 이동**: [24-V4-XSD](04-XSD-값의_자료형.md) — 방금 본 `owl:DatatypeProperty`의 값(리터럴)에 어떤 표준 자료형(`xsd:integer`, `xsd:date` 등)을 쓰는지 **XSD**로 정리한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p3> a dds:Component ;
+    dds:hasContent "> **소요 시간**: 약 12분 · **접두사**: `owl:` · **이전**: [22-V2-RDFS](02-RDFS-분류와_관계_계층.md) · **다음**: [24-V4-XSD](04-XSD-값의_자료형.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p5> a dds:Component ;
+    dds:hasContent "**OWL**은 RDFS 위에 **대칭·전이·역관계·상호배타·동일성** 같은 정교한 논리 공리를 선언해, 추론기가 새로운 사실이나 논리적 모순을 계산하게 하는 표준 어휘다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-23/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/code14>,
+        <https://example.org/data/component/note-23/p13>,
+        <https://example.org/data/component/note-23/p15>,
+        <https://example.org/data/component/note-23/s12-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s12-h> a dds:Component ;
+    dds:hasContent "2. 짧은 예시 읽기: 선언(TBox) → 사실(ABox) → 추론 결과"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/p17>,
+        <https://example.org/data/component/note-23/p18>,
+        <https://example.org/data/component/note-23/s16-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s16-h> a dds:Component ;
+    dds:hasContent "3. 실무에서 주의할 점: `owl:sameAs` 남용 금지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/l22>,
+        <https://example.org/data/component/note-23/p20>,
+        <https://example.org/data/component/note-23/p21>,
+        <https://example.org/data/component/note-23/p23>,
+        <https://example.org/data/component/note-23/p24>,
+        <https://example.org/data/component/note-23/p25>,
+        <https://example.org/data/component/note-23/s19-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s19-h> a dds:Component ;
+    dds:hasContent "4. 먼저 예측해보기 (Predict)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/p3>,
+        <https://example.org/data/component/note-23/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s2-h> a dds:Component ;
+    dds:hasContent "V3. OWL (Web Ontology Language)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/l6>,
+        <https://example.org/data/component/note-23/p5>,
+        <https://example.org/data/component/note-23/p7>,
+        <https://example.org/data/component/note-23/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s4-h> a dds:Component ;
+    dds:hasContent "한 줄 정의"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/p10>,
+        <https://example.org/data/component/note-23/p11>,
+        <https://example.org/data/component/note-23/s8-h>,
+        <https://example.org/data/component/note-23/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-23/s8-h> a dds:Component ;
+    dds:hasContent "1. 자주 만나는 핵심 어휘 8개"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-23/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r1>,
+        <https://example.org/data/component/note-23/t9-r2>,
+        <https://example.org/data/component/note-23/t9-r3>,
+        <https://example.org/data/component/note-23/t9-r4>,
+        <https://example.org/data/component/note-23/t9-r5>,
+        <https://example.org/data/component/note-23/t9-r6>,
+        <https://example.org/data/component/note-23/t9-r7>,
+        <https://example.org/data/component/note-23/t9-r8>,
+        <https://example.org/data/component/note-23/t9-r9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-23/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r1-c1>,
+        <https://example.org/data/component/note-23/t9-r1-c2>,
+        <https://example.org/data/component/note-23/t9-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r1-c1> a dds:Component ;
+    dds:hasContent "어휘"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r1-c2> a dds:Component ;
+    dds:hasContent "자연어 뜻"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r1-c3> a dds:Component ;
+    dds:hasContent "경쟁사 사례 예"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r2-c1>,
+        <https://example.org/data/component/note-23/t9-r2-c2>,
+        <https://example.org/data/component/note-23/t9-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**`owl:Class`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r2-c2> a dds:Component ;
+    dds:hasContent "OWL 온톨로지의 클래스"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r2-c3> a dds:Component ;
+    dds:hasContent "`ex:Competitor a owl:Class .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r3-c1>,
+        <https://example.org/data/component/note-23/t9-r3-c2>,
+        <https://example.org/data/component/note-23/t9-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**`owl:ObjectProperty`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r3-c2> a dds:Component ;
+    dds:hasContent "개체 ↔ 개체 관계"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r3-c3> a dds:Component ;
+    dds:hasContent "`ex:competesWith a owl:ObjectProperty .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r4-c1>,
+        <https://example.org/data/component/note-23/t9-r4-c2>,
+        <https://example.org/data/component/note-23/t9-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r4-c1> a dds:Component ;
+    dds:hasContent "**`owl:DatatypeProperty`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r4-c2> a dds:Component ;
+    dds:hasContent "개체 → 값(문자열·숫자 등) 속성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r4-c3> a dds:Component ;
+    dds:hasContent "`ex:threatLevel a owl:DatatypeProperty .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r5-c1>,
+        <https://example.org/data/component/note-23/t9-r5-c2>,
+        <https://example.org/data/component/note-23/t9-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r5-c1> a dds:Component ;
+    dds:hasContent "**`owl:SymmetricProperty`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r5-c2> a dds:Component ;
+    dds:hasContent "**대칭**: A→B이면 B→A"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r5-c3> a dds:Component ;
+    dds:hasContent "`ex:competesWith a owl:SymmetricProperty .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r6-c1>,
+        <https://example.org/data/component/note-23/t9-r6-c2>,
+        <https://example.org/data/component/note-23/t9-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r6-c1> a dds:Component ;
+    dds:hasContent "**`owl:TransitiveProperty`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r6-c2> a dds:Component ;
+    dds:hasContent "**전이**: A→B, B→C이면 A→C"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r6-c3> a dds:Component ;
+    dds:hasContent "`ex:ownedBy a owl:TransitiveProperty .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r7-c1>,
+        <https://example.org/data/component/note-23/t9-r7-c2>,
+        <https://example.org/data/component/note-23/t9-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r7-c1> a dds:Component ;
+    dds:hasContent "**`owl:inverseOf`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r7-c2> a dds:Component ;
+    dds:hasContent "**역관계**: A가 B에 소유됨 ↔ B가 A를 소유함"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r7-c3> a dds:Component ;
+    dds:hasContent "`ex:owns owl:inverseOf ex:ownedBy .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r8-c1>,
+        <https://example.org/data/component/note-23/t9-r8-c2>,
+        <https://example.org/data/component/note-23/t9-r8-c3> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r8-c1> a dds:Component ;
+    dds:hasContent "**`owl:disjointWith`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r8-c2> a dds:Component ;
+    dds:hasContent "**상호 배타**: 두 클래스는 동시에 속할 수 없음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r8-c3> a dds:Component ;
+    dds:hasContent "`ex:DirectCompetitor owl:disjointWith ex:SubstituteCompetitor .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-23/t9-r9-c1>,
+        <https://example.org/data/component/note-23/t9-r9-c2>,
+        <https://example.org/data/component/note-23/t9-r9-c3> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-23/t9-r9-c1> a dds:Component ;
+    dds:hasContent "**`owl:sameAs`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r9-c2> a dds:Component ;
+    dds:hasContent "**동일 개체**: 서로 다른 두 ID가 사실 같은 대상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-23/t9-r9-c3> a dds:Component ;
+    dds:hasContent "`ex:comp-a owl:sameAs ext:company-102 .`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

@@ -1,0 +1,1164 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:note-17b a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/note-17b/p1>,
+        <https://example.org/data/component/note-17b/s11>,
+        <https://example.org/data/component/note-17b/s14>,
+        <https://example.org/data/component/note-17b/s17>,
+        <https://example.org/data/component/note-17b/s2>,
+        <https://example.org/data/component/note-17b/s20>,
+        <https://example.org/data/component/note-17b/s4>,
+        <https://example.org/data/component/note-17b/s40>,
+        <https://example.org/data/component/note-17b/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/note-17b/code12> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix record: <https://example.org/record/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+record:SourceReport a prov:Entity .
+record:Researcher a prov:Agent .
+
+record:ResearchActivity a prov:Activity ;
+    prov:used record:SourceReport ;
+    prov:wasAssociatedWith record:Researcher ;
+    prov:startedAtTime "2026-12-09T10:00:00+09:00"^^xsd:dateTime .
+
+record:ReviewA a prov:Entity ;
+    prov:wasGeneratedBy record:ResearchActivity ;
+    prov:wasDerivedFrom record:SourceReport ."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-17b/code31> a dds:Component ;
+    dds:codeLanguage "text" ;
+    dds:hasContent """출처 신뢰도 = min(행위자 공신력, 출처 위치 성실성)
+            = min(0.8, 0.6)
+            = 0.6"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-17b/code35> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix record: <https://example.org/record/> .
+@prefix trust: <https://example.org/ontology/trust#> .
+
+record:Provider a prov:Organization ;
+    trust:credibilityScore "0.8"^^xsd:decimal .
+
+record:SourceLocation a trust:SourceLocation ;
+    trust:integrityScore "0.6"^^xsd:decimal .
+
+record:SourceReport a prov:Entity ;
+    prov:wasAttributedTo record:Provider ;
+    trust:sourceLocation record:SourceLocation ."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/note-17b/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/l22-i1>,
+        <https://example.org/data/component/note-17b/l22-i2>,
+        <https://example.org/data/component/note-17b/l22-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-17b/l22-i1> a dds:Component ;
+    dds:hasContent "정보를 제공한 `행위자`의 **공신력**을 평가한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l22-i2> a dds:Component ;
+    dds:hasContent "정보가 실린 `출처 위치`에 대해서는 별도의 **성실성** 기준을 적용해 평가한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l22-i3> a dds:Component ;
+    dds:hasContent "두 평가값 중 **최솟값**을 그 출처의 신뢰도로 사용한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/l38-i1>,
+        <https://example.org/data/component/note-17b/l38-i2>,
+        <https://example.org/data/component/note-17b/l38-i3>,
+        <https://example.org/data/component/note-17b/l38-i4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-17b/l38-i1> a dds:Component ;
+    dds:hasContent "`성실성`이 이 프로젝트에서 정확히 무엇을 뜻하는지, 출처 위치를 어떤 단위로 평가하는지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l38-i2> a dds:Component ;
+    dds:hasContent "각 점수의 평가 기준·근거·평가자·평가 시점과 갱신 주기"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l38-i3> a dds:Component ;
+    dds:hasContent "한 값이 미확인인 경우, 여러 제공자나 위치가 있는 경우의 처리 방식"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l38-i4> a dds:Component ;
+    dds:hasContent "점수 범위와 `min` 계산을 어디서 수행하고, 결과의 유효 시점을 어떻게 기록할지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/l6-i1>,
+        <https://example.org/data/component/note-17b/l6-i2>,
+        <https://example.org/data/component/note-17b/l6-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/note-17b/l6-i1> a dds:Component ;
+    dds:hasContent "어떤 자료를 참고했는가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l6-i2> a dds:Component ;
+    dds:hasContent "어떤 조사 활동에서 기록이 만들어졌는가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/l6-i3> a dds:Component ;
+    dds:hasContent "누가 그 조사 활동을 수행했는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/note-17b/p1> a dds:Component ;
+    dds:hasContent """---
+title: M6b. 조사 출처와 이력 관리하기
+module: M6b
+parent: "06-0-실무_판단과_설계.md"
+prev: "06-1-개념과_용어_정리하기.md"
+next: "07-0-직접_만드는_이름과_관계.md"
+estimated_time: 10분
+status: draft
+updated: 2026-12-09
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p13> a dds:Component ;
+    dds:hasContent "날짜와 시각도 가상이다. `startedAtTime`은 조사 **활동이 시작된 시각**이지 자료가 발행된 시각이나 기록이 완성된 시각을 뜻하지 않는다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p16> a dds:Component ;
+    dds:hasContent "PROV-O의 관계는 방향이 중요하다. 예를 들어 이 코드에서는 **조사 활동 → 사용한 자료**가 `prov:used`이고, **조사 기록 → 생성한 활동**이 `prov:wasGeneratedBy`다. [W3C PROV-O 명세](https://www.w3.org/TR/prov-o/)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p18> a dds:Component ;
+    dds:hasContent "이 예시는 조사 **기록과 과정의 연결**을 표현한다. 이것만으로 기록 속 가격이나 “A사는 직접경쟁사다”라는 개별 주장이 참이라고 증명되는 것은 아니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p19> a dds:Component ;
+    dds:hasContent "특정 주장까지 출처와 연결해 검토하려면 그 주장을 어떻게 식별하고 어떤 자료에 근거하는지 별도로 표현해야 한다. 자료의 접근 가능 여부·내용·시점도 직접 확인해야 한다. 코드에 적은 가상 IRI가 자동으로 검증 가능한 공개 출처가 되는 것은 아니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p21> a dds:Component ;
+    dds:hasContent "시장조사에서 출처를 관리할 때는 **누가 제공한 정보인가?**와 **어디에 실린 정보인가?**를 나누어 볼 수 있다. 여기서는 다음과 같은 사용자 정의 평가 방식을 예로 든다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p23> a dds:Component ;
+    dds:hasContent "이 방식은 이 사례의 운영 정책이다. PROV-O가 공신력·성실성 점수나 최솟값 계산을 표준으로 제공한다는 뜻은 아니다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p25> a dds:Component ;
+    dds:hasContent "PROV-O에는 `prov:Agent`의 구체적인 유형으로 사람·조직·소프트웨어 행위자를 나타내는 어휘가 있다. 행위자 유형과 공신력 점수는 별개다. 유형만 보고 점수가 정해지는 것은 아니다. [W3C PROV-O 명세](https://www.w3.org/TR/prov-o/)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p27> a dds:Component ;
+    dds:hasContent "이 질문들은 **평가 기준을 설계하기 위한 예**다. 특정 유형이 다른 유형보다 무조건 신뢰할 만하다는 규칙이나, 공식 점수표를 뜻하지 않는다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p29> a dds:Component ;
+    dds:hasContent "아래 숫자는 계산 방법을 보여 주기 위한 **가상의 점수**다. 이 사례에서 두 점수의 범위는 0부터 1까지이며, 높을수록 해당 평가 기준을 더 충족한다고 정했다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p3> a dds:Component ;
+    dds:hasContent "> **소요 시간:** 약 10분 · [이전: 개념과 용어 정리하기](06-1-개념과_용어_정리하기.md) · [다음: 직접 만드는 이름과 관계](07-0-직접_만드는_이름과_관계.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p32> a dds:Component ;
+    dds:hasContent "두 평가를 분리하면 제공 주체의 공신력과 게시 위치에 대한 판단을 각각 확인할 수 있다. 최솟값을 쓰면 **두 값 중 낮은 쪽이 결과의 상한**이 된다. 이 계산은 정보가 사실임을 증명하거나, `0.6`이 사실일 확률이 60%라는 뜻은 아니다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p34> a dds:Component ;
+    dds:hasContent "다음은 제공 조직과 출처 자료의 관계에, 이 프로젝트에서 직접 만든 평가 속성을 **설명용으로** 붙인 예시다. `trust:`와 모든 `example.org` IRI는 가상 프로젝트 어휘와 식별자이며 PROV-O 표준 용어나 검증 가능한 공개 출처가 아니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p37> a dds:Component ;
+    dds:hasContent "위 Turtle은 **두 점수와 관계를 기록할 뿐**, 최솟값을 자동으로 계산하지 않는다. 계산은 별도 쿼리나 애플리케이션 규칙으로 구현하고 검증해야 한다. 실제 운영에서는 최소한 다음을 함께 정해야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p39> a dds:Component ;
+    dds:hasContent "이 기준이 없으면 같은 출처에도 담당자마다 서로 다른 점수를 줄 수 있으므로, 점수만 남기지 말고 근거와 판단 과정을 함께 관리한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p41> a dds:Component ;
+    dds:hasContent "**질문:** `record:ReviewA prov:wasDerivedFrom record:SourceReport`만으로 조사 기록 속 모든 개별 주장이 정확하다고 결론 낼 수 있을까?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p42> a dds:Component ;
+    dds:hasContent "**답 확인:** 아니다. 기록이 자료에서 파생됐다는 관계를 적었을 뿐이다. 구체적인 주장과 근거를 확인하고, 필요하면 주장 단위의 연결을 별도로 설계해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p43> a dds:Component ;
+    dds:hasContent "[다음: 직접 만드는 이름과 관계](07-0-직접_만드는_이름과_관계.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p5> a dds:Component ;
+    dds:hasContent "가상의 시장조사에서 담당자가 A사의 제품 소개 자료를 확인하고 조사 기록을 작성했다. 나중에 누군가 그 기록을 검토할 때 다음을 묻고 싶다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p7> a dds:Component ;
+    dds:hasContent "`PROV-O`(PROV Ontology)는 이런 **대상·활동·행위자 사이의 출처와 이력 관계**를 RDF로 표현하는 어휘다. [W3C PROV-O 명세](https://www.w3.org/TR/prov-o/)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/p9> a dds:Component ;
+    dds:hasContent "아래는 설명을 위한 가상의 사례다. 주소는 실재 자료의 출처가 아니라 예시 IRI다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/note-17b/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/code12>,
+        <https://example.org/data/component/note-17b/p13>,
+        <https://example.org/data/component/note-17b/s11-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s11-h> a dds:Component ;
+    dds:hasContent "3. 자료·활동·담당자·기록 연결하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p16>,
+        <https://example.org/data/component/note-17b/s14-h>,
+        <https://example.org/data/component/note-17b/t15> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s14-h> a dds:Component ;
+    dds:hasContent "4. 코드에서 무엇을 읽을까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p18>,
+        <https://example.org/data/component/note-17b/p19>,
+        <https://example.org/data/component/note-17b/s17-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s17-h> a dds:Component ;
+    dds:hasContent "5. 무엇까지 입증한 것은 아닐까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p3>,
+        <https://example.org/data/component/note-17b/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s2-h> a dds:Component ;
+    dds:hasContent "M6b. 조사 출처와 이력 관리하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/l22>,
+        <https://example.org/data/component/note-17b/p21>,
+        <https://example.org/data/component/note-17b/p23>,
+        <https://example.org/data/component/note-17b/s20-h>,
+        <https://example.org/data/component/note-17b/s24>,
+        <https://example.org/data/component/note-17b/s28>,
+        <https://example.org/data/component/note-17b/s33> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s20-h> a dds:Component ;
+    dds:hasContent "6. 내 사례: 행위자와 출처 위치를 함께 평가하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p25>,
+        <https://example.org/data/component/note-17b/p27>,
+        <https://example.org/data/component/note-17b/s24-h>,
+        <https://example.org/data/component/note-17b/t26> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s24-h> a dds:Component ;
+    dds:hasContent "6.1 행위자의 유형을 나누기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/code31>,
+        <https://example.org/data/component/note-17b/p29>,
+        <https://example.org/data/component/note-17b/p32>,
+        <https://example.org/data/component/note-17b/s28-h>,
+        <https://example.org/data/component/note-17b/t30> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s28-h> a dds:Component ;
+    dds:hasContent "6.2 두 평가값과 최솟값"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/code35>,
+        <https://example.org/data/component/note-17b/l38>,
+        <https://example.org/data/component/note-17b/p34>,
+        <https://example.org/data/component/note-17b/p37>,
+        <https://example.org/data/component/note-17b/p39>,
+        <https://example.org/data/component/note-17b/s33-h>,
+        <https://example.org/data/component/note-17b/t36> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s33-h> a dds:Component ;
+    dds:hasContent "6.3 PROV-O와 사용자 정의 평가값 연결하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/l6>,
+        <https://example.org/data/component/note-17b/p5>,
+        <https://example.org/data/component/note-17b/p7>,
+        <https://example.org/data/component/note-17b/s4-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s4-h> a dds:Component ;
+    dds:hasContent "1. 이 조사 기록은 어디서 왔을까?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p41>,
+        <https://example.org/data/component/note-17b/p42>,
+        <https://example.org/data/component/note-17b/p43>,
+        <https://example.org/data/component/note-17b/s40-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s40-h> a dds:Component ;
+    dds:hasContent "7. 스스로 확인하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/p9>,
+        <https://example.org/data/component/note-17b/s8-h>,
+        <https://example.org/data/component/note-17b/t10> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/note-17b/s8-h> a dds:Component ;
+    dds:hasContent "2. 조사 과정의 등장 대상을 구분하기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/note-17b/t10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r1>,
+        <https://example.org/data/component/note-17b/t10-r2>,
+        <https://example.org/data/component/note-17b/t10-r3>,
+        <https://example.org/data/component/note-17b/t10-r4>,
+        <https://example.org/data/component/note-17b/t10-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-17b/t10-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r1-c1>,
+        <https://example.org/data/component/note-17b/t10-r1-c2>,
+        <https://example.org/data/component/note-17b/t10-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t10-r1-c1> a dds:Component ;
+    dds:hasContent "대상"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r1-c2> a dds:Component ;
+    dds:hasContent "이 사례에서의 역할"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r1-c3> a dds:Component ;
+    dds:hasContent "PROV-O 유형"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r2-c1>,
+        <https://example.org/data/component/note-17b/t10-r2-c2>,
+        <https://example.org/data/component/note-17b/t10-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t10-r2-c1> a dds:Component ;
+    dds:hasContent "제품 소개 자료"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r2-c2> a dds:Component ;
+    dds:hasContent "조사에 사용한 자료"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r2-c3> a dds:Component ;
+    dds:hasContent "`prov:Entity`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r3-c1>,
+        <https://example.org/data/component/note-17b/t10-r3-c2>,
+        <https://example.org/data/component/note-17b/t10-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t10-r3-c1> a dds:Component ;
+    dds:hasContent "조사 활동"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r3-c2> a dds:Component ;
+    dds:hasContent "자료를 살펴보고 기록을 작성한 과정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r3-c3> a dds:Component ;
+    dds:hasContent "`prov:Activity`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r4-c1>,
+        <https://example.org/data/component/note-17b/t10-r4-c2>,
+        <https://example.org/data/component/note-17b/t10-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t10-r4-c1> a dds:Component ;
+    dds:hasContent "조사 담당자"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r4-c2> a dds:Component ;
+    dds:hasContent "조사 활동에 참여한 사람"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r4-c3> a dds:Component ;
+    dds:hasContent "`prov:Agent`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t10-r5-c1>,
+        <https://example.org/data/component/note-17b/t10-r5-c2>,
+        <https://example.org/data/component/note-17b/t10-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t10-r5-c1> a dds:Component ;
+    dds:hasContent "조사 기록"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r5-c2> a dds:Component ;
+    dds:hasContent "조사 활동의 결과물"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t10-r5-c3> a dds:Component ;
+    dds:hasContent "`prov:Entity`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r1>,
+        <https://example.org/data/component/note-17b/t15-r2>,
+        <https://example.org/data/component/note-17b/t15-r3>,
+        <https://example.org/data/component/note-17b/t15-r4>,
+        <https://example.org/data/component/note-17b/t15-r5>,
+        <https://example.org/data/component/note-17b/t15-r6>,
+        <https://example.org/data/component/note-17b/t15-r7>,
+        <https://example.org/data/component/note-17b/t15-r8>,
+        <https://example.org/data/component/note-17b/t15-r9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-17b/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r1-c1>,
+        <https://example.org/data/component/note-17b/t15-r1-c2>,
+        <https://example.org/data/component/note-17b/t15-r1-c3>,
+        <https://example.org/data/component/note-17b/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r1-c1> a dds:Component ;
+    dds:hasContent "표기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r1-c2> a dds:Component ;
+    dds:hasContent "영문명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r1-c3> a dds:Component ;
+    dds:hasContent "한글명"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r1-c4> a dds:Component ;
+    dds:hasContent "이 예시에서의 의미"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r2-c1>,
+        <https://example.org/data/component/note-17b/t15-r2-c2>,
+        <https://example.org/data/component/note-17b/t15-r2-c3>,
+        <https://example.org/data/component/note-17b/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r2-c1> a dds:Component ;
+    dds:hasContent "`prov:Entity`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r2-c2> a dds:Component ;
+    dds:hasContent "entity"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r2-c3> a dds:Component ;
+    dds:hasContent "엔터티"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r2-c4> a dds:Component ;
+    dds:hasContent "참고 자료와 조사 기록처럼 추적할 대상이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r3-c1>,
+        <https://example.org/data/component/note-17b/t15-r3-c2>,
+        <https://example.org/data/component/note-17b/t15-r3-c3>,
+        <https://example.org/data/component/note-17b/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r3-c1> a dds:Component ;
+    dds:hasContent "`prov:Activity`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r3-c2> a dds:Component ;
+    dds:hasContent "activity"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r3-c3> a dds:Component ;
+    dds:hasContent "활동"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r3-c4> a dds:Component ;
+    dds:hasContent "조사처럼 시간에 걸쳐 수행한 과정이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r4-c1>,
+        <https://example.org/data/component/note-17b/t15-r4-c2>,
+        <https://example.org/data/component/note-17b/t15-r4-c3>,
+        <https://example.org/data/component/note-17b/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r4-c1> a dds:Component ;
+    dds:hasContent "`prov:Agent`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r4-c2> a dds:Component ;
+    dds:hasContent "agent"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r4-c3> a dds:Component ;
+    dds:hasContent "행위자"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r4-c4> a dds:Component ;
+    dds:hasContent "조사 활동에 참여한 담당자다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r5-c1>,
+        <https://example.org/data/component/note-17b/t15-r5-c2>,
+        <https://example.org/data/component/note-17b/t15-r5-c3>,
+        <https://example.org/data/component/note-17b/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r5-c1> a dds:Component ;
+    dds:hasContent "`prov:used`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r5-c2> a dds:Component ;
+    dds:hasContent "used"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r5-c3> a dds:Component ;
+    dds:hasContent "사용함"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r5-c4> a dds:Component ;
+    dds:hasContent "조사 활동이 참고 자료를 사용했다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r6-c1>,
+        <https://example.org/data/component/note-17b/t15-r6-c2>,
+        <https://example.org/data/component/note-17b/t15-r6-c3>,
+        <https://example.org/data/component/note-17b/t15-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r6-c1> a dds:Component ;
+    dds:hasContent "`prov:wasAssociatedWith`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r6-c2> a dds:Component ;
+    dds:hasContent "was associated with"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r6-c3> a dds:Component ;
+    dds:hasContent "관련 행위자"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r6-c4> a dds:Component ;
+    dds:hasContent "조사 활동과 참여 담당자를 연결한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r7-c1>,
+        <https://example.org/data/component/note-17b/t15-r7-c2>,
+        <https://example.org/data/component/note-17b/t15-r7-c3>,
+        <https://example.org/data/component/note-17b/t15-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r7-c1> a dds:Component ;
+    dds:hasContent "`prov:startedAtTime`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r7-c2> a dds:Component ;
+    dds:hasContent "started at time"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r7-c3> a dds:Component ;
+    dds:hasContent "시작 시각"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r7-c4> a dds:Component ;
+    dds:hasContent "조사 활동의 시작 시각이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r8-c1>,
+        <https://example.org/data/component/note-17b/t15-r8-c2>,
+        <https://example.org/data/component/note-17b/t15-r8-c3>,
+        <https://example.org/data/component/note-17b/t15-r8-c4> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r8-c1> a dds:Component ;
+    dds:hasContent "`prov:wasGeneratedBy`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r8-c2> a dds:Component ;
+    dds:hasContent "was generated by"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r8-c3> a dds:Component ;
+    dds:hasContent "생성 활동"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r8-c4> a dds:Component ;
+    dds:hasContent "조사 기록을 만든 활동을 연결한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t15-r9-c1>,
+        <https://example.org/data/component/note-17b/t15-r9-c2>,
+        <https://example.org/data/component/note-17b/t15-r9-c3>,
+        <https://example.org/data/component/note-17b/t15-r9-c4> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t15-r9-c1> a dds:Component ;
+    dds:hasContent "`prov:wasDerivedFrom`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r9-c2> a dds:Component ;
+    dds:hasContent "was derived from"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r9-c3> a dds:Component ;
+    dds:hasContent "파생 출처"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t15-r9-c4> a dds:Component ;
+    dds:hasContent "조사 기록이 참고 자료에서 파생됐음을 연결한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t26-r1>,
+        <https://example.org/data/component/note-17b/t26-r2>,
+        <https://example.org/data/component/note-17b/t26-r3>,
+        <https://example.org/data/component/note-17b/t26-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-17b/t26-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t26-r1-c1>,
+        <https://example.org/data/component/note-17b/t26-r1-c2>,
+        <https://example.org/data/component/note-17b/t26-r1-c3>,
+        <https://example.org/data/component/note-17b/t26-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t26-r1-c1> a dds:Component ;
+    dds:hasContent "유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r1-c2> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r1-c3> a dds:Component ;
+    dds:hasContent "가상 예시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r1-c4> a dds:Component ;
+    dds:hasContent "공신력을 평가할 때 살펴볼 질문의 예"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t26-r2-c1>,
+        <https://example.org/data/component/note-17b/t26-r2-c2>,
+        <https://example.org/data/component/note-17b/t26-r2-c3>,
+        <https://example.org/data/component/note-17b/t26-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t26-r2-c1> a dds:Component ;
+    dds:hasContent "`prov:Person`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r2-c2> a dds:Component ;
+    dds:hasContent "사람"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r2-c3> a dds:Component ;
+    dds:hasContent "조사 대상 분야의 전문가"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r2-c4> a dds:Component ;
+    dds:hasContent "이 사람이 해당 주제에 관해 어떤 근거와 전문성을 제시하는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t26-r3-c1>,
+        <https://example.org/data/component/note-17b/t26-r3-c2>,
+        <https://example.org/data/component/note-17b/t26-r3-c3>,
+        <https://example.org/data/component/note-17b/t26-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t26-r3-c1> a dds:Component ;
+    dds:hasContent "`prov:Organization`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r3-c2> a dds:Component ;
+    dds:hasContent "조직"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r3-c3> a dds:Component ;
+    dds:hasContent "자료를 발행한 기업이나 기관"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r3-c4> a dds:Component ;
+    dds:hasContent "해당 조직은 정보를 어떻게 확인하고 정정하는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t26-r4-c1>,
+        <https://example.org/data/component/note-17b/t26-r4-c2>,
+        <https://example.org/data/component/note-17b/t26-r4-c3>,
+        <https://example.org/data/component/note-17b/t26-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t26-r4-c1> a dds:Component ;
+    dds:hasContent "`prov:SoftwareAgent`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r4-c2> a dds:Component ;
+    dds:hasContent "소프트웨어 행위자"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r4-c3> a dds:Component ;
+    dds:hasContent "자료를 수집하거나 생성한 프로그램"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t26-r4-c4> a dds:Component ;
+    dds:hasContent "어떤 입력과 절차로 작동하며 결과를 누가 검토하는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t30-r1>,
+        <https://example.org/data/component/note-17b/t30-r2>,
+        <https://example.org/data/component/note-17b/t30-r3>,
+        <https://example.org/data/component/note-17b/t30-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-17b/t30-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t30-r1-c1>,
+        <https://example.org/data/component/note-17b/t30-r1-c2>,
+        <https://example.org/data/component/note-17b/t30-r1-c3>,
+        <https://example.org/data/component/note-17b/t30-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t30-r1-c1> a dds:Component ;
+    dds:hasContent "평가 대상"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r1-c2> a dds:Component ;
+    dds:hasContent "평가 항목"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r1-c3> a dds:Component ;
+    dds:hasContent "가상 점수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r1-c4> a dds:Component ;
+    dds:hasContent "이 사례의 질문"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t30-r2-c1>,
+        <https://example.org/data/component/note-17b/t30-r2-c2>,
+        <https://example.org/data/component/note-17b/t30-r2-c3>,
+        <https://example.org/data/component/note-17b/t30-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t30-r2-c1> a dds:Component ;
+    dds:hasContent "정보를 제공한 조직"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r2-c2> a dds:Component ;
+    dds:hasContent "공신력"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r2-c3> a dds:Component ;
+    dds:hasContent "0.8"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r2-c4> a dds:Component ;
+    dds:hasContent "이 조직은 해당 정보의 제공 주체로 얼마나 공신력이 있는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t30-r3-c1>,
+        <https://example.org/data/component/note-17b/t30-r3-c2>,
+        <https://example.org/data/component/note-17b/t30-r3-c3>,
+        <https://example.org/data/component/note-17b/t30-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t30-r3-c1> a dds:Component ;
+    dds:hasContent "정보가 실린 위치"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r3-c2> a dds:Component ;
+    dds:hasContent "성실성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r3-c3> a dds:Component ;
+    dds:hasContent "0.6"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r3-c4> a dds:Component ;
+    dds:hasContent "이 위치에 게시된 정보를 정한 성실성 기준에 따라 어떻게 평가했는가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t30-r4-c1>,
+        <https://example.org/data/component/note-17b/t30-r4-c2>,
+        <https://example.org/data/component/note-17b/t30-r4-c3>,
+        <https://example.org/data/component/note-17b/t30-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t30-r4-c1> a dds:Component ;
+    dds:hasContent "출처 전체"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r4-c2> a dds:Component ;
+    dds:hasContent "출처 신뢰도"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r4-c3> a dds:Component ;
+    dds:hasContent "**0.6**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t30-r4-c4> a dds:Component ;
+    dds:hasContent "두 점수 중 더 낮은 값은 무엇인가?"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r1>,
+        <https://example.org/data/component/note-17b/t36-r2>,
+        <https://example.org/data/component/note-17b/t36-r3>,
+        <https://example.org/data/component/note-17b/t36-r4>,
+        <https://example.org/data/component/note-17b/t36-r5>,
+        <https://example.org/data/component/note-17b/t36-r6> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/note-17b/t36-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r1-c1>,
+        <https://example.org/data/component/note-17b/t36-r1-c2>,
+        <https://example.org/data/component/note-17b/t36-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r1-c1> a dds:Component ;
+    dds:hasContent "표현"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r1-c2> a dds:Component ;
+    dds:hasContent "이 사례에서의 역할"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r1-c3> a dds:Component ;
+    dds:hasContent "출처"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r2-c1>,
+        <https://example.org/data/component/note-17b/t36-r2-c2>,
+        <https://example.org/data/component/note-17b/t36-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r2-c1> a dds:Component ;
+    dds:hasContent "`prov:Organization`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r2-c2> a dds:Component ;
+    dds:hasContent "정보를 제공한 조직을 표현한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r2-c3> a dds:Component ;
+    dds:hasContent "PROV-O"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r3-c1>,
+        <https://example.org/data/component/note-17b/t36-r3-c2>,
+        <https://example.org/data/component/note-17b/t36-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r3-c1> a dds:Component ;
+    dds:hasContent "`prov:wasAttributedTo`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r3-c2> a dds:Component ;
+    dds:hasContent "출처 자료를 제공 조직에 귀속한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r3-c3> a dds:Component ;
+    dds:hasContent "PROV-O"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r4-c1>,
+        <https://example.org/data/component/note-17b/t36-r4-c2>,
+        <https://example.org/data/component/note-17b/t36-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r4-c1> a dds:Component ;
+    dds:hasContent "`trust:credibilityScore`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r4-c2> a dds:Component ;
+    dds:hasContent "제공 행위자의 공신력 평가값을 기록한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r4-c3> a dds:Component ;
+    dds:hasContent "프로젝트가 정의한 속성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r5-c1>,
+        <https://example.org/data/component/note-17b/t36-r5-c2>,
+        <https://example.org/data/component/note-17b/t36-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r5-c1> a dds:Component ;
+    dds:hasContent "`trust:sourceLocation`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r5-c2> a dds:Component ;
+    dds:hasContent "출처 자료와 평가 대상 위치를 연결한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r5-c3> a dds:Component ;
+    dds:hasContent "프로젝트가 정의한 속성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/note-17b/t36-r6-c1>,
+        <https://example.org/data/component/note-17b/t36-r6-c2>,
+        <https://example.org/data/component/note-17b/t36-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/note-17b/t36-r6-c1> a dds:Component ;
+    dds:hasContent "`trust:integrityScore`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r6-c2> a dds:Component ;
+    dds:hasContent "출처 위치에 대한 성실성 평가값을 기록한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/note-17b/t36-r6-c3> a dds:Component ;
+    dds:hasContent "프로젝트가 정의한 속성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

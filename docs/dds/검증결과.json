@@ -1,0 +1,346 @@
+[
+  {
+    "source": "docs/01-타겟-독자-학습목표.md",
+    "ttl": "01-타겟-독자-학습목표.ttl",
+    "doc_id": "note-01",
+    "sha256": "613331b5ca31d46c0ead9bbabeaa6ff9e892eb89ec99f83d2e6d11c8aa097d4d",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "docs/02-강의-방법론.md",
+    "ttl": "02-강의-방법론.ttl",
+    "doc_id": "note-02",
+    "sha256": "24bfac4a371bb7fe6ab18d06c6cce1d9b50fff52fa5292ae9714326bb442752f",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "docs/03-강의-구성.md",
+    "ttl": "03-강의-구성.ttl",
+    "doc_id": "note-03",
+    "sha256": "f10b1116b83389b76844bf0abb1477b6e7d5ced35c28f73d707828f945477aa1",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "docs/04-목차.md",
+    "ttl": "04-목차.ttl",
+    "doc_id": "note-00",
+    "sha256": "4939a12fce3cb897773e90a2880840769f9bba047907cdffb7f37e2e2a334c0e",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/01-문제에서_출발하기.md",
+    "ttl": "01-문제에서_출발하기.ttl",
+    "doc_id": "note-11",
+    "sha256": "866dd59b592d60fbbd5d7d8aafb53c511e88598904c48d51311adffef252721b",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/02-0-온톨로지의_뼈대.md",
+    "ttl": "02-0-온톨로지의_뼈대.ttl",
+    "doc_id": "note-12",
+    "sha256": "3021bf228a06f945a1c52e342e90313fba1effd0e9133ba354bb0aca2b4c44e4",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "doc_id": "note-12c",
+    "source": "notes/concepts/02-1-빠진_가격정보_확인.md",
+    "ttl": "02-1-빠진_가격정보_확인.ttl",
+    "sha256": "8386792d759d9a2646799543745871295034084e16baa035d96ca13fa531acef",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/02-2-값의_종류_구분하기.md",
+    "ttl": "02-2-값의_종류_구분하기.ttl",
+    "doc_id": "note-12d",
+    "sha256": "1e8b170b4e8929141ba533f03dfcdc765be69832de216df60b556a0f810d2cab",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/03-0-공통_의미와_개별_사실.md",
+    "ttl": "03-0-공통_의미와_개별_사실.ttl",
+    "doc_id": "note-15a",
+    "sha256": "0e93550cc904350a5aa4e85eb36c7e78abbe58676e3c87aa94e4cb8624bfdb5e",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/03-1-정본_TTL과_테이블_변환.md",
+    "ttl": "03-1-정본_TTL과_테이블_변환.ttl",
+    "doc_id": "note-15b",
+    "sha256": "4a3d22e5b063a5f93691fe6a943e125d24a33ecc8eb449e522316cdd21c0e5c0",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/03-2-실무_도구와_라이브러리.md",
+    "ttl": "03-2-실무_도구와_라이브러리.ttl",
+    "doc_id": "note-15c",
+    "sha256": "73c1d460e5bde09cf37d5c07f3befd018e2c579755f355820b532147385227cb",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/04-0-관계형_추론의_동작.md",
+    "ttl": "04-0-관계형_추론의_동작.ttl",
+    "doc_id": "note-13",
+    "sha256": "4f0dafe42e57126663557cedf53f220ee4517b47661585d9bcf1ada3b6560e8d",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/04-1-정보가_없을_때.md",
+    "ttl": "04-1-정보가_없을_때.ttl",
+    "doc_id": "note-13a",
+    "sha256": "c68a973c572ae890bab501a04ad0f6c3fe43fcadee0ab5ccf49e971510ea42f8",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/04-2-ex_1-서비스_정책_검토.md",
+    "ttl": "04-2-ex_1-서비스_정책_검토.ttl",
+    "doc_id": "note-12a",
+    "sha256": "888679cbfc3184b6ebb15ac2899281a83b0eb20c0e381d6ab13d0bb00beff3ad",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/04-2-ex_2-경쟁사_시장조사.md",
+    "ttl": "04-2-ex_2-경쟁사_시장조사.ttl",
+    "doc_id": "note-12b",
+    "sha256": "cdbe3a933ad5abd1499fa31a049c9ea70e26eba9fdeafb3c70d826af3ddb6266",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/05-0-필요한_정보_찾기.md",
+    "ttl": "05-0-필요한_정보_찾기.ttl",
+    "doc_id": "note-14",
+    "sha256": "533962ffcd673e4fed149cc0703e4aac8d8c1ee7fc7e599f9bfa1e8f62b038dd",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/05-1-자주_묻는_질문_예시.md",
+    "ttl": "05-1-자주_묻는_질문_예시.ttl",
+    "doc_id": "note-14a",
+    "sha256": "fa6a9409b88ff0d0494cebefd4d154eef2ac396ddce382431d7e694b2689cb1a",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/06-0-실무_판단과_설계.md",
+    "ttl": "06-0-실무_판단과_설계.ttl",
+    "doc_id": "note-15",
+    "sha256": "5ef08beae1087087ae1da2794e45e6487f67e93b1af0c4ce7e98d087e83a3d52",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/06-1-개념과_용어_정리하기.md",
+    "ttl": "06-1-개념과_용어_정리하기.ttl",
+    "doc_id": "note-17a",
+    "sha256": "00a2e6bd68dcf849444bcb75f3af651d899317d20b5aad344ae9b72987a9b7b4",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/06-2-조사_출처와_이력_관리하기.md",
+    "ttl": "06-2-조사_출처와_이력_관리하기.ttl",
+    "doc_id": "note-17b",
+    "sha256": "0c9ed4a17130ebddfa4deb57d65de67134dbae305969e59a8cbca033734b3d9c",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/07-0-직접_만드는_이름과_관계.md",
+    "ttl": "07-0-직접_만드는_이름과_관계.ttl",
+    "doc_id": "note-18",
+    "sha256": "4757fc5c4b5f8625ae083e0492714dc8ff4db1a8414966c3dfcaaf1ff7fafccb",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/07-1-관계_이름과_IRI_설계.md",
+    "ttl": "07-1-관계_이름과_IRI_설계.ttl",
+    "doc_id": "note-18a",
+    "sha256": "728c637dc55d4f812894336ee34a8dd6f17c8b9484eab28fc44c807151b88e5a",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/07-2-발행_관측_사건_시점_구분.md",
+    "ttl": "07-2-발행_관측_사건_시점_구분.ttl",
+    "doc_id": "note-18b",
+    "sha256": "1588093a57003464e79c23e6997916db1a96dce6ba05217c8403fb1e6b221421",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/07-3-출처_재관측과_평가_이력.md",
+    "ttl": "07-3-출처_재관측과_평가_이력.ttl",
+    "doc_id": "note-18c",
+    "sha256": "1882b3292900a58e993c6411cb0f728ffc87e00d965deb1a90b3533a2ab441f1",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/concepts/appendix-용어사전_참고자료.md",
+    "ttl": "appendix-용어사전_참고자료.ttl",
+    "doc_id": "note-16",
+    "sha256": "64f70deaa615b604843792033cef57c5731ccf1d3b8af9801544b8939ab54d3f",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/00-INDEX-표준_어휘_지도.md",
+    "ttl": "00-INDEX-표준_어휘_지도.ttl",
+    "doc_id": "note-20",
+    "sha256": "ffa4d2271974cd80dfa205e1a129ff06d2ab68003e581c83dee8031612adf7fa",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/01-RDF-그래프_데이터_표현.md",
+    "ttl": "01-RDF-그래프_데이터_표현.ttl",
+    "doc_id": "note-21",
+    "sha256": "e145efe7c50f00ac814aefcd6111c46aa8d915d17d710dbb29091e6ae4ea80f6",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/02-RDFS-분류와_관계_계층.md",
+    "ttl": "02-RDFS-분류와_관계_계층.ttl",
+    "doc_id": "note-22",
+    "sha256": "f132c44714aae052223e30850f96621b67e2ecc1dae332fd8620f51294542e17",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/03-OWL-공리와_추론.md",
+    "ttl": "03-OWL-공리와_추론.ttl",
+    "doc_id": "note-23",
+    "sha256": "1d856e8d67128ba3f9ff7fbc5aa51b66dd8b2b86034625b5d6c2f18f1901e9cb",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/04-XSD-값의_자료형.md",
+    "ttl": "04-XSD-값의_자료형.ttl",
+    "doc_id": "note-24",
+    "sha256": "5fff1c629d21b253927f9dea25e8c62a4f9a6c0a00a2b27ba7752d953b6bd424",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/05-SPARQL-정보_조회.md",
+    "ttl": "05-SPARQL-정보_조회.ttl",
+    "doc_id": "note-25",
+    "sha256": "d0816d2d6ce7ea21bbdf85e84723e8d1c16c349859c4ea77b13d6bcb014f49c7",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/06-SHACL-데이터_검증.md",
+    "ttl": "06-SHACL-데이터_검증.ttl",
+    "doc_id": "note-26",
+    "sha256": "ebbd504e218d6ac0143b0b4e27096bc73e0d720fcb0e208445498b6108a16653",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/07-SKOS-개념과_용어_관리.md",
+    "ttl": "07-SKOS-개념과_용어_관리.ttl",
+    "doc_id": "note-27",
+    "sha256": "99bab74d6ae30359e50652b9520b06c1152cb4cf819e272133612b92387648dd",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/08-PROV-O-출처와_이력_관리.md",
+    "ttl": "08-PROV-O-출처와_이력_관리.ttl",
+    "doc_id": "note-28",
+    "sha256": "344af7fa5e9b31d07e6b8d1f466def8a375648542646b5ed78184e0e046c6407",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/09-ORG-조직과_소속_관리.md",
+    "ttl": "09-ORG-조직과_소속_관리.ttl",
+    "doc_id": "note-29",
+    "sha256": "8df9833230679b9519f8896a1f8d0ea2c9b0f580a0f72b11390d823b0dc91db3",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/10-ODRL-이용_정책_표현.md",
+    "ttl": "10-ODRL-이용_정책_표현.ttl",
+    "doc_id": "note-30",
+    "sha256": "8f51ce5d3e3a5567df426e3c2e14fecfa05f8c485f71b74ba1e13df9dda63559",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/11-WAC-리소스_접근_관리.md",
+    "ttl": "11-WAC-리소스_접근_관리.ttl",
+    "doc_id": "note-31",
+    "sha256": "d451c78ab8d1fe892689cff82b44fce38b1f493de125ad33455a616a31c26e98",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/standard-vocabularies/12-GUIDE-표준_어휘_재사용.md",
+    "ttl": "12-GUIDE-표준_어휘_재사용.ttl",
+    "doc_id": "note-32",
+    "sha256": "44b65e6ef8a49bf11c41b0dc3b32a5d76de5d21ecaf029b94776da57fd4afd70",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "doc_id": "note-33",
+    "source": "notes/standard-vocabularies/13-DCMI-문서의_발행과_변경_기록.md",
+    "ttl": "13-DCMI-문서의_발행과_변경_기록.ttl",
+    "sha256": "bf0fe2af9aa64fe195ae05f16ba6d1d9cfa49c10f59aae091db08358bd23d947",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "doc_id": "note-34",
+    "source": "notes/standard-vocabularies/14-OWL-Time-시점과_기간_다루기.md",
+    "ttl": "14-OWL-Time-시점과_기간_다루기.ttl",
+    "sha256": "db45b0c3ca9f4997ec0b2d0938c4060dec10318e1b145664df565525111b612c",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "notes/시작하기_전에.md",
+    "ttl": "시작하기_전에.ttl",
+    "doc_id": "note-10",
+    "sha256": "315a3a17ddfe5781a507ac3d44761c24aeebf5991633d1b9f62654f899bb6c37",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "docs/CHANGELOG.md",
+    "ttl": "CHANGELOG.ttl",
+    "doc_id": "note-05",
+    "sha256": "8c5d0e2127b17e7dbfb2696513f51ebf9cc92bde546fe3b018fa35abf36c758d",
+    "exit_code": 0,
+    "shacl": "pass"
+  },
+  {
+    "source": "examples/README.md",
+    "ttl": "examples-README.ttl",
+    "doc_id": "note-19",
+    "sha256": "371f18d12b3f06a8b3499f8ff03909aa09d17c9f6be9d38922f2abc3500206d0",
+    "exit_code": 0,
+    "shacl": "pass"
+  }
+]

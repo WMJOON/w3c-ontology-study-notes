@@ -1,0 +1,12 @@
+@prefix term: <urn:ontology-study:term:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# 필기노트의 표기 정책을 위한 용어 개념. OWL 어휘 IRI 자체가 아니다.
+term:Class a skos:Concept ;
+    skos:prefLabel "분류"@ko, "Class"@en ;
+    skos:definition "공통된 특성을 가진 개체들을 묶어 표현하는 개념."@ko .
+
+term:Statement a skos:Concept ;
+    skos:prefLabel "선언"@ko, "Statement"@en ;
+    skos:definition "온톨로지에 적어 참이라고 내세운 문장. 개별 대상·분류·관계에 대해 선언할 수 있으며, 선언하지 않았지만 따라오는 문장(함의)과 구분한다."@ko ;
+    skos:scopeNote "OWL 명세의 Declaration(이름의 종류를 알리는 문장)보다 넓은 뜻으로 쓴다. 문장을 대상으로 삼는 RDF의 rdf:Statement(재현) 어휘와도 다르다."@ko .

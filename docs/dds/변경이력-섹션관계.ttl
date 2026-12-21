@@ -1,0 +1,36 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# CHANGELOG(doc:note-05)의 버전·분류 섹션과 대상 문서의 Section 컴포넌트 간 관계(changelog --related--> section).
+# DDS 온톨로지의 dds:relatesTo는 동일 문서 내 컴포넌트 전용이므로, 문서 간 섹션 연결에는 표준 dcterms:relation을 사용한다.
+# 각 문서의 Section 계층은 dds:Document --dds:hasComponent--> Section --dds:hasChild--> Section 구조를 따른다.
+
+# ── [v0.2] - 2026-12-10 / Added (note-05/s7) ─────────────────────────────
+<https://example.org/data/component/note-05/s21> dcterms:relation
+    <https://example.org/data/component/note-15a/s15>,  # 03-0: 3.3 RBox: 관계의 성질과 관계 사이의 규칙
+    <https://example.org/data/component/note-19/s6>,    # examples/README: 시장조사 예제 (market-research/)
+    <https://example.org/data/component/note-19/s8>,    # examples/README: 데이터 (data/ — ABox)
+    <https://example.org/data/component/note-19/s10>,   # examples/README: 조회 쿼리 (queries/ — SPARQL)
+    <https://example.org/data/component/note-20/s6>,    # 00-INDEX: 1. 본 필기노트에서 다루는 표준 어휘 트랙 (V1–V14)
+    <https://example.org/data/component/note-05/s2> .   # CHANGELOG: 변경 이력 (CHANGELOG)
+
+# ── [v0.2] - 2026-12-10 / Changed (note-05/s9) ───────────────────────────
+<https://example.org/data/component/note-05/s23> dcterms:relation
+    <https://example.org/data/component/note-15a/s5>,   # 03-0: 3.1 같은 시장조사에서 세 종류의 문장 찾기
+    <https://example.org/data/component/note-15a/s25>,  # 03-0: 3.5 공통 약속과 개별 사실을 함께 읽으면?
+    <https://example.org/data/component/note-15a/s29>,  # 03-0: 3.6 실무 디렉토리 구성: 역할에 따라 파일 나누기
+    <https://example.org/data/component/note-15a/s43>,  # 03-0: 3.8 스스로 확인하기
+    <https://example.org/data/component/note-13/s12>,   # 04-0: 4.2 여러 공리가 만드는 차이
+    <https://example.org/data/component/note-13/s14>,   # 04-0: ① 분류의 계층 (TBox)
+    <https://example.org/data/component/note-13/s18>,   # 04-0: ② 대칭 관계 (RBox)
+    <https://example.org/data/component/note-13/s22>,   # 04-0: ③ 전이 관계 (RBox)
+    <https://example.org/data/component/note-13/s26>,   # 04-0: ④ 역관계 (RBox)
+    <https://example.org/data/component/note-13/s38>,   # 04-0: ⑤ 분류 간 배타 (TBox)
+    <https://example.org/data/component/note-13/s43>,   # 04-0: ⑥ 관계 연쇄 (RBox)
+    <https://example.org/data/component/note-16/s5>,    # appendix: A.1 공통 용어 사전 (RBox 추가)
+    <https://example.org/data/component/note-20/s41>,   # 00-INDEX: 4. 한눈에 보는 8가지 표준 스택 (하단 이동)
+    <https://example.org/data/component/note-03/s15>,   # 03-강의-구성: M3 상세 설계
+    <https://example.org/data/component/note-00/s28> .  # 04-목차: M3 세부 목차
+
+# ── [v0.1] - 2026-12-10 / Added (note-05/s13) ────────────────────────────
+<https://example.org/data/component/note-05/s27> dcterms:relation
+    <https://example.org/data/component/note-00/s7> .   # 04-목차: Part 1. 온톨로지 기초 (개념 · 추론 · 실무 판단)
