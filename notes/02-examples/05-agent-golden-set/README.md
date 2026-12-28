@@ -1,6 +1,6 @@
-# 5. Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`)
+# 5. Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중
 
-> **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
+> **상태:** 작업 중(WIP) · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
 
 > **핵심 원칙:** **Agent는 자의적으로 판단하지 않는다.** 모든 판단·상태 갱신·도구 호출·답변에는 반드시 **근거(Evidence)** 가 있어야 하며, 그 근거의 출처가 온톨로지에 선언된 허용 출처(`gs:allowedOrigin`, `gs:filledByTool`)에 적합한지 검증해야 한다.
 
