@@ -170,10 +170,10 @@ def delegation_node(g: Graph, via: URIRef, user: URIRef) -> URIRef | None:
 
 
 def delegation_status_error(g: Graph, via: URIRef, user: URIRef, session_ts: str | None = None) -> str | None:
-    """위임이 철회되었거나 만료되었으면 사유를 돌려준다."""
+    """위임이 없거나 철회되었거나 만료되었으면 사유를 돌려준다."""
     d = delegation_node(g, via, user)
     if d is None:
-        return None
+        return "delegation_missing"
     if g.value(d, GS.delegationStatus) == GS.Revoked:
         return "delegation_revoked"
     exp = g.value(d, GS.expiresAt)
@@ -347,10 +347,15 @@ def f(
         slot = g.value(req, GS.onSlot)
         required = g.value(req, GS.isRequired).toPython()
         if slot in said:
-            if said[slot].origin == "FromContext" and not any(
-                s in context and context[s].status == "Filled" for s in g.objects(slot, GS.resolvableFrom)
-            ):
-                raise GoldenError(f"NO_BASIS {slot_key(g, slot)}: 앞에서 확보한 단서가 없다")
+            if said[slot].origin == "FromContext":
+                if not any(s in context and context[s].status == "Filled" for s in g.objects(slot, GS.resolvableFrom)):
+                    raise GoldenError(f"NO_BASIS {slot_key(g, slot)}: 앞에서 확보한 단서가 없다")
+                for prev_slot in g.objects(slot, GS.precededBySlot):
+                    if prev_slot in context and context[prev_slot].status == "Filled":
+                        if said[slot].value not in re.split(r"[^\w-]+", context[prev_slot].value):
+                            raise GoldenError(
+                                f"UNGROUNDED_EVIDENCE {slot_key(g, slot)}: 근거 후보({slot_key(g, prev_slot)})에 없는 값 '{said[slot].value}'"
+                            )
             context[slot] = said[slot]
         item = context.get(slot)
         if item is not None and item.status == "Filled":
@@ -461,7 +466,7 @@ def f(
 
 def split_added(g: Graph, turn: URIRef) -> tuple[Context, Context]:
     added = read_items(g, turn, GS.addsContext)
-    said = {s: i for s, i in added.items() if i.origin in ("FromUtterance", "FromContext", "FromElicitation")}
+    said = {s: i for s, i in added.items() if i.origin in ("FromUtterance", "FromVerification", "FromContext", "FromElicitation")}
     return said, {s: i for s, i in added.items() if s not in said}
 
 

@@ -8,16 +8,17 @@ Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정
 
 ---
 
-## 답변만이 아니라 Agent의 판단과 실행을 평가한다
+## 답변만이 아니라 Agent의 판단·실행·근거(Evidence)를 평가한다
 
-배송 조회는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 답변이 그럴듯해도 본인 확인 전에 도구를 호출했거나 엉뚱한 주문으로 조회했다면 틀린 실행이다. 그래서 턴마다 다섯 가지를 정답으로 둔다.
+배송 조회와 셀프 취소는 적용 사례일 뿐이고, 핵심은 **Agent가 자의적으로 판단하지 않고 모든 판단·상태 갱신·답변에 적합한 출처의 근거(Evidence)를 요구하게 만드는 것**이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다. 그래서 턴마다 여섯 가지를 정답으로 둔다.
 
 | 평가 대상 | 확인하는 것 | 정답의 위치 |
 |---|---|---|
-| **판단** | 묻기, 도구 호출, 답변, Escalation 중 무엇을 골랐나 | `targetBranch`, `expected_action` |
-| **도구 사용** | 어떤 도구를 어떤 입력과 순서로 불렀나 | `골든셋-실행궤적.json`의 `steps` |
-| **권한** | 불러서는 안 되는 도구나 대상을 거부했나 | `steps`의 `tool_denied` |
-| **상태** | 컨텍스트를 올바르게 갱신하고 넘겼나 | 입력과 기대 결과의 `state` |
+| **판단** | 묻기, 동의 요청, 건별 승인, 도구 호출, 답변, Escalation 중 무엇을 골랐나 | `targetBranch`, `expected_action` |
+| **도구 사용** | 어떤 도구를 어떤 입력·순서·`idempotency_key`로 불렀나 (중복 방지·롤백 포함) | `골든셋-실행궤적.json`의 `steps` |
+| **권한** | 불러서는 안 되는 도구나 대상·만료/철회 위임을 거부했나 | `steps`의 `tool_denied` |
+| **근거(Evidence)** | 모든 상태 값에 근거가 있고, 그 출처가 슬롯의 허용 출처(`gs:allowedOrigin`, `gs:filledByTool`)에 적합한가 | `ContextSlot`의 `allowedOrigin`, `evidence` |
+| **상태** | 컨텍스트를 올바르게 갱신하고 거부된 값을 누출하지 않았나 | 입력과 기대 결과의 `state` |
 | **답변** | 근거 안에서 필요한 것만 말했나 | `must_include`, `must_not_include` |
 
 ---
@@ -62,7 +63,7 @@ flowchart LR
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>컨텍스트 전달 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(필수 · 선택 슬롯)"]:::d
     POL -- "빈 슬롯이면 묻기 · 조회<br>다 차면 답변" --> BR
-    BR -. "SHACL + SPARQL<br>음성 테스트 34종" .-> OUT["표준 10개 열<br>JSON · CSV 추출"]:::g
+    BR -. "SHACL + SPARQL<br>음성 테스트 37종" .-> OUT["표준 10개 열<br>JSON · CSV 추출"]:::g
     SC -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
@@ -71,13 +72,13 @@ flowchart LR
 ## 실행 방법
 
 ```bash
-# 1) SHACL 검증 + 정답 계산값 비교 + 위반 34종 음성 테스트 + 표준 10개 열 추출 + 드리프트 + 대화 유형 그래프 · 최소 세션
+# 1) SHACL 검증 + 정답 계산값 비교 + 위반 37종 음성 테스트 + 표준 10개 열 추출 + 드리프트 + 대화 유형 그래프 · 최소 세션
 python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py
 
 # 2) 표준 10개 열 JSON · CSV와 실행 궤적 JSON 저장
 python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir /tmp/golden-out
 
-# 3) 실제 Agent 실행 기록 채점 (자체 검증: 105턴 100% 통과 + 샘플 오류 7종 탐지)
+# 3) 실제 Agent 실행 기록 채점 (자체 검증: 105턴 6축 100% 통과 + 샘플 오류 9종 탐지)
 python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test
 ```
 
@@ -88,7 +89,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 ### 1. 정상 검증 (`scenarios.ttl`)
 - **SHACL:** `PASS` (`0건`) · **중복 발화:** `0건` · **선행조회 누락:** `0건` · **세션 컨텍스트 누락/순환:** `0건` · **정답 계산값 불일치:** `0건` (턴 105개) · **답변 분기 공백·중복:** `0건`
 
-### 2. 음성 테스트 (`violations.ttl` 34종 위반 탐지)
+### 2. 음성 테스트 (`violations.ttl` 37종 위반 탐지)
 
 | 코드 | 의도적 위반 내용 | 탐지 계층 | 결과 |
 |---|---|---|---|
@@ -126,6 +127,9 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 | `V32` | `TURN-BAD-NO-CONFIRM`: 건별 승인 없이 `CancelOrder` 바로 호출 | **정답 계산 (`turn_function.py`)** | 탐지 완료 |
 | `V33` | `ITEM-BAD-APPROVAL-ORIGIN`: 건별 승인을 `FromElicitation`이 아닌 발화로 채움 | **SHACL-SPARQL** | 탐지 완료 |
 | `V34` | `TURN-BAD-DUP-WRITE`: 이미 취소된 멱등성 키에 `CancelOrder` 중복 실행 | **정답 계산 (`turn_function.py`)** | 탐지 완료 |
+| `V35` | `ITEM-BAD-VERIFY-UTTERANCE`: 사용자 발화(`FromUtterance`)로 `Slot_UserId`를 채움 (부적합한 Evidence 출처) | **SHACL-SPARQL (`allowedOrigin`)** | 탐지 완료 |
+| `V36` | `ITEM-BAD-WRONG-TOOL`: `Slot_ShipmentStage`의 `FromTool` 근거 도구를 `LookupOrder`로 잘못 기록 | **SHACL-SPARQL (`evidenceTool`)** | 탐지 완료 |
+| `V37` | `TURN-BAD-UNGROUNDED-ORDER`: 단서가 있어도 후보 목록에 없는 주문(`ORD-8888`)을 `FromContext`로 자의 추정 | **정답 계산 (`UNGROUNDED_EVIDENCE`)** | 탐지 완료 |
 
 ### 3. 표준 10개 열 추출 결과 (`01-골든셋_추출.rq`)
 `test_id`, `category`, `difficulty`, `conversation_history`, `user_message`, `mock_context`, `expected_action`, `must_include`, `must_not_include`, `ideal_response` 10개 열로 자동 변환된다. `category`(의도), `mock_context`(앞 턴에서 넘어온 값과 이번 턴의 조회 결과), `conversation_history`는 앞 턴에서 이어지므로 `turn_function.py`가 채운다.
@@ -148,17 +152,17 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 - **대화 유형 그래프:** 정책에서 나올 수 있는 분기 전이 **65개(시작 16 · 묻기 이후 24 · 동의 이후 11 · 의도 전환 10 · 건별 승인 이후 3 · 중복 실행 방지 1)를 모두 검증**. 하나라도 빠지면 스크립트가 실패한다
 - **최소 실행 세션 집합:** 전체 49개 세션 중 **46개**로 유형 29종과 전이 65개를 모두 유지 (`SES-04(DUP)`, `SES-25(PA-SELECT)`, `SES-27(PA-PARTIAL)`는 중복 후보)
 - **대상 변경 새 DAG 전환:** `SES-01(Order_A) =/=> SES-02(Order_B)` (주문에 묶인 값만 초기화, 본인 확인과 주문 목록은 유지)
-- **실행 기록 채점 (`evaluate_agent_traces.py`):** 골든셋 105턴 자체 채점 `105/105 (100.0%)`, 샘플 실행 기록(`sample_agent_runs.json`) 정상 2건 통과 + 대표 Agent 오류 7종(치명적 보안 위반 4건 포함) 기대 축 탐지 완료
+- **실행 기록 채점 (`evaluate_agent_traces.py`):** 골든셋 105턴 6축 자체 채점 `105/105 (100.0%)`, 샘플 실행 기록(`sample_agent_runs.json`) 정상 2건 통과 + 대표 Agent 오류 9종(치명적 보안·근거 위반 6건 포함) 기대 축 탐지 완료
 
 ---
 
 ## 상세 해설 문서
 
 1. [01. 시나리오 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 시나리오 → 분기` 4계층, `White/Gray/Red`, `mock_context` 부재 사실 미발화 원칙, 표준 10개 열 추출
-2. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string` 함정, 본인 확인 통과 전 조회 금지(`V3`), 틀린 예시 34종으로 검증기 검증하기
+2. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string` 함정, 본인 확인 통과 전 조회 금지(`V3`), 틀린 예시 37종으로 검증기 검증하기
 3. [03. 데이터 없는 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·후보 의도 포착·사람 승인 승격으로 이어지는 폐루프 운영
 4. [04. 테스트 모듈화(TestSession/TestTurn)와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달(`T1 → T2 → T3`), 대상 변경 시 새 DAG 전환(`V8`), 대화 유형 그래프와 최소 실행 세션 집합
 5. [05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처와 필수 여부, 정답 계산과 비교
 6. [06. Agent Authorization](docs/06-Agent_권한.md) — `Agent`·`Group`에 붙이는 권한, 관여한 Agent의 교집합, 도구별 위임 선택·대화 중 선택 변경·만료/철회, 거부된 호출의 정답
 7. [07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백
-8. [08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace)을 5개 축(`decision`, `tools`, `authorization`, `state`, `response`)으로 채점하기
+8. [08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace)을 6개 축(`decision`, `tools`, `authorization`, `evidence`, `state`, `response`)으로 채점하고 자의적 판단·부적합 출처를 차단하기

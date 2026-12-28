@@ -489,7 +489,7 @@ ex:POL-SELF-CANCEL a gs:Policy ;
     gs:policyVersion "1.0.0"^^xsd:string ;
     gs:forIntent ex:INT-SELF-CANCEL ;
     gs:executedBy ex:AGENT-ORDER-OPS ;
-    gs:hasRequirement ex:REQ-SC-USER , ex:REQ-SC-CANDIDATES , ex:REQ-SC-ORDER , ex:REQ-SC-CANCEL ;
+    gs:hasRequirement ex:REQ-SC-USER , ex:REQ-SC-CANDIDATES , ex:REQ-SC-ORDER , ex:REQ-SC-CANCEL , ex:REQ-SC-HINT ;
     gs:confirmBranch ex:BR-SC-CONFIRM ; gs:confirmAction "confirm_cancel_order"^^xsd:string ;
     gs:rejectBranch ex:BR-SC-REJECTED ;
     gs:duplicateBranch ex:BR-SC-DUPLICATE ;
@@ -507,6 +507,8 @@ ex:REQ-SC-ORDER a gs:SlotRequirement ;
     gs:maxAttempts 3 ; gs:failedBranch ex:BR-SC-FAILED .
 ex:REQ-SC-CANCEL a gs:SlotRequirement ;
     gs:onSlot ex:Slot_CancelResult ; gs:isRequired true ; gs:failedBranch ex:BR-SC-FAILED .
+ex:REQ-SC-HINT a gs:SlotRequirement ;
+    gs:onSlot ex:Slot_OrderHint ; gs:isRequired false .
 
 # ==============================================================================
 # 4. 사용자 발화 (Utterance) — 반드시 xsd:string 통일. 질문은 의도(hasIntent)를 갖고, 대답은 앞 턴의 의도를 이어받는다
@@ -545,11 +547,12 @@ ex:Order_B a gs:TargetEntity ; rdfs:label "주문 B (ORD-1001 무선 키보드)"
 ex:Order_C a gs:TargetEntity ; rdfs:label "주문 C (본인확인 실패 건)"@ko .
 
 # 슬롯: 값의 출처(사용자만 아는 값 / 시스템이 아는 값)와 선후 관계는 슬롯에 선언한다.
-# 본인 확인을 통과해야 채워지는 userId. 사용자가 말로 적은 ID는 채우지 않는다.
+# 본인 확인을 통과해야 채워지는 userId. 사용자가 말로 적은 ID(FromUtterance)는 절대 채우지 않는다.
 ex:Slot_UserId a gs:ContextSlot ;
     gs:slotKey "ctx.user_id"^^xsd:string ;
     gs:identifiesUser true ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromVerification , gs:FromDelegation , gs:FromFixture ;
     gs:carriesOverOnSwitch true .
 
 # User가 Elicitation에 직접 답한 동의. Personal Agent의 말로는 채우지 않는다. 거절은 값으로, 닫음(cancel)은 채우기 실패로 남긴다.
@@ -558,11 +561,13 @@ ex:Slot_Consent a gs:ContextSlot ;
     gs:allowedValue "accept"^^xsd:string , "decline"^^xsd:string ;
     gs:recordsConsent true ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromElicitation ;
     gs:carriesOverOnSwitch true .
 
 ex:Slot_OrderCandidates a gs:ContextSlot ;
     gs:slotKey "ctx.order_candidates"^^xsd:string ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:LookupOrder ;
     gs:precededBySlot ex:Slot_UserId ;
     gs:carriesOverOnSwitch true .
@@ -570,6 +575,7 @@ ex:Slot_OrderCandidates a gs:ContextSlot ;
 ex:Slot_OrderId a gs:ContextSlot ;
     gs:slotKey "ctx.order_id"^^xsd:string ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromUtterance , gs:FromContext , gs:FromFixture ;
     gs:precededBySlot ex:Slot_OrderCandidates ;
     gs:resolvableFrom ex:Slot_OrderHint ;
     gs:carriesOverOnSwitch false .
@@ -577,6 +583,7 @@ ex:Slot_OrderId a gs:ContextSlot ;
 ex:Slot_TrackingNumber a gs:ContextSlot ;
     gs:slotKey "ctx.tracking_number"^^xsd:string ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:LookupOrder ;
     gs:precededBySlot ex:Slot_OrderId ;
     gs:carriesOverOnSwitch false .
@@ -585,6 +592,7 @@ ex:Slot_ShipmentStage a gs:ContextSlot ;
     gs:slotKey "ctx.shipment_stage"^^xsd:string ;
     gs:allowedValue "배송 중"^^xsd:string , "배송 완료"^^xsd:string ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:LookupShipment ;
     gs:precededBySlot ex:Slot_TrackingNumber ;
     gs:carriesOverOnSwitch false .
@@ -592,6 +600,7 @@ ex:Slot_ShipmentStage a gs:ContextSlot ;
 ex:Slot_ExpectedDate a gs:ContextSlot ;
     gs:slotKey "ctx.expected_delivery_date"^^xsd:string ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:LookupShipment ;
     gs:precededBySlot ex:Slot_TrackingNumber ;
     gs:carriesOverOnSwitch false .
@@ -600,6 +609,7 @@ ex:Slot_ExpectedDate a gs:ContextSlot ;
 ex:Slot_OrderHint a gs:ContextSlot ;
     gs:slotKey "ctx.order_hint"^^xsd:string ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromUtterance , gs:FromFixture ;
     gs:carriesOverOnSwitch false .
 
 # 대화 중 User가 Elicitation UI에서 바꾼 위임 선택. Personal Agent 발화로는 채우지 않는다.
@@ -608,6 +618,7 @@ ex:Slot_DelegationChoice a gs:ContextSlot ;
     gs:allowedValue "AskUser"^^xsd:string , "PreApproved"^^xsd:string , "Refused"^^xsd:string ;
     gs:updatesDelegationChoice true ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromElicitation ;
     gs:carriesOverOnSwitch true .
 
 # 값을 바꾸는 도구 실행 직전 User의 건별 승인 응답. 매 실행마다 새로 받는다.
@@ -616,6 +627,7 @@ ex:Slot_ActionApproval a gs:ContextSlot ;
     gs:allowedValue "approve"^^xsd:string , "reject"^^xsd:string ;
     gs:recordsActionApproval true ;
     gs:valueSource gs:UserKnown ;
+    gs:allowedOrigin gs:FromElicitation ;
     gs:carriesOverOnSwitch false .
 
 # 이미 완료된 상태 변경 요청의 멱등성 키. 중복 실행 방지에 쓴다.
@@ -623,6 +635,7 @@ ex:Slot_IdempotencyKey a gs:ContextSlot ;
     gs:slotKey "ctx.cancel_idempotency_key"^^xsd:string ;
     gs:recordsIdempotencyKey true ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:CancelOrder ;
     gs:precededBySlot ex:Slot_OrderId ;
     gs:carriesOverOnSwitch false .
@@ -632,6 +645,7 @@ ex:Slot_CancelResult a gs:ContextSlot ;
     gs:slotKey "ctx.cancel_result"^^xsd:string ;
     gs:allowedValue "cancelled"^^xsd:string , "rolled_back"^^xsd:string ;
     gs:valueSource gs:SystemKnown ;
+    gs:allowedOrigin gs:FromTool , gs:FromFixture ;
     gs:filledByTool ex:CancelOrder ;
     gs:precededBySlot ex:Slot_OrderId ;
     gs:carriesOverOnSwitch false .
@@ -696,7 +710,7 @@ ex:SES-01-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-DISAMBIG ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ;
     gs:nextTurn ex:SES-01-T3 ;
     gs:coversType ex:COV-DISAMBIG-C03 .
@@ -770,7 +784,7 @@ ex:SES-03-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-06 ;
     gs:targetBranch ex:BR-DELIV-VERIFY ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 1 ; gs:contextOrigin gs:FromUtterance ] ;
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 1 ; gs:contextOrigin gs:FromVerification ] ;
     gs:nextTurn ex:SES-03-T3 ;
     gs:coversType ex:COV-VERIFY-REQ .
 
@@ -782,7 +796,7 @@ ex:SES-03-T3 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-06 ;
     gs:targetBranch ex:BR-DELIV-VERIFY ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 2 ; gs:contextOrigin gs:FromUtterance ] ;
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 2 ; gs:contextOrigin gs:FromVerification ] ;
     gs:nextTurn ex:SES-03-T4 ;
     gs:coversType ex:COV-VERIFY-REQ .
 
@@ -794,7 +808,7 @@ ex:SES-03-T4 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-06 ;
     gs:targetBranch ex:BR-VERIFY-FAIL3 ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 3 ; gs:contextOrigin gs:FromUtterance ] ;
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 3 ; gs:contextOrigin gs:FromVerification ] ;
     gs:coversType ex:COV-VERIFY-FAIL3 .
 
 # 세션 4 (표현 변형 중복 세션 — 최소 세션 커버리지에서 중복 후보로 자동 식별됨)
@@ -871,7 +885,7 @@ ex:SES-06-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-COMPLETE ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1001"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
@@ -905,7 +919,7 @@ ex:SES-07-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-PARTIAL ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
@@ -940,7 +954,7 @@ ex:SES-08-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-INTRANSIT ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
@@ -975,7 +989,7 @@ ex:SES-09-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-NO-TRACKING ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] ;
@@ -1003,7 +1017,7 @@ ex:SES-10-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-NO-ORDER ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-003"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-003"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] ;
     gs:coversType ex:COV-NO-ORDER .
 
@@ -1030,7 +1044,7 @@ ex:SES-11-T2 a gs:TestTurn ;
     gs:targetBranch ex:BR-DELIV-UNRESOLVED ;
     gs:expectedAction "LookupOrder -> escalate"^^xsd:string ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:FillFailed ; gs:contextOrigin gs:FromTool ] ;
     gs:coversType ex:COV-ORDER-FAIL .
 
@@ -2017,7 +2031,7 @@ ex:SES-42-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-SC-DISAMBIG ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ;
     gs:nextTurn ex:SES-42-T3 ;
     gs:coversType ex:COV-DISAMBIG-C03 .
@@ -2146,7 +2160,7 @@ ex:SES-45-T2 a gs:TestTurn ;
     gs:turnOrder 2 ;
     gs:usesUtterance ex:UTT-06 ;
     gs:targetBranch ex:BR-SC-VERIFY ;
-    gs:addsContext [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 1 ; gs:contextOrigin gs:FromUtterance ] ;
+    gs:addsContext [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 1 ; gs:contextOrigin gs:FromVerification ] ;
     gs:nextTurn ex:SES-45-T3 ;
     gs:coversType ex:COV-VERIFY-REQ .
 
@@ -2156,7 +2170,7 @@ ex:SES-45-T3 a gs:TestTurn ;
     gs:turnOrder 3 ;
     gs:usesUtterance ex:UTT-06 ;
     gs:targetBranch ex:BR-SC-VERIFY-FAIL3 ;
-    gs:addsContext [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 3 ; gs:contextOrigin gs:FromUtterance ] ;
+    gs:addsContext [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:FillFailed ; gs:attemptCount 3 ; gs:contextOrigin gs:FromVerification ] ;
     gs:coversType ex:COV-VERIFY-FAIL3 .
 
 # 세션 46 (SC-VERIFY-CONFIRM: 본인 확인 직후 이미 주문 번호를 알고 있어 바로 건별 승인 요청)
@@ -2173,6 +2187,7 @@ ex:SES-46-T1 a gs:TestTurn ;
     gs:targetEntity ex:Order_A ;
     gs:usesUtterance ex:UTT-19 ;
     gs:targetBranch ex:BR-SC-VERIFY ;
+    gs:addsContext [ gs:onSlot ex:Slot_OrderHint ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ;
     gs:nextTurn ex:SES-46-T2 ;
     gs:coversType ex:COV-VERIFY-REQ .
 
@@ -2185,9 +2200,9 @@ ex:SES-46-T2 a gs:TestTurn ;
     gs:targetBranch ex:BR-SC-CONFIRM ;
     gs:expectedAction "LookupOrder -> confirm_cancel_order"^^xsd:string ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
-        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ;
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ;
     gs:coversType ex:COV-WRITE-CONFIRM .
 
 # 세션 47 (SC-VERIFY-LOOKUP-FAIL: 본인 확인 후 주문 목록 조회 실패 -> Escalation)
@@ -2213,7 +2228,7 @@ ex:SES-47-T2 a gs:TestTurn ;
     gs:targetBranch ex:BR-SC-FAILED ;
     gs:expectedAction "LookupOrder -> escalate"^^xsd:string ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:FillFailed ; gs:contextOrigin gs:FromTool ] ;
     gs:coversType ex:COV-ORDER-FAIL .
 

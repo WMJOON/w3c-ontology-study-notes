@@ -204,7 +204,7 @@ ex:TURN-BAD-USER a gs:TestTurn ;
     gs:usesUtterance ex:UTT-07 ;
     gs:targetBranch ex:BR-DELIV-NO-ORDER ;
     gs:addsContext
-        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-002"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-002"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
 
 # [V20] 한 개체를 Person이면서 SoftwareAgent로 선언한 위반
@@ -334,3 +334,50 @@ ex:TURN-BAD-DUP-WRITE a gs:TestTurn ;
     gs:targetBranch ex:BR-SC-DONE ;
     gs:addsContext
         [ gs:onSlot ex:Slot_CancelResult ; gs:slotStatus gs:Filled ; gs:slotValue "cancelled"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
+
+# [V35] 사용자가 말로 적은 ID(FromUtterance)를 검증된 본인 확인 없이 Slot_UserId에 채운 위반 (부적합한 Evidence 출처)
+ex:TURN-BAD-VERIFY-UTTERANCE a gs:TestTurn ;
+    gs:inSession ex:SES-01 ;
+    gs:testId "BAD-20/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext
+        ex:ITEM-BAD-VERIFY-UTTERANCE ,
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+ex:ITEM-BAD-VERIFY-UTTERANCE gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ;
+    gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromUtterance .
+
+# [V36] Slot_ShipmentStage(filledByTool: LookupShipment)의 근거 도구를 LookupOrder로 잘못 기록한 위반
+ex:TURN-BAD-WRONG-TOOL a gs:TestTurn ;
+    gs:inSession ex:SES-04 ;
+    gs:testId "BAD-21/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-COMPLETE ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        ex:ITEM-BAD-WRONG-TOOL .
+ex:ITEM-BAD-WRONG-TOOL gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ;
+    gs:slotValue "배송 완료"^^xsd:string ; gs:contextOrigin gs:FromTool ; gs:evidenceTool ex:LookupOrder .
+
+# [V37] 단서(OrderHint)가 있어도 후보 목록(OrderCandidates)에 없는 주문을 FromContext로 자의 추정한 위반
+ex:SES-BAD-UNGROUNDED a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:initialContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ,
+        [ gs:onSlot ex:Slot_OrderHint ; gs:slotStatus gs:Filled ; gs:slotValue "무선 키보드"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ;
+    gs:sessionCode "SES-BAD-UNGROUNDED"^^xsd:string ;
+    gs:sessionCaseType "BAD"^^xsd:string .
+
+ex:TURN-BAD-UNGROUNDED-ORDER a gs:TestTurn ;
+    gs:inSession ex:SES-BAD-UNGROUNDED ;
+    gs:testId "BAD-22/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-TRACKING ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-8888"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .

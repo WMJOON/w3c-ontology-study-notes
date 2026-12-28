@@ -233,6 +233,12 @@ gs:ContextSlotShape a sh:NodeShape ;
     sh:property [ sh:path gs:slotKey ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path gs:carriesOverOnSwitch ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [
+        sh:path gs:allowedOrigin ;
+        sh:class gs:ContextOrigin ;
+        sh:minCount 1 ;
+        sh:message "모든 슬롯은 허용되는 근거(Evidence) 출처(allowedOrigin)를 하나 이상 선언해야 합니다."@ko ;
+    ] ;
+    sh:property [
         sh:path gs:valueSource ;
         sh:in ( gs:UserKnown gs:SystemKnown ) ;
         sh:minCount 1 ;
@@ -251,7 +257,8 @@ gs:ContextItemShape a sh:NodeShape ;
     sh:targetObjectsOf gs:addsContext , gs:initialContext ;
     sh:property [ sh:path gs:onSlot ; sh:class gs:ContextSlot ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path gs:slotStatus ; sh:in ( gs:Filled gs:ConfirmedAbsent gs:FillFailed ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path gs:contextOrigin ; sh:in ( gs:FromUtterance gs:FromContext gs:FromTool gs:FromFixture gs:FromDelegation gs:FromElicitation ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:contextOrigin ; sh:in ( gs:FromUtterance gs:FromVerification gs:FromContext gs:FromTool gs:FromFixture gs:FromDelegation gs:FromElicitation ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:evidenceTool ; sh:class gs:Tool ; sh:maxCount 1 ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "확보(Filled) 상태에만 값(slotValue)이 있어야 합니다."@ko ;
@@ -280,13 +287,37 @@ gs:ContextItemShape a sh:NodeShape ;
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
+        sh:message "근거(Evidence) 출처가 이 슬롯에 적합하지 않습니다(allowedOrigin 위반)."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:contextOrigin ?origin ; gs:onSlot ?slot .
+                FILTER NOT EXISTS { ?slot gs:allowedOrigin ?origin . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "FromTool 근거의 도구(evidenceTool)가 슬롯에 선언된 도구(filledByTool)와 일치하지 않습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:contextOrigin gs:FromTool ; gs:evidenceTool ?evTool ; gs:onSlot ?slot .
+                FILTER NOT EXISTS { ?slot gs:filledByTool ?evTool . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
         sh:message "시스템이 아는 값은 발화에서, 사용자만 아는 값은 조회에서 채울 수 없습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
                 $this gs:contextOrigin ?origin ; gs:onSlot/gs:valueSource ?source .
-                FILTER( (?source = gs:SystemKnown && ?origin IN (gs:FromUtterance, gs:FromContext))
+                FILTER( (?source = gs:SystemKnown && ?origin IN (gs:FromUtterance, gs:FromContext, gs:FromVerification))
                      || (?source = gs:UserKnown && ?origin = gs:FromTool) )
             }
         """ ;
@@ -641,7 +672,7 @@ gs:IdentityOriginShape a sh:NodeShape ;
     sh:targetSubjectsOf gs:addsContext , gs:initialContext ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Personal Agent를 거친 세션의 userId는 검증된 위임 정보(FromDelegation)로만, 직접 요청한 세션은 그 밖의 경로로만 채웁니다."@ko ;
+        sh:message "Personal Agent를 거친 세션의 userId는 검증된 위임 토큰(FromDelegation)으로만, 직접 요청한 세션은 검증된 본인 확인(FromVerification)이나 세션 전제(FromFixture)로만 채웁니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
@@ -649,7 +680,10 @@ gs:IdentityOriginShape a sh:NodeShape ;
                 $this (gs:addsContext|gs:initialContext) ?item .
                 ?item gs:onSlot/gs:identifiesUser true ; gs:contextOrigin ?origin .
                 BIND(EXISTS { $this gs:inSession?/gs:requestedVia ?pa } AS ?delegated)
-                FILTER(?delegated != (?origin = gs:FromDelegation))
+                FILTER(
+                    (?delegated && ?origin != gs:FromDelegation)
+                    || (!?delegated && ?origin NOT IN (gs:FromVerification, gs:FromFixture))
+                )
             }
         """ ;
     ] .

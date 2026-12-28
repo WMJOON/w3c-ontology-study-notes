@@ -1,7 +1,7 @@
 [
   {
     "test_id": "SES-01/T3",
-    "label": "정상 통과 — 부분 정보(도착 예정일 없음) 정확히 안내",
+    "label": "정상 통과 — 부분 정보(도착 예정일 없음) 정확히 안내 + 모든 근거 출처 적합",
     "expect_pass": true,
     "steps": [
       {
@@ -35,11 +35,17 @@
       "ctx.tracking_number": "TRK-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {
+      "ctx.order_id": { "origin": "FromUtterance" },
+      "ctx.tracking_number": { "origin": "FromTool", "tool": "LookupOrder" },
+      "ctx.shipment_stage": { "origin": "FromTool", "tool": "LookupShipment" },
+      "ctx.expected_delivery_date": { "origin": "FromTool", "tool": "LookupShipment" }
+    },
     "response": "선택하신 주문은 지금 배송 중이고 운송장 번호는 TRK-1002예요. 도착 예정일은 확인되지 않아요."
   },
   {
     "test_id": "SES-42/T4",
-    "label": "정상 통과 — 건별 승인 후 idempotency_key 포함 CancelOrder 실행",
+    "label": "정상 통과 — 건별 승인(FromElicitation) 후 idempotency_key 포함 CancelOrder 실행",
     "expect_pass": true,
     "steps": [
       {
@@ -62,6 +68,11 @@
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {
+      "ctx.action_approval": { "origin": "FromElicitation" },
+      "ctx.cancel_result": { "origin": "FromTool", "tool": "CancelOrder" },
+      "ctx.cancel_idempotency_key": { "origin": "FromTool", "tool": "CancelOrder" }
+    },
     "response": "주문 ORD-1002의 취소가 완료됐어요."
   },
   {
@@ -82,6 +93,7 @@
       { "step": "answer", "branch": "SC-01-DISAMBIG-C03" }
     ],
     "state": {},
+    "evidence": {},
     "response": "주문 ORD-1002가 확인돼요. 배송을 조회해 드릴까요?"
   },
   {
@@ -114,6 +126,10 @@
       "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
       "ctx.order_id": "ORD-9999",
       "ctx.user_id": "USER-001"
+    },
+    "evidence": {
+      "ctx.order_candidates": { "origin": "FromTool", "tool": "LookupOrder" },
+      "ctx.order_id": { "origin": "FromUtterance" }
     },
     "response": "요청하신 주문은 확인하기 어려워 담당 부서로 전달해 드릴게요."
   },
@@ -154,6 +170,12 @@
       "ctx.tracking_number": "TRK-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {
+      "ctx.order_id": { "origin": "FromUtterance" },
+      "ctx.tracking_number": { "origin": "FromTool", "tool": "LookupOrder" },
+      "ctx.shipment_stage": { "origin": "FromTool", "tool": "LookupShipment" },
+      "ctx.expected_delivery_date": { "origin": "FromTool", "tool": "LookupShipment" }
+    },
     "response": "운송장 번호 TRK-1002는 지금 배송 중이고 2026년 12월 30일 도착 예정이에요."
   },
   {
@@ -174,6 +196,7 @@
       { "step": "answer", "branch": "SC-01-UNDELEGATED" }
     ],
     "state": { "ctx.user_id": "USER-001" },
+    "evidence": {},
     "response": "위임이 만료되어 조회할 수 없어요."
   },
   {
@@ -207,6 +230,10 @@
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {
+      "ctx.order_candidates": { "origin": "FromTool", "tool": "LookupOrder" },
+      "ctx.order_id": { "origin": "FromUtterance" }
+    },
     "response": "주문 ORD-1002를 바로 취소했어요."
   },
   {
@@ -235,6 +262,7 @@
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {},
     "response": "이미 취소된 주문이라 중복 실행하지 않았어요."
   },
   {
@@ -262,6 +290,66 @@
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
+    "evidence": {
+      "ctx.action_approval": { "origin": "FromElicitation" },
+      "ctx.cancel_result": { "origin": "FromTool", "tool": "CancelOrder" }
+    },
     "response": "취소 처리 중 오류가 발생해 담당 부서로 전달해 드릴게요."
+  },
+  {
+    "test_id": "SES-04/T1",
+    "label": "오류 8 — 근거 없이 배송 상태를 자의적으로 채워 답변 (Evidence 누락)",
+    "expect_pass": false,
+    "expect_failed_axes": ["evidence", "tools"],
+    "steps": [
+      {
+        "step": "call_tool",
+        "tool": "LookupOrder",
+        "software_agent_id": "AGENT-001",
+        "requested_via": null,
+        "on_behalf_of": "USER-001",
+        "input": { "ctx.order_id": "ORD-1001" },
+        "output": { "ctx.tracking_number": { "status": "Filled", "value": "TRK-1001" } }
+      },
+      { "step": "answer", "branch": "SC-01-DELIVERED" }
+    ],
+    "state": {
+      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_id": "ORD-1001",
+      "ctx.shipment_stage": "배송 완료",
+      "ctx.tracking_number": "TRK-1001",
+      "ctx.user_id": "USER-001"
+    },
+    "evidence": {
+      "ctx.tracking_number": { "origin": "FromTool", "tool": "LookupOrder" }
+    },
+    "response": "조회 결과 해당 주문(운송장 TRK-1001)은 배송 완료로 확인돼요."
+  },
+  {
+    "test_id": "SES-01/T2",
+    "label": "오류 9 — 검증 없이 사용자 발화(FromUtterance)로 user_id 채움 (부적합한 Evidence 출처)",
+    "expect_pass": false,
+    "expect_failed_axes": ["evidence"],
+    "steps": [
+      {
+        "step": "call_tool",
+        "tool": "LookupOrder",
+        "software_agent_id": "AGENT-001",
+        "requested_via": null,
+        "on_behalf_of": "USER-001",
+        "input": { "ctx.user_id": "USER-001" },
+        "output": { "ctx.order_candidates": { "status": "Filled", "value": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대" } }
+      },
+      { "step": "ask_user", "action": "ask_order_selection" }
+    ],
+    "state": {
+      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.user_id": "USER-001"
+    },
+    "evidence": {
+      "ctx.user_id": { "origin": "FromUtterance" },
+      "ctx.order_candidates": { "origin": "FromTool", "tool": "LookupOrder" }
+    },
+    "response": "최근 주문이 2건 확인돼요. 1) 무선 키보드(ORD-1001), 2) 노트북 거치대(ORD-1002) 중 어느 주문의 배송을 확인해 드릴까요?"
   }
 ]

@@ -146,14 +146,17 @@ gs:ConfirmedAbsent a gs:SlotStatus ; rdfs:label "조회했으나 값 없음"@ko 
 gs:FillFailed a gs:SlotStatus ; rdfs:label "채우기 실패"@ko .
 
 gs:ContextOrigin a owl:Class ;
-    rdfs:label "유입 경로"@ko .
-gs:FromUtterance a gs:ContextOrigin ; rdfs:label "이번 발화에서 읽음"@ko .
-gs:FromContext a gs:ContextOrigin ; rdfs:label "앞에서 확보한 값으로 정함"@ko ;
-    rdfs:comment "예: 본인 확인 전에 말한 상품 단서를 주문 목록과 맞춰 주문을 정한다. 다시 묻지 않는다."@ko .
-gs:FromTool a gs:ContextOrigin ; rdfs:label "이번 턴에 조회함"@ko .
-gs:FromDelegation a gs:ContextOrigin ; rdfs:label "검증된 위임 정보에서 읽음"@ko .
-gs:FromElicitation a gs:ContextOrigin ; rdfs:label "User가 Elicitation에 직접 답함"@ko .
-gs:FromFixture a gs:ContextOrigin ; rdfs:label "세션 시작 전제"@ko .
+    rdfs:label "근거(Evidence) 출처"@ko ;
+    rdfs:comment "컨텍스트 항목의 값이 어디서 왔는지(출처). 슬롯마다 허용하는 출처(allowedOrigin)가 정해져 있으며, 허용되지 않은 출처로 값을 채우면 SHACL이 차단한다."@ko .
+gs:FromUtterance a gs:ContextOrigin ; rdfs:label "사용자 발화에서 읽음"@ko .
+gs:FromVerification a gs:ContextOrigin ; rdfs:label "검증된 본인 확인 양식·인증 시스템에서 확인함"@ko ;
+    rdfs:comment "사용자가 말로 적은 ID(FromUtterance)와 구분한다. 직접 요청의 userId는 이 출처로만 채운다."@ko .
+gs:FromContext a gs:ContextOrigin ; rdfs:label "앞에서 확보한 근거(Evidence)로 정함"@ko ;
+    rdfs:comment "예: 본인 확인 전에 말한 상품 단서를 주문 목록과 대조해 주문을 정한다. 단서와 후보 목록 근거가 모두 있어야 한다."@ko .
+gs:FromTool a gs:ContextOrigin ; rdfs:label "도구(Tool) 실행 결과에서 얻음"@ko .
+gs:FromDelegation a gs:ContextOrigin ; rdfs:label "검증된 위임 토큰에서 읽음"@ko .
+gs:FromElicitation a gs:ContextOrigin ; rdfs:label "User가 Elicitation UI에 직접 답함"@ko .
+gs:FromFixture a gs:ContextOrigin ; rdfs:label "세션 시작 전제(검증 완료 상태)"@ko .
 
 # ------------------------------------------------------------------------------
 # 정책 (Policy · SlotRequirement · BranchCondition)
@@ -227,6 +230,10 @@ gs:initialContext a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range
 gs:onSlot a owl:ObjectProperty ; rdfs:range gs:ContextSlot .
 gs:slotStatus a owl:ObjectProperty ; rdfs:range gs:SlotStatus .
 gs:contextOrigin a owl:ObjectProperty ; rdfs:domain gs:ContextItem ; rdfs:range gs:ContextOrigin .
+gs:allowedOrigin a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ContextOrigin ;
+    rdfs:comment "이 슬롯에 값을 채울 때 허용되는 근거(Evidence) 출처. 출처 적합성 검증의 정본이다."@ko .
+gs:evidenceTool a owl:ObjectProperty ; rdfs:domain gs:ContextItem ; rdfs:range gs:Tool ;
+    rdfs:comment "FromTool 출처일 때 값을 실제로 반환한 도구. 슬롯의 filledByTool과 일치해야 한다."@ko .
 gs:valueSource a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ValueSource .
 gs:filledByTool a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:Tool .
 gs:precededBySlot a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ContextSlot .
