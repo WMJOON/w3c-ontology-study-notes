@@ -1,6 +1,6 @@
-# 5. Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중
+# 5. Multi-turn Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중
 
-> **상태:** 작업 중(WIP) · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
+> **상태:** 작업 중(WIP) · **적용 범위:** Multi-turn Agent System · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
 
 > **핵심 원칙:** **Agent는 자의적으로 판단하지 않는다.** 모든 판단·상태 갱신·도구 호출·답변에는 반드시 **근거(Evidence)** 가 있어야 하며, 그 근거의 출처가 온톨로지에 선언된 허용 출처(`gs:allowedOrigin`, `gs:filledByTool`)에 적합한지 검증해야 한다.
 
@@ -10,7 +10,7 @@ Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정
 
 ## 1. 6개 평가 축: 답변만이 아니라 판단·실행·근거를 평가한다
 
-배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다.
+배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **멀티턴 대화 속에서 도구를 호출하고 상태를 유지하는 Multi-turn Agent System**이다. 단발성 질의응답(Single-turn QA)과 달리 턴을 넘나드는 컨텍스트 전달·의도 상속·본인 확인·동의·건별 승인·중복 실행 방지가 핵심 평가 대상이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다.
 
 | 평가 축 | 확인하는 것 | 정답·규칙의 위치 |
 |---|---|---|
