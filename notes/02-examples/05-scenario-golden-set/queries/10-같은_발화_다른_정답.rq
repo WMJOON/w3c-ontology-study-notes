@@ -1,0 +1,20 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 같은 발화가 컨텍스트에 따라 서로 다른 분기로 가는 경우를 모은다.
+# 발화 하나에 정답 하나를 붙이면 안 되는 이유이자, 컨텍스트 의존성을 검증하는 테스트 목록이다.
+
+SELECT ?text ?branchCode (SAMPLE(?testId) AS ?example)
+WHERE {
+    ?turn gs:testId ?testId ;
+          gs:usesUtterance ?utt ;
+          gs:targetBranch ?br .
+    ?utt gs:text ?text .
+    ?br gs:branchCode ?branchCode .
+    FILTER EXISTS {
+        ?other gs:usesUtterance ?utt ;
+               gs:targetBranch ?otherBranch .
+        FILTER(?otherBranch != ?br)
+    }
+}
+GROUP BY ?text ?branchCode
+ORDER BY ?text ?branchCode

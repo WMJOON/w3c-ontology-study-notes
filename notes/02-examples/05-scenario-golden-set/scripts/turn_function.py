@@ -1,0 +1,509 @@
+"""
+f(질문, 컨텍스트, 정책) -> (기대 답변 분기, 기대 행동, 갱신된 컨텍스트)
+
+컨텍스트는 state(key:value)와 conversation_history 두 가지다. 판단은 state로 하고,
+conversation_history는 발화를 해석하는 데(의도 상속, "2번이요"가 가리키는 주문) 쓴다.
+정책에는 필요한 슬롯이 있고, 권한은 Agent(Person · SoftwareAgent)나 Group에 붙어 있다.
+
+도구 하나를 부르려면 요청에 관여한 Agent가 모두 허용돼야 한다.
+  - 실행하는 SoftwareAgent (Support Agent)
+  - 대신 요청한 SoftwareAgent (Personal Agent). User가 직접 요청했으면 없다
+  - 요청의 주인인 User. 본인 확인이나 위임 검증을 통과한 userId로만 안다
+Agent마다 자기 권한과 Group 권한을 합쳐 보고, 금지가 허용보다 우선하며, 선언이 없으면 금지이다.
+
+정본 TTL에 선언된 정책과 슬롯만 읽어 턴의 정답을 계산한다. 골든셋에 적힌 정답과 비교하는 데 쓴다.
+
+판단 순서:
+  1) 요청을 끝내는 데 필요한 도구(goalTool)의 권한이 없으면 바로 Escalation
+  2) 필수 슬롯을 선후 관계 순서로 본다. 컨텍스트에 있으면 넘어가고, 이번 발화에 있으면 그 값으로 채운다
+  3) 그래도 비어 있으면
+     - 사용자만 아는 값: 묻고 턴을 끝낸다 (한도까지 실패했으면 failedBranch)
+       Personal Agent를 거쳤는데 userId가 없으면 묻지 않고 undelegatedBranch
+     - 시스템이 아는 값: 권한을 확인한 뒤(authorize) 조회하고 계속한다 (조회했는데 없으면 absentBranch, 실패하면 failedBranch)
+       동의가 필요하면 User에게 묻고 턴을 끝내며(elicitBranch), 동의하지 않으면 noConsentBranch
+  4) 필수 슬롯이 다 차면 조건이 맞는 답변 분기를 고른다
+선택 슬롯은 묻지도, 따로 조회하지도 않는다. 발화에 있거나 함께 조회됐을 때만 쓴다.
+사용자가 먼저 말한 선택 값은 묻고 끝나는 턴에서도 컨텍스트에 남겨 다음 턴에 쓴다.
+"""
+from __future__ import annotations
+
+import itertools
+import re
+from dataclasses import dataclass, field
+from typing import NamedTuple
+
+from rdflib import Graph, Namespace, URIRef
+
+GS = Namespace("https://example.org/ontology/golden-set#")
+
+
+class GoldenError(ValueError):
+    """골든셋 선언만으로는 정답을 하나로 정할 수 없는 경우."""
+
+
+class Item(NamedTuple):
+    status: str
+    value: str
+    attempts: int
+    origin: str
+
+
+Context = dict[URIRef, Item]
+
+
+@dataclass
+class Result:
+    branch: URIRef
+    actions: list[str]
+    context: Context
+    unused: list[URIRef] = field(default_factory=list)
+    steps: list[dict] = field(default_factory=list)
+
+
+def name(node) -> str:
+    return str(node).replace("#", "/").rsplit("/", 1)[-1]
+
+
+def software_agent_id(g: Graph, policy: URIRef) -> str:
+    return str(g.value(g.value(policy, GS.executedBy), GS.softwareAgentId))
+
+
+def verified_user_id(g: Graph, context: Context) -> str | None:
+    """본인 확인이나 위임 검증을 통과한 userId. 확인 전이거나 실패했으면 None."""
+    return next((i.value for s, i in context.items() if i.status == "Filled" and is_true(g, s, GS.identifiesUser)), None)
+
+
+def slot_key(g: Graph, slot: URIRef) -> str:
+    return str(g.value(slot, GS.slotKey))
+
+
+def read_items(g: Graph, subject: URIRef, prop: URIRef) -> Context:
+    items: Context = {}
+    for node in g.objects(subject, prop):
+        slot = g.value(node, GS.onSlot)
+        if slot in items:
+            raise GoldenError(f"DUPLICATE_SLOT {slot_key(g, slot)}")
+        items[slot] = Item(
+            name(g.value(node, GS.slotStatus)),
+            str(g.value(node, GS.slotValue) or ""),
+            int(g.value(node, GS.attemptCount) or 0),
+            name(g.value(node, GS.contextOrigin)),
+        )
+    return items
+
+
+def intent_of(g: Graph, turn: URIRef) -> URIRef:
+    """발화에 의도가 없으면(대화 중 대답) 앞 턴의 의도를 이어받는다."""
+    seen: set[URIRef] = set()
+    while turn is not None and turn not in seen:
+        seen.add(turn)
+        intent = g.value(g.value(turn, GS.usesUtterance), GS.hasIntent)
+        if intent is not None:
+            return intent
+        turn = g.value(None, GS.nextTurn, turn)
+    raise GoldenError("NO_INTENT 의도를 이어받을 앞 턴이 없다")
+
+
+def policy_of(g: Graph, turn: URIRef) -> URIRef:
+    intent = intent_of(g, turn)
+    policies = list(g.subjects(GS.forIntent, intent))
+    if len(policies) != 1:
+        raise GoldenError(f"POLICY_COUNT {len(policies)}")
+    return policies[0]
+
+
+def ordered_requirements(g: Graph, policy: URIRef) -> list[URIRef]:
+    """필수 슬롯을 선후 관계 순서로 놓고, 선택 슬롯을 그 뒤에 둔다."""
+    reqs = sorted(g.objects(policy, GS.hasRequirement), key=lambda r: slot_key(g, g.value(r, GS.onSlot)))
+    pending = [r for r in reqs if g.value(r, GS.isRequired).toPython()]
+    optional = [r for r in reqs if r not in pending]
+    done: set[URIRef] = set()
+    ordered: list[URIRef] = []
+    while pending:
+        ready = next((r for r in pending if set(g.objects(g.value(r, GS.onSlot), GS.precededBySlot)) <= done), None)
+        if ready is None:
+            raise GoldenError("SLOT_ORDER 필수 슬롯의 선행 슬롯이 정책에 없거나 순환한다")
+        pending.remove(ready)
+        done.add(g.value(ready, GS.onSlot))
+        ordered.append(ready)
+    return ordered + optional
+
+
+def matches(g: Graph, branch: URIRef, context: Context) -> bool:
+    for cond in g.objects(branch, GS.hasCondition):
+        item = context.get(g.value(cond, GS.onSlot))
+        want_value, want_status = g.value(cond, GS.slotValue), g.value(cond, GS.slotStatus)
+        if item is None:
+            return False
+        if want_value is not None and (item.status != "Filled" or item.value != str(want_value)):
+            return False
+        if want_status is not None and item.status != name(want_status):
+            return False
+    return True
+
+
+def is_true(g: Graph, subject: URIRef, prop: URIRef) -> bool:
+    value = g.value(subject, prop)
+    return value is not None and bool(value.toPython())
+
+
+def permissions(g: Graph, agent: URIRef, tool: URIRef) -> tuple[list[URIRef], list[URIRef]]:
+    """Agent에 직접 붙은 권한과 Group에서 받은 권한 중 이 도구에 대한 (허용, 금지)."""
+    holders = [agent, *g.objects(agent, GS.memberOf)]
+    found = {p for h in holders for p in g.objects(h, GS.hasPermission) if (p, GS.onTool, tool) in g}
+    return ([p for p in found if g.value(p, GS.decision) == GS.Allow], [p for p in found if g.value(p, GS.decision) == GS.Deny])
+
+
+def consent_item(g: Graph, context: Context) -> Item | None:
+    return next((i for s, i in context.items() if is_true(g, s, GS.recordsConsent)), None)
+
+
+def authorize(g: Graph, software_agent: URIRef, via: URIRef | None, tool: URIRef, inputs: list[URIRef], context: Context) -> str | None:
+    """도구를 불러도 되면 None, 아니면 사유. 관여한 Agent를 실행자 -> 대신 요청한 Agent -> User 순서로 본다."""
+    def unmet(perm: URIRef) -> str | None:
+        """허용에 붙은 조건 중 충족하지 못한 것."""
+        if via is not None and is_true(g, perm, GS.elicitsWhenDelegated):
+            consent = consent_item(g, context)
+            if consent is None or consent.status != "Filled":
+                return "elicitation_required"
+            if consent.value != "accept":
+                return "elicitation_declined"
+        checked, within = g.value(perm, GS.checksInput), g.value(perm, GS.inputWithin)
+        if checked in inputs and context[checked].value not in re.split(r"[^\w-]+", context[within].value):
+            return f"resource_out_of_scope:{slot_key(g, checked)}"
+        return None
+
+    def check(agent: URIRef) -> str | None:
+        agent_id = g.value(agent, GS.userId) or g.value(agent, GS.softwareAgentId)
+        allows, denies = permissions(g, agent, tool)
+        if denies:
+            return f"explicit_deny:{agent_id}"
+        if not allows:
+            return f"no_permission:{agent_id}"
+        reasons = [unmet(p) for p in allows]
+        return None if None in reasons else sorted(reasons)[0]
+
+    for agent in (software_agent, via):
+        if agent is not None and (reason := check(agent)) is not None:
+            return reason
+    user_id = verified_user_id(g, context)
+    if user_id is None:
+        return "user_not_identified"
+    user = next((u for u, i in g.subject_objects(GS.userId) if str(i) == user_id), None)
+    if user is None:
+        raise GoldenError(f"UNKNOWN_USER {user_id}")
+    return check(user)
+
+
+def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIRef, via: URIRef | None = None) -> Result:
+    """said: 발화에서 읽었거나 앞에서 확보한 값으로 정한 값. received + lookups: 컨텍스트(넘겨받은 값과 이번 턴의 조회 결과). via: User를 대신해 요청한 Personal Agent."""
+    context = dict(received)
+    actions: list[str] = []
+    trace: list[dict] = []
+    rejected: set[URIRef] = set()
+
+    def finish(branch: URIRef, ask: str | None = None, step: str = "ask_user") -> Result:
+        order = [a for i, a in enumerate(actions) if i == 0 or actions[i - 1] != a]
+        if ask:
+            order.append(ask)
+            trace.append({"step": step, "action": ask})
+        if (branch, GS.isEscalation, None) in g and g.value(branch, GS.isEscalation).toPython():
+            order.append("escalate")
+            trace.append({"step": "escalate"})
+        elif not ask:
+            order = order or ["answer"]
+            trace.append({"step": "answer", "branch": str(g.value(branch, GS.branchCode))})
+        unused = [s for s in {**said, **lookups} if s not in rejected and (s not in context or context[s] not in (said.get(s), lookups.get(s)))]
+        return Result(branch, order, context, unused, trace)
+
+    escalation = g.value(policy, GS.escalationBranch)
+    software_agent = g.value(policy, GS.executedBy)
+
+    def principals() -> dict[str, str | None]:
+        """누가 부르고, 누가 대신 요청했고, 누구를 위한 것인지. 호출과 거부 기록에 함께 남긴다."""
+        return {"software_agent_id": software_agent_id(g, policy), "requested_via": str(g.value(via, GS.softwareAgentId)) if via else None, "on_behalf_of": verified_user_id(g, context)}
+
+    if escalation is not None:
+        goal = g.value(policy, GS.goalTool)
+        denied = authorize(g, software_agent, via, goal, [], context) if goal is not None else None
+        if denied is None:
+            raise GoldenError("ESCALATION_WITHOUT_DENIAL 금지된 목표 도구가 없는데 Escalation한다")
+        trace.append({"step": "tool_denied", "tool": name(goal), **principals(), "reason": denied})
+        return finish(escalation)
+
+    if via is not None:
+        context.update({s: i for s, i in said.items() if is_true(g, s, GS.recordsConsent)})
+    requirements = ordered_requirements(g, policy)
+    for req in requirements:
+        slot = g.value(req, GS.onSlot)
+        if slot in said and not g.value(req, GS.isRequired).toPython():
+            context[slot] = said[slot]
+
+    for req in requirements:
+        slot = g.value(req, GS.onSlot)
+        required = g.value(req, GS.isRequired).toPython()
+        if slot in said:
+            if said[slot].origin == "FromContext" and not any(
+                s in context and context[s].status == "Filled" for s in g.objects(slot, GS.resolvableFrom)
+            ):
+                raise GoldenError(f"NO_BASIS {slot_key(g, slot)}: 앞에서 확보한 단서가 없다")
+            context[slot] = said[slot]
+        item = context.get(slot)
+        if item is not None and item.status == "Filled":
+            continue
+
+        if g.value(slot, GS.valueSource) == GS.SystemKnown:
+            tool = g.value(slot, GS.filledByTool)
+            lookup = name(tool)
+            if required:
+                inputs = list(g.objects(slot, GS.precededBySlot))
+                denied = authorize(g, software_agent, via, tool, inputs, context)
+                if denied == "elicitation_required" and consent_item(g, said) is None:
+                    return finish(g.value(policy, GS.elicitBranch), str(g.value(policy, GS.elicitAction)), "elicit_user")
+                if denied is not None:
+                    given = {slot_key(g, p): context[p].value for p in inputs if p in context}
+                    trace.append({"step": "tool_denied", "tool": lookup, **principals(), "input": given, "reason": denied})
+                    if denied.startswith("resource_out_of_scope"):
+                        # 거부된 값은 state에 남기지 않는다. 다음 턴이 확인된 값으로 쓰면 안 된다.
+                        rejected.update(p for p in inputs if p in said)
+                        for p in rejected:
+                            context.pop(p, None)
+                    if denied.startswith("elicitation"):
+                        return finish(g.value(policy, GS.noConsentBranch))
+                    return finish(g.value(req, GS.failedBranch))
+                actions.append(lookup)
+                if slot not in lookups:
+                    raise GoldenError(f"MISSING_LOOKUP_RESULT {slot_key(g, slot)}")
+            if slot in lookups and lookup in actions:
+                context[slot] = lookups[slot]
+                key = slot_key(g, slot)
+                # 도구 입력은 이 슬롯의 선행 슬롯 값이다. 같은 도구를 같은 입력으로 부른 결과는 한 번의 호출로 묶는다.
+                given = {slot_key(g, p): context[p].value for p in g.objects(slot, GS.precededBySlot)}
+                call = next((t for t in trace if t.get("tool") == lookup and t["input"] == given), None)
+                if call is None:
+                    call = {"step": "call_tool", "tool": lookup, **principals(), "input": given, "output": {}}
+                    trace.append(call)
+                call["output"][key] = {"status": lookups[slot].status, "value": lookups[slot].value or None}
+            absent = g.value(req, GS.absentBranch)
+            if required and absent is not None and context[slot].status == "ConfirmedAbsent":
+                return finish(absent)
+            if required and context[slot].status != "Filled":
+                return finish(g.value(req, GS.failedBranch))
+        elif required:
+            if via is not None and is_true(g, slot, GS.identifiesUser):
+                return finish(g.value(policy, GS.undelegatedBranch))
+            if item is not None and item.attempts >= int(g.value(req, GS.maxAttempts)):
+                return finish(g.value(req, GS.failedBranch))
+            return finish(g.value(req, GS.askBranch), str(g.value(req, GS.askAction)))
+
+    answers = [b for b in g.objects(policy, GS.answerBranch) if matches(g, b, context)]
+    if len(answers) != 1:
+        raise GoldenError(f"ANSWER_BRANCH_COUNT {len(answers)}")
+    return finish(answers[0])
+
+
+def split_added(g: Graph, turn: URIRef) -> tuple[Context, Context]:
+    added = read_items(g, turn, GS.addsContext)
+    said = {s: i for s, i in added.items() if i.origin in ("FromUtterance", "FromContext", "FromElicitation")}
+    return said, {s: i for s, i in added.items() if s not in said}
+
+
+def received_context(g: Graph, turn: URIRef, seen: tuple[URIRef, ...] = ()) -> Context:
+    """앞 턴이 갱신한 컨텍스트. 첫 턴이면 세션 시작 전제와, 대상 전환 시 유지되는 슬롯을 받는다."""
+    if turn in seen:
+        raise GoldenError("SESSION_CYCLE")
+    prev = list(g.subjects(GS.nextTurn, turn))
+    if len(prev) > 1:
+        raise GoldenError("MULTIPLE_PREDECESSORS")
+    if prev:
+        return run_turn(g, prev[0], (*seen, turn)).context
+
+    session = g.value(turn, GS.inSession)
+    context: Context = {}
+    for before in g.subjects(GS.switchesTargetTo, session):
+        lasts = [t for t in g.subjects(GS.inSession, before) if (t, GS.nextTurn, None) not in g]
+        if len(lasts) != 1:
+            raise GoldenError("SWITCH_SOURCE_NOT_LINEAR")
+        for slot, item in run_turn(g, lasts[0], (*seen, turn)).context.items():
+            if g.value(slot, GS.carriesOverOnSwitch).toPython():
+                context[slot] = item
+    context.update(read_items(g, session, GS.initialContext))
+    return context
+
+
+def via_of(g: Graph, turn: URIRef) -> URIRef | None:
+    """User를 대신해 요청한 Personal Agent. User가 직접 요청했으면 None."""
+    return g.value(g.value(turn, GS.inSession), GS.requestedVia)
+
+
+def run_turn(g: Graph, turn: URIRef, seen: tuple[URIRef, ...] = ()) -> Result:
+    said, lookups = split_added(g, turn)
+    return f(g, said, received_context(g, turn, seen), lookups, policy_of(g, turn), via_of(g, turn))
+
+
+def available_context(g: Graph, turn: URIRef) -> Context:
+    """이 턴에 답할 때 쓸 수 있는 컨텍스트 전체."""
+    said, lookups = split_added(g, turn)
+    return {**received_context(g, turn), **lookups, **said}
+
+
+def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
+    """conversation_history. 앞 턴의 발화와 이상 답변으로 만든다.
+
+    대상이 바뀌어 새 세션 DAG로 넘어가도 대화는 이어지므로 이력은 유지한다. 비우는 것은 state뿐이다.
+    """
+    messages: list[dict[str, str]] = []
+    seen: set[URIRef] = set()
+    while turn not in seen:
+        seen.add(turn)
+        prev = g.value(None, GS.nextTurn, turn)
+        if prev is None:
+            before = g.value(None, GS.switchesTargetTo, g.value(turn, GS.inSession))
+            prev = next((t for t in g.subjects(GS.inSession, before) if (t, GS.nextTurn, None) not in g), None) if before else None
+        if prev is None:
+            break
+        answer = g.value(prev, GS.idealResponse) or g.value(g.value(prev, GS.targetBranch), GS.idealResponse)
+        messages[:0] = [
+            {"role": "user", "content": str(g.value(g.value(prev, GS.usesUtterance), GS.text))},
+            {"role": "assistant", "content": str(answer)},
+        ]
+        turn = prev
+    return messages
+
+
+def history_text(messages: list[dict[str, str]]) -> str:
+    return " | ".join(f"{'U' if m['role'] == 'user' else 'A'}: {m['content']}" for m in messages) or "없음"
+
+
+def state(g: Graph, context: Context) -> dict[str, str | None]:
+    """key:value 상태. 조회했지만 없는 값은 null이고, 미확보와 실패는 키가 없다."""
+    return {slot_key(g, s): i.value or None for s, i in sorted(context.items(), key=lambda kv: slot_key(g, kv[0])) if i.status != "FillFailed"}
+
+
+def failures(g: Graph, context: Context) -> dict[str, int]:
+    """채우지 못한 슬롯과 실패 횟수. 도구 실패는 횟수를 세지 않아 1로 둔다."""
+    return {slot_key(g, s): i.attempts or 1 for s, i in context.items() if i.status == "FillFailed"}
+
+
+def render(g: Graph, context: Context) -> str:
+    def text(item: Item) -> str:
+        return {"Filled": f"'{item.value}'", "ConfirmedAbsent": "null"}.get(item.status, f"failed({item.attempts})" if item.attempts else "failed")
+
+    return ", ".join(f"{slot_key(g, s)}={text(i)}" for s, i in sorted(context.items(), key=lambda kv: slot_key(g, kv[0])))
+
+
+def check_turns(g: Graph, turns: list[URIRef]) -> list[tuple[str, str, str]]:
+    """계산한 정답과 골든셋에 적힌 정답을 비교하고, 같은 입력에 다른 정답이 있는지 본다."""
+    findings: list[tuple[str, str, str]] = []
+    outputs: dict[tuple, dict[tuple, list[str]]] = {}
+    for turn in turns:
+        test_id = str(g.value(turn, GS.testId))
+        declared = g.value(turn, GS.targetBranch)
+        action = str(g.value(turn, GS.expectedAction) or g.value(declared, GS.expectedAction))
+        try:
+            policy = policy_of(g, turn)
+            given = tuple(sorted((slot_key(g, s), i.status, i.value, i.attempts) for s, i in available_context(g, turn).items()))
+            # 요청자가 다르거나, 동의 여부를 이번 턴에 답한 경우와 앞에서 답한 경우는 서로 다른 입력이다.
+            answered = consent_item(g, split_added(g, turn)[0]) is not None
+            outputs.setdefault((policy, via_of(g, turn), answered, given), {}).setdefault((declared, action), []).append(test_id)
+            result = run_turn(g, turn)
+        except GoldenError as err:
+            findings.append((test_id, "NOT_COMPUTABLE", str(err)))
+            continue
+        if result.branch != declared:
+            findings.append((test_id, "BRANCH_MISMATCH", f"선언 {name(declared)} / 계산 {name(result.branch)}"))
+        if " -> ".join(result.actions) != action:
+            findings.append((test_id, "ACTION_MISMATCH", f"선언 {action} / 계산 {' -> '.join(result.actions)}"))
+        for slot in result.unused:
+            findings.append((test_id, "UNREACHABLE_VALUE", f"{slot_key(g, slot)}: 이 턴에서는 아직 얻을 수 없는 값"))
+    for by_output in outputs.values():
+        if len(by_output) > 1:
+            ids = sorted(t for tests in by_output.values() for t in tests)
+            findings.extend((t, "SAME_INPUT_DIFFERENT_OUTPUT", ", ".join(ids)) for t in ids)
+    return sorted(findings)
+
+
+START = "(시작)"
+
+
+def policy_transitions(g: Graph) -> dict[tuple[str, str], str]:
+    """정책에서 나올 수 있는 분기 전이 전체와 그 종류.
+
+    시작: 첫 턴에 올 수 있는 분기. 횟수 초과 실패는 첫 턴에 일어날 수 없어 뺀다.
+    묻기 이후: 묻는 분기 다음에 올 수 있는 재시도·실패·뒤 슬롯의 분기·답변.
+    동의 이후: Personal Agent의 요청에서 User의 동의를 물은 다음과, 동의하지 않은 다음에 올 수 있는 분기.
+    의도 전환: Escalation으로 끝나지 않은 분기 다음에 다른 의도의 첫 분기가 오는 경우.
+    """
+    def code(branch: URIRef) -> str:
+        return str(g.value(branch, GS.branchCode))
+
+    edges: dict[tuple[str, str], str] = {}
+    entries: dict[URIRef, set[URIRef]] = {}
+    stops: dict[URIRef, set[URIRef]] = {}
+    for policy in set(g.subjects(GS.forIntent, None)):
+        escalation = g.value(policy, GS.escalationBranch)
+        if escalation is not None:
+            entries[policy] = stops[policy] = {escalation}
+            continue
+        reqs = [r for r in ordered_requirements(g, policy) if g.value(r, GS.isRequired).toPython()]
+        answers = set(g.objects(policy, GS.answerBranch))
+        entries[policy], stops[policy] = set(answers), set(answers)
+        elicit, refused, undelegated = (g.value(policy, p) for p in (GS.elicitBranch, GS.noConsentBranch, GS.undelegatedBranch))
+        entries[policy] |= {elicit, undelegated}
+        stops[policy] |= {elicit, refused, undelegated}
+        # 위임이 검증된 뒤이므로 본인 확인 슬롯은 빼고, 그 뒤에 올 수 있는 분기를 모두 센다.
+        granted = answers | {b for r in reqs if not is_true(g, g.value(r, GS.onSlot), GS.identifiesUser) for p in (GS.askBranch, GS.absentBranch) if (b := g.value(r, p)) is not None}
+        granted |= {g.value(r, GS.failedBranch) for r in reqs if g.value(r, GS.askBranch) is None}
+        edges |= {(code(elicit), code(b)): "동의 이후" for b in granted | {elicit, refused}}
+        edges |= {(code(refused), code(b)): "동의 이후" for b in (elicit, refused)}
+        for i, req in enumerate(reqs):
+            ask, absent, failed = (g.value(req, p) for p in (GS.askBranch, GS.absentBranch, GS.failedBranch))
+            entries[policy] |= {b for b in (ask, absent, failed if ask is None else None) if b is not None}
+            stops[policy] |= {b for b in (ask, absent, failed) if b is not None}
+            if ask is None:
+                continue
+            after = {ask, failed} | answers
+            for later in reqs[i + 1:]:
+                after |= {b for p in (GS.askBranch, GS.absentBranch, GS.failedBranch) if (b := g.value(later, p)) is not None}
+            edges |= {(code(ask), code(b)): "묻기 이후" for b in after}
+    for policy, first in entries.items():
+        edges |= {(START, code(b)): "시작" for b in first}
+        for other, branches in stops.items():
+            # 다른 의도로 넘어오면 새 의도의 첫 판단부터 다시 한다. 슬롯을 묻는 정책으로의 전환은
+            # 유지된 컨텍스트에 따라 갈리므로 첫 턴에 올 수 있는 분기를 모두 후보로 둔다.
+            if other != policy:
+                edges |= {
+                    (code(a), code(b)): "의도 전환"
+                    for a in branches if not g.value(a, GS.isEscalation).toPython() for b in first
+                }
+    return edges
+
+
+def session_transitions(g: Graph) -> dict[URIRef, set[tuple[str, str]]]:
+    """세션마다 실제로 지나는 전이."""
+    seen: dict[URIRef, set[tuple[str, str]]] = {}
+    for turn, session in g.subject_objects(GS.inSession):
+        prev = g.value(None, GS.nextTurn, turn)
+        source = START if prev is None else str(g.value(g.value(prev, GS.targetBranch), GS.branchCode))
+        seen.setdefault(session, set()).add((source, str(g.value(g.value(turn, GS.targetBranch), GS.branchCode))))
+    return seen
+
+
+def policy_gaps(g: Graph) -> list[tuple[str, str, int]]:
+    """필수 슬롯이 다 찬 모든 경우에 답변 분기가 정확히 하나인지 본다. (정책, 경우, 분기 수)를 돌려준다."""
+    gaps: list[tuple[str, str, int]] = []
+    for policy in sorted(set(g.subjects(GS.answerBranch, None))):
+        required = {g.value(r, GS.onSlot): g.value(r, GS.isRequired).toPython() for r in g.objects(policy, GS.hasRequirement)}
+        answers = list(g.objects(policy, GS.answerBranch))
+        slots = sorted({g.value(c, GS.onSlot) for b in answers for c in g.objects(b, GS.hasCondition)})
+        cases = []
+        for slot in slots:
+            values = sorted(str(v) for v in g.objects(slot, GS.allowedValue)) or ["(임의의 값)"]
+            items = [Item("Filled", v, 0, "") for v in values]
+            cases.append(items if required.get(slot) else [*items, Item("ConfirmedAbsent", "", 0, "")])
+        for combo in itertools.product(*cases):
+            context = dict(zip(slots, combo))
+            count = sum(matches(g, b, context) for b in answers)
+            if count != 1:
+                gaps.append((name(policy), render(g, context), count))
+    return gaps

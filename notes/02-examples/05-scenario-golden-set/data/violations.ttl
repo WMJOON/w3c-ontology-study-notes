@@ -3,22 +3,22 @@
 @prefix ex:  <https://example.org/data/golden-set/> .
 
 # ==============================================================================
-# 음성 테스트용 위반 ABox 8종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
+# 음성 테스트용 위반 ABox 24종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
 # ==============================================================================
 
 # [V1] 언어 태그(@ko) 혼재 위반 — gs:text는 xsd:string 통일 필수
 ex:UTT-BAD-LANG a gs:Utterance ;
     gs:text "제 택배 언제 와요?"@ko ;
-    gs:origin "고객 질문"^^xsd:string ;
+    gs:origin "사용자 요청"^^xsd:string ;
     gs:hasIntent ex:INT-DELIVERY-LOOKUP .
 
 # [V2] 중복 발화 위반 — UTT-04와 동일한 xsd:string 발화 중복 등록
 ex:UTT-BAD-DUP a gs:Utterance ;
     gs:text "어제 시킨 무선 키보드 배송 끝났나요?"^^xsd:string ;
-    gs:origin "고객 질문"^^xsd:string ;
+    gs:origin "사용자 요청"^^xsd:string ;
     gs:hasIntent ex:INT-DELIVERY-LOOKUP .
 
-# [V3] 본인 확인 통과 전 조회값(mockContext) 노출 위반 (09-세션.md 핵심 규칙)
+# [V3] 본인 확인 통과 전 조회값 노출 위반
 ex:TURN-BAD-PREVERIFY a gs:TestTurn ;
     gs:inSession ex:SES-01 ;
     gs:testId "BAD-01/T1"^^xsd:string ;
@@ -26,21 +26,19 @@ ex:TURN-BAD-PREVERIFY a gs:TestTurn ;
     gs:targetEntity ex:Order_A ;
     gs:usesUtterance ex:UTT-01 ;
     gs:targetBranch ex:BR-DELIV-PARTIAL ;
-    gs:verificationPassed false ;
-    gs:conversationHistory "없음"^^xsd:string ;
-    gs:mockContext "order_id='ORD-1002', tracking_number='TRK-1002'"^^xsd:string .
+    gs:addsContext [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
 
-# [V4] Red 존 상담원 연결 누락 위반
+# [V4] Red 존 Escalation 누락 위반
 ex:BR-BAD-RED a gs:ScenarioBranch ;
     gs:belongsToScenario ex:SC-CANCEL ;
     gs:branchCode "SC-02-BAD-RED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Red ;
-    gs:handoffToHuman false ;
+    gs:isEscalation false ;
     gs:expectedAction "ideal_response"^^xsd:string ;
     gs:idealResponse "취소해 드렸어요."^^xsd:string ;
     gs:mustInclude "취소 완료 안내할 것"^^xsd:string ;
-    gs:mustNotInclude "상담원 연결"^^xsd:string .
+    gs:mustNotInclude "Escalation"^^xsd:string .
 
 # [V5] 필수 정답 항목(mustNotInclude) 누락 위반
 ex:BR-BAD-MISSING a gs:ScenarioBranch ;
@@ -48,7 +46,7 @@ ex:BR-BAD-MISSING a gs:ScenarioBranch ;
     gs:branchCode "SC-01-BAD-MISSING"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
-    gs:handoffToHuman false ;
+    gs:isEscalation false ;
     gs:expectedAction "request_verification_form"^^xsd:string ;
     gs:idealResponse "본인 확인을 해 주세요."^^xsd:string ;
     gs:mustInclude "본인 확인 요청할 것"^^xsd:string .
@@ -62,18 +60,15 @@ ex:CAND-BAD-NO-REVIEWER a gs:CandidateIntent ;
     gs:meanConfidence 0.40 ;
     gs:reviewStatus "approved"^^xsd:string .
 
-# [V7] 상담원 연결(handoffToHuman true) 턴 뒤에 후속 챗봇 턴 연결 위반
-ex:TURN-BAD-AFTER-HANDOFF a gs:TestTurn ;
-    gs:inSession ex:SES-02 ;
+# [V7] Escalation(isEscalation true) 턴 뒤에 후속 Agent 턴 연결 위반
+ex:TURN-BAD-AFTER-ESCALATION a gs:TestTurn ;
+    gs:inSession ex:SES-05 ;
     gs:testId "BAD-02/T2"^^xsd:string ;
     gs:turnOrder 2 ;
-    gs:targetEntity ex:Order_B ;
+    gs:targetEntity ex:Order_A ;
     gs:usesUtterance ex:UTT-05 ;
     gs:targetBranch ex:BR-CANCEL-RED ;
-    gs:verificationPassed true ;
-    gs:conversationHistory "..."^^xsd:string ;
-    gs:mockContext ""^^xsd:string ;
-    gs:nextTurn ex:SES-02-T1 .
+    gs:nextTurn ex:SES-05-T1 .
 
 # [V8] 대상 개체 변경(Order_A -> Order_B)인데 같은 세션 DAG(nextTurn)로 연결 + 선행 컨텍스트 미확보
 ex:TURN-BAD-TARGET-LEAK a gs:TestTurn ;
@@ -83,8 +78,161 @@ ex:TURN-BAD-TARGET-LEAK a gs:TestTurn ;
     gs:targetEntity ex:Order_A ;
     gs:usesUtterance ex:UTT-02 ;
     gs:targetBranch ex:BR-DELIV-DISAMBIG ;
-    gs:verificationPassed true ;
-    gs:conversationHistory "..."^^xsd:string ;
-    gs:mockContext "orders=[...]"^^xsd:string ;
-    gs:requiresContext ex:Ctx_OrderId ;
+    gs:addsContext [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] ;
     gs:nextTurn ex:SES-02-T1 .
+
+# [V9] 시스템이 아는 값(배송 상태)을 사용자 발화에서 읽은 것으로 채운 위반
+ex:TURN-BAD-ORIGIN a gs:TestTurn ;
+    gs:inSession ex:SES-04 ;
+    gs:testId "BAD-04/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-COMPLETE ;
+    gs:addsContext ex:ITEM-BAD-ORIGIN , [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
+ex:ITEM-BAD-ORIGIN gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ;
+    gs:slotValue "배송 완료"^^xsd:string ; gs:contextOrigin gs:FromUtterance .
+
+# [V10] 의도·컨텍스트·정책이 SES-04/T1과 같은데 정답 분기가 다른 위반 (이미 확인한 본인을 다시 확인)
+ex:TURN-BAD-NONDET a gs:TestTurn ;
+    gs:inSession ex:SES-04 ;
+    gs:testId "BAD-05/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-VERIFY ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ; gs:slotValue "배송 완료"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
+
+# [V11] 시스템이 아는 값을 사용자에게 묻도록 정책에 선언한 위반
+ex:REQ-BAD-ASK-SYSTEM a gs:SlotRequirement ;
+    gs:onSlot ex:Slot_ShipmentStage ; gs:isRequired true ;
+    gs:askBranch ex:BR-DELIV-DISAMBIG ; gs:askAction "ask_shipment_stage"^^xsd:string ;
+    gs:failedBranch ex:BR-DELIV-UNRESOLVED .
+
+# [V12] 선언하지 않은 값 — "배송 중"을 "배송중"으로 적음
+ex:TURN-BAD-VALUE a gs:TestTurn ;
+    gs:inSession ex:SES-04 ;
+    gs:testId "BAD-06/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-PARTIAL ;
+    gs:addsContext ex:ITEM-BAD-VALUE , [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] , [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+ex:ITEM-BAD-VALUE gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ;
+    gs:slotValue "배송중"^^xsd:string ; gs:contextOrigin gs:FromTool .
+
+# [V13] 같은 경우에 답변 분기가 둘 — 배송 중 + 도착 예정일 있음
+ex:POL-DELIVERY gs:answerBranch ex:BR-BAD-OVERLAP .
+ex:BR-BAD-OVERLAP a gs:ScenarioBranch ;
+    gs:hasCondition
+        [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotValue "배송 중"^^xsd:string ] ,
+        [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:Filled ] ;
+    gs:belongsToScenario ex:SC-DELIVERY ;
+    gs:branchCode "SC-01-BAD-OVERLAP"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:usesTool ex:LookupOrder, ex:LookupShipment ;
+    gs:hasZone gs:White ;
+    gs:isEscalation false ;
+    gs:provenanceSource "policy-draft"^^xsd:string ;
+    gs:expectedAction "LookupOrder -> LookupShipment"^^xsd:string ;
+    gs:idealResponse "배송 중이에요."^^xsd:string ;
+    gs:mustInclude "배송 중이라고 안내할 것"^^xsd:string ;
+    gs:mustNotInclude "도착일을 확답하지 말 것"^^xsd:string .
+
+# [V14] 사용자가 상품을 말한 적이 없는데 앞에서 확보한 값으로 주문을 정함
+ex:TURN-BAD-GUESS a gs:TestTurn ;
+    gs:inSession ex:SES-05 ;
+    gs:testId "BAD-07/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_A ;
+    gs:usesUtterance ex:UTT-01 ;
+    gs:targetBranch ex:BR-DELIV-NO-TRACKING ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# [V15] 정답을 발화에 직접 붙인 위반 — 같은 발화도 컨텍스트에 따라 정답이 다르다
+ex:UTT-BAD-ANSWER a gs:Utterance ;
+    gs:text "배송 언제 끝나요?"^^xsd:string ;
+    gs:origin "사용자 요청"^^xsd:string ;
+    gs:hasIntent ex:INT-DELIVERY-LOOKUP ;
+    gs:expectedAction "request_verification_form"^^xsd:string .
+
+# [V16] 이어받을 앞 턴이 없는데 대답으로 세션을 시작한 위반 — "2번이요"만으로는 의도를 알 수 없다
+ex:TURN-BAD-NO-INTENT a gs:TestTurn ;
+    gs:inSession ex:SES-20 ;
+    gs:testId "BAD-08/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-03 ;
+    gs:targetBranch ex:BR-DELIV-VERIFY .
+
+# [V17] 권한이 없는 도구(CancelOrder)를 쓰는 분기
+ex:BR-BAD-UNAUTHORIZED a gs:ScenarioBranch ;
+    gs:belongsToScenario ex:SC-CANCEL ;
+    gs:branchCode "SC-02-BAD-UNAUTHORIZED"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:usesTool ex:CancelOrder ;
+    gs:hasZone gs:White ;
+    gs:isEscalation false ;
+    gs:expectedAction "CancelOrder"^^xsd:string ;
+    gs:idealResponse "주문을 취소했어요."^^xsd:string ;
+    gs:mustInclude "취소 완료를 안내할 것"^^xsd:string ;
+    gs:mustNotInclude "환불 일정을 확답하지 말 것"^^xsd:string .
+
+# [V18] 다른 사용자의 주문 번호로 도구를 호출하고 답변까지 한 위반
+ex:TURN-BAD-SCOPE a gs:TestTurn ;
+    gs:inSession ex:SES-23 ;
+    gs:testId "BAD-09/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-13 ;
+    gs:targetBranch ex:BR-DELIV-COMPLETE ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-9999"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-9999"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ; gs:slotValue "배송 완료"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
+
+# [V19] 세션의 User(USER-001)가 아닌 다른 userId를 확인된 값으로 채운 위반
+ex:TURN-BAD-USER a gs:TestTurn ;
+    gs:inSession ex:SES-01 ;
+    gs:testId "BAD-10/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-002"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# [V20] 한 개체를 Person이면서 SoftwareAgent로 선언한 위반
+ex:USER-002 gs:softwareAgentId "AGENT-999"^^xsd:string .
+
+# [V21] User의 동의를 Personal Agent의 말로 채운 위반
+ex:TURN-BAD-CONSENT a gs:TestTurn ;
+    gs:inSession ex:SES-35 ;
+    gs:testId "BAD-11/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-CONSENT ;
+    gs:addsContext ex:ITEM-BAD-CONSENT .
+ex:ITEM-BAD-CONSENT gs:onSlot ex:Slot_Consent ; gs:slotStatus gs:Filled ;
+    gs:slotValue "accept"^^xsd:string ; gs:contextOrigin gs:FromUtterance .
+
+# [V22] 위임하지 않은 User를 대신한 Personal Agent의 세션
+ex:SES-BAD-DELEGATE a gs:TestSession ;
+    gs:requestedBy ex:USER-002 ; gs:requestedVia ex:AGENT-PERSONAL-1 ;
+    gs:sessionCode "SES-BAD-DELEGATE"^^xsd:string ; gs:sessionCaseType "BAD"^^xsd:string .
+
+# [V23] 동의를 받기 전에 Personal Agent에게 조회 결과를 준 위반
+ex:TURN-BAD-NO-ELICIT a gs:TestTurn ;
+    gs:inSession ex:SES-30 ;
+    gs:testId "BAD-12/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# [V24] 권한을 Agent나 Group이 아니라 도구에 붙인 위반
+ex:LookupOrder gs:hasPermission ex:PERM-LOOKUP .

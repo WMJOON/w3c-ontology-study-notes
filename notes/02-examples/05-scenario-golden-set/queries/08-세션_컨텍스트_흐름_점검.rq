@@ -1,17 +1,22 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 단방향 세션(T1 -> T2 -> T3) 컨텍스트 흐름 완결성 및 비순환성 점검
+# 컨텍스트 흐름 점검
+# 1) MISSING_UPSTREAM_CONTEXT: 이번 턴에 채운 슬롯의 선행 슬롯(precededBySlot)이
+#    같은 턴·앞 턴·세션 시작 전제·대상 전환 전 세션 어디에도 없는 경우
+# 2) SESSION_CYCLE: 세션이 순환하는 경우
 
-SELECT ?testId ?violationKind ?detail
+SELECT DISTINCT ?testId ?violationKind ?detail
 WHERE {
     {
         ?turn a gs:TestTurn ;
               gs:testId ?testId ;
-              gs:requiresContext ?slot .
-        ?slot gs:slotKey ?detail .
+              gs:addsContext/gs:onSlot/gs:precededBySlot ?need .
+        ?need gs:slotKey ?detail .
+        FILTER NOT EXISTS { ?turn (^gs:nextTurn)*/gs:addsContext/gs:onSlot ?need . }
+        FILTER NOT EXISTS { ?turn (^gs:nextTurn)*/gs:inSession/gs:initialContext/gs:onSlot ?need . }
         FILTER NOT EXISTS {
-            ?pred gs:nextTurn+ ?turn ;
-                  gs:producesContext ?slot .
+            ?turn (^gs:nextTurn)*/gs:inSession/^gs:switchesTargetTo/^gs:inSession/gs:addsContext/gs:onSlot ?need .
+            ?need gs:carriesOverOnSwitch true .
         }
         BIND("MISSING_UPSTREAM_CONTEXT" AS ?violationKind)
     }
@@ -24,4 +29,4 @@ WHERE {
         BIND("nextTurn cycle detected" AS ?detail)
     }
 }
-ORDER BY ?testId ?violationKind
+ORDER BY ?testId ?violationKind ?detail

@@ -8,7 +8,7 @@
 @prefix gs:     <https://example.org/ontology/golden-set#> .
 
 <https://example.org/ontology/golden-set> a owl:Ontology ;
-    rdfs:label "시나리오 · 세션 기반 상담 골든셋 온톨로지 (TBox)"@ko ;
+    rdfs:label "시나리오 · 세션 기반 Agent System 골든셋 온톨로지 (TBox)"@ko ;
     dcterms:description "질문(Utterance)->의도(Intent)->시나리오(Scenario)->분기(ScenarioBranch) 계층, White/Gray/Red 응답 범위, TestSession/TestTurn 단방향 컨텍스트 전달, 대상 개체 전환, 운영 Confidence 드리프트 및 CandidateIntent 승격을 통합 선언하는 교육용 예시 어휘."@ko .
 
 # ==============================================================================
@@ -16,17 +16,17 @@
 # ==============================================================================
 
 gs:Utterance a owl:Class ;
-    rdfs:label "고객 발화"@ko ;
-    rdfs:comment "실제 고객 질문 또는 대화 중 대답('2번이요', '(본인 확인 양식 입력)'). 질문은 반드시 Intent를 거쳐 Scenario로 연결한다."@ko .
+    rdfs:label "사용자 발화"@ko ;
+    rdfs:comment "실제 사용자 요청 또는 대화 중 대답('2번이요', '(본인 확인 양식 입력)'). 사용자 요청은 반드시 Intent를 가진다. 짧은 대답은 앞 대화에 따라 뜻이 달라지므로 Intent를 적지 않고 앞 턴의 의도를 이어받는다. 정답은 발화가 아니라 턴에 둔다."@ko .
 
 gs:Intent a owl:Class ;
-    rdfs:label "고객 의도"@ko ;
-    rdfs:comment "고객이 하려는 일(예: delivery.status.lookup, order.cancel.request)."@ko .
+    rdfs:label "사용자 의도"@ko ;
+    rdfs:comment "사용자가 하려는 일(예: delivery.status.lookup, order.cancel.request)."@ko .
 
 gs:Scenario a owl:Class ;
     rdfs:subClassOf p-plan:Plan ;
     rdfs:label "공통 시나리오"@ko ;
-    rdfs:comment "의도에 맞춰 챗봇이 따라가는 상담 순서. 정답은 상황별 분기(ScenarioBranch)에 둔다."@ko .
+    rdfs:comment "의도에 맞춰 Agent가 따라가는 처리 순서. 정답은 상황별 분기(ScenarioBranch)에 둔다."@ko .
 
 gs:ScenarioBranch a owl:Class ;
     rdfs:subClassOf p-plan:Step ;
@@ -39,7 +39,7 @@ gs:ScenarioBranch a owl:Class ;
 
 gs:ResponseZone a owl:Class ;
     rdfs:label "응답 범위 (존)"@ko ;
-    rdfs:comment "챗봇이 답해도 되는 정도: White(근거로 답변 가능), Gray(일부 답변 또는 되묻기), Red(답하지 않고 상담원 연결)."@ko .
+    rdfs:comment "Agent가 답해도 되는 정도: White(근거로 답변 가능), Gray(일부 답변 또는 되묻기), Red(답하지 않고 Escalation)."@ko .
 
 gs:White a gs:ResponseZone ;
     rdfs:label "White (근거로 답변 가능)"@ko ;
@@ -50,28 +50,107 @@ gs:Gray a gs:ResponseZone ;
     gs:difficulty "medium"^^xsd:string .
 
 gs:Red a gs:ResponseZone ;
-    rdfs:label "Red (상담원 연결)"@ko ;
+    rdfs:label "Red (Escalation)"@ko ;
     gs:difficulty "hard"^^xsd:string .
 
 # ==============================================================================
 # 3. API 조회 · 응답 키 · 대상 개체 · 세션 컨텍스트
 # ==============================================================================
 
-gs:LookupAction a owl:Class ;
+gs:Tool a owl:Class ;
     rdfs:subClassOf p-plan:Step ;
-    rdfs:label "API 조회 동작"@ko .
+    rdfs:label "도구 (Tool)"@ko .
 
 gs:ResponseField a owl:Class ;
     rdfs:subClassOf p-plan:Variable ;
     rdfs:label "조회 응답 키"@ko .
 
+gs:ToolEffect a owl:Class ;
+    rdfs:label "도구의 효과"@ko .
+gs:Read a gs:ToolEffect ; rdfs:label "조회만 함"@ko .
+gs:Write a gs:ToolEffect ; rdfs:label "값을 바꿈"@ko .
+
+# ------------------------------------------------------------------------------
+# 주체와 권한 — AWS IAM처럼 권한은 Agent나 Group에 붙인다. 도구에는 붙이지 않는다
+# ------------------------------------------------------------------------------
+
+# 행위 주체는 PROV-O의 분류를 그대로 쓴다. Agent는 Person과 SoftwareAgent 중 하나이다.
+# User, Support Agent, Personal Agent는 종류가 아니라 세션에서 맡는 역할이므로 클래스로 만들지 않는다.
+#   - User: 요청의 주인인 Person (requestedBy)
+#   - Support Agent: 도구를 부르는 SoftwareAgent (executedBy)
+#   - Personal Agent: User를 대신해 요청하는 SoftwareAgent (requestedVia, actsFor)
+prov:Person rdfs:subClassOf prov:Agent ; owl:disjointWith prov:SoftwareAgent .
+prov:SoftwareAgent rdfs:subClassOf prov:Agent .
+
+gs:Group a owl:Class ;
+    owl:disjointWith prov:Agent ;
+    rdfs:label "Group (권한을 함께 받는 묶음)"@ko ;
+    rdfs:comment "Agent를 묶어 권한을 한 번에 준다. 스스로 행동하지 않으며, Group 안에 Group을 넣지 않는다."@ko .
+
+gs:Permission a owl:Class ;
+    rdfs:label "권한"@ko ;
+    rdfs:comment "도구(onTool)를 허용하거나 금지한다(decision). 허용에는 조건(checksInput·inputWithin, elicitsWhenDelegated)을 붙일 수 있다. 금지가 허용보다 우선하고, 선언이 없으면 금지이다."@ko .
+
+gs:PermissionDecision a owl:Class ;
+    rdfs:label "권한 판정"@ko .
+gs:Allow a gs:PermissionDecision ; rdfs:label "허용"@ko .
+gs:Deny a gs:PermissionDecision ; rdfs:label "금지"@ko .
+
 gs:TargetEntity a owl:Class ;
-    rdfs:label "상담 대상 개체"@ko ;
+    rdfs:label "작업 대상 개체"@ko ;
     rdfs:comment "대화가 다루는 구체적 대상(예: Order_A, Order_B). 대상이 바뀌면 연속 발화라도 새 세션 DAG로 전환한다."@ko .
 
 gs:ContextSlot a owl:Class ;
     rdfs:subClassOf p-plan:Variable ;
-    rdfs:label "세션 컨텍스트 슬롯"@ko .
+    rdfs:label "컨텍스트 슬롯"@ko ;
+    rdfs:comment "답하는 데 쓰는 값의 자리. 세션 상태와 API 조회 결과를 모두 슬롯으로 다룬다. 값의 출처(valueSource)는 슬롯의 속성이고, 필수 여부는 정책(SlotRequirement)이 의도별로 정한다."@ko .
+
+gs:ValueSource a owl:Class ;
+    rdfs:label "값의 출처"@ko .
+gs:UserKnown a gs:ValueSource ;
+    rdfs:label "사용자만 아는 값"@ko ;
+    rdfs:comment "필수인데 비어 있으면 사용자에게 묻는다. 예: 본인 확인, 주문 선택."@ko .
+gs:SystemKnown a gs:ValueSource ;
+    rdfs:label "시스템이 아는 값"@ko ;
+    rdfs:comment "필수인데 비어 있으면 API로 조회한다. 사용자에게 묻지 않는다. 예: 주문 목록, 배송 상태."@ko .
+
+gs:ContextItem a owl:Class ;
+    rdfs:label "컨텍스트 항목"@ko ;
+    rdfs:comment "슬롯 하나에 담긴 값·상태·유입 경로."@ko .
+
+gs:SlotStatus a owl:Class ;
+    rdfs:label "슬롯 상태"@ko ;
+    rdfs:comment "항목 자체가 없으면 미확보이다."@ko .
+gs:Filled a gs:SlotStatus ; rdfs:label "확보"@ko .
+gs:ConfirmedAbsent a gs:SlotStatus ; rdfs:label "조회했으나 값 없음"@ko .
+gs:FillFailed a gs:SlotStatus ; rdfs:label "채우기 실패"@ko .
+
+gs:ContextOrigin a owl:Class ;
+    rdfs:label "유입 경로"@ko .
+gs:FromUtterance a gs:ContextOrigin ; rdfs:label "이번 발화에서 읽음"@ko .
+gs:FromContext a gs:ContextOrigin ; rdfs:label "앞에서 확보한 값으로 정함"@ko ;
+    rdfs:comment "예: 본인 확인 전에 말한 상품 단서를 주문 목록과 맞춰 주문을 정한다. 다시 묻지 않는다."@ko .
+gs:FromTool a gs:ContextOrigin ; rdfs:label "이번 턴에 조회함"@ko .
+gs:FromDelegation a gs:ContextOrigin ; rdfs:label "검증된 위임 정보에서 읽음"@ko .
+gs:FromElicitation a gs:ContextOrigin ; rdfs:label "User가 Elicitation에 직접 답함"@ko .
+gs:FromFixture a gs:ContextOrigin ; rdfs:label "세션 시작 전제"@ko .
+
+# ------------------------------------------------------------------------------
+# 정책 (Policy · SlotRequirement · BranchCondition)
+# f(질문, 컨텍스트, 정책) -> (기대 답변, 기대 행동, 갱신된 컨텍스트)
+# ------------------------------------------------------------------------------
+
+gs:Policy a owl:Class ;
+    rdfs:label "Agent 정책"@ko ;
+    rdfs:comment "의도 하나에 적용하는 현행 정책. 필요한 슬롯을 선언하거나, Agent가 처리하지 않을 요청이면 Escalation 분기(escalationBranch)만 선언한다."@ko .
+
+gs:SlotRequirement a owl:Class ;
+    rdfs:label "슬롯 요구"@ko ;
+    rdfs:comment "정책이 어떤 슬롯을 필수 또는 선택으로 요구하는지, 못 채우면 어느 분기로 가는지 선언한다."@ko .
+
+gs:BranchCondition a owl:Class ;
+    rdfs:label "답변 분기 조건"@ko ;
+    rdfs:comment "필수 슬롯이 다 찬 뒤 답변 분기를 고르는 조건(슬롯의 값 또는 상태)."@ko .
 
 # ==============================================================================
 # 4. 세션 골든셋 (TestSession · TestTurn) 및 커버리지
@@ -80,7 +159,7 @@ gs:ContextSlot a owl:Class ;
 gs:TestSession a owl:Class ;
     rdfs:subClassOf prov:Entity ;
     rdfs:label "세션 골든셋"@ko ;
-    rdfs:comment "새 대화에서 시작해 답변 또는 상담원 연결로 끝나는 단방향 멀티턴 대화 묶음."@ko .
+    rdfs:comment "새 대화에서 시작해 답변 또는 Escalation으로 끝나는 단방향 멀티턴 대화 묶음."@ko .
 
 gs:TestTurn a owl:Class ;
     rdfs:subClassOf prov:Entity ;
@@ -110,10 +189,10 @@ gs:hasIntent a owl:ObjectProperty ; rdfs:domain gs:Utterance ; rdfs:range gs:Int
 gs:handledByScenario a owl:ObjectProperty ; rdfs:domain gs:Intent ; rdfs:range gs:Scenario .
 gs:belongsToScenario a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:Scenario .
 gs:hasZone a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:ResponseZone .
-gs:callsLookup a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:LookupAction .
-gs:precededByLookup a owl:ObjectProperty ; rdfs:subPropertyOf p-plan:isPrecededBy ; rdfs:domain gs:LookupAction ; rdfs:range gs:LookupAction .
-gs:requiresField a owl:ObjectProperty ; rdfs:domain gs:LookupAction ; rdfs:range gs:ResponseField .
-gs:returnsField a owl:ObjectProperty ; rdfs:domain gs:LookupAction ; rdfs:range gs:ResponseField .
+gs:usesTool a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:Tool .
+gs:precededByTool a owl:ObjectProperty ; rdfs:subPropertyOf p-plan:isPrecededBy ; rdfs:domain gs:Tool ; rdfs:range gs:Tool .
+gs:requiresField a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ResponseField .
+gs:returnsField a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ResponseField .
 gs:usesField a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:ResponseField .
 
 gs:inSession a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:TestSession .
@@ -122,8 +201,53 @@ gs:targetBranch a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:S
 gs:targetEntity a owl:ObjectProperty ; rdfs:range gs:TargetEntity .
 gs:nextTurn a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:TestTurn .
 gs:switchesTargetTo a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range gs:TestSession .
-gs:producesContext a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ContextSlot .
-gs:requiresContext a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ContextSlot .
+gs:addsContext a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ContextItem ;
+    rdfs:comment "이번 턴에 새로 들어온 항목. 앞 턴에서 넘어온 항목은 다시 적지 않는다."@ko .
+gs:initialContext a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range gs:ContextItem .
+gs:onSlot a owl:ObjectProperty ; rdfs:range gs:ContextSlot .
+gs:slotStatus a owl:ObjectProperty ; rdfs:range gs:SlotStatus .
+gs:contextOrigin a owl:ObjectProperty ; rdfs:domain gs:ContextItem ; rdfs:range gs:ContextOrigin .
+gs:valueSource a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ValueSource .
+gs:filledByTool a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:Tool .
+gs:precededBySlot a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ContextSlot .
+
+gs:resolvableFrom a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ContextSlot ;
+    rdfs:comment "이 슬롯이 확보돼 있으면 묻지 않고 값을 정할 수 있다."@ko .
+
+gs:effect a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ToolEffect .
+gs:memberOf a owl:ObjectProperty ; rdfs:domain prov:Agent ; rdfs:range gs:Group .
+gs:hasPermission a owl:ObjectProperty ; rdfs:range gs:Permission ;
+    rdfs:comment "Agent나 Group에 권한을 붙인다."@ko .
+gs:actsFor a owl:ObjectProperty ; rdfs:subPropertyOf prov:actedOnBehalfOf ; rdfs:domain prov:SoftwareAgent ; rdfs:range prov:Person ;
+    rdfs:comment "이 Personal Agent에게 요청을 위임한 User."@ko .
+gs:onTool a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:Tool .
+gs:decision a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:PermissionDecision .
+gs:checksInput a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:ContextSlot ;
+    rdfs:comment "범위를 확인할 입력 슬롯. 그 값이 inputWithin 슬롯의 목록에 있어야 한다."@ko .
+gs:inputWithin a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:ContextSlot .
+gs:executedBy a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range prov:SoftwareAgent .
+gs:requestedBy a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range prov:Person ;
+    rdfs:comment "이 세션에서 실제로 요청하는 User. 채점용 전제이며, SoftwareAgent는 본인 확인으로 컨텍스트에 채워진 뒤에야 안다."@ko .
+gs:requestedVia a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range prov:SoftwareAgent ;
+    rdfs:comment "User를 대신해 요청을 보낸 Personal Agent. 없으면 User가 직접 요청한 세션이다. 연결할 때 인증된 정보이며 대화로 바꿀 수 없다."@ko .
+gs:elicitBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "User의 동의를 Elicitation으로 받는 분기."@ko .
+gs:noConsentBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "User가 거절(decline)하거나 답하지 않고 닫았을 때(cancel) 갈 분기."@ko .
+gs:undelegatedBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았을 때 갈 분기."@ko .
+gs:goalTool a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Tool ;
+    rdfs:comment "요청을 끝내려면 불러야 하는 도구. 권한이 없으면 값을 모으지 않고 바로 Escalation한다."@ko .
+
+gs:forIntent a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Intent .
+gs:hasRequirement a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:SlotRequirement .
+gs:escalationBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch .
+gs:answerBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch .
+gs:askBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch .
+gs:failedBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch .
+gs:absentBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "조회는 됐지만 값이 없을 때(ConfirmedAbsent) 갈 분기. 조회 실패(FillFailed)의 failedBranch와 구분한다."@ko .
+gs:hasCondition a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:BranchCondition .
 gs:coversType a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:CoverageType .
 
 gs:forScenario a owl:ObjectProperty ; rdfs:domain gs:ConfidenceSnapshot ; rdfs:range gs:Scenario .
@@ -133,6 +257,18 @@ gs:nearestScenario a owl:ObjectProperty ; rdfs:domain gs:CandidateIntent ; rdfs:
 # 7. 데이터 속성 (Datatype Properties)
 # ==============================================================================
 
+gs:agentId a owl:DatatypeProperty ; rdfs:domain prov:Agent ; rdfs:range xsd:string .
+gs:userId a owl:DatatypeProperty ; rdfs:subPropertyOf gs:agentId ; rdfs:domain prov:Person ; rdfs:range xsd:string .
+gs:softwareAgentId a owl:DatatypeProperty ; rdfs:subPropertyOf gs:agentId ; rdfs:domain prov:SoftwareAgent ; rdfs:range xsd:string .
+gs:groupId a owl:DatatypeProperty ; rdfs:domain gs:Group ; rdfs:range xsd:string .
+gs:elicitsWhenDelegated a owl:DatatypeProperty ; rdfs:domain gs:Permission ; rdfs:range xsd:boolean ;
+    rdfs:comment "User의 권한에 붙이는 조건. true이면 다른 Agent가 대신 요청했을 때 User가 Elicitation에서 동의(accept)해야 허용된다."@ko .
+gs:elicitAction a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
+gs:recordsConsent a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "User의 동의를 담는 슬롯이면 true. Elicitation 응답으로만 채운다."@ko .
+gs:identifiesUser a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "확인된 userId를 담는 슬롯이면 true. 본인 확인을 통과하거나 위임 정보를 검증해야만 채운다."@ko .
+
 gs:text a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
 gs:origin a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
 gs:intentCode a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
@@ -140,7 +276,7 @@ gs:category a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:stri
 gs:scenarioCode a owl:DatatypeProperty ; rdfs:domain gs:Scenario ; rdfs:range xsd:string .
 gs:branchCode a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
 gs:apiMode a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
-gs:handoffToHuman a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:boolean .
+gs:isEscalation a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:boolean .
 gs:expectedAction a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:idealResponse a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:mustInclude a owl:DatatypeProperty ; rdfs:range xsd:string .
@@ -148,8 +284,7 @@ gs:mustNotInclude a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:provenanceSource a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
 gs:difficulty a owl:DatatypeProperty ; rdfs:domain gs:ResponseZone ; rdfs:range xsd:string .
 
-gs:endpointPath a owl:DatatypeProperty ; rdfs:domain gs:LookupAction ; rdfs:range xsd:string .
-gs:needsVerification a owl:DatatypeProperty ; rdfs:domain gs:LookupAction ; rdfs:range xsd:boolean .
+gs:endpointPath a owl:DatatypeProperty ; rdfs:domain gs:Tool ; rdfs:range xsd:string .
 gs:jsonKey a owl:DatatypeProperty ; rdfs:domain gs:ResponseField ; rdfs:range xsd:string .
 gs:slotKey a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:string .
 gs:coverageCode a owl:DatatypeProperty ; rdfs:domain gs:CoverageType ; rdfs:range xsd:string .
@@ -158,9 +293,17 @@ gs:sessionCode a owl:DatatypeProperty ; rdfs:domain gs:TestSession ; rdfs:range 
 gs:sessionCaseType a owl:DatatypeProperty ; rdfs:domain gs:TestSession ; rdfs:range xsd:string .
 gs:testId a owl:DatatypeProperty ; rdfs:domain gs:TestTurn ; rdfs:range xsd:string .
 gs:turnOrder a owl:DatatypeProperty ; rdfs:domain gs:TestTurn ; rdfs:range xsd:integer .
-gs:verificationPassed a owl:DatatypeProperty ; rdfs:domain gs:TestTurn ; rdfs:range xsd:boolean .
-gs:mockContext a owl:DatatypeProperty ; rdfs:domain gs:TestTurn ; rdfs:range xsd:string .
-gs:conversationHistory a owl:DatatypeProperty ; rdfs:domain gs:TestTurn ; rdfs:range xsd:string .
+gs:slotValue a owl:DatatypeProperty ; rdfs:range xsd:string .
+gs:allowedValue a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:string ;
+    rdfs:comment "슬롯이 가질 수 있는 값의 전체 목록. 답변 분기가 모든 경우를 다루는지 확인하는 데 쓴다."@ko .
+gs:attemptCount a owl:DatatypeProperty ; rdfs:domain gs:ContextItem ; rdfs:range xsd:integer .
+gs:carriesOverOnSwitch a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "대상이 바뀌어 새 세션 DAG로 넘어갈 때 값을 유지하는지."@ko .
+gs:policyCode a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
+gs:policyVersion a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
+gs:isRequired a owl:DatatypeProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range xsd:boolean .
+gs:askAction a owl:DatatypeProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range xsd:string .
+gs:maxAttempts a owl:DatatypeProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range xsd:integer .
 
 gs:windowLabel a owl:DatatypeProperty ; rdfs:domain gs:ConfidenceSnapshot ; rdfs:range xsd:string .
 gs:sampleCount a owl:DatatypeProperty ; rdfs:range xsd:integer .

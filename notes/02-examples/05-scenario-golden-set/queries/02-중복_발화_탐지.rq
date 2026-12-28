@@ -1,6 +1,6 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 동일한 고객 발화(gs:text)가 서로 다른 Utterance에 중복 등록되었는지 탐지
+# 동일한 사용자 발화(gs:text)가 서로 다른 Utterance에 중복 등록되었는지 탐지
 # 주의: @ko 언어 태그와 xsd:string이 섞여 있으면 SPARQL은 두 값을 다르다고 보므로 SHACL xsd:string 강제가 선행되어야 함
 
 SELECT ?u1 ?u2 ?text

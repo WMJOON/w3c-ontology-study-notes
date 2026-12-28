@@ -1,5 +1,6 @@
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix gs:  <https://example.org/ontology/golden-set#> .
 
 # ==============================================================================
@@ -18,8 +19,38 @@ gs:UtteranceShape a sh:NodeShape ;
     sh:property [
         sh:path gs:hasIntent ;
         sh:class gs:Intent ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path gs:origin ;
+        sh:in ( "사용자 요청"^^xsd:string "대화 중 대답"^^xsd:string ) ;
         sh:minCount 1 ;
-        sh:message "질문(Utterance)은 반드시 의도(Intent)를 거쳐 시나리오로 이어야 합니다."@ko ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "사용자 요청은 반드시 의도(hasIntent)를 가져야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:origin ?origin .
+                FILTER(STR(?origin) = "사용자 요청")
+                FILTER NOT EXISTS { $this gs:hasIntent ?intent . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "정답은 발화(Utterance)에 둘 수 없습니다. 같은 발화도 컨텍스트에 따라 정답이 다르므로 턴(TestTurn)에 두어야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this ?p ?o .
+                FILTER(?p IN (gs:targetBranch, gs:expectedAction, gs:idealResponse, gs:mustInclude, gs:mustNotInclude))
+            }
+        """ ;
     ] .
 
 # ==============================================================================
@@ -48,6 +79,12 @@ gs:ScenarioBranchShape a sh:NodeShape ;
         sh:message "응답 범위(hasZone)는 White, Gray, Red 중 하나여야 합니다."@ko ;
     ] ;
     sh:property [
+        sh:path gs:expectedAction ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path gs:idealResponse ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
@@ -63,16 +100,16 @@ gs:ScenarioBranchShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:message "ScenarioBranch는 금지 지시문(mustNotInclude)을 반드시 가져야 합니다."@ko ;
     ] ;
-    # 규칙 A: Red 존이면 반드시 상담원 연결(handoffToHuman true)
+    # 규칙 A: Red 존이면 반드시 Escalation(isEscalation true)
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Red 존 분기는 반드시 상담원 연결(gs:handoffToHuman true)이어야 합니다."@ko ;
+        sh:message "Red 존 분기는 반드시 Escalation(gs:isEscalation true)이어야 합니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
                 $this gs:hasZone gs:Red .
-                FILTER NOT EXISTS { $this gs:handoffToHuman true . }
+                FILTER NOT EXISTS { $this gs:isEscalation true . }
             }
         """ ;
     ] .
@@ -96,32 +133,52 @@ gs:TestTurnShape a sh:NodeShape ;
         sh:maxInclusive 10 ;
         sh:message "AI 답변 턴 번호는 1~10 사이여야 합니다."@ko ;
     ] ;
-    # 규칙 B: 본인 확인이 필요한 조회를 쓰는 분기인데 verificationPassed = false 면 위반!
+    sh:property [
+        sh:path [ sh:inversePath gs:nextTurn ] ;
+        sh:maxCount 1 ;
+        sh:message "선행 턴은 하나여야 합니다. 둘 이상이면 넘겨받는 컨텍스트가 하나로 정해지지 않습니다."@ko ;
+    ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "본인 확인 통과 전(verificationPassed false)에는 본인 확인이 필요한 조회 분기나 조회값을 노출할 수 없습니다."@ko ;
+        sh:message "의도가 없는 대답은 의도를 이어받을 앞 턴이 있어야 합니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
-                $this gs:verificationPassed false ;
-                      gs:targetBranch ?br .
-                ?br gs:callsLookup ?lk .
-                ?lk gs:needsVerification true .
+                $this gs:usesUtterance ?u .
+                FILTER NOT EXISTS { $this (^gs:nextTurn)*/gs:usesUtterance/gs:hasIntent ?intent . }
             }
         """ ;
     ] ;
-    # 규칙 C: 상담원 연결(handoffToHuman true) 턴 뒤에는 후속 챗봇 턴(nextTurn) 금지
+    # 규칙 B: 도구는 누구를 위한 호출인지(확인된 userId) 정해진 뒤에만 쓴다
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "상담원 연결(handoffToHuman true)로 끝나는 턴 뒤에는 후속 챗봇 턴(nextTurn)을 둘 수 없습니다."@ko ;
+        sh:message "User를 확인(본인 확인 또는 위임 검증)하기 전에는 도구를 쓰는 분기로 갈 수 없습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT DISTINCT $this
+            WHERE {
+                $this gs:targetBranch/gs:usesTool ?tool .
+                FILTER NOT EXISTS {
+                    { $this (^gs:nextTurn)*/gs:addsContext ?item . }
+                    UNION { $this gs:inSession/gs:initialContext ?item . }
+                    UNION { $this gs:inSession/^gs:switchesTargetTo/^gs:inSession/gs:addsContext ?item . }
+                    ?item gs:slotStatus gs:Filled ; gs:onSlot/gs:identifiesUser true .
+                }
+            }
+        """ ;
+    ] ;
+    # 규칙 C: Escalation(isEscalation true) 턴 뒤에는 후속 Agent 턴(nextTurn) 금지
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Escalation(isEscalation true)로 끝나는 턴 뒤에는 후속 Agent 턴(nextTurn)을 둘 수 없습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this ?next
             WHERE {
                 $this gs:targetBranch ?br ;
                       gs:nextTurn ?next .
-                ?br gs:handoffToHuman true .
+                ?br gs:isEscalation true .
             }
         """ ;
     ] ;
@@ -163,6 +220,362 @@ gs:CandidateIntentShape a sh:NodeShape ;
                 $this gs:reviewStatus ?st .
                 FILTER(STR(?st) = "approved")
                 FILTER NOT EXISTS { $this gs:reviewedBy ?reviewer . }
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# 5. 슬롯 · 컨텍스트 항목 — 값의 출처에 따라 채우는 방법이 정해진다
+# ==============================================================================
+
+gs:ContextSlotShape a sh:NodeShape ;
+    sh:targetClass gs:ContextSlot ;
+    sh:property [ sh:path gs:slotKey ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:carriesOverOnSwitch ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gs:valueSource ;
+        sh:in ( gs:UserKnown gs:SystemKnown ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "슬롯은 사용자만 아는 값(UserKnown)과 시스템이 아는 값(SystemKnown) 중 하나여야 합니다."@ko ;
+    ] ;
+    sh:xone (
+        [ sh:property [ sh:path gs:valueSource ; sh:hasValue gs:SystemKnown ] ;
+          sh:property [ sh:path gs:filledByTool ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path gs:valueSource ; sh:hasValue gs:UserKnown ] ;
+          sh:property [ sh:path gs:filledByTool ; sh:maxCount 0 ] ]
+    ) ;
+    sh:message "시스템이 아는 값만 도구(filledByTool)을 하나 가져야 합니다."@ko .
+
+gs:ContextItemShape a sh:NodeShape ;
+    sh:targetObjectsOf gs:addsContext , gs:initialContext ;
+    sh:property [ sh:path gs:onSlot ; sh:class gs:ContextSlot ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:slotStatus ; sh:in ( gs:Filled gs:ConfirmedAbsent gs:FillFailed ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:contextOrigin ; sh:in ( gs:FromUtterance gs:FromContext gs:FromTool gs:FromFixture gs:FromDelegation gs:FromElicitation ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "확보(Filled) 상태에만 값(slotValue)이 있어야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:slotStatus ?st .
+                FILTER( (?st = gs:Filled && NOT EXISTS { $this gs:slotValue ?v })
+                     || (?st != gs:Filled && EXISTS { $this gs:slotValue ?v2 }) )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "슬롯에 선언한 값 목록(allowedValue)에 없는 값입니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:slotValue ?v ; gs:onSlot ?slot .
+                FILTER EXISTS { ?slot gs:allowedValue ?any . }
+                FILTER NOT EXISTS { ?slot gs:allowedValue ?ok . FILTER(STR(?ok) = STR(?v)) }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "시스템이 아는 값은 발화에서, 사용자만 아는 값은 조회에서 채울 수 없습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:contextOrigin ?origin ; gs:onSlot/gs:valueSource ?source .
+                FILTER( (?source = gs:SystemKnown && ?origin IN (gs:FromUtterance, gs:FromContext))
+                     || (?source = gs:UserKnown && ?origin = gs:FromTool) )
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# 6. 정책 — 필수 여부와, 비었을 때·못 채웠을 때 갈 분기
+# ==============================================================================
+
+gs:IntentPolicyShape a sh:NodeShape ;
+    sh:targetClass gs:Intent ;
+    sh:property [
+        sh:path [ sh:inversePath gs:forIntent ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "의도마다 현행 정책(Policy)이 정확히 하나 있어야 합니다."@ko ;
+    ] .
+
+gs:PolicyShape a sh:NodeShape ;
+    sh:targetClass gs:Policy ;
+    sh:property [ sh:path gs:policyCode ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:executedBy ; sh:class prov:SoftwareAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "바로 Escalation하는 정책은 실행하는 SoftwareAgent에게 허용되지 않은 목표 도구(goalTool)를 근거로 가져야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:escalationBranch ?b ; gs:executedBy ?agent .
+                FILTER NOT EXISTS {
+                    $this gs:goalTool ?tool .
+                    FILTER( EXISTS { ?agent gs:memberOf?/gs:hasPermission ?deny . ?deny gs:onTool ?tool ; gs:decision gs:Deny . }
+                         || NOT EXISTS { ?agent gs:memberOf?/gs:hasPermission ?allow . ?allow gs:onTool ?tool ; gs:decision gs:Allow . } )
+                }
+            }
+        """ ;
+    ] ;
+    sh:property [ sh:path gs:policyVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:xone (
+        [ sh:property [ sh:path gs:escalationBranch ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path gs:hasRequirement ; sh:minCount 1 ] ;
+          sh:property [ sh:path gs:answerBranch ; sh:minCount 1 ] ;
+          sh:property [ sh:path gs:elicitBranch ; sh:minCount 1 ; sh:maxCount 1 ] ;
+          sh:property [ sh:path gs:elicitAction ; sh:minCount 1 ; sh:maxCount 1 ] ;
+          sh:property [ sh:path gs:noConsentBranch ; sh:minCount 1 ; sh:maxCount 1 ] ;
+          sh:property [ sh:path gs:undelegatedBranch ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    ) ;
+    sh:message "정책은 Escalation(escalationBranch)이거나, 슬롯 요구·답변·동의(Elicitation)·위임 미확인 분기를 가져야 합니다."@ko .
+
+gs:SlotRequirementShape a sh:NodeShape ;
+    sh:targetClass gs:SlotRequirement ;
+    sh:property [ sh:path gs:onSlot ; sh:class gs:ContextSlot ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:isRequired ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "묻는 분기(askBranch)는 '사용자만 아는 값 + 필수'에만, 그리고 반드시 두어야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:isRequired ?req ; gs:onSlot/gs:valueSource ?source .
+                BIND((?req = true && ?source = gs:UserKnown) AS ?mustAsk)
+                FILTER( (?mustAsk && NOT EXISTS { $this gs:askBranch ?b ; gs:askAction ?a ; gs:maxAttempts ?m })
+                     || (!?mustAsk && EXISTS { $this gs:askBranch ?b2 }) )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "값 없음 분기(absentBranch)는 '시스템이 아는 값 + 필수'에만 둘 수 있습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:absentBranch ?b ; gs:isRequired ?req ; gs:onSlot/gs:valueSource ?source .
+                FILTER(?req = false || ?source = gs:UserKnown)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "필수 슬롯은 끝내 못 채웠을 때 갈 분기(failedBranch)를 가져야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:isRequired true .
+                FILTER NOT EXISTS { $this gs:failedBranch ?b . }
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# 7. 주체와 권한 — 권한은 Agent(Person · SoftwareAgent)나 Group에 붙인다
+# ==============================================================================
+
+gs:AgentShape a sh:NodeShape ;
+    sh:targetClass prov:Agent ;
+    sh:xone ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ] ) ;
+    sh:message "Agent는 Person과 SoftwareAgent 중 하나여야 합니다."@ko .
+
+gs:PersonShape a sh:NodeShape ;
+    sh:targetClass prov:Person ;
+    sh:property [ sh:path gs:userId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Person은 userId를 하나 가져야 합니다."@ko ] .
+
+gs:SoftwareAgentShape a sh:NodeShape ;
+    sh:targetClass prov:SoftwareAgent ;
+    sh:property [ sh:path gs:softwareAgentId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "SoftwareAgent는 softwareAgentId를 하나 가져야 합니다."@ko ] .
+
+gs:UniqueAgentIdShape a sh:NodeShape ;
+    sh:targetSubjectsOf gs:userId , gs:softwareAgentId ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Agent의 ID는 서로 달라야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:userId|gs:softwareAgentId ?id .
+                ?other gs:userId|gs:softwareAgentId ?id .
+                FILTER(?other != $this)
+            }
+        """ ;
+    ] .
+
+gs:GroupShape a sh:NodeShape ;
+    sh:targetClass gs:Group ;
+    sh:property [ sh:path gs:groupId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:memberOf ; sh:maxCount 0 ;
+        sh:message "Group 안에 Group을 넣을 수 없습니다."@ko ] .
+
+gs:PermissionHolderShape a sh:NodeShape ;
+    sh:targetSubjectsOf gs:hasPermission ;
+    sh:or ( [ sh:class prov:Agent ] [ sh:class gs:Group ] ) ;
+    sh:message "권한은 Agent나 Group에만 붙일 수 있습니다."@ko .
+
+gs:PermissionShape a sh:NodeShape ;
+    sh:targetClass gs:Permission ;
+    sh:property [ sh:path gs:decision ; sh:in ( gs:Allow gs:Deny ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:onTool ; sh:class gs:Tool ; sh:minCount 1 ] ;
+    sh:property [ sh:path gs:elicitsWhenDelegated ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath gs:hasPermission ] ; sh:minCount 1 ;
+        sh:message "어느 Agent나 Group에도 붙지 않은 권한입니다."@ko ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "입력값의 범위는 checksInput과 inputWithin을 함께 적어야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:decision ?d .
+                FILTER( EXISTS { $this gs:checksInput ?a } != EXISTS { $this gs:inputWithin ?b } )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "금지(Deny)에는 조건을 붙이지 않습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:decision gs:Deny ; gs:checksInput|gs:elicitsWhenDelegated ?c .
+            }
+        """ ;
+    ] .
+
+gs:ToolShape a sh:NodeShape ;
+    sh:targetClass gs:Tool ;
+    sh:property [ sh:path gs:effect ; sh:in ( gs:Read gs:Write ) ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+gs:AuthorizedBranchShape a sh:NodeShape ;
+    sh:targetSubjectsOf gs:usesTool ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "실행하는 SoftwareAgent에게 허용되지 않은 도구를 쓰는 분기입니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT DISTINCT $this
+            WHERE {
+                $this gs:usesTool ?tool ;
+                      gs:belongsToScenario/^gs:handledByScenario/^gs:forIntent/gs:executedBy ?agent .
+                FILTER( EXISTS { ?agent gs:memberOf?/gs:hasPermission ?deny . ?deny gs:onTool ?tool ; gs:decision gs:Deny . }
+                     || NOT EXISTS { ?agent gs:memberOf?/gs:hasPermission ?allow . ?allow gs:onTool ?tool ; gs:decision gs:Allow . } )
+            }
+        """ ;
+    ] .
+
+# ==============================================================================
+# 8. 세션의 요청자 — User가 직접 요청하거나, Personal Agent가 대신 요청한다
+# ==============================================================================
+
+gs:SessionUserShape a sh:NodeShape ;
+    sh:targetClass gs:TestSession ;
+    sh:property [ sh:path gs:requestedBy ; sh:class prov:Person ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "세션마다 요청하는 User(requestedBy)가 하나 있어야 합니다."@ko ] ;
+    sh:property [ sh:path gs:requestedVia ; sh:class prov:SoftwareAgent ; sh:maxCount 1 ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Personal Agent는 자신에게 위임한 User(actsFor)만 대신할 수 있습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:requestedVia ?pa ; gs:requestedBy ?user .
+                FILTER NOT EXISTS { ?pa gs:actsFor ?user . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "대상을 바꿔 이어지는 세션은 요청자가 같아야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:switchesTargetTo ?next ; gs:requestedBy ?user .
+                ?next gs:requestedBy ?other .
+                OPTIONAL { $this gs:requestedVia ?pa }
+                OPTIONAL { ?next gs:requestedVia ?nextPa }
+                FILTER(?other != ?user || COALESCE(?pa, "") != COALESCE(?nextPa, ""))
+            }
+        """ ;
+    ] .
+
+gs:VerifiedUserShape a sh:NodeShape ;
+    sh:targetSubjectsOf gs:addsContext , gs:initialContext ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "확인된 userId가 세션의 User(requestedBy)와 다릅니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this (gs:addsContext|gs:initialContext) ?item .
+                ?item gs:onSlot/gs:identifiesUser true ; gs:slotValue ?value .
+                { $this gs:inSession/gs:requestedBy/gs:userId ?id } UNION { $this gs:requestedBy/gs:userId ?id }
+                FILTER(STR(?value) != STR(?id))
+            }
+        """ ;
+    ] .
+
+gs:IdentityOriginShape a sh:NodeShape ;
+    sh:targetSubjectsOf gs:addsContext , gs:initialContext ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Personal Agent를 거친 세션의 userId는 검증된 위임 정보(FromDelegation)로만, 직접 요청한 세션은 그 밖의 경로로만 채웁니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this (gs:addsContext|gs:initialContext) ?item .
+                ?item gs:onSlot/gs:identifiesUser true ; gs:contextOrigin ?origin .
+                BIND(EXISTS { $this gs:inSession?/gs:requestedVia ?pa } AS ?delegated)
+                FILTER(?delegated != (?origin = gs:FromDelegation))
+            }
+        """ ;
+    ] .
+
+gs:ConsentShape a sh:NodeShape ;
+    sh:targetObjectsOf gs:addsContext , gs:initialContext ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "동의는 User가 Elicitation에 직접 답한 값(FromElicitation)으로만 채웁니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:onSlot ?slot ; gs:contextOrigin ?origin .
+                BIND(EXISTS { ?slot gs:recordsConsent true } AS ?consent)
+                FILTER(?consent != (?origin = gs:FromElicitation))
+            }
+        """ ;
+    ] .
+
+gs:ElicitationAnswerShape a sh:NodeShape ;
+    sh:targetClass gs:TestTurn ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Elicitation 응답은 동의를 물은 턴(elicitBranch) 바로 다음에만 올 수 있습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:addsContext/gs:contextOrigin gs:FromElicitation .
+                FILTER NOT EXISTS { $this ^gs:nextTurn/gs:targetBranch/^gs:elicitBranch ?policy . }
             }
         """ ;
     ] .

@@ -7,10 +7,10 @@ SELECT ?branchCode ?lookupPath ?missingPrevPath
 WHERE {
     ?br a gs:ScenarioBranch ;
         gs:branchCode ?branchCode ;
-        gs:callsLookup ?lk .
-    ?lk gs:precededByLookup ?prev ;
+        gs:usesTool ?lk .
+    ?lk gs:precededByTool ?prev ;
         gs:endpointPath ?lookupPath .
     ?prev gs:endpointPath ?missingPrevPath .
-    FILTER NOT EXISTS { ?br gs:callsLookup ?prev . }
+    FILTER NOT EXISTS { ?br gs:usesTool ?prev . }
 }
 ORDER BY ?branchCode

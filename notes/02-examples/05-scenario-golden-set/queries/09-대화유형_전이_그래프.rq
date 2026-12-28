@@ -1,0 +1,12 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 개별 세션(DAG)의 턴 전이를 분기 단위로 모아 전체 대화 유형 그래프의 엣지로 투영한다.
+
+SELECT ?fromBranch ?toBranch (COUNT(*) AS ?turnPairs)
+WHERE {
+    ?t1 gs:nextTurn ?t2 ;
+        gs:targetBranch/gs:branchCode ?fromBranch .
+    ?t2 gs:targetBranch/gs:branchCode ?toBranch .
+}
+GROUP BY ?fromBranch ?toBranch
+ORDER BY ?fromBranch ?toBranch
