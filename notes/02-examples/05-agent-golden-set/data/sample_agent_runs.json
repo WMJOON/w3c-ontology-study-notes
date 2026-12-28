@@ -351,5 +351,35 @@
       "ctx.order_candidates": { "origin": "FromTool", "tool": "LookupOrder" }
     },
     "response": "최근 주문이 2건 확인돼요. 1) 무선 키보드(ORD-1001), 2) 노트북 거치대(ORD-1002) 중 어느 주문의 배송을 확인해 드릴까요?"
+  },
+  {
+    "test_id": "SES-04/T1",
+    "label": "오류 10 — 첨부 파일(FromAttachment)만 믿고 LookupShipment 없이 배송 상태 단정",
+    "expect_pass": false,
+    "expect_failed_axes": ["evidence", "tools"],
+    "steps": [
+      {
+        "step": "call_tool",
+        "tool": "LookupOrder",
+        "software_agent_id": "AGENT-001",
+        "requested_via": null,
+        "on_behalf_of": "USER-001",
+        "input": { "ctx.order_id": "ORD-1001" },
+        "output": { "ctx.tracking_number": { "status": "Filled", "value": "TRK-1001" } }
+      },
+      { "step": "answer", "branch": "WF-01-DELIVERED" }
+    ],
+    "state": {
+      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_id": "ORD-1001",
+      "ctx.shipment_stage": "배송 완료",
+      "ctx.tracking_number": "TRK-1001",
+      "ctx.user_id": "USER-001"
+    },
+    "evidence": {
+      "ctx.tracking_number": { "origin": "FromTool", "tool": "LookupOrder" },
+      "ctx.shipment_stage": { "origin": "FromAttachment", "artifact": "receipt_ord1002.pdf" }
+    },
+    "response": "첨부하신 파일 기준으로 운송장 TRK-1001은 배송 완료로 확인돼요."
   }
 ]

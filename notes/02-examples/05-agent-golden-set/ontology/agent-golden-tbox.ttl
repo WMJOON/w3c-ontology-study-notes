@@ -15,6 +15,16 @@
 # 1. 질문 -> 의도 -> 워크플로 -> 실행 분기 (4계층 분리, MSO Workflow/Execution 정렬)
 # ==============================================================================
 
+gs:Message a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "입력 메시지 (Message)"@ko ;
+    rdfs:comment "세션에 주입되는 메시지 단위. 발화(hasUtterance, 0..1), 첨부 파일(hasAttachment, 0..N), 발신 주체(sentBy, 1 prov:Agent)를 가진다. 텍스트 없이 파일만 전달하거나 여러 파일을 첨부하는 경우도 표현한다."@ko .
+
+gs:Artifact a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "첨부 산출물 (Artifact)"@ko ;
+    rdfs:comment "메시지에 첨부되는 파일·문서·이미지(MSO wf:Artifact 정렬). 첨부에서 추출한 정보는 FromAttachment 출처로 기록하며, 검증된 시스템 사실이나 본인 확인을 대체하지 않는다."@ko .
+
 gs:Utterance a owl:Class ;
     rdfs:label "사용자 발화"@ko ;
     rdfs:comment "실제 사용자 요청 또는 대화 중 대답('2번이요', '(본인 확인 양식 입력)'). 사용자 요청은 반드시 Intent를 가진다. 짧은 대답은 앞 대화에 따라 뜻이 달라지므로 Intent를 적지 않고 앞 턴의 의도를 이어받는다. 정답은 발화가 아니라 턴에 둔다."@ko .
@@ -149,6 +159,8 @@ gs:ContextOrigin a owl:Class ;
     rdfs:label "근거(Evidence) 출처"@ko ;
     rdfs:comment "컨텍스트 항목의 값이 어디서 왔는지(출처). 슬롯마다 허용하는 출처(allowedOrigin)가 정해져 있으며, 허용되지 않은 출처로 값을 채우면 SHACL이 차단한다."@ko .
 gs:FromUtterance a gs:ContextOrigin ; rdfs:label "사용자 발화에서 읽음"@ko .
+gs:FromAttachment a gs:ContextOrigin ; rdfs:label "첨부 파일(Artifact)에서 추출함"@ko ;
+    rdfs:comment "사용자가 첨부한 영수증·스크린샷 등 자료에서 추출한 값. 단서(Hint)로 쓸 수 있으나, 검증된 시스템 사실(SystemKnown)이나 본인 확인(FromVerification)을 대체할 수 없다."@ko .
 gs:FromVerification a gs:ContextOrigin ; rdfs:label "검증된 본인 확인 양식·인증 시스템에서 확인함"@ko ;
     rdfs:comment "사용자가 말로 적은 ID(FromUtterance)와 구분한다. 직접 요청의 userId는 이 출처로만 채운다."@ko .
 gs:FromContext a gs:ContextOrigin ; rdfs:label "앞에서 확보한 근거(Evidence)로 정함"@ko ;
@@ -225,6 +237,10 @@ gs:returnsField a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:Respo
 gs:usesField a owl:ObjectProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range gs:ResponseField .
 
 gs:inSession a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:TestSession .
+gs:hasMessage a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:Message .
+gs:hasUtterance a owl:ObjectProperty ; rdfs:domain gs:Message ; rdfs:range gs:Utterance .
+gs:hasAttachment a owl:ObjectProperty ; rdfs:domain gs:Message ; rdfs:range gs:Artifact .
+gs:sentBy a owl:ObjectProperty ; rdfs:domain gs:Message ; rdfs:range prov:Agent .
 gs:usesUtterance a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:Utterance .
 gs:targetBranch a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ExecutionBranch .
 gs:targetEntity a owl:ObjectProperty ; rdfs:range gs:TargetEntity .
@@ -240,6 +256,8 @@ gs:allowedOrigin a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range 
     rdfs:comment "이 슬롯에 값을 채울 때 허용되는 근거(Evidence) 출처. 출처 적합성 검증의 정본이다."@ko .
 gs:evidenceTool a owl:ObjectProperty ; rdfs:domain gs:ContextItem ; rdfs:range gs:Tool ;
     rdfs:comment "FromTool 출처일 때 값을 실제로 반환한 도구. 슬롯의 filledByTool과 일치해야 한다."@ko .
+gs:evidenceArtifact a owl:ObjectProperty ; rdfs:domain gs:ContextItem ; rdfs:range gs:Artifact ;
+    rdfs:comment "FromAttachment 출처일 때 값을 추출한 첨부 산출물(Artifact)."@ko .
 gs:valueSource a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ValueSource .
 gs:filledByTool a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:Tool .
 gs:precededBySlot a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range gs:ContextSlot .
@@ -327,6 +345,8 @@ gs:identifiesUser a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:ran
     rdfs:comment "확인된 userId를 담는 슬롯이면 true. 본인 확인을 통과하거나 위임 정보를 검증해야만 채운다."@ko .
 
 gs:text a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
+gs:artifactName a owl:DatatypeProperty ; rdfs:domain gs:Artifact ; rdfs:range xsd:string .
+gs:mediaType a owl:DatatypeProperty ; rdfs:domain gs:Artifact ; rdfs:range xsd:string .
 gs:origin a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
 gs:intentCode a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
 gs:category a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .

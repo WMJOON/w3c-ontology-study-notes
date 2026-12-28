@@ -4,8 +4,44 @@
 @prefix gs:  <https://example.org/ontology/golden-set#> .
 
 # ==============================================================================
-# 1. Utterance 품질 게이트 — xsd:string 통일 및 Intent 경유 필수
+# 1. Message · Artifact · Utterance 품질 게이트 — xsd:string 통일 및 Intent 경유 필수
 # ==============================================================================
+
+gs:MessageShape a sh:NodeShape ;
+    sh:targetClass gs:Message ;
+    sh:property [
+        sh:path gs:sentBy ;
+        sh:class prov:Agent ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Message는 발신 주체(sentBy, prov:Agent)를 정확히 하나 가져야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path gs:hasUtterance ;
+        sh:class gs:Utterance ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path gs:hasAttachment ;
+        sh:class gs:Artifact ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Message는 발화(hasUtterance)와 첨부(hasAttachment) 중 하나 이상을 가져야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                FILTER NOT EXISTS { $this gs:hasUtterance ?u . }
+                FILTER NOT EXISTS { $this gs:hasAttachment ?a . }
+            }
+        """ ;
+    ] .
+
+gs:ArtifactShape a sh:NodeShape ;
+    sh:targetClass gs:Artifact ;
+    sh:property [ sh:path gs:artifactName ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:mediaType ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
 
 gs:UtteranceShape a sh:NodeShape ;
     sh:targetClass gs:Utterance ;
@@ -146,8 +182,8 @@ gs:TestTurnShape a sh:NodeShape ;
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
-                $this gs:usesUtterance ?u .
-                FILTER NOT EXISTS { $this (^gs:nextTurn)*/gs:usesUtterance/gs:hasIntent ?intent . }
+                $this (gs:usesUtterance|gs:hasMessage/gs:hasUtterance) ?u .
+                FILTER NOT EXISTS { $this (^gs:nextTurn)*/(gs:usesUtterance|gs:hasMessage/gs:hasUtterance)/gs:hasIntent ?intent . }
             }
         """ ;
     ] ;
@@ -258,8 +294,9 @@ gs:ContextItemShape a sh:NodeShape ;
     sh:targetObjectsOf gs:addsContext , gs:initialContext ;
     sh:property [ sh:path gs:onSlot ; sh:class gs:ContextSlot ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path gs:slotStatus ; sh:in ( gs:Filled gs:ConfirmedAbsent gs:FillFailed ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path gs:contextOrigin ; sh:in ( gs:FromUtterance gs:FromVerification gs:FromContext gs:FromTool gs:FromFixture gs:FromDelegation gs:FromElicitation ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:contextOrigin ; sh:in ( gs:FromUtterance gs:FromAttachment gs:FromVerification gs:FromContext gs:FromTool gs:FromFixture gs:FromDelegation gs:FromElicitation ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path gs:evidenceTool ; sh:class gs:Tool ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:evidenceArtifact ; sh:class gs:Artifact ; sh:maxCount 1 ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "확보(Filled) 상태에만 값(slotValue)이 있어야 합니다."@ko ;
@@ -312,13 +349,25 @@ gs:ContextItemShape a sh:NodeShape ;
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "시스템이 아는 값은 발화에서, 사용자만 아는 값은 조회에서 채울 수 없습니다."@ko ;
+        sh:message "FromAttachment 근거는 반드시 첨부 산출물(evidenceArtifact)을 가리켜야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:contextOrigin gs:FromAttachment .
+                FILTER NOT EXISTS { $this gs:evidenceArtifact ?art . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "시스템이 아는 값은 발화·첨부에서, 사용자만 아는 값은 조회에서 채울 수 없습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
                 $this gs:contextOrigin ?origin ; gs:onSlot/gs:valueSource ?source .
-                FILTER( (?source = gs:SystemKnown && ?origin IN (gs:FromUtterance, gs:FromContext, gs:FromVerification))
+                FILTER( (?source = gs:SystemKnown && ?origin IN (gs:FromUtterance, gs:FromAttachment, gs:FromContext, gs:FromVerification))
                      || (?source = gs:UserKnown && ?origin = gs:FromTool) )
             }
         """ ;

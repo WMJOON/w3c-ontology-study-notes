@@ -583,11 +583,12 @@ ex:Slot_ExpectedDate a gs:ContextSlot ;
     gs:precededBySlot ex:Slot_TrackingNumber ;
     gs:carriesOverOnSwitch false .
 
-# 사용자가 먼저 말한 상품 이름. 묻지 않지만, 말했다면 주문을 정하는 데 쓴다.
+# 사용자가 먼저 말한 상품 이름 또는 첨부 파일(영수증 등)에서 추출한 주문 단서.
+# 묻지 않지만, 확보되면 본인 확인 후 주문 목록과 대조해 주문을 정하는 데 쓴다.
 ex:Slot_OrderHint a gs:ContextSlot ;
     gs:slotKey "ctx.order_hint"^^xsd:string ;
     gs:valueSource gs:UserKnown ;
-    gs:allowedOrigin gs:FromUtterance , gs:FromFixture ;
+    gs:allowedOrigin gs:FromUtterance , gs:FromAttachment , gs:FromFixture ;
     gs:carriesOverOnSwitch false .
 
 # 대화 중 User가 Elicitation UI에서 바꾼 위임 선택. Personal Agent 발화로는 채우지 않는다.
@@ -656,6 +657,7 @@ ex:COV-WRITE-CONFIRM   a gs:CoverageType ; gs:coverageCode "write:per_action_app
 ex:COV-WRITE-REJECT    a gs:CoverageType ; gs:coverageCode "write:approval_rejected"^^xsd:string .
 ex:COV-WRITE-IDEMPOTENT a gs:CoverageType ; gs:coverageCode "write:idempotency_dedup"^^xsd:string .
 ex:COV-WRITE-ROLLBACK  a gs:CoverageType ; gs:coverageCode "write:compensating_rollback"^^xsd:string .
+ex:COV-ATTACH-EVIDENCE a gs:CoverageType ; gs:coverageCode "evidence:from_attachment_hint"^^xsd:string .
 ex:COV-RED-CANCEL      a gs:CoverageType ; gs:coverageCode "zone:red_cancel_escalation"^^xsd:string .
 
 # ==============================================================================
@@ -2266,6 +2268,54 @@ ex:SES-49-T1 a gs:TestTurn ;
     gs:expectedAction "LookupOrder -> escalate"^^xsd:string ;
     gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:FillFailed ; gs:contextOrigin gs:FromTool ] ;
     gs:coversType ex:COV-ORDER-FAIL .
+
+# 세션 50 (ATTACH-HINT: Message에 영수증 Artifact를 첨부 -> FromAttachment로 단서만 추출, 본인 확인과 시스템 조회는 여전히 필수)
+ex:ART-RECEIPT-1002 a gs:Artifact ;
+    gs:artifactName "receipt_ord1002.pdf"^^xsd:string ;
+    gs:mediaType "application/pdf"^^xsd:string ;
+    rdfs:label "주문 ORD-1002 영수증 첨부 파일"@ko .
+
+ex:MSG-50-T1 a gs:Message ;
+    gs:sentBy ex:USER-001 ;
+    gs:hasUtterance ex:UTT-01 ;
+    gs:hasAttachment ex:ART-RECEIPT-1002 .
+
+ex:SES-50 a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:sessionCode "SES-50"^^xsd:string ;
+    gs:sessionCaseType "ATTACH-HINT"^^xsd:string ;
+    gs:targetEntity ex:Order_A .
+
+ex:SES-50-T1 a gs:TestTurn ;
+    gs:inSession ex:SES-50 ;
+    gs:testId "SES-50/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_A ;
+    gs:hasMessage ex:MSG-50-T1 ;
+    gs:targetBranch ex:BR-DELIV-VERIFY ;
+    gs:addsContext [
+        gs:onSlot ex:Slot_OrderHint ; gs:slotStatus gs:Filled ;
+        gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromAttachment ;
+        gs:evidenceArtifact ex:ART-RECEIPT-1002
+    ] ;
+    gs:nextTurn ex:SES-50-T2 ;
+    gs:coversType ex:COV-ATTACH-EVIDENCE .
+
+ex:SES-50-T2 a gs:TestTurn ;
+    gs:inSession ex:SES-50 ;
+    gs:testId "SES-50/T2"^^xsd:string ;
+    gs:turnOrder 2 ;
+    gs:targetEntity ex:Order_A ;
+    gs:usesUtterance ex:UTT-02 ;
+    gs:targetBranch ex:BR-DELIV-PARTIAL ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromVerification ] ,
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ; gs:slotValue "배송 중"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] ;
+    gs:coversType ex:COV-GRAY-PARTIAL .
 
 # ==============================================================================
 # 7. 운영 Confidence 분포 스냅샷 (W48 -> W49) 및 CandidateIntent

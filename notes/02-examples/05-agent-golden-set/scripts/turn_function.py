@@ -96,12 +96,33 @@ def read_items(g: Graph, subject: URIRef, prop: URIRef) -> Context:
     return items
 
 
+def utterance_of(g: Graph, turn: URIRef) -> URIRef | None:
+    """턴의 발화(Utterance). 직접 usesUtterance 또는 Message/hasUtterance에서 읽는다."""
+    utt = g.value(turn, GS.usesUtterance)
+    if utt is not None:
+        return utt
+    msg = g.value(turn, GS.hasMessage)
+    return g.value(msg, GS.hasUtterance) if msg is not None else None
+
+
+def attachments_of(g: Graph, turn: URIRef) -> list[dict[str, str]]:
+    """턴의 Message에 첨부된 산출물(Artifact) 목록."""
+    msg = g.value(turn, GS.hasMessage)
+    if msg is None:
+        return []
+    return sorted(
+        [{"name": str(g.value(a, GS.artifactName)), "media_type": str(g.value(a, GS.mediaType))} for a in g.objects(msg, GS.hasAttachment)],
+        key=lambda x: x["name"],
+    )
+
+
 def intent_of(g: Graph, turn: URIRef) -> URIRef:
     """발화에 의도가 없으면(대화 중 대답) 앞 턴의 의도를 이어받는다."""
     seen: set[URIRef] = set()
     while turn is not None and turn not in seen:
         seen.add(turn)
-        intent = g.value(g.value(turn, GS.usesUtterance), GS.hasIntent)
+        utt = utterance_of(g, turn)
+        intent = g.value(utt, GS.hasIntent) if utt is not None else None
         if intent is not None:
             return intent
         turn = g.value(None, GS.nextTurn, turn)
@@ -467,7 +488,7 @@ def f(
 
 def split_added(g: Graph, turn: URIRef) -> tuple[Context, Context]:
     added = read_items(g, turn, GS.addsContext)
-    said = {s: i for s, i in added.items() if i.origin in ("FromUtterance", "FromVerification", "FromContext", "FromElicitation")}
+    said = {s: i for s, i in added.items() if i.origin in ("FromUtterance", "FromAttachment", "FromVerification", "FromContext", "FromElicitation")}
     return said, {s: i for s, i in added.items() if s not in said}
 
 
@@ -549,11 +570,19 @@ def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
         user_id = str(g.value(g.value(session, GS.requestedBy), GS.userId))
         via = via_of(g, prev)
         is_elicitation = any(g.value(item, GS.contextOrigin) == GS.FromElicitation for item in g.objects(prev, GS.addsContext))
-        speaker_id = user_id if (via is None or is_elicitation) else str(g.value(via, GS.softwareAgentId))
+        msg = g.value(prev, GS.hasMessage)
+        if msg is not None and (sender := g.value(msg, GS.sentBy)) is not None:
+            speaker_id = str(g.value(sender, GS.userId) or g.value(sender, GS.softwareAgentId))
+        else:
+            speaker_id = user_id if (via is None or is_elicitation) else str(g.value(via, GS.softwareAgentId))
         responder_id = software_agent_id(g, policy_of(g, prev))
         answer = g.value(prev, GS.idealResponse) or g.value(g.value(prev, GS.targetBranch), GS.idealResponse)
+        utt = utterance_of(g, prev)
+        entry: dict = {"agent_id": speaker_id, "message": str(g.value(utt, GS.text)) if utt is not None else ""}
+        if (atts := attachments_of(g, prev)):
+            entry["attachments"] = atts
         messages[:0] = [
-            {"agent_id": speaker_id, "message": str(g.value(g.value(prev, GS.usesUtterance), GS.text))},
+            entry,
             {"agent_id": responder_id, "message": str(answer)},
         ]
         turn = prev

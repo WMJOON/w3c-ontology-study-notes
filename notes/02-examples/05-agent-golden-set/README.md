@@ -35,13 +35,15 @@ flowchart LR
     classDef g fill:#ecfdf5,stroke:#059669,color:#065f46
     classDef w fill:#fef3c7,stroke:#d97706,color:#92400e
 
-    U["Utterance<br>(사용자 요청 / 대화 중 대답)<br>xsd:string 통일"]:::d --> I["Intent<br>(의도 · 대분류)"]:::d
+    M["Message<br>(sentBy: prov:Agent)"]:::d -- "hasUtterance" --> U["Utterance<br>(xsd:string 통일)"]:::d
+    M -- "hasAttachment" --> A["Artifact<br>(첨부 파일 · FromAttachment)"]:::w
+    U --> I["Intent<br>(의도 · 대분류)"]:::d
     I -- "handledByWorkflow" --> WF["Workflow<br>(Agent 워크플로 · MSO)"]:::d
     WF -- "hasExecutionBranch" --> BR["ExecutionBranch<br>(실행 분기 · White/Gray/Red)"]:::d
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>근거 출처 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(슬롯 · 권한 · Write 안전장치)"]:::d
     POL -- "근거 없으면 묻기 · 조회 · 승인<br>다 차면 답변" --> BR
-    BR -. "SHACL + SPARQL<br>음성 테스트 38종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
+    BR -. "SHACL + SPARQL<br>음성 테스트 40종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
     WF -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
@@ -60,7 +62,7 @@ flowchart LR
 4. [07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백
 
 ### Part 3. 품질 게이트와 커버리지 — 정본 검증
-5. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`), 위반 38종(`V1~V38`) 전체 목록
+5. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 위반 40종(`V1~V40`) 전체 목록
 6. [04. 테스트 모듈화와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 65개 분기 전이 그래프와 최소 실행 세션 집합
 
 ### Part 4. 평가와 운영 폐루프 — 실행 채점과 진화
@@ -76,9 +78,9 @@ flowchart LR
 ├── ontology/agent-golden-tbox.ttl   # TBox 어휘 (4계층, 권한, 위임, Write 안전장치, 근거 출처)
 ├── shapes/golden-shapes.ttl            # SHACL 품질 게이트 (Core + SPARQL 제약)
 ├── data/
-│   ├── workflows.ttl                   # 정상 골든셋 정본 (49세션 · 105턴 · WF-01~WF-03)
-│   ├── violations.ttl                  # 음성 테스트용 의도적 위반 38종 (V1~V38)
-│   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 9건)
+│   ├── workflows.ttl                   # 정상 골든셋 정본 (50세션 · 107턴 · WF-01~WF-03)
+│   ├── violations.ttl                  # 음성 테스트용 의도적 위반 40종 (V1~V40)
+│   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 10건)
 ├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
 ├── scripts/
 │   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
@@ -92,17 +94,17 @@ flowchart LR
 ## 5. 실행 방법 및 검증 결과 요약
 
 ```bash
-# 1) SHACL 검증 + 정답 계산값 비교 + 위반 38종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
+# 1) SHACL 검증 + 정답 계산값 비교 + 위반 40종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
 python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir /tmp/golden-out
 
-# 2) 실제 Agent 실행 기록 6축 채점 (자체 검증: 골든셋 105턴 100% 통과 + 샘플 오류 9종 탐지)
+# 2) 실제 Agent 실행 기록 6축 채점 (자체 검증: 골든셋 107턴 100% 통과 + 샘플 오류 10종 탐지)
 python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test
 ```
 
 | 검증 항목 | 결과 | 비고 |
 |---|---|---|
-| **정상 정본 (`workflows.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(105턴) · 분기 공백 0건 |
-| **음성 테스트 (`violations.ttl`)** | `38/38종` 탐지 | `V1~V38` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
-| **전이 · 유형 커버리지** | 전이 `65/65` · 유형 `29/29` | 최소 실행 세션 집합: 전체 49개 중 46개 (중복 후보 3개) |
+| **정상 정본 (`workflows.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(107턴) · 분기 공백 0건 |
+| **음성 테스트 (`violations.ttl`)** | `40/40종` 탐지 | `V1~V40` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
+| **전이 · 유형 커버리지** | 전이 `65/65` · 유형 `30/30` | 최소 실행 세션 집합: 전체 50개 중 47개 (중복 후보 3개) |
 | **운영 드리프트 (`W48 → W49`)** | `WF-01 DRIFT_ALERT` | 평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착 |
-| **실행 기록 6축 채점기** | 정본 `105/105 (100%)` | `sample_agent_runs.json` 정상 2건 통과 + 오류 9종(치명 6건) 탐지 |
+| **실행 기록 6축 채점기** | 정본 `107/107 (100%)` | `sample_agent_runs.json` 정상 2건 통과 + 오류 10종(치명 7건) 탐지 |

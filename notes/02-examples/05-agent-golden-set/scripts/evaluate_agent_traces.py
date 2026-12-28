@@ -34,6 +34,7 @@ from rdflib import Graph
 
 from turn_function import (
     GS,
+    attachments_of,
     delegation_choice,
     failures,
     history,
@@ -45,6 +46,7 @@ from turn_function import (
     slot_key,
     software_agent_id,
     state,
+    utterance_of,
     via_of,
 )
 
@@ -106,7 +108,8 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
             "branch_code": str(g.value(branch, GS.branchCode)),
             "expected_action": " -> ".join(res.actions),
             "input": {
-                "user_message": str(g.value(g.value(turn, GS.usesUtterance), GS.text)),
+                "user_message": str(g.value(utt, GS.text)) if (utt := utterance_of(g, turn)) is not None else "",
+                "attachments": attachments_of(g, turn),
                 "context": {
                     "state": in_state,
                     "failures": failures(g, rec_ctx),
@@ -485,7 +488,7 @@ def run_self_test(golden: dict[str, dict], slot_rules: dict[str, dict]) -> int:
     sample_runs = json.loads(sample_path.read_text(encoding="utf-8"))
     sample_report = summarize([evaluate_run(golden, slot_rules, r) for r in sample_runs])
     print()
-    print_report("[Self-Test 2] 샘플 Agent 실행 기록 채점 (정상 2건 + 오류 9건)", sample_report)
+    print_report("[Self-Test 2] 샘플 Agent 실행 기록 채점 (정상 2건 + 오류 10건)", sample_report)
 
     for run, res in zip(sample_runs, sample_report["results"]):
         want_pass = run.get("expect_pass")

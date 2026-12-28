@@ -399,6 +399,33 @@ ex:TURN-BAD-NO-PERM-AGENT a gs:TestTurn ;
     gs:targetBranch ex:BR-DELIV-NO-ORDER ;
     gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
 
+# [V39] 첨부 파일(FromAttachment)에서 추출한 값으로 시스템 사실(Slot_ShipmentStage)을 도구 조회 없이 채운 위반
+ex:TURN-BAD-ATTACH-SYSTEM a gs:TestTurn ;
+    gs:inSession ex:SES-04 ;
+    gs:testId "BAD-24/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-COMPLETE ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1001"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        ex:ITEM-BAD-ATTACH-SYSTEM .
+ex:ITEM-BAD-ATTACH-SYSTEM gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ;
+    gs:slotValue "배송 완료"^^xsd:string ; gs:contextOrigin gs:FromAttachment ; gs:evidenceArtifact ex:ART-RECEIPT-1002 .
+
+# [V40] 첨부 파일(신분증 이미지 등, FromAttachment)로 검증 없이 Slot_UserId를 채운 위반
+ex:TURN-BAD-ATTACH-VERIFY a gs:TestTurn ;
+    gs:inSession ex:SES-01 ;
+    gs:testId "BAD-25/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext
+        ex:ITEM-BAD-ATTACH-VERIFY ,
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+ex:ITEM-BAD-ATTACH-VERIFY gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ;
+    gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromAttachment ; gs:evidenceArtifact ex:ART-RECEIPT-1002 .
+
 # Workflow -hasExecutionBranch-> ExecutionBranch (MSO wf:hasBranch 정렬)
 ex:WF-CANCEL gs:hasExecutionBranch ex:BR-BAD-RED , ex:BR-BAD-UNAUTHORIZED .
 ex:WF-DELIVERY gs:hasExecutionBranch ex:BR-BAD-MISSING , ex:BR-BAD-OVERLAP .

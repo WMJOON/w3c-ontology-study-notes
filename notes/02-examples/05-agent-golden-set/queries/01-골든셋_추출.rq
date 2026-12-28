@@ -10,7 +10,7 @@ SELECT ?testId ?difficulty ?userMessage
 WHERE {
     ?turn a gs:TestTurn ;
           gs:testId ?testId ;
-          gs:usesUtterance ?utt ;
+          (gs:usesUtterance|gs:hasMessage/gs:hasUtterance) ?utt ;
           gs:targetBranch ?br .
 
     ?utt gs:text ?userMessage .

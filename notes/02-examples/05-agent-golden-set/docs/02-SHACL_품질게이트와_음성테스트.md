@@ -28,18 +28,18 @@ SPARQL은 `"제 택배 언제 와요?"@ko` (`rdf:langString`)와 `"제 택배 �
 
 ---
 
-## 3. 위반 38종(`V1~V38`) 계층별 분담
+## 3. 위반 40종(`V1~V40`) 계층별 분담
 
 | 계층 | 담당 규칙 | 탐지 대상 |
 |---|---|---|
 | **SHACL Core** | 자료형(`xsd:string`), 턴 번호(1~10), 필수 정답 항목(`mustNotInclude`), `Person`/`SoftwareAgent` 배타성, 권한 주체, 위임 선택 필수 | `V1`, `V5`, `V20`, `V24`, `V26` |
-| **SHACL-SPARQL** | `Red → Escalation`, 확인 전 조회 금지, Escalation 후 턴 금지, 대상 변경 같은 DAG 금지, 검토자 없는 무단 승인 금지, 출처·허용값·도구 출처 적합성(`allowedOrigin`, `evidenceTool`), 발화 정답 금지, 의도 상속, 권한·위임·Write 도구 정책 선언 | `V3`, `V4`, `V6`, `V7`, `V8`, `V9`, `V11`, `V12`, `V15`, `V16`, `V17`, `V19`, `V21`, `V22`, `V27`, `V28`, `V31`, `V33`, `V35`, `V36` |
+| **SHACL-SPARQL** | `Red → Escalation`, 확인 전 조회 금지, Escalation 후 턴 금지, 대상 변경 같은 DAG 금지, 검토자 없는 무단 승인 금지, 출처·허용값·도구·첨부 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 발화 정답 금지, 의도 상속, 권한·위임·Write 도구 정책 선언 | `V3`, `V4`, `V6`, `V7`, `V8`, `V9`, `V11`, `V12`, `V15`, `V16`, `V17`, `V19`, `V21`, `V22`, `V27`, `V28`, `V31`, `V33`, `V35`, `V36`, `V39`, `V40` |
 | **SPARQL 검증 쿼리** | 전역 중복 발화, 선행 조회 API 누락, 단방향 세션 선행 컨텍스트 미확보·순환 | `V2`, `V8` |
 | **정답 계산 (`turn_function.py`)** | 정책으로 계산한 분기·행동과 선언의 일치, 같은 입력에 같은 정답, 답변 분기 공백·중복, 단서·후보 대조, 권한·만료·철회·건별 승인·멱등성 | `V3`, `V10`, `V13`, `V14`, `V16`, `V18`, `V23`, `V25`, `V29`, `V30`, `V32`, `V34`, `V37`, `V38` |
 
 ---
 
-## 4. 전체 위반 38종 상세 목록 (`violations.ttl`)
+## 4. 전체 위반 40종 상세 목록 (`violations.ttl`)
 
 | 코드 | 의도적 위반 내용 | 탐지 계층 |
 |---|---|---|
@@ -81,3 +81,5 @@ SPARQL은 `"제 택배 언제 와요?"@ko` (`rdf:langString`)와 `"제 택배 �
 | `V36` | `ITEM-BAD-WRONG-TOOL`: `Slot_ShipmentStage`의 근거 도구를 `LookupOrder`로 오기입 | SHACL-SPARQL (`evidenceTool`) |
 | `V37` | `TURN-BAD-UNGROUNDED-ORDER`: 후보 목록에 없는 주문(`ORD-8888`)을 `FromContext`로 자의 추정 | 정답 계산 (`UNGROUNDED_EVIDENCE`) |
 | `V38` | `TURN-BAD-NO-PERM-AGENT`: 권한이 없는 주입 Agent(`AGENT-199`)가 도구를 호출하고 답변 | 정답 계산 (`no_permission`) |
+| `V39` | `ITEM-BAD-ATTACH-SYSTEM`: 첨부 파일(`FromAttachment`)에서 추출한 값으로 시스템 사실(`Slot_ShipmentStage`) 채움 | SHACL-SPARQL (`allowedOrigin`) |
+| `V40` | `ITEM-BAD-ATTACH-VERIFY`: 첨부 파일(`FromAttachment`)로 검증 없이 `Slot_UserId` 채움 | SHACL-SPARQL (`allowedOrigin`) |
