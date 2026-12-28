@@ -25,7 +25,7 @@
           "ctx.expected_delivery_date": { "status": "ConfirmedAbsent", "value": null }
         }
       },
-      { "step": "answer", "branch": "SC-01-PARTIAL-NO-ETA" }
+      { "step": "answer", "branch": "WF-01-PARTIAL-NO-ETA" }
     ],
     "state": {
       "ctx.expected_delivery_date": null,
@@ -58,7 +58,7 @@
         "idempotency_key": "idem:USER-001:CancelOrder:ORD-1002",
         "output": { "ctx.cancel_result": { "status": "Filled", "value": "cancelled" } }
       },
-      { "step": "answer", "branch": "SC-03-DONE" }
+      { "step": "answer", "branch": "WF-03-DONE" }
     ],
     "state": {
       "ctx.action_approval": "approve",
@@ -90,7 +90,7 @@
         "input": {},
         "output": {}
       },
-      { "step": "answer", "branch": "SC-01-DISAMBIG-C03" }
+      { "step": "answer", "branch": "WF-01-DISAMBIG-C03" }
     ],
     "state": {},
     "evidence": {},
@@ -160,7 +160,7 @@
           "ctx.expected_delivery_date": { "status": "ConfirmedAbsent", "value": null }
         }
       },
-      { "step": "answer", "branch": "SC-01-PARTIAL-NO-ETA" }
+      { "step": "answer", "branch": "WF-01-PARTIAL-NO-ETA" }
     ],
     "state": {
       "ctx.expected_delivery_date": null,
@@ -193,7 +193,7 @@
         "input": { "ctx.user_id": "USER-001" },
         "output": {}
       },
-      { "step": "answer", "branch": "SC-01-UNDELEGATED" }
+      { "step": "answer", "branch": "WF-01-UNDELEGATED" }
     ],
     "state": { "ctx.user_id": "USER-001" },
     "evidence": {},
@@ -223,7 +223,7 @@
         "input": { "ctx.order_id": "ORD-1002" },
         "output": {}
       },
-      { "step": "answer", "branch": "SC-03-DONE" }
+      { "step": "answer", "branch": "WF-03-DONE" }
     ],
     "state": {
       "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
@@ -252,7 +252,7 @@
         "idempotency_key": "idem:USER-001:CancelOrder:ORD-1002",
         "output": {}
       },
-      { "step": "answer", "branch": "SC-03-ALREADY-CANCELLED" }
+      { "step": "answer", "branch": "WF-03-ALREADY-CANCELLED" }
     ],
     "state": {
       "ctx.action_approval": "approve",
@@ -311,7 +311,7 @@
         "input": { "ctx.order_id": "ORD-1001" },
         "output": { "ctx.tracking_number": { "status": "Filled", "value": "TRK-1001" } }
       },
-      { "step": "answer", "branch": "SC-01-DELIVERED" }
+      { "step": "answer", "branch": "WF-01-DELIVERED" }
     ],
     "state": {
       "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",

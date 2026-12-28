@@ -10,7 +10,7 @@ Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정
 
 ## 1. 6개 평가 축: 답변만이 아니라 판단·실행·근거를 평가한다
 
-배송 조회(`SC-01`)와 셀프 취소(`SC-03`)는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다.
+배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다.
 
 | 평가 축 | 확인하는 것 | 정답·규칙의 위치 |
 |---|---|---|
@@ -36,13 +36,13 @@ flowchart LR
     classDef w fill:#fef3c7,stroke:#d97706,color:#92400e
 
     U["Utterance<br>(사용자 요청 / 대화 중 대답)<br>xsd:string 통일"]:::d --> I["Intent<br>(의도 · 대분류)"]:::d
-    I --> SC["Scenario<br>(공통 시나리오)"]:::d
-    SC --> BR["ScenarioBranch<br>(White · Gray · Red<br>기본 정답 3종)"]:::d
+    I -- "handledByWorkflow" --> WF["Workflow<br>(Agent 워크플로 · MSO)"]:::d
+    WF -- "hasExecutionBranch" --> BR["ExecutionBranch<br>(실행 분기 · White/Gray/Red)"]:::d
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>근거 출처 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(슬롯 · 권한 · Write 안전장치)"]:::d
     POL -- "근거 없으면 묻기 · 조회 · 승인<br>다 차면 답변" --> BR
     BR -. "SHACL + SPARQL<br>음성 테스트 37종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
-    SC -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
+    WF -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
 ---
@@ -52,7 +52,7 @@ flowchart LR
 처음 읽을 때는 아래 **4개 파트 순서**를 권장한다. 각 문서는 독립적으로 참고할 수 있다.
 
 ### Part 1. 핵심 모델 — 선언과 근거(Evidence)
-1. [01. 시나리오 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 시나리오 → 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙
+1. [01. 워크플로 · 실행 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 워크플로 → 실행 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙
 2. [05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산
 
 ### Part 2. 권한과 안전장치 — Read에서 Write까지
@@ -73,10 +73,10 @@ flowchart LR
 
 ```text
 05-agent-golden-set/
-├── ontology/scenario-golden-tbox.ttl   # TBox 어휘 (4계층, 권한, 위임, Write 안전장치, 근거 출처)
+├── ontology/agent-golden-tbox.ttl   # TBox 어휘 (4계층, 권한, 위임, Write 안전장치, 근거 출처)
 ├── shapes/golden-shapes.ttl            # SHACL 품질 게이트 (Core + SPARQL 제약)
 ├── data/
-│   ├── scenarios.ttl                   # 정상 골든셋 정본 (49세션 · 105턴 · SC-01~SC-03)
+│   ├── workflows.ttl                   # 정상 골든셋 정본 (49세션 · 105턴 · WF-01~WF-03)
 │   ├── violations.ttl                  # 음성 테스트용 의도적 위반 37종 (V1~V37)
 │   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 9건)
 ├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
@@ -101,8 +101,8 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 
 | 검증 항목 | 결과 | 비고 |
 |---|---|---|
-| **정상 정본 (`scenarios.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(105턴) · 분기 공백 0건 |
+| **정상 정본 (`workflows.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(105턴) · 분기 공백 0건 |
 | **음성 테스트 (`violations.ttl`)** | `37/37종` 탐지 | `V1~V37` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
 | **전이 · 유형 커버리지** | 전이 `65/65` · 유형 `29/29` | 최소 실행 세션 집합: 전체 49개 중 46개 (중복 후보 3개) |
-| **운영 드리프트 (`W48 → W49`)** | `SC-01 DRIFT_ALERT` | 평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착 |
+| **운영 드리프트 (`W48 → W49`)** | `WF-01 DRIFT_ALERT` | 평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착 |
 | **실행 기록 6축 채점기** | 정본 `105/105 (100%)` | `sample_agent_runs.json` 정상 2건 통과 + 오류 9종(치명 6건) 탐지 |

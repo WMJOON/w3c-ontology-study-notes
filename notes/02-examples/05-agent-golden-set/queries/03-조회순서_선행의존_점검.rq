@@ -5,7 +5,7 @@ PREFIX gs: <https://example.org/ontology/golden-set#>
 
 SELECT ?branchCode ?lookupPath ?missingPrevPath
 WHERE {
-    ?br a gs:ScenarioBranch ;
+    ?br a gs:ExecutionBranch ;
         gs:branchCode ?branchCode ;
         gs:usesTool ?lk .
     ?lk gs:precededByTool ?prev ;

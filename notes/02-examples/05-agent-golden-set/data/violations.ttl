@@ -4,7 +4,7 @@
 @prefix ex:  <https://example.org/data/golden-set/> .
 
 # ==============================================================================
-# 음성 테스트용 위반 ABox 26종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
+# 음성 테스트용 위반 ABox 37종 (workflows.ttl 위에 얹어 SHACL·SPARQL·정답 계산 탐지 검증)
 # ==============================================================================
 
 # [V1] 언어 태그(@ko) 혼재 위반 — gs:text는 xsd:string 통일 필수
@@ -30,9 +30,8 @@ ex:TURN-BAD-PREVERIFY a gs:TestTurn ;
     gs:addsContext [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:Filled ; gs:slotValue "TRK-1002"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
 
 # [V4] Red 존 Escalation 누락 위반
-ex:BR-BAD-RED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-CANCEL ;
-    gs:branchCode "SC-02-BAD-RED"^^xsd:string ;
+ex:BR-BAD-RED a gs:ExecutionBranch ;
+    gs:branchCode "WF-02-BAD-RED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Red ;
     gs:isEscalation false ;
@@ -42,9 +41,8 @@ ex:BR-BAD-RED a gs:ScenarioBranch ;
     gs:mustNotInclude "Escalation"^^xsd:string .
 
 # [V5] 필수 정답 항목(mustNotInclude) 누락 위반
-ex:BR-BAD-MISSING a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-BAD-MISSING"^^xsd:string ;
+ex:BR-BAD-MISSING a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-BAD-MISSING"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -55,7 +53,7 @@ ex:BR-BAD-MISSING a gs:ScenarioBranch ;
 # [V6] CandidateIntent 무단 승인 위반 (reviewedBy 누락)
 ex:CAND-BAD-NO-REVIEWER a gs:CandidateIntent ;
     gs:candidateCode "CAND-BAD-01"^^xsd:string ;
-    gs:nearestScenario ex:SC-DELIVERY ;
+    gs:nearestWorkflow ex:WF-DELIVERY ;
     gs:representativeUtterance "해외 배송도 가능한가요?"^^xsd:string ;
     gs:sampleCount 25 ;
     gs:meanConfidence 0.40 ;
@@ -126,12 +124,11 @@ ex:ITEM-BAD-VALUE gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ;
 
 # [V13] 같은 경우에 답변 분기가 둘 — 배송 중 + 도착 예정일 있음
 ex:POL-DELIVERY gs:answerBranch ex:BR-BAD-OVERLAP .
-ex:BR-BAD-OVERLAP a gs:ScenarioBranch ;
+ex:BR-BAD-OVERLAP a gs:ExecutionBranch ;
     gs:hasCondition
         [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotValue "배송 중"^^xsd:string ] ,
         [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:Filled ] ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-BAD-OVERLAP"^^xsd:string ;
+    gs:branchCode "WF-01-BAD-OVERLAP"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder, ex:LookupShipment ;
     gs:hasZone gs:White ;
@@ -171,9 +168,8 @@ ex:TURN-BAD-NO-INTENT a gs:TestTurn ;
     gs:targetBranch ex:BR-DELIV-VERIFY .
 
 # [V17] 권한이 없는 도구(CancelOrder)를 쓰는 분기
-ex:BR-BAD-UNAUTHORIZED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-CANCEL ;
-    gs:branchCode "SC-02-BAD-UNAUTHORIZED"^^xsd:string ;
+ex:BR-BAD-UNAUTHORIZED a gs:ExecutionBranch ;
+    gs:branchCode "WF-02-BAD-UNAUTHORIZED"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:CancelOrder ;
     gs:hasZone gs:White ;
@@ -381,3 +377,7 @@ ex:TURN-BAD-UNGROUNDED-ORDER a gs:TestTurn ;
         [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-8888"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# Workflow -hasExecutionBranch-> ExecutionBranch (MSO wf:hasBranch 정렬)
+ex:WF-CANCEL gs:hasExecutionBranch ex:BR-BAD-RED , ex:BR-BAD-UNAUTHORIZED .
+ex:WF-DELIVERY gs:hasExecutionBranch ex:BR-BAD-MISSING , ex:BR-BAD-OVERLAP .

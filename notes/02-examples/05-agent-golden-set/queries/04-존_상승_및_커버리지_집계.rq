@@ -1,18 +1,19 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 시나리오 · 연동 모드 · 응답 범위(White/Gray/Red)별 분기 및 테스트 턴 커버리지 집계
+# 워크플로 · 연동 모드 · 응답 범위(White/Gray/Red)별 실행 분기 및 테스트 턴 커버리지 집계
 
-SELECT ?scenarioCode ?apiMode ?zoneName
+SELECT ?workflowCode ?apiMode ?zoneName
        (COUNT(DISTINCT ?br) AS ?branchCount)
        (COUNT(DISTINCT ?turn) AS ?turnCount)
 WHERE {
-    ?br a gs:ScenarioBranch ;
-        gs:belongsToScenario ?sc ;
+    ?wf a gs:Workflow ;
+        gs:workflowCode ?workflowCode ;
+        gs:hasExecutionBranch ?br .
+    ?br a gs:ExecutionBranch ;
         gs:apiMode ?apiMode ;
         gs:hasZone ?zone .
-    ?sc gs:scenarioCode ?scenarioCode .
     BIND(STRAFTER(STR(?zone), "#") AS ?zoneName)
     OPTIONAL { ?turn a gs:TestTurn ; gs:targetBranch ?br . }
 }
-GROUP BY ?scenarioCode ?apiMode ?zoneName
-ORDER BY ?scenarioCode ?apiMode ?zoneName
+GROUP BY ?workflowCode ?apiMode ?zoneName
+ORDER BY ?workflowCode ?apiMode ?zoneName

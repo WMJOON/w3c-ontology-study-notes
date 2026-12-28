@@ -3,7 +3,7 @@
 시나리오 · 세션 기반 Agent System 골든셋 온톨로지 검증 및 표준 10개 열 JSON/CSV 변환 스크립트.
 
 기능:
-  1) 정상 그래프(TBox + scenarios.ttl) SHACL 및 SPARQL 품질 게이트 점검
+  1) 정상 그래프(TBox + workflows.ttl) SHACL 및 SPARQL 품질 게이트 점검
      + 정책·슬롯에서 계산한 정답(turn_function.f)과 골든셋에 적힌 정답 비교
   2) 위반 그래프(violations.ttl) 음성 테스트 — 37종 위반(V1~V37) 탐지 검증
   3) queries/01-골든셋_추출.rq 실행 -> 표준 10개 열 JSON/CSV 추출
@@ -67,8 +67,8 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=None, help="JSON/CSV 저장 폴더")
     args = parser.parse_args()
 
-    tbox = BASE / "ontology/scenario-golden-tbox.ttl"
-    scenarios = BASE / "data/scenarios.ttl"
+    tbox = BASE / "ontology/agent-golden-tbox.ttl"
+    workflows = BASE / "data/workflows.ttl"
     violations = BASE / "data/violations.ttl"
     shapes = load_graph(BASE / "shapes/golden-shapes.ttl")
 
@@ -84,9 +84,9 @@ def main() -> int:
     q_same = (BASE / "queries/10-같은_발화_다른_정답.rq").read_text(encoding="utf-8")
 
     print("=" * 76)
-    print("1. 정상 골든셋 온톨로지 검증 (TBox + scenarios.ttl)")
+    print("1. 정상 골든셋 온톨로지 검증 (TBox + workflows.ttl)")
     print("=" * 76)
-    g_clean = load_graph(tbox, scenarios)
+    g_clean = load_graph(tbox, workflows)
     conforms, findings = run_shacl(g_clean, shapes)
     dup_clean = list(g_clean.query(q_dup))
     order_clean = list(g_clean.query(q_order))
@@ -109,7 +109,7 @@ def main() -> int:
     print("\n" + "=" * 76)
     print("2. 음성 테스트 (violations.ttl 37종 위반 탐지 검증)")
     print("=" * 76)
-    g_bad = load_graph(tbox, scenarios, violations)
+    g_bad = load_graph(tbox, workflows, violations)
     bad_conforms, bad_findings = run_shacl(g_bad, shapes)
     dup_bad = list(g_bad.query(q_dup))
     ctx_bad = list(g_bad.query(q_ctx))
@@ -254,11 +254,11 @@ def main() -> int:
     for r in g_clean.query(q_drift):
         pm, cm, dm = float(r.prevMean), float(r.currMean), float(r.deltaMean)
         pl, cl, dl = float(r.prevLowRatio) * 100, float(r.currLowRatio) * 100, float(r.deltaLowRatio) * 100
-        print(f"  {str(r.scenarioCode):<6s} | {r.prevWindow}->{r.currWindow} | conf {pm:.2f}->{cm:.2f} ({dm:+.2f}) | 저신뢰 {pl:4.1f}%->{cl:4.1f}% ({dl:+5.1f}%p) | {r.driftFlag}")
+        print(f"  {str(r.workflowCode):<6s} | {r.prevWindow}->{r.currWindow} | conf {pm:.2f}->{cm:.2f} ({dm:+.2f}) | 저신뢰 {pl:4.1f}%->{cl:4.1f}% ({dl:+5.1f}%p) | {r.driftFlag}")
     print("[CandidateIntent]")
     for r in g_clean.query(q_cand):
         print(
-            f"  {r.candidateCode} (근접:{r.nearestScenarioCode}) | 표본 {r.sampleCount}건 | 평균conf {float(r.meanConfidence):.2f} | "
+            f"  {r.candidateCode} (근접:{r.nearestWorkflowCode}) | 표본 {r.sampleCount}건 | 평균conf {float(r.meanConfidence):.2f} | "
             f"상태:{r.reviewStatus} (검토:{r.reviewer}) | \"{r.utterance}\""
         )
 

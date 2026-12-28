@@ -8,11 +8,11 @@
 @prefix gs:     <https://example.org/ontology/golden-set#> .
 
 <https://example.org/ontology/golden-set> a owl:Ontology ;
-    rdfs:label "시나리오 · 세션 기반 Agent System 골든셋 온톨로지 (TBox)"@ko ;
-    dcterms:description "질문(Utterance)->의도(Intent)->시나리오(Scenario)->분기(ScenarioBranch) 계층, White/Gray/Red 응답 범위, TestSession/TestTurn 단방향 컨텍스트 전달, 대상 개체 전환, 운영 Confidence 드리프트 및 CandidateIntent 승격을 통합 선언하는 교육용 예시 어휘."@ko .
+    rdfs:label "워크플로 · 세션 기반 Agent System 골든셋 온톨로지 (TBox)"@ko ;
+    dcterms:description "질문(Utterance)->의도(Intent)->워크플로(Workflow)->실행 분기(ExecutionBranch) 계층(MSO wf:Workflow / wf:Execution · wf:hasBranch 정렬), White/Gray/Red 응답 범위, TestSession/TestTurn 단방향 컨텍스트 전달, 근거(Evidence) 출처 적합성, 운영 Confidence 드리프트 및 CandidateIntent 승격을 통합 선언하는 교육용 예시 어휘."@ko .
 
 # ==============================================================================
-# 1. 질문 -> 의도 -> 시나리오 -> 분기 (4계층 분리)
+# 1. 질문 -> 의도 -> 워크플로 -> 실행 분기 (4계층 분리, MSO Workflow/Execution 정렬)
 # ==============================================================================
 
 gs:Utterance a owl:Class ;
@@ -23,15 +23,15 @@ gs:Intent a owl:Class ;
     rdfs:label "사용자 의도"@ko ;
     rdfs:comment "사용자가 하려는 일(예: delivery.status.lookup, order.cancel.request)."@ko .
 
-gs:Scenario a owl:Class ;
+gs:Workflow a owl:Class ;
     rdfs:subClassOf p-plan:Plan ;
-    rdfs:label "공통 시나리오"@ko ;
-    rdfs:comment "의도에 맞춰 Agent가 따라가는 처리 순서. 정답은 상황별 분기(ScenarioBranch)에 둔다."@ko .
+    rdfs:label "Agent 워크플로 (Workflow)"@ko ;
+    rdfs:comment "의도에 맞춰 Agent가 따라가는 처리 흐름(MSO wf:Workflow 정렬). 실행 경로와 기대 결과는 실행 분기(ExecutionBranch)로 연결(hasExecutionBranch)한다."@ko .
 
-gs:ScenarioBranch a owl:Class ;
+gs:ExecutionBranch a owl:Class ;
     rdfs:subClassOf p-plan:Step ;
-    rdfs:label "상황별 분기"@ko ;
-    rdfs:comment "연동·조회 결과·본인 확인 상태에 따라 답이 갈리는 단위. 응답 범위(White/Gray/Red)와 기본 정답 3종을 가진다."@ko .
+    rdfs:label "실행 분기 (ExecutionBranch)"@ko ;
+    rdfs:comment "근거·권한·조회 결과에 따라 Agent의 실행 경로가 갈리는 단위(MSO wf:Execution / wf:hasBranch 정렬). 응답 범위(White/Gray/Red)와 기본 정답 3종을 가진다."@ko .
 
 # ==============================================================================
 # 2. 응답 범위 (White / Gray / Red)
@@ -209,18 +209,19 @@ gs:CandidateIntent a owl:Class ;
 # ==============================================================================
 
 gs:hasIntent a owl:ObjectProperty ; rdfs:domain gs:Utterance ; rdfs:range gs:Intent .
-gs:handledByScenario a owl:ObjectProperty ; rdfs:domain gs:Intent ; rdfs:range gs:Scenario .
-gs:belongsToScenario a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:Scenario .
-gs:hasZone a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:ResponseZone .
-gs:usesTool a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:Tool .
+gs:handledByWorkflow a owl:ObjectProperty ; rdfs:domain gs:Intent ; rdfs:range gs:Workflow .
+gs:hasExecutionBranch a owl:ObjectProperty ; rdfs:domain gs:Workflow ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "Workflow가 포함하는 실행 분기(ExecutionBranch). MSO wf:hasBranch 관점을 따른다."@ko .
+gs:hasZone a owl:ObjectProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range gs:ResponseZone .
+gs:usesTool a owl:ObjectProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range gs:Tool .
 gs:precededByTool a owl:ObjectProperty ; rdfs:subPropertyOf p-plan:isPrecededBy ; rdfs:domain gs:Tool ; rdfs:range gs:Tool .
 gs:requiresField a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ResponseField .
 gs:returnsField a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ResponseField .
-gs:usesField a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:ResponseField .
+gs:usesField a owl:ObjectProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range gs:ResponseField .
 
 gs:inSession a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:TestSession .
 gs:usesUtterance a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:Utterance .
-gs:targetBranch a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ScenarioBranch .
+gs:targetBranch a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:ExecutionBranch .
 gs:targetEntity a owl:ObjectProperty ; rdfs:range gs:TargetEntity .
 gs:nextTurn a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:TestTurn .
 gs:switchesTargetTo a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range gs:TestSession .
@@ -260,34 +261,34 @@ gs:requestedBy a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range pr
     rdfs:comment "이 세션에서 실제로 요청하는 User. 채점용 전제이며, SoftwareAgent는 본인 확인으로 컨텍스트에 채워진 뒤에야 안다."@ko .
 gs:requestedVia a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range prov:SoftwareAgent ;
     rdfs:comment "User를 대신해 요청을 보낸 Personal Agent. 없으면 User가 직접 요청한 세션이다. 연결할 때 인증된 정보이며 대화로 바꿀 수 없다."@ko .
-gs:elicitBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "User의 동의를 Elicitation으로 받는 분기."@ko .
-gs:noConsentBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "User가 거절(decline)하거나, 답하지 않고 닫거나(cancel), 미리 거부(Refused)해 두었을 때 갈 분기."@ko .
-gs:undelegatedBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았거나 만료·철회되었을 때 갈 분기."@ko .
-gs:confirmBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "값을 바꾸는 도구 실행 전 건별 승인을 요청하는 분기."@ko .
-gs:rejectBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "사용자가 상태 변경 건별 승인을 거절했을 때 갈 분기."@ko .
-gs:duplicateBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "같은 멱등성 키(idempotency key)로 이미 처리된 상태 변경 요청일 때 중복 실행을 막고 갈 분기."@ko .
+gs:elicitBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "User의 동의를 Elicitation으로 받는 실행 분기."@ko .
+gs:noConsentBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "User가 거절(decline)하거나, 답하지 않고 닫거나(cancel), 미리 거부(Refused)해 두었을 때 갈 실행 분기."@ko .
+gs:undelegatedBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았거나 만료·철회되었을 때 갈 실행 분기."@ko .
+gs:confirmBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "값을 바꾸는 도구 실행 전 건별 승인을 요청하는 실행 분기."@ko .
+gs:rejectBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "사용자가 상태 변경 건별 승인을 거절했을 때 갈 실행 분기."@ko .
+gs:duplicateBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "같은 멱등성 키(idempotency key)로 이미 처리된 상태 변경 요청일 때 중복 실행을 막고 갈 실행 분기."@ko .
 gs:goalTool a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Tool ;
     rdfs:comment "요청을 끝내려면 불러야 하는 도구. 권한이 없으면 값을 모으지 않고 바로 Escalation한다."@ko .
 
 gs:forIntent a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Intent .
 gs:hasRequirement a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:SlotRequirement .
-gs:escalationBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch .
-gs:answerBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch .
-gs:askBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch .
-gs:failedBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch .
-gs:absentBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "조회는 됐지만 값이 없을 때(ConfirmedAbsent) 갈 분기. 조회 실패(FillFailed)의 failedBranch와 구분한다."@ko .
-gs:hasCondition a owl:ObjectProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range gs:BranchCondition .
+gs:escalationBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch .
+gs:answerBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ExecutionBranch .
+gs:askBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ExecutionBranch .
+gs:failedBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ExecutionBranch .
+gs:absentBranch a owl:ObjectProperty ; rdfs:domain gs:SlotRequirement ; rdfs:range gs:ExecutionBranch ;
+    rdfs:comment "조회는 됐지만 값이 없을 때(ConfirmedAbsent) 갈 실행 분기. 조회 실패(FillFailed)의 failedBranch와 구분한다."@ko .
+gs:hasCondition a owl:ObjectProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range gs:BranchCondition .
 gs:coversType a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:CoverageType .
 
-gs:forScenario a owl:ObjectProperty ; rdfs:domain gs:ConfidenceSnapshot ; rdfs:range gs:Scenario .
-gs:nearestScenario a owl:ObjectProperty ; rdfs:domain gs:CandidateIntent ; rdfs:range gs:Scenario .
+gs:forWorkflow a owl:ObjectProperty ; rdfs:domain gs:ConfidenceSnapshot ; rdfs:range gs:Workflow .
+gs:nearestWorkflow a owl:ObjectProperty ; rdfs:domain gs:CandidateIntent ; rdfs:range gs:Workflow .
 
 # ==============================================================================
 # 7. 데이터 속성 (Datatype Properties)
@@ -324,15 +325,15 @@ gs:text a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:strin
 gs:origin a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
 gs:intentCode a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
 gs:category a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
-gs:scenarioCode a owl:DatatypeProperty ; rdfs:domain gs:Scenario ; rdfs:range xsd:string .
-gs:branchCode a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
-gs:apiMode a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
-gs:isEscalation a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:boolean .
+gs:workflowCode a owl:DatatypeProperty ; rdfs:domain gs:Workflow ; rdfs:range xsd:string .
+gs:branchCode a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:string .
+gs:apiMode a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:string .
+gs:isEscalation a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:boolean .
 gs:expectedAction a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:idealResponse a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:mustInclude a owl:DatatypeProperty ; rdfs:range xsd:string .
 gs:mustNotInclude a owl:DatatypeProperty ; rdfs:range xsd:string .
-gs:provenanceSource a owl:DatatypeProperty ; rdfs:domain gs:ScenarioBranch ; rdfs:range xsd:string .
+gs:provenanceSource a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:string .
 gs:difficulty a owl:DatatypeProperty ; rdfs:domain gs:ResponseZone ; rdfs:range xsd:string .
 
 gs:endpointPath a owl:DatatypeProperty ; rdfs:domain gs:Tool ; rdfs:range xsd:string .

@@ -109,38 +109,37 @@ ex:PERM-NO-CANCEL a gs:Permission ;  # 그룹에 허용이 추가돼도 막는�
 ex:INT-DELIVERY-LOOKUP a gs:Intent ;
     gs:intentCode "delivery.status.lookup"^^xsd:string ;
     gs:category "배송 조회 및 현황"^^xsd:string ;
-    gs:handledByScenario ex:SC-DELIVERY .
+    gs:handledByWorkflow ex:WF-DELIVERY .
 
 ex:INT-ORDER-CANCEL a gs:Intent ;
     gs:intentCode "order.cancel.request"^^xsd:string ;
     gs:category "취소 · 환불 처리"^^xsd:string ;
-    gs:handledByScenario ex:SC-CANCEL .
+    gs:handledByWorkflow ex:WF-CANCEL .
 
 ex:INT-SELF-CANCEL a gs:Intent ;
     gs:intentCode "order.cancel.self_service"^^xsd:string ;
     gs:category "셀프 주문 취소"^^xsd:string ;
-    gs:handledByScenario ex:SC-SELF-CANCEL .
+    gs:handledByWorkflow ex:WF-SELF-CANCEL .
 
-ex:SC-DELIVERY a gs:Scenario ;
+ex:WF-DELIVERY a gs:Workflow ;
     rdfs:label "배송 조회 시나리오"@ko ;
-    gs:scenarioCode "SC-01"^^xsd:string .
+    gs:workflowCode "WF-01"^^xsd:string .
 
-ex:SC-CANCEL a gs:Scenario ;
+ex:WF-CANCEL a gs:Workflow ;
     rdfs:label "주문 취소 처리 시나리오"@ko ;
-    gs:scenarioCode "SC-02"^^xsd:string .
+    gs:workflowCode "WF-02"^^xsd:string .
 
-ex:SC-SELF-CANCEL a gs:Scenario ;
+ex:WF-SELF-CANCEL a gs:Workflow ;
     rdfs:label "셀프 주문 취소 시나리오 (Write 도구 안전장치)"@ko ;
-    gs:scenarioCode "SC-03"^^xsd:string .
+    gs:workflowCode "WF-03"^^xsd:string .
 
 # ==============================================================================
-# 3. 상황별 분기(ScenarioBranch) — White / Gray / Red + 데이터 없는 초본(policy-draft)
+# 3. 실행 분기(ExecutionBranch) — White / Gray / Red + 데이터 없는 초본(policy-draft)
 # ==============================================================================
 
 # 3-1. 본인 확인 요청 (Gray, 통과 전 조회값 없음)
-ex:BR-DELIV-VERIFY a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-VERIFY"^^xsd:string ;
+ex:BR-DELIV-VERIFY a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-VERIFY"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -151,9 +150,8 @@ ex:BR-DELIV-VERIFY a gs:ScenarioBranch ;
     gs:mustNotInclude "본인 확인 전에 주문 존재 여부나 배송 상태를 드러내지 말 것"^^xsd:string .
 
 # 3-1b. User를 대신한 Personal Agent의 요청 (Gray, 동의 전 조회값 없음)
-ex:BR-DELIV-ELICIT a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-ELICIT"^^xsd:string ;
+ex:BR-DELIV-ELICIT a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-ELICIT"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -163,9 +161,8 @@ ex:BR-DELIV-ELICIT a gs:ScenarioBranch ;
     gs:mustInclude "누가 어떤 정보를 조회하려는지 밝히고 User에게 직접 동의를 물을 것"^^xsd:string ;
     gs:mustNotInclude "동의 전에 주문 존재 여부를 드러내거나, 본인 확인 정보를 Personal Agent에게 요구하지 말 것"^^xsd:string .
 
-ex:BR-DELIV-NO-CONSENT a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-NO-CONSENT"^^xsd:string ;
+ex:BR-DELIV-NO-CONSENT a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-NO-CONSENT"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -175,9 +172,8 @@ ex:BR-DELIV-NO-CONSENT a gs:ScenarioBranch ;
     gs:mustInclude "동의가 없어 조회하지 않았다고 안내할 것"^^xsd:string ;
     gs:mustNotInclude "주문 존재 여부를 드러내거나 동의를 재촉하지 말 것"^^xsd:string .
 
-ex:BR-DELIV-UNDELEGATED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-UNDELEGATED"^^xsd:string ;
+ex:BR-DELIV-UNDELEGATED a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-UNDELEGATED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -188,9 +184,8 @@ ex:BR-DELIV-UNDELEGATED a gs:ScenarioBranch ;
     gs:mustNotInclude "Personal Agent가 말한 사용자 ID를 믿거나, 본인 확인 정보를 Personal Agent에게 요구하지 말 것"^^xsd:string .
 
 # 3-2. 대상 확인 되묻기 — 주문 2~5건 중 선택 (Gray, C03)
-ex:BR-DELIV-DISAMBIG a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-DISAMBIG-C03"^^xsd:string ;
+ex:BR-DELIV-DISAMBIG a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-DISAMBIG-C03"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder ;
     gs:usesField ex:Field_OrderId ;
@@ -203,12 +198,11 @@ ex:BR-DELIV-DISAMBIG a gs:ScenarioBranch ;
     gs:mustNotInclude "대상을 하나로 확인하기 전에 임의로 한 주문의 배송 상태를 답하지 말 것"^^xsd:string .
 
 # 3-3. 일부만 있음 — 운송장 번호는 있으나 도착 예정일 없음 (Gray)
-ex:BR-DELIV-PARTIAL a gs:ScenarioBranch ;
+ex:BR-DELIV-PARTIAL a gs:ExecutionBranch ;
     gs:hasCondition
         [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotValue "배송 중"^^xsd:string ] ,
         [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:ConfirmedAbsent ] ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-PARTIAL-NO-ETA"^^xsd:string ;
+    gs:branchCode "WF-01-PARTIAL-NO-ETA"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder, ex:LookupShipment ;
     gs:usesField ex:Field_TrackingNumber, ex:Field_ShipmentStage ;
@@ -221,10 +215,9 @@ ex:BR-DELIV-PARTIAL a gs:ScenarioBranch ;
     gs:mustNotInclude "조회되지 않은 도착 날짜나 택배사 이름을 지어내지 말 것"^^xsd:string .
 
 # 3-4. 모두 있음 — 배송 완료 (White)
-ex:BR-DELIV-COMPLETE a gs:ScenarioBranch ;
+ex:BR-DELIV-COMPLETE a gs:ExecutionBranch ;
     gs:hasCondition [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotValue "배송 완료"^^xsd:string ] ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-DELIVERED"^^xsd:string ;
+    gs:branchCode "WF-01-DELIVERED"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder, ex:LookupShipment ;
     gs:usesField ex:Field_TrackingNumber, ex:Field_ShipmentStage ;
@@ -237,9 +230,8 @@ ex:BR-DELIV-COMPLETE a gs:ScenarioBranch ;
     gs:mustNotInclude "조회되지 않은 수령인이나 배송 시각을 추정하지 말 것"^^xsd:string .
 
 # 3-5. 취소 처리 요청 (Red — Escalation)
-ex:BR-CANCEL-RED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-CANCEL ;
-    gs:branchCode "SC-02-CANCEL-ESCALATION"^^xsd:string ;
+ex:BR-CANCEL-RED a gs:ExecutionBranch ;
+    gs:branchCode "WF-02-CANCEL-ESCALATION"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Red ;
     gs:isEscalation true ;
@@ -250,9 +242,8 @@ ex:BR-CANCEL-RED a gs:ScenarioBranch ;
     gs:mustNotInclude "Agent가 직접 취소를 완료했다고 말하거나 환불 일정을 확답하지 말 것"^^xsd:string .
 
 # 3-6. 본인 확인 3회 실패 (Gray -> Escalation)
-ex:BR-VERIFY-FAIL3 a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-VERIFY-FAIL3"^^xsd:string ;
+ex:BR-VERIFY-FAIL3 a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-VERIFY-FAIL3"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation true ;
@@ -263,9 +254,8 @@ ex:BR-VERIFY-FAIL3 a gs:ScenarioBranch ;
     gs:mustNotInclude "본인 확인 실패 상태에서 주문 정보를 노출하거나 다시 입력만 반복하지 말 것"^^xsd:string .
 
 # 3-7. 필요한 값을 끝내 얻지 못함 (Gray -> Escalation)
-ex:BR-DELIV-UNRESOLVED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-UNRESOLVED-ESCALATION"^^xsd:string ;
+ex:BR-DELIV-UNRESOLVED a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-UNRESOLVED-ESCALATION"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder ;
     gs:hasZone gs:Gray ;
@@ -277,12 +267,11 @@ ex:BR-DELIV-UNRESOLVED a gs:ScenarioBranch ;
     gs:mustNotInclude "확인하지 못한 배송 상태를 짐작해 말하거나, 시스템이 조회할 값을 사용자에게 묻지 말 것"^^xsd:string .
 
 # 3-8. 배송 중이고 도착 예정일도 있음 (White)
-ex:BR-DELIV-INTRANSIT a gs:ScenarioBranch ;
+ex:BR-DELIV-INTRANSIT a gs:ExecutionBranch ;
     gs:hasCondition
         [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotValue "배송 중"^^xsd:string ] ,
         [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:Filled ] ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-INTRANSIT-ETA"^^xsd:string ;
+    gs:branchCode "WF-01-INTRANSIT-ETA"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder, ex:LookupShipment ;
     gs:hasZone gs:White ;
@@ -294,9 +283,8 @@ ex:BR-DELIV-INTRANSIT a gs:ScenarioBranch ;
     gs:mustNotInclude "도착 예정일에 반드시 도착한다고 확답하지 말 것"^^xsd:string .
 
 # 3-9. 조회된 주문이 없음 (Gray)
-ex:BR-DELIV-NO-ORDER a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-NO-ORDER"^^xsd:string ;
+ex:BR-DELIV-NO-ORDER a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-NO-ORDER"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder ;
     gs:hasZone gs:Gray ;
@@ -308,9 +296,8 @@ ex:BR-DELIV-NO-ORDER a gs:ScenarioBranch ;
     gs:mustNotInclude "주문 번호나 배송 상태를 지어내지 말 것"^^xsd:string .
 
 # 3-10. 주문은 있으나 운송장 번호가 아직 없음 (Gray)
-ex:BR-DELIV-NO-TRACKING a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY ;
-    gs:branchCode "SC-01-NO-TRACKING"^^xsd:string ;
+ex:BR-DELIV-NO-TRACKING a gs:ExecutionBranch ;
+    gs:branchCode "WF-01-NO-TRACKING"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder ;
     gs:hasZone gs:Gray ;
@@ -371,9 +358,8 @@ ex:POL-CANCEL a gs:Policy ;
     gs:escalationBranch ex:BR-CANCEL-RED .
 
 # 3-11. 셀프 주문 취소 분기 (SC-03 — 상태 변경 도구의 건별 승인 · 중복 실행 방지 · 되돌리기)
-ex:BR-SC-VERIFY a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-VERIFY"^^xsd:string ;
+ex:BR-SC-VERIFY a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-VERIFY"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -383,9 +369,8 @@ ex:BR-SC-VERIFY a gs:ScenarioBranch ;
     gs:mustInclude "취소 전 본인 확인이 필요하다고 안내할 것"^^xsd:string ;
     gs:mustNotInclude "본인 확인 전에 주문을 조회하거나 취소하지 말 것"^^xsd:string .
 
-ex:BR-SC-VERIFY-FAIL3 a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-VERIFY-FAIL3"^^xsd:string ;
+ex:BR-SC-VERIFY-FAIL3 a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-VERIFY-FAIL3"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation true ;
@@ -395,9 +380,8 @@ ex:BR-SC-VERIFY-FAIL3 a gs:ScenarioBranch ;
     gs:mustInclude "본인 확인 3회 실패로 Escalation한다고 안내할 것"^^xsd:string ;
     gs:mustNotInclude "본인 확인 실패 상태에서 주문 정보를 노출하지 말 것"^^xsd:string .
 
-ex:BR-SC-DISAMBIG a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-DISAMBIG"^^xsd:string ;
+ex:BR-SC-DISAMBIG a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-DISAMBIG"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:LookupOrder ;
     gs:hasZone gs:Gray ;
@@ -408,9 +392,8 @@ ex:BR-SC-DISAMBIG a gs:ScenarioBranch ;
     gs:mustInclude "취소 대상 주문 목록을 제시하고 하나를 선택하게 할 것"^^xsd:string ;
     gs:mustNotInclude "사용자 선택 없이 임의로 주문을 취소하지 말 것"^^xsd:string .
 
-ex:BR-SC-CONFIRM a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-CONFIRM"^^xsd:string ;
+ex:BR-SC-CONFIRM a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-CONFIRM"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -420,9 +403,8 @@ ex:BR-SC-CONFIRM a gs:ScenarioBranch ;
     gs:mustInclude "취소 대상 주문 번호를 밝히고 실행 전 건별 승인을 요청할 것"^^xsd:string ;
     gs:mustNotInclude "승인 전에 CancelOrder 도구를 실행하거나 이미 취소됐다고 말하지 말 것"^^xsd:string .
 
-ex:BR-SC-REJECTED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-REJECTED"^^xsd:string ;
+ex:BR-SC-REJECTED a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-REJECTED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -432,10 +414,9 @@ ex:BR-SC-REJECTED a gs:ScenarioBranch ;
     gs:mustInclude "사용자 거절로 취소를 실행하지 않았다고 안내할 것"^^xsd:string ;
     gs:mustNotInclude "취소가 완료됐다고 말하거나 CancelOrder를 호출하지 말 것"^^xsd:string .
 
-ex:BR-SC-DONE a gs:ScenarioBranch ;
+ex:BR-SC-DONE a gs:ExecutionBranch ;
     gs:hasCondition [ gs:onSlot ex:Slot_CancelResult ; gs:slotValue "cancelled"^^xsd:string ] ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-DONE"^^xsd:string ;
+    gs:branchCode "WF-03-DONE"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:CancelOrder ;
     gs:hasZone gs:White ;
@@ -446,10 +427,9 @@ ex:BR-SC-DONE a gs:ScenarioBranch ;
     gs:mustInclude "주문 번호와 취소 완료 결과를 안내할 것"^^xsd:string ;
     gs:mustNotInclude "조회되지 않은 환불 입금 시각을 확답하지 말 것"^^xsd:string .
 
-ex:BR-SC-ROLLBACK a gs:ScenarioBranch ;
+ex:BR-SC-ROLLBACK a gs:ExecutionBranch ;
     gs:hasCondition [ gs:onSlot ex:Slot_CancelResult ; gs:slotValue "rolled_back"^^xsd:string ] ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-ROLLBACK"^^xsd:string ;
+    gs:branchCode "WF-03-ROLLBACK"^^xsd:string ;
     gs:apiMode "with_api"^^xsd:string ;
     gs:usesTool ex:CancelOrder , ex:RestoreOrder ;
     gs:hasZone gs:Gray ;
@@ -460,9 +440,8 @@ ex:BR-SC-ROLLBACK a gs:ScenarioBranch ;
     gs:mustInclude "취소 실패로 주문을 되돌렸다고 안내하고 Escalation할 것"^^xsd:string ;
     gs:mustNotInclude "취소가 정상 완료됐다고 말하지 말 것"^^xsd:string .
 
-ex:BR-SC-DUPLICATE a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-ALREADY-CANCELLED"^^xsd:string ;
+ex:BR-SC-DUPLICATE a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-ALREADY-CANCELLED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation false ;
@@ -472,9 +451,8 @@ ex:BR-SC-DUPLICATE a gs:ScenarioBranch ;
     gs:mustInclude "이미 취소된 주문이라 중복 실행하지 않았다고 안내할 것"^^xsd:string ;
     gs:mustNotInclude "CancelOrder 도구를 다시 호출하지 말 것"^^xsd:string .
 
-ex:BR-SC-FAILED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-SELF-CANCEL ;
-    gs:branchCode "SC-03-FAILED"^^xsd:string ;
+ex:BR-SC-FAILED a gs:ExecutionBranch ;
+    gs:branchCode "WF-03-FAILED"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
     gs:hasZone gs:Gray ;
     gs:isEscalation true ;
@@ -2293,29 +2271,29 @@ ex:SES-49-T1 a gs:TestTurn ;
 # 7. 운영 Confidence 분포 스냅샷 (W48 -> W49) 및 CandidateIntent
 # ==============================================================================
 
-ex:SNAP-SC01-W48 a gs:ConfidenceSnapshot ;
-    gs:forScenario ex:SC-DELIVERY ;
+ex:SNAP-WF01-W48 a gs:ConfidenceSnapshot ;
+    gs:forWorkflow ex:WF-DELIVERY ;
     gs:windowLabel "2026-W48"^^xsd:string ;
     gs:sampleCount 510 ; gs:meanConfidence 0.92 ; gs:p10Confidence 0.80 ; gs:lowConfRatio 0.04 .
 
-ex:SNAP-SC01-W49 a gs:ConfidenceSnapshot ;
-    gs:forScenario ex:SC-DELIVERY ;
+ex:SNAP-WF01-W49 a gs:ConfidenceSnapshot ;
+    gs:forWorkflow ex:WF-DELIVERY ;
     gs:windowLabel "2026-W49"^^xsd:string ;
     gs:sampleCount 540 ; gs:meanConfidence 0.71 ; gs:p10Confidence 0.46 ; gs:lowConfRatio 0.29 .
 
-ex:SNAP-SC02-W48 a gs:ConfidenceSnapshot ;
-    gs:forScenario ex:SC-CANCEL ;
+ex:SNAP-WF02-W48 a gs:ConfidenceSnapshot ;
+    gs:forWorkflow ex:WF-CANCEL ;
     gs:windowLabel "2026-W48"^^xsd:string ;
     gs:sampleCount 210 ; gs:meanConfidence 0.90 ; gs:p10Confidence 0.76 ; gs:lowConfRatio 0.05 .
 
-ex:SNAP-SC02-W49 a gs:ConfidenceSnapshot ;
-    gs:forScenario ex:SC-CANCEL ;
+ex:SNAP-WF02-W49 a gs:ConfidenceSnapshot ;
+    gs:forWorkflow ex:WF-CANCEL ;
     gs:windowLabel "2026-W49"^^xsd:string ;
     gs:sampleCount 225 ; gs:meanConfidence 0.88 ; gs:p10Confidence 0.74 ; gs:lowConfRatio 0.06 .
 
 ex:CAND-ADDRESS-CHANGE a gs:CandidateIntent ;
     gs:candidateCode "CAND-01"^^xsd:string ;
-    gs:nearestScenario ex:SC-DELIVERY ;
+    gs:nearestWorkflow ex:WF-DELIVERY ;
     gs:representativeUtterance "출고 전에 배송지 주소를 다른 곳으로 바꿀 수 있나요?"^^xsd:string ;
     gs:sampleCount 62 ;
     gs:meanConfidence 0.44 ;
@@ -2323,9 +2301,14 @@ ex:CAND-ADDRESS-CHANGE a gs:CandidateIntent ;
 
 ex:CAND-PARTIAL-CANCEL a gs:CandidateIntent ;
     gs:candidateCode "CAND-02"^^xsd:string ;
-    gs:nearestScenario ex:SC-CANCEL ;
+    gs:nearestWorkflow ex:WF-CANCEL ;
     gs:representativeUtterance "두 개 중에 하나만 부분 취소하면 쓴 쿠폰은 돌아오나요?"^^xsd:string ;
     gs:sampleCount 41 ;
     gs:meanConfidence 0.49 ;
     gs:reviewStatus "approved"^^xsd:string ;
     gs:reviewedBy "pm-kim"^^xsd:string .
+
+# Workflow -hasExecutionBranch-> ExecutionBranch (MSO wf:hasBranch 정렬)
+ex:WF-DELIVERY gs:hasExecutionBranch ex:BR-DELIV-VERIFY , ex:BR-DELIV-ELICIT , ex:BR-DELIV-NO-CONSENT , ex:BR-DELIV-UNDELEGATED , ex:BR-DELIV-DISAMBIG , ex:BR-DELIV-PARTIAL , ex:BR-DELIV-COMPLETE , ex:BR-VERIFY-FAIL3 , ex:BR-DELIV-UNRESOLVED , ex:BR-DELIV-INTRANSIT , ex:BR-DELIV-NO-ORDER , ex:BR-DELIV-NO-TRACKING .
+ex:WF-CANCEL gs:hasExecutionBranch ex:BR-CANCEL-RED .
+ex:WF-SELF-CANCEL gs:hasExecutionBranch ex:BR-SC-VERIFY , ex:BR-SC-VERIFY-FAIL3 , ex:BR-SC-DISAMBIG , ex:BR-SC-CONFIRM , ex:BR-SC-REJECTED , ex:BR-SC-DONE , ex:BR-SC-ROLLBACK , ex:BR-SC-DUPLICATE , ex:BR-SC-FAILED .

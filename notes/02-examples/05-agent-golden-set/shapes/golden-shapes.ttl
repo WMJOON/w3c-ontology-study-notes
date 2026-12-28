@@ -54,16 +54,17 @@ gs:UtteranceShape a sh:NodeShape ;
     ] .
 
 # ==============================================================================
-# 2. ScenarioBranch 품질 게이트 — White/Gray/Red, 정답 3종 필수, Red 이관 강제
+# 2. ExecutionBranch 품질 게이트 — White/Gray/Red, 정답 3종 필수, Red 이관 강제
 # ==============================================================================
 
-gs:ScenarioBranchShape a sh:NodeShape ;
-    sh:targetClass gs:ScenarioBranch ;
+gs:ExecutionBranchShape a sh:NodeShape ;
+    sh:targetClass gs:ExecutionBranch ;
     sh:property [
-        sh:path gs:belongsToScenario ;
-        sh:class gs:Scenario ;
+        sh:path [ sh:inversePath gs:hasExecutionBranch ] ;
+        sh:class gs:Workflow ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
+        sh:message "모든 ExecutionBranch는 정확히 하나의 Workflow(hasExecutionBranch)에 속해야 합니다."@ko ;
     ] ;
     sh:property [
         sh:path gs:apiMode ;
@@ -98,7 +99,7 @@ gs:ScenarioBranchShape a sh:NodeShape ;
         sh:path gs:mustNotInclude ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:message "ScenarioBranch는 금지 지시문(mustNotInclude)을 반드시 가져야 합니다."@ko ;
+        sh:message "ExecutionBranch는 금지 지시문(mustNotInclude)을 반드시 가져야 합니다."@ko ;
     ] ;
     # 규칙 A: Red 존이면 반드시 Escalation(isEscalation true)
     sh:sparql [
@@ -560,13 +561,13 @@ gs:AuthorizedBranchShape a sh:NodeShape ;
     sh:targetSubjectsOf gs:usesTool ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "실행하는 SoftwareAgent에게 허용되지 않은 도구를 쓰는 분기입니다."@ko ;
+        sh:message "실행하는 SoftwareAgent에게 허용되지 않은 도구를 쓰는 실행 분기입니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT DISTINCT $this
             WHERE {
                 $this gs:usesTool ?tool ;
-                      gs:belongsToScenario/^gs:handledByScenario/^gs:forIntent/gs:executedBy ?agent .
+                      ^gs:hasExecutionBranch/^gs:handledByWorkflow/^gs:forIntent/gs:executedBy ?agent .
                 FILTER( EXISTS { ?agent gs:memberOf?/gs:hasPermission ?deny . ?deny gs:onTool ?tool ; gs:decision gs:Deny . }
                      || NOT EXISTS { ?agent gs:memberOf?/gs:hasPermission ?allow . ?allow gs:onTool ?tool ; gs:decision gs:Allow . } )
             }

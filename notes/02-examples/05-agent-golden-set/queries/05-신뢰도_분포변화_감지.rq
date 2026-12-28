@@ -1,26 +1,26 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 운영 기간(W48 -> W49) 사이 시나리오별 confidence 분포 변화(드리프트) 감지
-# 기준: 평균 confidence가 0.10 이상 하락하거나 저신뢰 비율(lowConfRatio)이 0.15(+15%p) 이상 급증한 시나리오
+# 운영 기간(W48 -> W49) 사이 워크플로별 confidence 분포 변화(드리프트) 감지
+# 기준: 평균 confidence가 0.10 이상 하락하거나 저신뢰 비율(lowConfRatio)이 0.15(+15%p) 이상 급증한 워크플로
 
-SELECT ?scenarioCode ?prevWindow ?currWindow ?prevMean ?currMean ?deltaMean
+SELECT ?workflowCode ?prevWindow ?currWindow ?prevMean ?currMean ?deltaMean
        ?prevLowRatio ?currLowRatio ?deltaLowRatio ?driftFlag
 WHERE {
     ?sPrev a gs:ConfidenceSnapshot ;
-           gs:forScenario ?sc ;
+           gs:forWorkflow ?wf ;
            gs:windowLabel ?prevWindow ;
            gs:meanConfidence ?prevMean ;
            gs:lowConfRatio ?prevLowRatio .
     ?sCurr a gs:ConfidenceSnapshot ;
-           gs:forScenario ?sc ;
+           gs:forWorkflow ?wf ;
            gs:windowLabel ?currWindow ;
            gs:meanConfidence ?currMean ;
            gs:lowConfRatio ?currLowRatio .
-    ?sc gs:scenarioCode ?scenarioCode .
+    ?wf gs:workflowCode ?workflowCode .
     FILTER(STR(?prevWindow) < STR(?currWindow))
 
     BIND(?currMean - ?prevMean AS ?deltaMean)
     BIND(?currLowRatio - ?prevLowRatio AS ?deltaLowRatio)
     BIND(IF(?deltaMean <= -0.10 || ?deltaLowRatio >= 0.15, "DRIFT_ALERT", "STABLE") AS ?driftFlag)
 }
-ORDER BY ?scenarioCode
+ORDER BY ?workflowCode

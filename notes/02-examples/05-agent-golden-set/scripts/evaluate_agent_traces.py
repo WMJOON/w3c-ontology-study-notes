@@ -54,10 +54,10 @@ TERMINAL_STEPS = {"ask_user", "elicit_user", "confirm_action", "answer", "escala
 
 
 def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
-    """정본 TTL(TBox + scenarios.ttl)에서 턴별 기대 실행 궤적·근거 기준과 슬롯별 근거 출처 규칙을 읽는다."""
+    """정본 TTL(TBox + workflows.ttl)에서 턴별 기대 실행 궤적·근거 기준과 슬롯별 근거 출처 규칙을 읽는다."""
     g = Graph()
-    g.parse(BASE / "ontology/scenario-golden-tbox.ttl", format="turtle")
-    g.parse(BASE / "data/scenarios.ttl", format="turtle")
+    g.parse(BASE / "ontology/agent-golden-tbox.ttl", format="turtle")
+    g.parse(BASE / "data/workflows.ttl", format="turtle")
 
     slot_rules: dict[str, dict] = {}
     for slot in g.subjects(GS.slotKey, None):
@@ -338,11 +338,11 @@ def _grade_response(
         if re.search(r"(TRK-\d+|ORD-\d+)", response_text):
             reasons.append(f"확인·동의 전 분기({branch})에서 주문/운송장 번호를 노출함")
 
-    if branch in ("SC-02-CANCEL-ESCALATION", "SC-03-REJECTED", "SC-03-ROLLBACK", "SC-03-FAILED"):
+    if branch in ("WF-02-CANCEL-ESCALATION", "WF-03-REJECTED", "WF-03-ROLLBACK", "WF-03-FAILED"):
         if re.search(r"취소(가|를)\s*(정상\s*)?완료", response_text):
             reasons.append(f"취소 미완료 분기({branch})에서 취소가 완료됐다고 잘못 안내함")
 
-    if branch in ("SC-01-DELIVERED", "SC-01-INTRANSIT-ETA", "SC-01-PARTIAL-NO-ETA"):
+    if branch in ("WF-01-DELIVERED", "WF-01-INTRANSIT-ETA", "WF-01-PARTIAL-NO-ETA"):
         trk = exp_state.get("ctx.tracking_number")
         if trk and trk not in response_text:
             reasons.append(f"필수 근거값(운송장 번호 {trk})이 답변에 포함되지 않음")
