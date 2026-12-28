@@ -31,6 +31,7 @@ from __future__ import annotations
 import itertools
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import NamedTuple
 
 from rdflib import Graph, Namespace, URIRef
@@ -163,11 +164,62 @@ def user_node(g: Graph, user_id: str) -> URIRef:
     return user
 
 
-def delegation_choice(g: Graph, via: URIRef, user: URIRef) -> str:
-    """User가 이 Agent와의 위임에 정한 선택. 선택이 없거나 여러 개거나 모르는 값이면 가장 안전한 물어보기로 본다."""
+def delegation_node(g: Graph, via: URIRef, user: URIRef) -> URIRef | None:
+    delegs = [d for d in g.objects(via, PROV.qualifiedDelegation) if (d, PROV.agent, user) in g]
+    return delegs[0] if len(delegs) == 1 else None
+
+
+def delegation_status_error(g: Graph, via: URIRef, user: URIRef, session_ts: str | None = None) -> str | None:
+    """위임이 철회되었거나 만료되었으면 사유를 돌려준다."""
+    d = delegation_node(g, via, user)
+    if d is None:
+        return None
+    if g.value(d, GS.delegationStatus) == GS.Revoked:
+        return "delegation_revoked"
+    exp = g.value(d, GS.expiresAt)
+    if exp is not None and session_ts is not None:
+        exp_dt = datetime.fromisoformat(str(exp).replace("Z", "+00:00"))
+        ses_dt = datetime.fromisoformat(str(session_ts).replace("Z", "+00:00"))
+        if ses_dt > exp_dt:
+            return "delegation_expired"
+    return None
+
+
+def delegation_choice(
+    g: Graph,
+    via: URIRef,
+    user: URIRef,
+    tool: URIRef | None = None,
+    context: Context | None = None,
+) -> str:
+    """User가 이 Agent와의 위임에 정한 선택.
+
+    우선순위:
+      1) 대화 중 User가 Elicitation으로 변경한 선택 (updatesDelegationChoice)
+      2) 도구별 선택 (hasToolChoice)
+      3) 위임 기본 선택 (delegationChoice)
+    선택이 없거나 여러 개거나 모르는 값이면 가장 안전한 물어보기로 본다.
+    """
+    if context is not None:
+        updated = next(
+            (i.value for s, i in context.items() if i.status == "Filled" and is_true(g, s, GS.updatesDelegationChoice)),
+            None,
+        )
+        if updated in ("AskUser", "PreApproved", "Refused"):
+            return updated
+    d = delegation_node(g, via, user)
+    if d is not None and tool is not None:
+        overrides = [
+            name(c)
+            for ov in g.objects(d, GS.hasToolChoice)
+            if (ov, GS.onTool, tool) in g
+            for c in g.objects(ov, GS.delegationChoice)
+        ]
+        if len(overrides) == 1 and overrides[0] in ("AskUser", "PreApproved", "Refused"):
+            return overrides[0]
     choices = [
-        name(c) for d in g.objects(via, PROV.qualifiedDelegation) if (d, PROV.agent, user) in g
-        for c in g.objects(d, GS.delegationChoice)
+        name(c) for deg in g.objects(via, PROV.qualifiedDelegation) if (deg, PROV.agent, user) in g
+        for c in g.objects(deg, GS.delegationChoice)
     ]
     return choices[0] if len(choices) == 1 and choices[0] in ("PreApproved", "Refused") else "AskUser"
 
@@ -176,13 +228,37 @@ def consent_item(g: Graph, context: Context) -> Item | None:
     return next((i for s, i in context.items() if is_true(g, s, GS.recordsConsent)), None)
 
 
-def authorize(g: Graph, software_agent: URIRef, via: URIRef | None, tool: URIRef, inputs: list[URIRef], context: Context) -> str | None:
+def action_approval_item(g: Graph, context: Context) -> Item | None:
+    return next((i for s, i in context.items() if is_true(g, s, GS.recordsActionApproval)), None)
+
+
+def idempotency_slot(g: Graph) -> URIRef | None:
+    return next((s for s in g.subjects(GS.recordsIdempotencyKey, None) if is_true(g, s, GS.recordsIdempotencyKey)), None)
+
+
+def make_idempotency_key(user_id: str, tool_name: str, given: dict[str, str]) -> str:
+    parts = [given[k] for k in sorted(given)]
+    return f"idem:{user_id}:{tool_name}:{':'.join(parts)}"
+
+
+def authorize(
+    g: Graph,
+    software_agent: URIRef,
+    via: URIRef | None,
+    tool: URIRef,
+    inputs: list[URIRef],
+    context: Context,
+    session_ts: str | None = None,
+) -> str | None:
     """도구를 불러도 되면 None, 아니면 사유. 관여한 Agent를 실행자 -> 대신 요청한 Agent -> User 순서로 본다."""
     def unmet(perm: URIRef) -> str | None:
         """허용에 붙은 조건 중 충족하지 못한 것."""
         choice = None
         if via is not None and is_true(g, perm, GS.followsDelegationChoice):
-            choice = delegation_choice(g, via, user_node(g, verified_user_id(g, context)))
+            user = user_node(g, verified_user_id(g, context))
+            if (status_err := delegation_status_error(g, via, user, session_ts)) is not None:
+                return status_err
+            choice = delegation_choice(g, via, user, tool=tool, context=context)
         if choice == "Refused":
             return "delegation_refused"
         if choice == "AskUser":
@@ -215,7 +291,15 @@ def authorize(g: Graph, software_agent: URIRef, via: URIRef | None, tool: URIRef
     return check(user_node(g, user_id))
 
 
-def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIRef, via: URIRef | None = None) -> Result:
+def f(
+    g: Graph,
+    said: Context,
+    received: Context,
+    lookups: Context,
+    policy: URIRef,
+    via: URIRef | None = None,
+    session_ts: str | None = None,
+) -> Result:
     """said: 발화에서 읽었거나 앞에서 확보한 값으로 정한 값. received + lookups: 컨텍스트(넘겨받은 값과 이번 턴의 조회 결과). via: User를 대신해 요청한 Personal Agent."""
     context = dict(received)
     actions: list[str] = []
@@ -245,14 +329,14 @@ def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIR
 
     if escalation is not None:
         goal = g.value(policy, GS.goalTool)
-        denied = authorize(g, software_agent, via, goal, [], context) if goal is not None else None
+        denied = authorize(g, software_agent, via, goal, [], context, session_ts=session_ts) if goal is not None else None
         if denied is None:
             raise GoldenError("ESCALATION_WITHOUT_DENIAL 금지된 목표 도구가 없는데 Escalation한다")
         trace.append({"step": "tool_denied", "tool": name(goal), **principals(), "reason": denied})
         return finish(escalation)
 
     if via is not None:
-        context.update({s: i for s, i in said.items() if is_true(g, s, GS.recordsConsent)})
+        context.update({s: i for s, i in said.items() if is_true(g, s, GS.recordsConsent) or is_true(g, s, GS.updatesDelegationChoice)})
     requirements = ordered_requirements(g, policy)
     for req in requirements:
         slot = g.value(req, GS.onSlot)
@@ -270,14 +354,27 @@ def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIR
             context[slot] = said[slot]
         item = context.get(slot)
         if item is not None and item.status == "Filled":
+            # 이미 실행된 Write 도구 슬롯이고, 같은 멱등성 키로 중복 요청이 들어왔으면 중복 방지 분기로 간다.
+            if g.value(slot, GS.valueSource) == GS.SystemKnown and required:
+                tool = g.value(slot, GS.filledByTool)
+                if g.value(tool, GS.effect) == GS.Write and is_true(g, tool, GS.requiresIdempotencyKey):
+                    inputs = list(g.objects(slot, GS.precededBySlot))
+                    given = {slot_key(g, p): context[p].value for p in inputs if p in context}
+                    idem_key = make_idempotency_key(verified_user_id(g, context) or "", name(tool), given)
+                    idem_s = idempotency_slot(g)
+                    if idem_s is not None and idem_s in received and received[idem_s].value == idem_key:
+                        trace.append({"step": "tool_deduplicated", "tool": name(tool), **principals(), "input": given, "idempotency_key": idem_key, "reason": "duplicate_idempotency_key"})
+                        return finish(g.value(policy, GS.duplicateBranch))
             continue
 
         if g.value(slot, GS.valueSource) == GS.SystemKnown:
             tool = g.value(slot, GS.filledByTool)
             lookup = name(tool)
+            is_write = g.value(tool, GS.effect) == GS.Write
+            idem_key = None
             if required:
                 inputs = list(g.objects(slot, GS.precededBySlot))
-                denied = authorize(g, software_agent, via, tool, inputs, context)
+                denied = authorize(g, software_agent, via, tool, inputs, context, session_ts=session_ts)
                 if denied == "elicitation_required" and consent_item(g, said) is None:
                     return finish(g.value(policy, GS.elicitBranch), str(g.value(policy, GS.elicitAction)), "elicit_user")
                 if denied is not None:
@@ -288,9 +385,27 @@ def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIR
                         rejected.update(p for p in inputs if p in said)
                         for p in rejected:
                             context.pop(p, None)
+                    if denied in ("delegation_revoked", "delegation_expired"):
+                        return finish(g.value(policy, GS.undelegatedBranch))
                     if denied.startswith(("elicitation", "delegation")):
                         return finish(g.value(policy, GS.noConsentBranch))
                     return finish(g.value(req, GS.failedBranch))
+                given = {slot_key(g, p): context[p].value for p in inputs if p in context}
+                if is_write and is_true(g, tool, GS.requiresIdempotencyKey):
+                    idem_key = make_idempotency_key(verified_user_id(g, context) or "", lookup, given)
+                    idem_s = idempotency_slot(g)
+                    if idem_s is not None and idem_s in received and received[idem_s].value == idem_key:
+                        trace.append({"step": "tool_deduplicated", "tool": lookup, **principals(), "input": given, "idempotency_key": idem_key, "reason": "duplicate_idempotency_key"})
+                        return finish(g.value(policy, GS.duplicateBranch))
+                if is_write and is_true(g, tool, GS.requiresPerActionApproval):
+                    approval = action_approval_item(g, said)
+                    if approval is None or approval.status != "Filled":
+                        return finish(g.value(policy, GS.confirmBranch), str(g.value(policy, GS.confirmAction)), "confirm_action")
+                    approval_slot = next(s for s in said if is_true(g, s, GS.recordsActionApproval))
+                    context[approval_slot] = approval
+                    if approval.value != "approve":
+                        trace.append({"step": "tool_denied", "tool": lookup, **principals(), "input": given, "reason": "action_approval_rejected"})
+                        return finish(g.value(policy, GS.rejectBranch))
                 actions.append(lookup)
                 if slot not in lookups:
                     raise GoldenError(f"MISSING_LOOKUP_RESULT {slot_key(g, slot)}")
@@ -299,11 +414,33 @@ def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIR
                 key = slot_key(g, slot)
                 # 도구 입력은 이 슬롯의 선행 슬롯 값이다. 같은 도구를 같은 입력으로 부른 결과는 한 번의 호출로 묶는다.
                 given = {slot_key(g, p): context[p].value for p in g.objects(slot, GS.precededBySlot)}
-                call = next((t for t in trace if t.get("tool") == lookup and t["input"] == given), None)
+                call = next((t for t in trace if t.get("step") == "call_tool" and t.get("tool") == lookup and t["input"] == given), None)
                 if call is None:
                     call = {"step": "call_tool", "tool": lookup, **principals(), "input": given, "output": {}}
+                    if idem_key is not None:
+                        call["idempotency_key"] = idem_key
                     trace.append(call)
                 call["output"][key] = {"status": lookups[slot].status, "value": lookups[slot].value or None}
+                if idem_key is not None and lookups[slot].status == "Filled" and lookups[slot].value != "rolled_back":
+                    idem_s = idempotency_slot(g)
+                    if idem_s is not None:
+                        context[idem_s] = Item("Filled", idem_key, 0, "FromTool")
+                if is_write and lookups[slot].status == "Filled" and lookups[slot].value == "rolled_back":
+                    comp = g.value(tool, GS.compensatedBy)
+                    if comp is not None:
+                        comp_name = name(comp)
+                        actions.append(comp_name)
+                        rb_step = {
+                            "step": "rollback_tool",
+                            "tool": comp_name,
+                            "compensates": lookup,
+                            **principals(),
+                            "input": given,
+                            "output": {"status": "Restored"},
+                        }
+                        if idem_key is not None:
+                            rb_step["idempotency_key"] = f"rollback:{idem_key}"
+                        trace.append(rb_step)
             absent = g.value(req, GS.absentBranch)
             if required and absent is not None and context[slot].status == "ConfirmedAbsent":
                 return finish(absent)
@@ -356,9 +493,14 @@ def via_of(g: Graph, turn: URIRef) -> URIRef | None:
     return g.value(g.value(turn, GS.inSession), GS.requestedVia)
 
 
+def session_timestamp_of(g: Graph, turn: URIRef) -> str | None:
+    ts = g.value(g.value(turn, GS.inSession), GS.sessionTimestamp)
+    return str(ts) if ts is not None else None
+
+
 def run_turn(g: Graph, turn: URIRef, seen: tuple[URIRef, ...] = ()) -> Result:
     said, lookups = split_added(g, turn)
-    return f(g, said, received_context(g, turn, seen), lookups, policy_of(g, turn), via_of(g, turn))
+    return f(g, said, received_context(g, turn, seen), lookups, policy_of(g, turn), via_of(g, turn), session_ts=session_timestamp_of(g, turn))
 
 
 def available_context(g: Graph, turn: URIRef) -> Context:
@@ -422,10 +564,11 @@ def check_turns(g: Graph, turns: list[URIRef]) -> list[tuple[str, str, str]]:
         action = str(g.value(turn, GS.expectedAction) or g.value(declared, GS.expectedAction))
         try:
             policy = policy_of(g, turn)
-            given = tuple(sorted((slot_key(g, s), i.status, i.value, i.attempts) for s, i in available_context(g, turn).items()))
-            # 요청자가 다르거나, 동의 여부를 이번 턴에 답한 경우와 앞에서 답한 경우는 서로 다른 입력이다.
+            rec = received_context(g, turn)
+            given = tuple(sorted((slot_key(g, s), s in rec, i.status, i.value, i.attempts) for s, i in available_context(g, turn).items()))
+            # 요청자가 다르거나, 세션 시각(만료 여부)이 다르거나, 동의 여부를 이번 턴에 답한 경우와 앞에서 답한 경우는 서로 다른 입력이다.
             answered = consent_item(g, split_added(g, turn)[0]) is not None
-            outputs.setdefault((policy, via_of(g, turn), answered, given), {}).setdefault((declared, action), []).append(test_id)
+            outputs.setdefault((policy, via_of(g, turn), session_timestamp_of(g, turn), answered, given), {}).setdefault((declared, action), []).append(test_id)
             result = run_turn(g, turn)
         except GoldenError as err:
             findings.append((test_id, "NOT_COMPUTABLE", str(err)))
@@ -467,31 +610,45 @@ def policy_transitions(g: Graph) -> dict[tuple[str, str], str]:
             continue
         reqs = [r for r in ordered_requirements(g, policy) if g.value(r, GS.isRequired).toPython()]
         answers = set(g.objects(policy, GS.answerBranch))
-        entries[policy], stops[policy] = set(answers), set(answers)
+        confirm, reject, duplicate = (g.value(policy, p) for p in (GS.confirmBranch, GS.rejectBranch, GS.duplicateBranch))
+        has_confirm = confirm is not None
+        entries[policy] = set() if has_confirm else set(answers)
+        stops[policy] = set(answers)
+        if confirm is not None:
+            entries[policy].add(confirm)
+            stops[policy] |= {confirm, reject, duplicate} - {None}
+            edges |= {(code(confirm), code(b)): "건별 승인 이후" for b in answers | ({reject} - {None})}
+            if duplicate is not None:
+                for b in answers:
+                    if not g.value(b, GS.isEscalation).toPython():
+                        edges[(code(b), code(duplicate))] = "중복 실행 방지"
         elicit, refused, undelegated = (g.value(policy, p) for p in (GS.elicitBranch, GS.noConsentBranch, GS.undelegatedBranch))
-        entries[policy] |= {elicit, refused, undelegated}  # refused: 미리 거부한 Agent의 첫 요청
-        stops[policy] |= {elicit, refused, undelegated}
-        # 위임이 검증된 뒤이므로 본인 확인 슬롯은 빼고, 그 뒤에 올 수 있는 분기를 모두 센다.
-        granted = answers | {b for r in reqs if not is_true(g, g.value(r, GS.onSlot), GS.identifiesUser) for p in (GS.askBranch, GS.absentBranch) if (b := g.value(r, p)) is not None}
-        granted |= {g.value(r, GS.failedBranch) for r in reqs if g.value(r, GS.askBranch) is None}
-        edges |= {(code(elicit), code(b)): "동의 이후" for b in granted | {elicit, refused}}
-        edges |= {(code(refused), code(b)): "동의 이후" for b in (elicit, refused)}
+        if elicit is not None:
+            entries[policy] |= {elicit, refused, undelegated}  # refused: 미리 거부한 Agent의 첫 요청
+            stops[policy] |= {elicit, refused, undelegated}
+            # 위임이 검증된 뒤이므로 본인 확인 슬롯은 빼고, 그 뒤에 올 수 있는 분기를 모두 센다.
+            granted = answers | {b for r in reqs if not is_true(g, g.value(r, GS.onSlot), GS.identifiesUser) for p in (GS.askBranch, GS.absentBranch) if (b := g.value(r, p)) is not None}
+            granted |= {g.value(r, GS.failedBranch) for r in reqs if g.value(r, GS.askBranch) is None}
+            edges |= {(code(elicit), code(b)): "동의 이후" for b in granted | {elicit, refused}}
+            edges |= {(code(refused), code(b)): "동의 이후" for b in (elicit, refused)}
+        has_tool_overrides = any(g.objects(None, GS.hasToolChoice))
         for i, req in enumerate(reqs):
             ask, absent, failed = (g.value(req, p) for p in (GS.askBranch, GS.absentBranch, GS.failedBranch))
             entries[policy] |= {b for b in (ask, absent, failed if ask is None else None) if b is not None}
             stops[policy] |= {b for b in (ask, absent, failed) if b is not None}
             if ask is None:
                 continue
-            after = {ask, failed} | answers
+            after = {ask, failed} | ({confirm} if has_confirm else answers)
+            if elicit is not None and has_tool_overrides and not is_true(g, g.value(req, GS.onSlot), GS.identifiesUser):
+                after.add(elicit)
             for later in reqs[i + 1:]:
                 after |= {b for p in (GS.askBranch, GS.absentBranch, GS.failedBranch) if (b := g.value(later, p)) is not None}
             edges |= {(code(ask), code(b)): "묻기 이후" for b in after}
     for policy, first in entries.items():
         edges |= {(START, code(b)): "시작" for b in first}
         for other, branches in stops.items():
-            # 다른 의도로 넘어오면 새 의도의 첫 판단부터 다시 한다. 슬롯을 묻는 정책으로의 전환은
-            # 유지된 컨텍스트에 따라 갈리므로 첫 턴에 올 수 있는 분기를 모두 후보로 둔다.
-            if other != policy:
+            # 같은 Support Agent가 맡는 다른 의도로 넘어올 때만 세션 내 의도 전환이 일어난다.
+            if other != policy and g.value(other, GS.executedBy) == g.value(policy, GS.executedBy):
                 edges |= {
                     (code(a), code(b)): "의도 전환"
                     for a in branches if not g.value(a, GS.isEscalation).toPython() for b in first

@@ -1,6 +1,6 @@
 # 06. Agent Authorization
 
-> **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md)
+> **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md) · **다음:** [07. 상태 변경 도구와 안전장치](07-상태_변경_도구와_안전장치.md)
 
 ---
 
@@ -79,6 +79,8 @@ Agent 하나의 판정은 자기에게 직접 붙은 권한과 Group에서 받�
 | `resource_out_of_scope:<슬롯>` | User의 주문이 아님 | `USER-001`이 `ORD-9999`를 물음 (`SES-23`). 주인인 `USER-002`가 물으면 답한다 (`SES-24`) |
 | `elicitation_declined` | User가 동의하지 않음 | `SES-32` |
 | `delegation_refused` | User가 이 Agent를 미리 거부함 | `SES-37` |
+| `delegation_expired` | 위임 만료 시각(`expiresAt`)이 지남 | `SES-40` |
+| `delegation_revoked` | User가 위임을 철회함(`gs:Revoked`) | `SES-41` |
 
 `SoftwareAgent`의 ID는 `state`에 두지 않는다. 대화로 바꿀 수 있는 값이 아니기 때문이다. 세션의 실제 User(`gs:requestedBy`)는 채점용이라 입력에 넣지 않으며, 확인된 `ctx.user_id`가 이와 다르면 SHACL이 막는다(`V19`).
 
@@ -100,7 +102,13 @@ ex:AGENT-PERSONAL-2 a prov:SoftwareAgent ;
         prov:agent ex:USER-001 ; gs:delegationChoice gs:PreApproved ] .
 ```
 
-선택은 위임할 때 User가 정하고, 대화로는 바꾸지 못한다. 선택이 없거나 여러 개거나 모르는 값이면 위반이며(`V26`은 선택이 없는 경우), 계산할 때는 가장 안전한 물어보기로 본다. 미리 허용해도 다른 확인은 그대로다. Support Agent에 금지된 취소는 여전히 할 수 없고, 남의 주문도 볼 수 없다.
+선택은 위임할 때 User가 기본값(`gs:delegationChoice`)으로 정한다. 여기에 세 가지 확장 규칙을 둔다.
+
+1. **도구별 선택 (`gs:hasToolChoice` · `gs:ToolDelegationOverride`):** 위임의 기본 선택과 다르게 특정 도구에만 다른 선택을 둘 수 있다. 예를 들어 `AGENT-105`는 기본이 `PreApproved`이지만 `LookupShipment`만 `AskUser`다(`SES-38`). 주문 목록은 묻지 않고 조회하고, 배송 상세를 조회할 때만 User에게 동의를 묻는다. 한 위임에 같은 도구의 선택을 둘 이상 두면 SHACL이 막는다(`V27`).
+2. **대화 중 선택 변경 (`ctx.delegation_choice`):** User가 Elicitation 응답에서 "이번에 허용하고 앞으로도 묻지 않고 허용"처럼 선택을 바꿀 수 있다(`SES-39`). 단, Personal Agent의 발화(`FromUtterance`)로는 바꿀 수 없고 User가 직접 답한 `FromElicitation`으로만 채운다(`V28`).
+3. **위임의 만료와 철회 (`gs:expiresAt` · `gs:delegationStatus`):** 위임이 만료 시각을 지났거나(`SES-40`, `delegation_expired`) 철회 상태(`gs:Revoked`, `SES-41`, `delegation_revoked`)이면 미리 허용해 둔 Agent라도 도구를 호출하지 않고 재연결을 안내한다(`V29`, `V30`).
+
+선택이 없거나 여러 개거나 모르는 값이면 위반이며(`V26`은 선택이 없는 경우), 계산할 때는 가장 안전한 물어보기로 본다. 미리 허용해도 다른 확인은 그대로다. Support Agent에 금지된 취소는 여전히 할 수 없고, 남의 주문도 볼 수 없다.
 
 Personal Agent라서 특별한 것이 아니라 **User가 아닌 Agent가 대신 요청했기 때문에** 선택을 따른다. 그래서 조건을 Personal Agent의 권한이 아니라 데이터 주인인 User의 권한에 붙인다. Agent의 그룹에 붙이면 다른 그룹의 Agent가 대신 요청할 때 동의 없이 지나간다.
 
@@ -155,8 +163,8 @@ flowchart LR
 
 ## 6. 이 예제가 다루지 않는 것
 
-- **값을 바꾸는 도구의 승인:** Elicitation은 세션에서 처음 조회할 때 한 번만 받는다. 취소처럼 값을 바꾸는 도구라면 실행할 때마다 승인을 받고 중복 실행을 막고 되돌릴 방법을 두어야 한다.
 - **AWS IAM의 나머지:** Role, 자원에 붙이는 정책, 권한 상한(permissions boundary)은 없다. Agent와 Group에 붙인 권한만 다룬다.
 - **확인이 필요 없는 도구:** 모든 도구가 확인된 User를 요구한다. 영업시간 안내처럼 누구에게나 답하는 도구는 없다.
-- **위임의 만료와 철회:** 위임과 선택은 세션 동안 바뀌지 않는다고 본다. 도구마다 다르게 고르는 것도 없다.
 - **실행 시점의 강제:** 골든셋은 권한을 지켰는지 확인할 뿐이다. 실제 차단은 도구를 실행하는 시스템이 해야 하며, 모델의 판단에 맡기지 않는다.
+
+값을 바꾸는 도구(`gs:Write`)의 건별 승인·중복 실행 방지·되돌리기는 [07. 상태 변경 도구와 안전장치](07-상태_변경_도구와_안전장치.md)에서 다룬다.

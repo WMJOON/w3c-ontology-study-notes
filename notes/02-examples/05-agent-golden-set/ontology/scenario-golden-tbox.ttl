@@ -93,6 +93,15 @@ gs:AskUser a gs:DelegationChoice ; rdfs:label "물어보기"@ko ;
 gs:PreApproved a gs:DelegationChoice ; rdfs:label "묻지 않고 허용"@ko .
 gs:Refused a gs:DelegationChoice ; rdfs:label "묻지 않고 거부"@ko .
 
+gs:DelegationStatus a owl:Class ;
+    rdfs:label "위임 상태"@ko .
+gs:Active a gs:DelegationStatus ; rdfs:label "유효"@ko .
+gs:Revoked a gs:DelegationStatus ; rdfs:label "철회됨"@ko .
+
+gs:ToolDelegationOverride a owl:Class ;
+    rdfs:label "도구별 위임 선택"@ko ;
+    rdfs:comment "위임의 기본 선택(delegationChoice)과 다르게 특정 도구에 적용하는 User의 선택."@ko .
+
 gs:Group a owl:Class ;
     owl:disjointWith prov:Agent ;
     rdfs:label "Group (권한을 함께 받는 묶음)"@ko ;
@@ -226,11 +235,15 @@ gs:resolvableFrom a owl:ObjectProperty ; rdfs:domain gs:ContextSlot ; rdfs:range
     rdfs:comment "이 슬롯이 확보돼 있으면 묻지 않고 값을 정할 수 있다."@ko .
 
 gs:effect a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ToolEffect .
+gs:compensatedBy a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:Tool ;
+    rdfs:comment "값을 바꾸는 도구 실행을 되돌리는 보상(rollback) 도구."@ko .
 gs:memberOf a owl:ObjectProperty ; rdfs:domain prov:Agent ; rdfs:range gs:Group .
 gs:hasPermission a owl:ObjectProperty ; rdfs:range gs:Permission ;
     rdfs:comment "Agent나 Group에 권한을 붙인다."@ko .
-gs:delegationChoice a owl:ObjectProperty ; rdfs:domain prov:Delegation ; rdfs:range gs:DelegationChoice .
-gs:onTool a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:Tool .
+gs:delegationChoice a owl:ObjectProperty ; rdfs:range gs:DelegationChoice .
+gs:delegationStatus a owl:ObjectProperty ; rdfs:domain prov:Delegation ; rdfs:range gs:DelegationStatus .
+gs:hasToolChoice a owl:ObjectProperty ; rdfs:domain prov:Delegation ; rdfs:range gs:ToolDelegationOverride .
+gs:onTool a owl:ObjectProperty ; rdfs:range gs:Tool .
 gs:decision a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:PermissionDecision .
 gs:checksInput a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:ContextSlot ;
     rdfs:comment "범위를 확인할 입력 슬롯. 그 값이 inputWithin 슬롯의 목록에 있어야 한다."@ko .
@@ -245,7 +258,13 @@ gs:elicitBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Sce
 gs:noConsentBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
     rdfs:comment "User가 거절(decline)하거나, 답하지 않고 닫거나(cancel), 미리 거부(Refused)해 두었을 때 갈 분기."@ko .
 gs:undelegatedBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았을 때 갈 분기."@ko .
+    rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았거나 만료·철회되었을 때 갈 분기."@ko .
+gs:confirmBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "값을 바꾸는 도구 실행 전 건별 승인을 요청하는 분기."@ko .
+gs:rejectBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "사용자가 상태 변경 건별 승인을 거절했을 때 갈 분기."@ko .
+gs:duplicateBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
+    rdfs:comment "같은 멱등성 키(idempotency key)로 이미 처리된 상태 변경 요청일 때 중복 실행을 막고 갈 분기."@ko .
 gs:goalTool a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Tool ;
     rdfs:comment "요청을 끝내려면 불러야 하는 도구. 권한이 없으면 값을 모으지 않고 바로 Escalation한다."@ko .
 
@@ -274,8 +293,23 @@ gs:groupId a owl:DatatypeProperty ; rdfs:domain gs:Group ; rdfs:range xsd:string
 gs:followsDelegationChoice a owl:DatatypeProperty ; rdfs:domain gs:Permission ; rdfs:range xsd:boolean ;
     rdfs:comment "User의 권한에 붙이는 조건. true이면 다른 Agent가 대신 요청했을 때 User가 그 위임에 정한 선택(delegationChoice)을 따른다."@ko .
 gs:elicitAction a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
+gs:confirmAction a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
 gs:recordsConsent a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
     rdfs:comment "User의 동의를 담는 슬롯이면 true. Elicitation 응답으로만 채운다."@ko .
+gs:updatesDelegationChoice a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "대화 중 User가 위임 선택을 바꿀 때 담는 슬롯이면 true. Elicitation 응답으로만 채운다."@ko .
+gs:recordsActionApproval a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "값을 바꾸는 도구의 건별 승인을 담는 슬롯이면 true. Elicitation 응답으로만 채운다."@ko .
+gs:recordsIdempotencyKey a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
+    rdfs:comment "이미 실행된 상태 변경 요청의 멱등성 키를 담는 슬롯이면 true."@ko .
+gs:requiresPerActionApproval a owl:DatatypeProperty ; rdfs:domain gs:Tool ; rdfs:range xsd:boolean ;
+    rdfs:comment "값을 바꾸는 도구에 대해 실행 건마다 사용자 승인을 요구하는지."@ko .
+gs:requiresIdempotencyKey a owl:DatatypeProperty ; rdfs:domain gs:Tool ; rdfs:range xsd:boolean ;
+    rdfs:comment "값을 바꾸는 도구 호출 시 중복 실행 방지용 멱등성 키가 필수인지."@ko .
+gs:expiresAt a owl:DatatypeProperty ; rdfs:domain prov:Delegation ; rdfs:range xsd:dateTime ;
+    rdfs:comment "위임의 만료 시각."@ko .
+gs:sessionTimestamp a owl:DatatypeProperty ; rdfs:domain gs:TestSession ; rdfs:range xsd:dateTime ;
+    rdfs:comment "세션이 실행된 시각. 위임 만료 여부(expiresAt) 판정에 쓴다."@ko .
 gs:identifiesUser a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
     rdfs:comment "확인된 userId를 담는 슬롯이면 true. 본인 확인을 통과하거나 위임 정보를 검증해야만 채운다."@ko .
 

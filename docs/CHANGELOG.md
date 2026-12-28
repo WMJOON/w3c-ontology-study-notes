@@ -9,13 +9,14 @@
 ## [Unreleased]
 
 ### Added
-- **실습 예제 5. Agent System 골든셋 온톨로지 (`notes/02-examples/05-scenario-golden-set/`) 신설**
+- **실습 예제 5. Agent System 골든셋 온톨로지 (`notes/02-examples/05-agent-golden-set/`) 신설**
   - **이유:** 챗봇·에이전트 평가용 골든셋을 평면 JSON/CSV로 관리할 때 생기는 정답 불일치, 조회 전 정보 유출, 중복 발화, 리스크 존 누락 문제를 TTL 정본 + SHACL 품질 게이트 + SPARQL 자동 추출로 해결하는 실무 패턴을 보여 주기 위함입니다.
   - **구성:** `gs:` 예시 TBox(`Scenario`·`ScenarioBranch`·`TestCase`·`LookupAction`·`ResponseField`·`RiskZone`·`ConfidenceSnapshot`·`CandidateIntent`), 데이터 없는 초본(`policy-draft`) 정상 ABox + `W48→W49` confidence 분포 변화 및 후보 의도 2건, 음성 테스트용 위반 ABox 6종(`@ko` vs `xsd:string` 함정·검토자 없는 무단 승인 포함), SHACL Core+SPARQL shapes, SPARQL 6종, 실행·검증·JSON/CSV 변환 스크립트, 해설 문서 3편
-- **5번 예제에 턴 함수와 slot filling 추가 ([05번 문서](../notes/02-examples/05-scenario-golden-set/docs/05-턴_함수와_슬롯_채우기.md))**
+- **5번 예제에 턴 함수와 slot filling 추가 ([05번 문서](../notes/02-examples/05-agent-golden-set/docs/05-턴_함수와_슬롯_채우기.md))**
   - **이유:** 골든셋 한 행을 `f(질문, 컨텍스트, 정책) → (기대 답변, 기대 행동, 갱신된 컨텍스트)`로 보면, 정책 개체가 없고 API 조회 결과가 컨텍스트 밖의 문자열로 있으며 본인 확인과 주문 선택이 실제보다 한 턴 먼저 확보되는 것으로 적혀 있었습니다. 같은 입력에 다른 정답을 적어도 검증을 통과했습니다.
   - **구성:** 값의 출처(`UserKnown`·`SystemKnown`)를 가진 슬롯, 의도별 필수 여부를 정하는 `Policy`·`SlotRequirement`, 값·상태·유입 경로를 가진 `ContextItem`, 정답을 계산해 비교하는 `turn_function.py`, 세션 4개 → 37개(턴 78개), 정책에서 계산한 대화 유형 그래프의 전이 48개 전수 검증, 같은 발화의 정답 차이 조회(`10번 쿼리`), 위반 18종(`V9`~`V26`)
-  - **관점:** 챗봇의 답변이 아니라 Agent System의 판단·도구 사용·상태·답변을 평가하도록 용어를 바꾸고(`LookupAction` → `Tool` 등), 도구 입력과 순서를 담은 실행 궤적 JSON을 추가했습니다. 컨텍스트를 `state`(key:value)와 `conversation_history`로 나누고, AWS IAM처럼 권한(`Permission`)을 `Agent`(`prov:Person`·`prov:SoftwareAgent`)나 `Group`에 붙입니다. 본인 확인 결과는 참·거짓이 아니라 확인된 `ctx.user_id`로 남기고, 다른 Agent가 대신 요청하면 User가 위임마다 고른 선택(Elicitation으로 물어보기·묻지 않고 허용·묻지 않고 거부)을 따릅니다([06번 문서](../notes/02-examples/05-scenario-golden-set/docs/06-Agent_권한.md)).
+  - **관점:** 챗봇의 답변이 아니라 Agent System의 판단·도구 사용·상태·답변을 평가하도록 용어를 바꾸고(`LookupAction` → `Tool` 등), 도구 입력과 순서를 담은 실행 궤적 JSON을 추가했습니다. 컨텍스트를 `state`(key:value)와 `conversation_history`로 나누고, AWS IAM처럼 권한(`Permission`)을 `Agent`(`prov:Person`·`prov:SoftwareAgent`)나 `Group`에 붙입니다. 본인 확인 결과는 참·거짓이 아니라 확인된 `ctx.user_id`로 남기고, 다른 Agent가 대신 요청하면 User가 위임마다 고른 선택(도구별 선택·대화 중 선택 변경·만료/철회 포함)을 따릅니다([06번 문서](../notes/02-examples/05-agent-golden-set/docs/06-Agent_권한.md)).
+  - **Write 안전장치·채점기:** 상태 변경 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인·`idempotency_key` 중복 실행 방지·보상 트랜잭션 롤백([07번 문서](../notes/02-examples/05-agent-golden-set/docs/07-상태_변경_도구와_안전장치.md))과, 실제 Agent 실행 기록을 5개 축으로 채점하는 평가기(`scripts/evaluate_agent_traces.py`, [08번 문서](../notes/02-examples/05-agent-golden-set/docs/08-실행_기록_채점과_평가기.md))를 추가했습니다. 폴더명을 `05-agent-golden-set`으로 정리했습니다.
   - **호환성:** `verificationPassed`·`mockContext`·`requiresContext`·`producesContext`·`conversationHistory`·`needsVerification`을 없앴고, `handoffToHuman`은 `isEscalation`으로, 행동 `handoff_to_agent`는 `escalate`로 바꿨습니다. 추출 결과의 10개 열 이름은 그대로이지만 `mock_context`는 `ctx.*` 키로 된 컨텍스트 전체를 담고, 주문 선택 요청의 `expected_action`은 `LookupOrder -> ask_order_selection`입니다. 짧은 대답 발화에는 `hasIntent`가 없습니다.
 
 ### Changed

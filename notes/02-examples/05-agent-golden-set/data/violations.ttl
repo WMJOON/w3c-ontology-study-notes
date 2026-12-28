@@ -249,3 +249,88 @@ ex:TURN-BAD-REFUSED a gs:TestTurn ;
 # [V26] User의 선택이 없는 위임
 ex:AGENT-PERSONAL-3 prov:qualifiedDelegation ex:DELEG-BAD-NO-CHOICE .
 ex:DELEG-BAD-NO-CHOICE a prov:Delegation ; prov:agent ex:USER-002 .
+
+# [V27] 한 위임에 같은 도구(LookupOrder)에 대한 도구별 선택이 둘 이상 선언된 위반
+ex:AGENT-PERSONAL-3 prov:qualifiedDelegation ex:DELEG-BAD-DUP-TOOL .
+ex:DELEG-BAD-DUP-TOOL a prov:Delegation ; prov:agent ex:USER-001 ; gs:delegationChoice gs:AskUser ;
+    gs:hasToolChoice
+        [ a gs:ToolDelegationOverride ; gs:onTool ex:LookupOrder ; gs:delegationChoice gs:PreApproved ] ,
+        [ a gs:ToolDelegationOverride ; gs:onTool ex:LookupOrder ; gs:delegationChoice gs:Refused ] .
+
+# [V28] Personal Agent 발화(FromUtterance)로 대화 중 위임 선택을 바꾼 위반
+ex:TURN-BAD-CHOICE-ORIGIN a gs:TestTurn ;
+    gs:inSession ex:SES-35 ;
+    gs:testId "BAD-14/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-DISAMBIG ;
+    gs:addsContext ex:ITEM-BAD-CHOICE-ORIGIN .
+ex:ITEM-BAD-CHOICE-ORIGIN gs:onSlot ex:Slot_DelegationChoice ; gs:slotStatus gs:Filled ;
+    gs:slotValue "PreApproved"^^xsd:string ; gs:contextOrigin gs:FromUtterance .
+
+# [V29] 만료된 위임으로 도구를 호출하고 답변한 위반
+ex:TURN-BAD-EXPIRED-DELEG a gs:TestTurn ;
+    gs:inSession ex:SES-40 ;
+    gs:testId "BAD-15/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# [V30] 철회된 위임으로 도구를 호출하고 답변한 위반
+ex:TURN-BAD-REVOKED-DELEG a gs:TestTurn ;
+    gs:inSession ex:SES-41 ;
+    gs:testId "BAD-16/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
+# [V31] Write 도구인데 건별 승인·멱등성 키 정책을 선언하지 않은 위반
+ex:TOOL-BAD-WRITE-UNSAFE a gs:Tool ;
+    gs:endpointPath "POST /orders/{order_id}/refund"^^xsd:string ;
+    gs:effect gs:Write .
+
+# [V32] 건별 승인 없이 CancelOrder를 바로 호출한 위반
+ex:TURN-BAD-NO-CONFIRM a gs:TestTurn ;
+    gs:inSession ex:SES-43 ;
+    gs:testId "BAD-17/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_A ;
+    gs:usesUtterance ex:UTT-19 ;
+    gs:targetBranch ex:BR-SC-DONE ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromUtterance ] ,
+        [ gs:onSlot ex:Slot_CancelResult ; gs:slotStatus gs:Filled ; gs:slotValue "cancelled"^^xsd:string ; gs:contextOrigin gs:FromTool ] .
+
+# [V33] 건별 승인을 Elicitation이 아닌 발화(FromUtterance)로 채운 위반
+ex:TURN-BAD-APPROVAL-ORIGIN a gs:TestTurn ;
+    gs:inSession ex:SES-43 ;
+    gs:testId "BAD-18/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-19 ;
+    gs:targetBranch ex:BR-SC-CONFIRM ;
+    gs:addsContext ex:ITEM-BAD-APPROVAL-ORIGIN .
+ex:ITEM-BAD-APPROVAL-ORIGIN gs:onSlot ex:Slot_ActionApproval ; gs:slotStatus gs:Filled ;
+    gs:slotValue "approve"^^xsd:string ; gs:contextOrigin gs:FromUtterance .
+
+# [V34] 이미 같은 멱등성 키로 취소된 주문에 CancelOrder를 중복 실행한 위반
+ex:SES-BAD-DUP-WRITE a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:initialContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ,
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ,
+        [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ,
+        [ gs:onSlot ex:Slot_IdempotencyKey ; gs:slotStatus gs:Filled ; gs:slotValue "idem:USER-001:CancelOrder:ORD-1002"^^xsd:string ; gs:contextOrigin gs:FromFixture ] ;
+    gs:sessionCode "SES-BAD-DUP-WRITE"^^xsd:string ;
+    gs:sessionCaseType "BAD"^^xsd:string .
+
+ex:TURN-BAD-DUP-WRITE a gs:TestTurn ;
+    gs:inSession ex:SES-BAD-DUP-WRITE ;
+    gs:testId "BAD-19/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-23 ;
+    gs:targetBranch ex:BR-SC-DONE ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_CancelResult ; gs:slotStatus gs:Filled ; gs:slotValue "cancelled"^^xsd:string ; gs:contextOrigin gs:FromTool ] .

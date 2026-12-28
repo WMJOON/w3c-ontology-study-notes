@@ -329,13 +329,51 @@ gs:PolicyShape a sh:NodeShape ;
     sh:xone (
         [ sh:property [ sh:path gs:escalationBranch ; sh:minCount 1 ; sh:maxCount 1 ] ]
         [ sh:property [ sh:path gs:hasRequirement ; sh:minCount 1 ] ;
-          sh:property [ sh:path gs:answerBranch ; sh:minCount 1 ] ;
-          sh:property [ sh:path gs:elicitBranch ; sh:minCount 1 ; sh:maxCount 1 ] ;
-          sh:property [ sh:path gs:elicitAction ; sh:minCount 1 ; sh:maxCount 1 ] ;
-          sh:property [ sh:path gs:noConsentBranch ; sh:minCount 1 ; sh:maxCount 1 ] ;
-          sh:property [ sh:path gs:undelegatedBranch ; sh:minCount 1 ; sh:maxCount 1 ] ]
+          sh:property [ sh:path gs:answerBranch ; sh:minCount 1 ] ]
     ) ;
-    sh:message "정책은 Escalation(escalationBranch)이거나, 슬롯 요구·답변·동의(Elicitation)·위임 미확인 분기를 가져야 합니다."@ko .
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "위임 동의 분기(elicitBranch)를 두는 정책은 elicitAction, noConsentBranch, undelegatedBranch를 함께 선언해야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:elicitBranch ?e .
+                FILTER( NOT EXISTS { $this gs:elicitAction ?a }
+                     || NOT EXISTS { $this gs:noConsentBranch ?n }
+                     || NOT EXISTS { $this gs:undelegatedBranch ?u } )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "건별 승인이 필요한 Write 도구를 쓰는 정책은 confirmBranch, confirmAction, rejectBranch를 선언해야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT DISTINCT $this
+            WHERE {
+                $this gs:hasRequirement/gs:onSlot/gs:filledByTool ?tool .
+                ?tool gs:requiresPerActionApproval true .
+                FILTER( NOT EXISTS { $this gs:confirmBranch ?c }
+                     || NOT EXISTS { $this gs:confirmAction ?a }
+                     || NOT EXISTS { $this gs:rejectBranch ?r } )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "멱등성 키가 필요한 Write 도구를 쓰는 정책은 중복 실행 방지 분기(duplicateBranch)를 선언해야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT DISTINCT $this
+            WHERE {
+                $this gs:hasRequirement/gs:onSlot/gs:filledByTool ?tool .
+                ?tool gs:requiresIdempotencyKey true .
+                FILTER NOT EXISTS { $this gs:duplicateBranch ?d }
+            }
+        """ ;
+    ] ;
+    sh:message "정책은 Escalation(escalationBranch)이거나, 슬롯 요구·답변 분기를 가져야 합니다."@ko .
 
 gs:SlotRequirementShape a sh:NodeShape ;
     sh:targetClass gs:SlotRequirement ;
@@ -459,7 +497,33 @@ gs:PermissionShape a sh:NodeShape ;
 
 gs:ToolShape a sh:NodeShape ;
     sh:targetClass gs:Tool ;
-    sh:property [ sh:path gs:effect ; sh:in ( gs:Read gs:Write ) ; sh:minCount 1 ; sh:maxCount 1 ] .
+    sh:property [ sh:path gs:effect ; sh:in ( gs:Read gs:Write ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:compensatedBy ; sh:class gs:Tool ; sh:maxCount 1 ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "값을 바꾸는 도구(Write)는 건별 승인(requiresPerActionApproval)과 멱등성 키(requiresIdempotencyKey) 정책을 반드시 선언해야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:effect gs:Write .
+                FILTER( NOT EXISTS { $this gs:requiresPerActionApproval ?a }
+                     || NOT EXISTS { $this gs:requiresIdempotencyKey ?k } )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "보상 도구(compensatedBy)도 값을 바꾸는 도구(Write)여야 합니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:compensatedBy ?comp .
+                FILTER NOT EXISTS { ?comp gs:effect gs:Write . }
+            }
+        """ ;
+    ] .
 
 gs:AuthorizedBranchShape a sh:NodeShape ;
     sh:targetSubjectsOf gs:usesTool ;
@@ -488,6 +552,9 @@ gs:DelegationShape a sh:NodeShape ;
     sh:property [ sh:path [ sh:inversePath prov:qualifiedDelegation ] ; sh:class prov:SoftwareAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path gs:delegationChoice ; sh:in ( gs:AskUser gs:PreApproved gs:Refused ) ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:message "위임마다 User의 선택(물어보기·묻지 않고 허용·묻지 않고 거부)이 하나 있어야 합니다."@ko ] ;
+    sh:property [ sh:path gs:delegationStatus ; sh:in ( gs:Active gs:Revoked ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:expiresAt ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:hasToolChoice ; sh:class gs:ToolDelegationOverride ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "User와 Agent 한 쌍에 위임은 하나여야 합니다."@ko ;
@@ -500,7 +567,25 @@ gs:DelegationShape a sh:NodeShape ;
                 FILTER(?other != $this)
             }
         """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "한 위임에 같은 도구의 도구별 선택(hasToolChoice)을 둘 이상 둘 수 없습니다."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this
+            WHERE {
+                $this gs:hasToolChoice ?o1 , ?o2 .
+                ?o1 gs:onTool ?tool . ?o2 gs:onTool ?tool .
+                FILTER(?o1 != ?o2)
+            }
+        """ ;
     ] .
+
+gs:ToolDelegationOverrideShape a sh:NodeShape ;
+    sh:targetClass gs:ToolDelegationOverride ;
+    sh:property [ sh:path gs:onTool ; sh:class gs:Tool ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path gs:delegationChoice ; sh:in ( gs:AskUser gs:PreApproved gs:Refused ) ; sh:minCount 1 ; sh:maxCount 1 ] .
 
 gs:SessionUserShape a sh:NodeShape ;
     sh:targetClass gs:TestSession ;
@@ -573,14 +658,19 @@ gs:ConsentShape a sh:NodeShape ;
     sh:targetObjectsOf gs:addsContext , gs:initialContext ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "동의는 User가 Elicitation에 직접 답한 값(FromElicitation)으로만 채웁니다."@ko ;
+        sh:message "동의·위임 선택 변경·건별 승인은 User가 Elicitation에 직접 답한 값(FromElicitation)으로만 채웁니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
                 $this gs:onSlot ?slot ; gs:contextOrigin ?origin .
-                BIND(EXISTS { ?slot gs:recordsConsent true } AS ?consent)
-                FILTER(?consent != (?origin = gs:FromElicitation))
+                BIND(
+                    EXISTS { ?slot gs:recordsConsent true }
+                    || EXISTS { ?slot gs:updatesDelegationChoice true }
+                    || EXISTS { ?slot gs:recordsActionApproval true }
+                    AS ?elicited
+                )
+                FILTER(?elicited != (?origin = gs:FromElicitation))
             }
         """ ;
     ] .
@@ -589,13 +679,13 @@ gs:ElicitationAnswerShape a sh:NodeShape ;
     sh:targetClass gs:TestTurn ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Elicitation 응답은 동의를 물은 턴(elicitBranch) 바로 다음에만 올 수 있습니다."@ko ;
+        sh:message "Elicitation 응답은 동의를 물은 턴(elicitBranch)이나 건별 승인을 물은 턴(confirmBranch) 바로 다음에만 올 수 있습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
                 $this gs:addsContext/gs:contextOrigin gs:FromElicitation .
-                FILTER NOT EXISTS { $this ^gs:nextTurn/gs:targetBranch/^gs:elicitBranch ?policy . }
+                FILTER NOT EXISTS { $this ^gs:nextTurn/gs:targetBranch/(^gs:elicitBranch|^gs:confirmBranch) ?policy . }
             }
         """ ;
     ] .
