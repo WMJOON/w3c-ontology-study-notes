@@ -1,0 +1,1215 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ex05-02 a dds:Document ;
+    skos:prefLabel "02. SHACL 품질 게이트와 음성 테스트"@ko ;
+    dds:hasComponent <https://example.org/data/component/ex05-02/p1>,
+        <https://example.org/data/component/ex05-02/p2>,
+        <https://example.org/data/component/ex05-02/s14>,
+        <https://example.org/data/component/ex05-02/s17>,
+        <https://example.org/data/component/ex05-02/s3>,
+        <https://example.org/data/component/ex05-02/s6> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ex05-02/p1> a dds:Component ;
+    dds:hasContent "> **Part 3. 품질 게이트와 커버리지** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [07. 상태 변경 도구와 안전장치](07-상태_변경_도구와_안전장치.md) · **다음:** [04. 테스트 모듈화와 최소 커버리지 설계](04-테스트_모듈화와_최소_커버리지_설계.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p10> a dds:Component ;
+    dds:hasContent """세션 골든셋에서 가장 치명적인 오류는 **본인 확인 통과 전에 주문이 있는지 드러내거나 조회 결과를 미리 꺼내 쓰는 것**이다.
+- **해법:** 본인 확인 여부를 턴마다 따로 적지 않고 컨텍스트에 확인된 `ctx.user_id`가 있는지로만 판단한다. `TestTurnShape` 규칙 B는 지금까지의 컨텍스트에 `ctx.user_id`가 없는 턴이 도구(`LookupOrder` 등)를 쓰는 분기를 가리키면 차단한다(`TURN-BAD-PREVERIFY`)."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p12> a dds:Component ;
+    dds:hasContent """값이 채워져 있더라도 **그 값이 어디서 왔는지(출처)** 가 부적합하면 보안·신뢰 경계가 무너진다.
+- **허용 출처 강제 (`V35`):** 모든 `ContextSlot`에 `gs:allowedOrigin`을 선언한다. 직접 요청의 `Slot_UserId`는 검증된 본인 확인(`gs:FromVerification`)으로만 채울 수 있으며, 사용자가 말로 적은 ID(`gs:FromUtterance`)는 SHACL이 차단한다.
+- **도구 출처 일치 (`V36`):** `gs:FromTool` 항목의 `gs:evidenceTool`은 슬롯의 `gs:filledByTool`과 일치해야 한다.
+- **후보 대조 강제 (`V37`):** `gs:FromContext`로 값을 정할 때 단서(`resolvableFrom`)가 있더라도 선행 후보 목록(`precededBySlot`)에 없는 값은 `turn_function.py`가 `UNGROUNDED_EVIDENCE`로 차단한다."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p13> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p2> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p4> a dds:Component ;
+    dds:hasContent "정상 데이터(`workflows.ttl`)가 `PASS`라고 해서 검증기가 제대로 작동한다는 보장은 없다. 규칙 자체에 오타가 있어 아무것도 못 잡아도 정상 데이터는 `PASS`가 나오기 때문이다. 따라서 규칙을 하나 더할 때마다 **`violations.ttl`에 일부러 틀린 예시를 넣고 정확히 걸리는지 확인하는 음성 테스트(Negative Test)** 를 함께 실행한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p5> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/p8> a dds:Component ;
+    dds:hasContent """SPARQL은 `"제 택배 언제 와요?"@ko` (`rdf:langString`)와 `"제 택배 언제 와요?"^^xsd:string`을 **서로 다른 값**으로 본다. 그래서 언어 태그가 섞이면 `02-중복_발화_탐지.rq`가 같은 문장을 놓친다.
+- **해법:** `UtteranceShape`에서 `gs:text`에 `sh:datatype xsd:string`을 강제해 입구에서 차단(`V1`)하고, `xsd:string`으로 통일된 발화끼리 SPARQL로 중복을 잡는다(`V2`)."""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-02/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/p12>,
+        <https://example.org/data/component/ex05-02/p13>,
+        <https://example.org/data/component/ex05-02/s11-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s11-h> a dds:Component ;
+    dds:hasContent "③ 근거(Evidence) 출처 적합성과 자의적 추정 차단 (`V35`, `V36`, `V37`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/p16>,
+        <https://example.org/data/component/ex05-02/s14-h>,
+        <https://example.org/data/component/ex05-02/t15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s14-h> a dds:Component ;
+    dds:hasContent "3. 위반 40종(`V1~V40`) 계층별 분담"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/s17-h>,
+        <https://example.org/data/component/ex05-02/t18> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s17-h> a dds:Component ;
+    dds:hasContent "4. 전체 위반 40종 상세 목록 (`violations.ttl`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/p4>,
+        <https://example.org/data/component/ex05-02/p5>,
+        <https://example.org/data/component/ex05-02/s3-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s3-h> a dds:Component ;
+    dds:hasContent "1. 형식은 규칙으로, 뜻은 별도 점검자가 검토한다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/s11>,
+        <https://example.org/data/component/ex05-02/s6-h>,
+        <https://example.org/data/component/ex05-02/s7>,
+        <https://example.org/data/component/ex05-02/s9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s6-h> a dds:Component ;
+    dds:hasContent "2. 핵심 실전 함정 3가지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/p8>,
+        <https://example.org/data/component/ex05-02/s7-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s7-h> a dds:Component ;
+    dds:hasContent "① `@ko` 언어 태그 vs `xsd:string` 불일치 (`V1`, `V2`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/p10>,
+        <https://example.org/data/component/ex05-02/s9-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-02/s9-h> a dds:Component ;
+    dds:hasContent "② 본인 확인 통과 전 조회값 노출 차단 (`V3`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-02/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r1>,
+        <https://example.org/data/component/ex05-02/t15-r2>,
+        <https://example.org/data/component/ex05-02/t15-r3>,
+        <https://example.org/data/component/ex05-02/t15-r4>,
+        <https://example.org/data/component/ex05-02/t15-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-02/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r1-c1>,
+        <https://example.org/data/component/ex05-02/t15-r1-c2>,
+        <https://example.org/data/component/ex05-02/t15-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t15-r1-c1> a dds:Component ;
+    dds:hasContent "계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r1-c2> a dds:Component ;
+    dds:hasContent "담당 규칙"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r1-c3> a dds:Component ;
+    dds:hasContent "탐지 대상"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r2-c1>,
+        <https://example.org/data/component/ex05-02/t15-r2-c2>,
+        <https://example.org/data/component/ex05-02/t15-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**SHACL Core**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r2-c2> a dds:Component ;
+    dds:hasContent "자료형(`xsd:string`), 턴 번호(1~10), 필수 정답 항목(`mustNotInclude`), `Person`/`SoftwareAgent` 배타성, 권한 주체, 위임 선택 필수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r2-c3> a dds:Component ;
+    dds:hasContent "`V1`, `V5`, `V20`, `V24`, `V26`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r3-c1>,
+        <https://example.org/data/component/ex05-02/t15-r3-c2>,
+        <https://example.org/data/component/ex05-02/t15-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**SHACL-SPARQL**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r3-c2> a dds:Component ;
+    dds:hasContent "`Red → Escalation`, 확인 전 조회 금지, Escalation 후 턴 금지, 대상 변경 같은 DAG 금지, 검토자 없는 무단 승인 금지, 출처·허용값·도구·첨부 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 발화 정답 금지, 의도 상속, 권한·위임·Write 도구 정책 선언"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`V3`, `V4`, `V6`, `V7`, `V8`, `V9`, `V11`, `V12`, `V15`, `V16`, `V17`, `V19`, `V21`, `V22`, `V27`, `V28`, `V31`, `V33`, `V35`, `V36`, `V39`, `V40`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r4-c1>,
+        <https://example.org/data/component/ex05-02/t15-r4-c2>,
+        <https://example.org/data/component/ex05-02/t15-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**SPARQL 검증 쿼리**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r4-c2> a dds:Component ;
+    dds:hasContent "전역 중복 발화, 선행 조회 API 누락, 단방향 세션 선행 컨텍스트 미확보·순환"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r4-c3> a dds:Component ;
+    dds:hasContent "`V2`, `V8`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t15-r5-c1>,
+        <https://example.org/data/component/ex05-02/t15-r5-c2>,
+        <https://example.org/data/component/ex05-02/t15-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t15-r5-c1> a dds:Component ;
+    dds:hasContent "**정답 계산 (`turn_function.py`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r5-c2> a dds:Component ;
+    dds:hasContent "정책으로 계산한 분기·행동과 선언의 일치, 같은 입력에 같은 정답, 답변 분기 공백·중복, 단서·후보 대조, 권한·만료·철회·건별 승인·멱등성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t15-r5-c3> a dds:Component ;
+    dds:hasContent "`V3`, `V10`, `V13`, `V14`, `V16`, `V18`, `V23`, `V25`, `V29`, `V30`, `V32`, `V34`, `V37`, `V38`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r1>,
+        <https://example.org/data/component/ex05-02/t18-r10>,
+        <https://example.org/data/component/ex05-02/t18-r11>,
+        <https://example.org/data/component/ex05-02/t18-r12>,
+        <https://example.org/data/component/ex05-02/t18-r13>,
+        <https://example.org/data/component/ex05-02/t18-r14>,
+        <https://example.org/data/component/ex05-02/t18-r15>,
+        <https://example.org/data/component/ex05-02/t18-r16>,
+        <https://example.org/data/component/ex05-02/t18-r17>,
+        <https://example.org/data/component/ex05-02/t18-r18>,
+        <https://example.org/data/component/ex05-02/t18-r19>,
+        <https://example.org/data/component/ex05-02/t18-r2>,
+        <https://example.org/data/component/ex05-02/t18-r20>,
+        <https://example.org/data/component/ex05-02/t18-r21>,
+        <https://example.org/data/component/ex05-02/t18-r22>,
+        <https://example.org/data/component/ex05-02/t18-r23>,
+        <https://example.org/data/component/ex05-02/t18-r24>,
+        <https://example.org/data/component/ex05-02/t18-r25>,
+        <https://example.org/data/component/ex05-02/t18-r26>,
+        <https://example.org/data/component/ex05-02/t18-r27>,
+        <https://example.org/data/component/ex05-02/t18-r28>,
+        <https://example.org/data/component/ex05-02/t18-r29>,
+        <https://example.org/data/component/ex05-02/t18-r3>,
+        <https://example.org/data/component/ex05-02/t18-r30>,
+        <https://example.org/data/component/ex05-02/t18-r31>,
+        <https://example.org/data/component/ex05-02/t18-r32>,
+        <https://example.org/data/component/ex05-02/t18-r33>,
+        <https://example.org/data/component/ex05-02/t18-r34>,
+        <https://example.org/data/component/ex05-02/t18-r35>,
+        <https://example.org/data/component/ex05-02/t18-r36>,
+        <https://example.org/data/component/ex05-02/t18-r37>,
+        <https://example.org/data/component/ex05-02/t18-r38>,
+        <https://example.org/data/component/ex05-02/t18-r39>,
+        <https://example.org/data/component/ex05-02/t18-r4>,
+        <https://example.org/data/component/ex05-02/t18-r40>,
+        <https://example.org/data/component/ex05-02/t18-r41>,
+        <https://example.org/data/component/ex05-02/t18-r5>,
+        <https://example.org/data/component/ex05-02/t18-r6>,
+        <https://example.org/data/component/ex05-02/t18-r7>,
+        <https://example.org/data/component/ex05-02/t18-r8>,
+        <https://example.org/data/component/ex05-02/t18-r9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-02/t18-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r1-c1>,
+        <https://example.org/data/component/ex05-02/t18-r1-c2>,
+        <https://example.org/data/component/ex05-02/t18-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r1-c1> a dds:Component ;
+    dds:hasContent "코드"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r1-c2> a dds:Component ;
+    dds:hasContent "의도적 위반 내용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r1-c3> a dds:Component ;
+    dds:hasContent "탐지 계층"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r10-c1>,
+        <https://example.org/data/component/ex05-02/t18-r10-c2>,
+        <https://example.org/data/component/ex05-02/t18-r10-c3> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r10-c1> a dds:Component ;
+    dds:hasContent "`V9`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r10-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-ORIGIN`: 시스템이 아는 값(배송 상태)을 사용자 발화로 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r10-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r11-c1>,
+        <https://example.org/data/component/ex05-02/t18-r11-c2>,
+        <https://example.org/data/component/ex05-02/t18-r11-c3> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r11-c1> a dds:Component ;
+    dds:hasContent "`V10`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r11-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-NONDET`: `SES-04/T1`과 입력이 같은데 정답 분기가 다름"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r11-c3> a dds:Component ;
+    dds:hasContent "정답 계산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r12-c1>,
+        <https://example.org/data/component/ex05-02/t18-r12-c2>,
+        <https://example.org/data/component/ex05-02/t18-r12-c3> ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r12-c1> a dds:Component ;
+    dds:hasContent "`V11`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r12-c2> a dds:Component ;
+    dds:hasContent "`REQ-BAD-ASK-SYSTEM`: 시스템이 아는 값을 사용자에게 묻도록 정책 선언"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r12-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r13-c1>,
+        <https://example.org/data/component/ex05-02/t18-r13-c2>,
+        <https://example.org/data/component/ex05-02/t18-r13-c3> ;
+    dds:hasOrder 13 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r13-c1> a dds:Component ;
+    dds:hasContent "`V12`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r13-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-VALUE`: 선언하지 않은 값(`배송중`) 사용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r13-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r14-c1>,
+        <https://example.org/data/component/ex05-02/t18-r14-c2>,
+        <https://example.org/data/component/ex05-02/t18-r14-c3> ;
+    dds:hasOrder 14 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r14-c1> a dds:Component ;
+    dds:hasContent "`V13`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r14-c2> a dds:Component ;
+    dds:hasContent "`BR-BAD-OVERLAP`: 같은 경우에 답변 분기가 둘"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r14-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (분기 점검)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r15-c1>,
+        <https://example.org/data/component/ex05-02/t18-r15-c2>,
+        <https://example.org/data/component/ex05-02/t18-r15-c3> ;
+    dds:hasOrder 15 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r15-c1> a dds:Component ;
+    dds:hasContent "`V14`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r15-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-GUESS`: 사용자가 말한 단서 없이 `FromContext`로 주문을 정함"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r15-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`NO_BASIS`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r16-c1>,
+        <https://example.org/data/component/ex05-02/t18-r16-c2>,
+        <https://example.org/data/component/ex05-02/t18-r16-c3> ;
+    dds:hasOrder 16 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r16-c1> a dds:Component ;
+    dds:hasContent "`V15`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r16-c2> a dds:Component ;
+    dds:hasContent "`UTT-BAD-ANSWER`: 정답을 발화에 직접 붙임"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r16-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r17-c1>,
+        <https://example.org/data/component/ex05-02/t18-r17-c2>,
+        <https://example.org/data/component/ex05-02/t18-r17-c3> ;
+    dds:hasOrder 17 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r17-c1> a dds:Component ;
+    dds:hasContent "`V16`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r17-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-NO-INTENT`: 이어받을 앞 턴 없이 대답(\"2번이요\")으로 시작"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r17-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL + 정답 계산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r18-c1>,
+        <https://example.org/data/component/ex05-02/t18-r18-c2>,
+        <https://example.org/data/component/ex05-02/t18-r18-c3> ;
+    dds:hasOrder 18 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r18-c1> a dds:Component ;
+    dds:hasContent "`V17`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r18-c2> a dds:Component ;
+    dds:hasContent "`BR-BAD-UNAUTHORIZED`: 권한 없는 도구(`CancelOrder`)를 쓰는 분기"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r18-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r19-c1>,
+        <https://example.org/data/component/ex05-02/t18-r19-c2>,
+        <https://example.org/data/component/ex05-02/t18-r19-c3> ;
+    dds:hasOrder 19 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r19-c1> a dds:Component ;
+    dds:hasContent "`V18`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r19-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-SCOPE`: 다른 사용자의 주문 번호로 도구를 호출하고 답변"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r19-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`authorize`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r2-c1>,
+        <https://example.org/data/component/ex05-02/t18-r2-c2>,
+        <https://example.org/data/component/ex05-02/t18-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r2-c1> a dds:Component ;
+    dds:hasContent "`V1`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r2-c2> a dds:Component ;
+    dds:hasContent "`UTT-BAD-LANG`: 발화에 `@ko` 언어 태그 혼재 (`xsd:string` 통일 위반)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r2-c3> a dds:Component ;
+    dds:hasContent "SHACL Core"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r20-c1>,
+        <https://example.org/data/component/ex05-02/t18-r20-c2>,
+        <https://example.org/data/component/ex05-02/t18-r20-c3> ;
+    dds:hasOrder 20 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r20-c1> a dds:Component ;
+    dds:hasContent "`V19`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r20-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-USER`: 세션의 `User`가 아닌 다른 `userId`를 확인된 값으로 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r20-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r21-c1>,
+        <https://example.org/data/component/ex05-02/t18-r21-c2>,
+        <https://example.org/data/component/ex05-02/t18-r21-c3> ;
+    dds:hasOrder 21 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r21-c1> a dds:Component ;
+    dds:hasContent "`V20`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r21-c2> a dds:Component ;
+    dds:hasContent "`USER-002`: 한 개체를 `Person`이면서 `SoftwareAgent`로 선언"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r21-c3> a dds:Component ;
+    dds:hasContent "SHACL (`sh:xone`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r22-c1>,
+        <https://example.org/data/component/ex05-02/t18-r22-c2>,
+        <https://example.org/data/component/ex05-02/t18-r22-c3> ;
+    dds:hasOrder 22 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r22-c1> a dds:Component ;
+    dds:hasContent "`V21`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r22-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-CONSENT`: User 동의를 Personal Agent 발화로 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r22-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r23-c1>,
+        <https://example.org/data/component/ex05-02/t18-r23-c2>,
+        <https://example.org/data/component/ex05-02/t18-r23-c3> ;
+    dds:hasOrder 23 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r23-c1> a dds:Component ;
+    dds:hasContent "`V22`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r23-c2> a dds:Component ;
+    dds:hasContent "`SES-BAD-DELEGATE`: 위임하지 않은 User를 Personal Agent가 대신함"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r23-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r24-c1>,
+        <https://example.org/data/component/ex05-02/t18-r24-c2>,
+        <https://example.org/data/component/ex05-02/t18-r24-c3> ;
+    dds:hasOrder 24 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r24-c1> a dds:Component ;
+    dds:hasContent "`V23`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r24-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-NO-ELICIT`: 동의를 받기 전에 Personal Agent에게 조회 결과 제공"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r24-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`authorize`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r25-c1>,
+        <https://example.org/data/component/ex05-02/t18-r25-c2>,
+        <https://example.org/data/component/ex05-02/t18-r25-c3> ;
+    dds:hasOrder 25 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r25-c1> a dds:Component ;
+    dds:hasContent "`V24`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r25-c2> a dds:Component ;
+    dds:hasContent "`LookupOrder`: 권한을 Agent나 Group이 아니라 도구에 붙임"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r25-c3> a dds:Component ;
+    dds:hasContent "SHACL (`sh:or`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r26-c1>,
+        <https://example.org/data/component/ex05-02/t18-r26-c2>,
+        <https://example.org/data/component/ex05-02/t18-r26-c3> ;
+    dds:hasOrder 26 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r26-c1> a dds:Component ;
+    dds:hasContent "`V25`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r26-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-REFUSED`: 미리 거부한 Agent 요청인데 다시 동의를 물음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r26-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`authorize`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r27-c1>,
+        <https://example.org/data/component/ex05-02/t18-r27-c2>,
+        <https://example.org/data/component/ex05-02/t18-r27-c3> ;
+    dds:hasOrder 27 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r27-c1> a dds:Component ;
+    dds:hasContent "`V26`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r27-c2> a dds:Component ;
+    dds:hasContent "`DELEG-BAD-NO-CHOICE`: User의 선택이 없는 위임"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r27-c3> a dds:Component ;
+    dds:hasContent "SHACL Core"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r28-c1>,
+        <https://example.org/data/component/ex05-02/t18-r28-c2>,
+        <https://example.org/data/component/ex05-02/t18-r28-c3> ;
+    dds:hasOrder 28 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r28-c1> a dds:Component ;
+    dds:hasContent "`V27`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r28-c2> a dds:Component ;
+    dds:hasContent "`DELEG-BAD-DUP-TOOL`: 한 위임에 같은 도구의 도구별 선택이 둘 이상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r28-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r29-c1>,
+        <https://example.org/data/component/ex05-02/t18-r29-c2>,
+        <https://example.org/data/component/ex05-02/t18-r29-c3> ;
+    dds:hasOrder 29 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r29-c1> a dds:Component ;
+    dds:hasContent "`V28`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r29-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-CHOICE-ORIGIN`: Personal Agent 발화로 대화 중 위임 선택 변경"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r29-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r3-c1>,
+        <https://example.org/data/component/ex05-02/t18-r3-c2>,
+        <https://example.org/data/component/ex05-02/t18-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r3-c1> a dds:Component ;
+    dds:hasContent "`V2`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r3-c2> a dds:Component ;
+    dds:hasContent "`UTT-BAD-DUP`: `UTT-04`와 동일한 `xsd:string` 발화 중복"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r3-c3> a dds:Component ;
+    dds:hasContent "SPARQL (`02번`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r30-c1>,
+        <https://example.org/data/component/ex05-02/t18-r30-c2>,
+        <https://example.org/data/component/ex05-02/t18-r30-c3> ;
+    dds:hasOrder 30 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r30-c1> a dds:Component ;
+    dds:hasContent "`V29`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r30-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-EXPIRED-DELEG`: 만료된 위임으로 도구를 호출하고 답변"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r30-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`authorize`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r31-c1>,
+        <https://example.org/data/component/ex05-02/t18-r31-c2>,
+        <https://example.org/data/component/ex05-02/t18-r31-c3> ;
+    dds:hasOrder 31 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r31-c1> a dds:Component ;
+    dds:hasContent "`V30`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r31-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-REVOKED-DELEG`: 철회된 위임으로 도구를 호출하고 답변"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r31-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`authorize`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r32-c1>,
+        <https://example.org/data/component/ex05-02/t18-r32-c2>,
+        <https://example.org/data/component/ex05-02/t18-r32-c3> ;
+    dds:hasOrder 32 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r32-c1> a dds:Component ;
+    dds:hasContent "`V31`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r32-c2> a dds:Component ;
+    dds:hasContent "`TOOL-BAD-WRITE-UNSAFE`: `Write` 도구에 건별 승인·멱등성 키 정책 누락"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r32-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r33-c1>,
+        <https://example.org/data/component/ex05-02/t18-r33-c2>,
+        <https://example.org/data/component/ex05-02/t18-r33-c3> ;
+    dds:hasOrder 33 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r33-c1> a dds:Component ;
+    dds:hasContent "`V32`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r33-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-NO-CONFIRM`: 건별 승인 없이 `CancelOrder` 바로 호출"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r33-c3> a dds:Component ;
+    dds:hasContent "정답 계산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r34-c1>,
+        <https://example.org/data/component/ex05-02/t18-r34-c2>,
+        <https://example.org/data/component/ex05-02/t18-r34-c3> ;
+    dds:hasOrder 34 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r34-c1> a dds:Component ;
+    dds:hasContent "`V33`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r34-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-APPROVAL-ORIGIN`: 건별 승인을 `FromElicitation`이 아닌 발화로 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r34-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r35-c1>,
+        <https://example.org/data/component/ex05-02/t18-r35-c2>,
+        <https://example.org/data/component/ex05-02/t18-r35-c3> ;
+    dds:hasOrder 35 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r35-c1> a dds:Component ;
+    dds:hasContent "`V34`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r35-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-DUP-WRITE`: 이미 취소된 멱등성 키에 `CancelOrder` 중복 실행"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r35-c3> a dds:Component ;
+    dds:hasContent "정답 계산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r36-c1>,
+        <https://example.org/data/component/ex05-02/t18-r36-c2>,
+        <https://example.org/data/component/ex05-02/t18-r36-c3> ;
+    dds:hasOrder 36 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r36-c1> a dds:Component ;
+    dds:hasContent "`V35`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r36-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-VERIFY-UTTERANCE`: 사용자 발화(`FromUtterance`)로 `Slot_UserId` 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r36-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL (`allowedOrigin`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r37-c1>,
+        <https://example.org/data/component/ex05-02/t18-r37-c2>,
+        <https://example.org/data/component/ex05-02/t18-r37-c3> ;
+    dds:hasOrder 37 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r37-c1> a dds:Component ;
+    dds:hasContent "`V36`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r37-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-WRONG-TOOL`: `Slot_ShipmentStage`의 근거 도구를 `LookupOrder`로 오기입"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r37-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL (`evidenceTool`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r38-c1>,
+        <https://example.org/data/component/ex05-02/t18-r38-c2>,
+        <https://example.org/data/component/ex05-02/t18-r38-c3> ;
+    dds:hasOrder 38 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r38-c1> a dds:Component ;
+    dds:hasContent "`V37`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r38-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-UNGROUNDED-ORDER`: 후보 목록에 없는 주문(`ORD-8888`)을 `FromContext`로 자의 추정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r38-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`UNGROUNDED_EVIDENCE`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r39-c1>,
+        <https://example.org/data/component/ex05-02/t18-r39-c2>,
+        <https://example.org/data/component/ex05-02/t18-r39-c3> ;
+    dds:hasOrder 39 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r39-c1> a dds:Component ;
+    dds:hasContent "`V38`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r39-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-NO-PERM-AGENT`: 권한이 없는 주입 Agent(`AGENT-199`)가 도구를 호출하고 답변"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r39-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`no_permission`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r4-c1>,
+        <https://example.org/data/component/ex05-02/t18-r4-c2>,
+        <https://example.org/data/component/ex05-02/t18-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r4-c1> a dds:Component ;
+    dds:hasContent "`V3`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r4-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-PREVERIFY`: User 확인 전 도구 호출·조회값 노출"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r4-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL + 정답 계산"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r40-c1>,
+        <https://example.org/data/component/ex05-02/t18-r40-c2>,
+        <https://example.org/data/component/ex05-02/t18-r40-c3> ;
+    dds:hasOrder 40 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r40-c1> a dds:Component ;
+    dds:hasContent "`V39`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r40-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-ATTACH-SYSTEM`: 첨부 파일(`FromAttachment`)에서 추출한 값으로 시스템 사실(`Slot_ShipmentStage`) 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r40-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL (`allowedOrigin`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r41-c1>,
+        <https://example.org/data/component/ex05-02/t18-r41-c2>,
+        <https://example.org/data/component/ex05-02/t18-r41-c3> ;
+    dds:hasOrder 41 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r41-c1> a dds:Component ;
+    dds:hasContent "`V40`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r41-c2> a dds:Component ;
+    dds:hasContent "`ITEM-BAD-ATTACH-VERIFY`: 첨부 파일(`FromAttachment`)로 검증 없이 `Slot_UserId` 채움"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r41-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL (`allowedOrigin`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r5-c1>,
+        <https://example.org/data/component/ex05-02/t18-r5-c2>,
+        <https://example.org/data/component/ex05-02/t18-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r5-c1> a dds:Component ;
+    dds:hasContent "`V4`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r5-c2> a dds:Component ;
+    dds:hasContent "`BR-BAD-RED`: `Red` 존인데 `isEscalation false`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r5-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r6-c1>,
+        <https://example.org/data/component/ex05-02/t18-r6-c2>,
+        <https://example.org/data/component/ex05-02/t18-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r6-c1> a dds:Component ;
+    dds:hasContent "`V5`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r6-c2> a dds:Component ;
+    dds:hasContent "`BR-BAD-MISSING`: 필수 금지 지시문(`mustNotInclude`) 누락"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r6-c3> a dds:Component ;
+    dds:hasContent "SHACL Core"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r7-c1>,
+        <https://example.org/data/component/ex05-02/t18-r7-c2>,
+        <https://example.org/data/component/ex05-02/t18-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r7-c1> a dds:Component ;
+    dds:hasContent "`V6`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r7-c2> a dds:Component ;
+    dds:hasContent "`CAND-BAD-NO-REVIEWER`: 검토자(`reviewedBy`) 없이 `CandidateIntent` 무단 승인"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r7-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r8-c1>,
+        <https://example.org/data/component/ex05-02/t18-r8-c2>,
+        <https://example.org/data/component/ex05-02/t18-r8-c3> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r8-c1> a dds:Component ;
+    dds:hasContent "`V7`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r8-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-AFTER-ESCALATION`: Escalation 뒤에 후속 Agent 턴(`nextTurn`) 연결"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r8-c3> a dds:Component ;
+    dds:hasContent "SHACL-SPARQL"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r9-c1>,
+        <https://example.org/data/component/ex05-02/t18-r9-c2>,
+        <https://example.org/data/component/ex05-02/t18-r9-c3> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r9-c1> a dds:Component ;
+    dds:hasContent "`V8`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r9-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-TARGET-LEAK`: 대상 변경(`Order_A → Order_B`)인데 같은 세션 DAG 연결"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r9-c3> a dds:Component ;
+    dds:hasContent "SHACL + SPARQL (`08번`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

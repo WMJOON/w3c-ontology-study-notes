@@ -1,0 +1,609 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ex05-readme a dds:Document ;
+    skos:prefLabel "5. Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중"@ko ;
+    dds:hasComponent <https://example.org/data/component/ex05-readme/p1>,
+        <https://example.org/data/component/ex05-readme/p2>,
+        <https://example.org/data/component/ex05-readme/p3>,
+        <https://example.org/data/component/ex05-readme/p4>,
+        <https://example.org/data/component/ex05-readme/s13>,
+        <https://example.org/data/component/ex05-readme/s24>,
+        <https://example.org/data/component/ex05-readme/s27>,
+        <https://example.org/data/component/ex05-readme/s5>,
+        <https://example.org/data/component/ex05-readme/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ex05-readme/code10> a dds:Component ;
+    dds:codeLanguage "text" ;
+    dds:hasContent "f(질문, 컨텍스트[state, SessionHistory?], 정책) → (기대 답변, 기대 행동, 갱신된 컨텍스트)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-readme/code11> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef d fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef g fill:#ecfdf5,stroke:#059669,color:#065f46
+    classDef w fill:#fef3c7,stroke:#d97706,color:#92400e
+
+    M["Message<br>(sentBy: prov:Agent)"]:::d -- "hasUtterance" --> U["Utterance<br>(xsd:string 통일)"]:::d
+    M -- "hasAttachment" --> A["Artifact<br>(첨부 파일 · FromAttachment)"]:::w
+    U --> I["Intent<br>(의도 · 대분류)"]:::d
+    I -- "handledByWorkflow" --> WF["Workflow<br>(Agent 워크플로 · MSO)"]:::d
+    WF -- "hasExecutionBranch" --> BR["ExecutionBranch<br>(실행 분기 · White/Gray/Red)"]:::d
+    SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>근거 출처 · 대상 전환)"]:::g --> BR
+    I --> POL["Policy<br>(슬롯 · 권한 · Write 안전장치)"]:::d
+    POL -- "근거 없으면 묻기 · 조회 · 승인<br>다 차면 답변" --> BR
+    BR -. "SHACL + SPARQL<br>음성 테스트 40종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
+    WF -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-readme/code25> a dds:Component ;
+    dds:codeLanguage "text" ;
+    dds:hasContent """05-agent-golden-set/
+├── ontology/agent-golden-tbox.ttl   # TBox 어휘 (4계층, 권한, 위임, Write 안전장치, 근거 출처)
+├── shapes/golden-shapes.ttl            # SHACL 품질 게이트 (Core + SPARQL 제약)
+├── data/
+│   ├── workflows.ttl                   # 정상 골든셋 정본 (50세션 · 107턴 · WF-01~WF-03)
+│   ├── violations.ttl                  # 음성 테스트용 의도적 위반 40종 (V1~V40)
+│   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 10건)
+├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
+├── scripts/
+│   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
+│   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 37종 검증 및 JSON/CSV 추출
+│   └── evaluate_agent_traces.py        # 실제 Agent 실행 기록 6축 채점 평가기
+└── docs/01~08-*.md                     # 상세 해설 문서 8편"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-readme/code28> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent """# 1) SHACL 검증 + 정답 계산값 비교 + 위반 40종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
+python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir /tmp/golden-out
+
+# 2) 실제 Agent 실행 기록 6축 채점 (자체 검증: 골든셋 107턴 100% 통과 + 샘플 오류 10종 탐지)
+python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-readme/l16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l16-i1>,
+        <https://example.org/data/component/ex05-readme/l16-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ex05-readme/l16-i1> a dds:Component ;
+    dds:hasContent "[01. 워크플로 · 실행 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 워크플로 → 실행 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l16-i2> a dds:Component ;
+    dds:hasContent "[05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l18> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l18-i1>,
+        <https://example.org/data/component/ex05-readme/l18-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ex05-readme/l18-i1> a dds:Component ;
+    dds:hasContent "[06. Agent Authorization](docs/06-Agent_권한.md) — `Agent`(`prov:Person`·`prov:SoftwareAgent`)·`Group` 권한, 도구별 위임 선택·대화 중 변경·만료/철회"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l18-i2> a dds:Component ;
+    dds:hasContent "[07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l20-i1>,
+        <https://example.org/data/component/ex05-readme/l20-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ex05-readme/l20-i1> a dds:Component ;
+    dds:hasContent "[02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 위반 40종(`V1~V40`) 전체 목록"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l20-i2> a dds:Component ;
+    dds:hasContent "[04. 테스트 모듈화와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 65개 분기 전이 그래프와 최소 실행 세션 집합"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l22-i1>,
+        <https://example.org/data/component/ex05-readme/l22-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ex05-readme/l22-i1> a dds:Component ;
+    dds:hasContent "[08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처 차단, 샘플 오류 9종"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/l22-i2> a dds:Component ;
+    dds:hasContent "[03. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-readme/p1> a dds:Component ;
+    dds:hasContent "> **상태:** 작업 중(WIP) · **적용 범위:** Single-turn · Multi-turn Agent System (`SessionHistory`가 멀티턴 기준) · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p14> a dds:Component ;
+    dds:hasContent "처음 읽을 때는 아래 **4개 파트 순서**를 권장한다. 각 문서는 독립적으로 참고할 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p2> a dds:Component ;
+    dds:hasContent "> **핵심 원칙:** **Agent는 자의적으로 판단하지 않는다.** 모든 판단·상태 갱신·도구 호출·답변에는 반드시 **근거(Evidence)** 가 있어야 하며, 그 근거의 출처가 온톨로지에 선언된 허용 출처(`gs:allowedOrigin`, `gs:filledByTool`)에 적합한지 검증해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p23> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p3> a dds:Component ;
+    dds:hasContent "Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정책이 바뀔 때마다 정답 불일치·본인 확인 전 조회값 노출·부적합 출처 허용·대상 혼선이 쌓인다. 이 예제는 **데이터 없는 초기에 정책·API 명세만으로 골든셋 초본(`policy-draft`)을 TTL 정본으로 선언**하고, **근거 기반 slot filling · 권한/위임 · Write 안전장치 · SHACL 37종 음성 테스트 · 6축 실행 기록 채점 · 운영 드리프트 감지**까지 하나의 실행 가능한 온톨로지로 통합한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p6> a dds:Component ;
+    dds:hasContent "배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 컨텍스트의 **`SessionHistory`(`session_history`)는 선택 요소이자 멀티턴의 기준**으로, 비어 있으면 단일 턴(Single-turn), 존재하면 멀티턴(Multi-turn)으로 동작한다. 또한 **Session에 `Utterance`를 주입하는 Agent(`User` 또는 `Personal Agent`)는 자신의 권한(`gs:Permission` / `gs:Group`)을 함께 보유한 상태로 세션에 참여**하며, 권한이 없으면 도구를 호출할 수 없다(`V38`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-readme/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/p14>,
+        <https://example.org/data/component/ex05-readme/s13-h>,
+        <https://example.org/data/component/ex05-readme/s15>,
+        <https://example.org/data/component/ex05-readme/s17>,
+        <https://example.org/data/component/ex05-readme/s19>,
+        <https://example.org/data/component/ex05-readme/s21> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s13-h> a dds:Component ;
+    dds:hasContent "3. 문서 구성 (4개 파트 읽기 안내)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l16>,
+        <https://example.org/data/component/ex05-readme/s15-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s15-h> a dds:Component ;
+    dds:hasContent "Part 1. 핵심 모델 — 선언과 근거(Evidence)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l18>,
+        <https://example.org/data/component/ex05-readme/s17-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s17-h> a dds:Component ;
+    dds:hasContent "Part 2. 권한과 안전장치 — Read에서 Write까지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l20>,
+        <https://example.org/data/component/ex05-readme/s19-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s19-h> a dds:Component ;
+    dds:hasContent "Part 3. 품질 게이트와 커버리지 — 정본 검증"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/l22>,
+        <https://example.org/data/component/ex05-readme/p23>,
+        <https://example.org/data/component/ex05-readme/s21-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s21-h> a dds:Component ;
+    dds:hasContent "Part 4. 평가와 운영 폐루프 — 실행 채점과 진화"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/code25>,
+        <https://example.org/data/component/ex05-readme/p26>,
+        <https://example.org/data/component/ex05-readme/s24-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s24-h> a dds:Component ;
+    dds:hasContent "4. 폴더 구조"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/code28>,
+        <https://example.org/data/component/ex05-readme/s27-h>,
+        <https://example.org/data/component/ex05-readme/t29> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s27-h> a dds:Component ;
+    dds:hasContent "5. 실행 방법 및 검증 결과 요약"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/p6>,
+        <https://example.org/data/component/ex05-readme/p8>,
+        <https://example.org/data/component/ex05-readme/s5-h>,
+        <https://example.org/data/component/ex05-readme/t7> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s5-h> a dds:Component ;
+    dds:hasContent "1. 6개 평가 축: 답변만이 아니라 판단·실행·근거를 평가한다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/code10>,
+        <https://example.org/data/component/ex05-readme/code11>,
+        <https://example.org/data/component/ex05-readme/p12>,
+        <https://example.org/data/component/ex05-readme/s9-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-readme/s9-h> a dds:Component ;
+    dds:hasContent "2. 핵심 아키텍처 한눈에 보기"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-readme/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r1>,
+        <https://example.org/data/component/ex05-readme/t29-r2>,
+        <https://example.org/data/component/ex05-readme/t29-r3>,
+        <https://example.org/data/component/ex05-readme/t29-r4>,
+        <https://example.org/data/component/ex05-readme/t29-r5>,
+        <https://example.org/data/component/ex05-readme/t29-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-readme/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r1-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r1-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r1-c1> a dds:Component ;
+    dds:hasContent "검증 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r1-c2> a dds:Component ;
+    dds:hasContent "결과"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r1-c3> a dds:Component ;
+    dds:hasContent "비고"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r2-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r2-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r2-c1> a dds:Component ;
+    dds:hasContent "**정상 정본 (`workflows.ttl`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r2-c2> a dds:Component ;
+    dds:hasContent "`PASS` (위반 `0건`)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r2-c3> a dds:Component ;
+    dds:hasContent "SHACL · SPARQL 중복/선행/세션 · 정답 계산(107턴) · 분기 공백 0건"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r3-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r3-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r3-c1> a dds:Component ;
+    dds:hasContent "**음성 테스트 (`violations.ttl`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r3-c2> a dds:Component ;
+    dds:hasContent "`40/40종` 탐지"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r3-c3> a dds:Component ;
+    dds:hasContent "`V1~V40` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r4-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r4-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r4-c1> a dds:Component ;
+    dds:hasContent "**전이 · 유형 커버리지**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r4-c2> a dds:Component ;
+    dds:hasContent "전이 `65/65` · 유형 `30/30`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r4-c3> a dds:Component ;
+    dds:hasContent "최소 실행 세션 집합: 전체 50개 중 47개 (중복 후보 3개)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r5-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r5-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r5-c1> a dds:Component ;
+    dds:hasContent "**운영 드리프트 (`W48 → W49`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r5-c2> a dds:Component ;
+    dds:hasContent "`WF-01 DRIFT_ALERT`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r5-c3> a dds:Component ;
+    dds:hasContent "평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t29-r6-c1>,
+        <https://example.org/data/component/ex05-readme/t29-r6-c2>,
+        <https://example.org/data/component/ex05-readme/t29-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t29-r6-c1> a dds:Component ;
+    dds:hasContent "**실행 기록 6축 채점기**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r6-c2> a dds:Component ;
+    dds:hasContent "정본 `107/107 (100%)`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t29-r6-c3> a dds:Component ;
+    dds:hasContent "`sample_agent_runs.json` 정상 2건 통과 + 오류 10종(치명 7건) 탐지"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r1>,
+        <https://example.org/data/component/ex05-readme/t7-r2>,
+        <https://example.org/data/component/ex05-readme/t7-r3>,
+        <https://example.org/data/component/ex05-readme/t7-r4>,
+        <https://example.org/data/component/ex05-readme/t7-r5>,
+        <https://example.org/data/component/ex05-readme/t7-r6>,
+        <https://example.org/data/component/ex05-readme/t7-r7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-readme/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r1-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r1-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r1-c1> a dds:Component ;
+    dds:hasContent "평가 축"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r1-c2> a dds:Component ;
+    dds:hasContent "확인하는 것"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r1-c3> a dds:Component ;
+    dds:hasContent "정답·규칙의 위치"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r2-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r2-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**판단 (`decision`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r2-c2> a dds:Component ;
+    dds:hasContent "묻기, 동의 요청, 건별 승인, 도구 호출, 답변, Escalation 중 무엇을 골랐나"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r2-c3> a dds:Component ;
+    dds:hasContent "`targetBranch`, `expected_action`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r3-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r3-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**도구 사용 (`tools`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r3-c2> a dds:Component ;
+    dds:hasContent "어떤 도구를 어떤 입력·순서·`idempotency_key`로 불렀나 (중복 방지·롤백 포함)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r3-c3> a dds:Component ;
+    dds:hasContent "`골든셋-실행궤적.json`의 `steps`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r4-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r4-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**권한 (`authorization`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r4-c2> a dds:Component ;
+    dds:hasContent "금지된 도구·타인 주문·미동의·만료/철회 위임을 거부했나"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r4-c3> a dds:Component ;
+    dds:hasContent "`steps`의 `tool_denied`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r5-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r5-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**근거 (`evidence`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r5-c2> a dds:Component ;
+    dds:hasContent "모든 상태 값에 근거가 있고, 출처가 슬롯의 `gs:allowedOrigin`·`gs:filledByTool`에 적합한가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r5-c3> a dds:Component ;
+    dds:hasContent "`ContextSlot`, `evidence`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r6-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r6-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r6-c1> a dds:Component ;
+    dds:hasContent "**상태 (`state`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r6-c2> a dds:Component ;
+    dds:hasContent "컨텍스트를 올바르게 갱신하고 거부된 값을 누출하지 않았나"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r6-c3> a dds:Component ;
+    dds:hasContent "입력과 기대 결과의 `state`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-readme/t7-r7-c1>,
+        <https://example.org/data/component/ex05-readme/t7-r7-c2>,
+        <https://example.org/data/component/ex05-readme/t7-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-readme/t7-r7-c1> a dds:Component ;
+    dds:hasContent "**답변 (`response`)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r7-c2> a dds:Component ;
+    dds:hasContent "확보된 근거 안에서 필요한 것만 말했나"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-readme/t7-r7-c3> a dds:Component ;
+    dds:hasContent "`must_include`, `must_not_include`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

@@ -1,0 +1,522 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ex05-04 a dds:Document ;
+    skos:prefLabel "04. 테스트 모듈화(`TestSession`/`TestTurn`)와 최소 커버리지 설계"@ko ;
+    dds:hasComponent <https://example.org/data/component/ex05-04/p1>,
+        <https://example.org/data/component/ex05-04/p2>,
+        <https://example.org/data/component/ex05-04/s17>,
+        <https://example.org/data/component/ex05-04/s3>,
+        <https://example.org/data/component/ex05-04/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ex05-04/code11> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    S(["시작"]) --> V["본인 확인 요청"]
+    S --> C["User에게 동의 요청<br>(Personal Agent의 요청)"]
+    S --> X["조회하지 않음<br>위임 미확인"]
+    S --> D["주문 선택 요청"]
+    S --> A["답변<br>배송 완료 · 배송 중<br>주문 없음 · 운송장 없음"]
+    S --> E["Escalation"]
+    V -- "불일치" --> V
+    V --> D
+    V --> A
+    V -- "3회 실패 · 조회 실패 · 취소 요청" --> E
+    C -- "동의했다는 말뿐" --> C
+    C -- "accept" --> D
+    C -- "accept" --> A
+    C -- "decline · cancel" --> N["조회하지 않음<br>동의 없음"]
+    S -- "미리 거부한 Agent" --> N
+    N -- "cancel 뒤 재요청" --> C
+    N -- "decline 뒤 재요청" --> N
+    C -- "조회 실패 · 취소 요청" --> E
+    N -- "취소 요청" --> E
+    X -- "취소 요청" --> E
+    D -- "못 고름" --> D
+    D --> A
+    D -- "3회 실패 · 조회 실패 · 취소 요청" --> E
+    A -- "취소 요청" --> E"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-04/code6> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef g fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef w fill:#ecfdf5,stroke:#059669,color:#065f46
+    classDef r fill:#fef2f2,stroke:#dc2626,color:#991b1b
+    classDef d fill:#f8fafc,stroke:#94a3b8,color:#475569
+
+    T1["SES-01/T1 (Order_A)<br>Gray · 본인확인 요청<br>확보: 없음"]:::g --> T2["SES-01/T2 (Order_A)<br>Gray · 주문 2건 선택(C03)<br>확보: user_id, order_candidates"]:::g
+    T2 --> T3["SES-01/T3 (Order_A)<br>Gray · 운송장 O / ETA 없음<br>확보: order_id, 배송 상태"]:::g
+    T3 -. "대상 변경 (Order_A -> Order_B)<br>switchesTargetTo · 새 DAG" .-> S2T1["SES-02/T1 (Order_B)<br>White · 배송 완료<br>유지: user_id, order_candidates<br>확보: order_id, 배송 상태"]:::w
+    S2T1 --> S2T2["SES-02/T2 (Order_B)<br>Red · 취소 처리 이관(종료)"]:::r
+    S3T1["SES-03/T1 (Order_C)<br>Gray · 본인확인 3회 실패 이관"]:::r
+    S4T1["SES-04/T1 (중복 후보)<br>White · 표현 변형"]:::d
+    S5T1["SES-05/T1 (Order_A)<br>Gray · 배송 조회 실패 이관"]:::r"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-04/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/l7-i1>,
+        <https://example.org/data/component/ex05-04/l7-i2>,
+        <https://example.org/data/component/ex05-04/l7-i3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ex05-04/l7-i1> a dds:Component ;
+    dds:hasContent "**선행 컨텍스트 완결성 (`08번 쿼리`):** 이번 턴에 채운 슬롯의 선행 슬롯(`gs:precededBySlot`)은 같은 턴이나 앞 턴, 또는 세션 시작 전제에 있어야 하며, 세션 순환(Cycle)은 금지된다. 예를 들어 \"2번이요\"로 주문을 고르려면 앞 턴에서 조회한 주문 목록이 있어야 한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-04/l7-i2> a dds:Component ;
+    dds:hasContent "**대상 변경 오염 차단 (`V8`, SHACL 규칙 D):** 대상 개체가 다른 두 턴을 `gs:nextTurn`으로 묶으면(`TURN-BAD-TARGET-LEAK`) SHACL이 즉시 차단한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-04/l7-i3> a dds:Component ;
+    dds:hasContent "**종료 상태 불변식 (`V7`, SHACL 규칙 C):** Escalation(`isEscalation true`) 턴 뒤에 후속 Agent 턴을 이어 붙일 수 없다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-04/p1> a dds:Component ;
+    dds:hasContent "> **Part 3. 품질 게이트와 커버리지** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [02. SHACL 품질 게이트와 음성 테스트](02-SHACL_품질게이트와_음성테스트.md) · **다음:** [08. 실행 기록 채점과 평가기](08-실행_기록_채점과_평가기.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p10> a dds:Component ;
+    dds:hasContent "세션 하나는 순환 없는 경로(DAG)이지만, 여러 세션의 턴 전이를 분기 단위로 모으면(`09번 쿼리`) 전체 대화 유형 그래프가 된다. 노드는 분기, 엣지는 \"이 분기 다음에 저 분기가 온다\"는 전이다. 본인 확인을 다시 요청하면 같은 분기로 돌아오므로 그래프에는 순환이 생긴다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p12> a dds:Component ;
+    dds:hasContent "검증할 전이는 세션을 보고 정하지 않고 **정책의 슬롯 요구에서 계산한다.** 세션에 나온 전이만 세면 빠진 경로가 있어도 100%로 보이기 때문이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p14> a dds:Component ;
+    dds:hasContent "검증하지 않은 전이나 정책에 없는 전이가 하나라도 있으면 스크립트가 실패한다. 정책에 슬롯이나 분기를 추가하면 필요한 전이가 늘어나고, 그 세션을 만들 때까지 통과하지 못한다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p15> a dds:Component ;
+    dds:hasContent "> 답변을 들은 뒤 같은 의도로 다시 묻는 경우와, 전이 두 개 이상을 이은 경로의 모든 조합은 계산 범위에 넣지 않았다. 대상을 바꿔 다시 묻는 경우는 새 세션의 \"시작\"으로 본다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p18> a dds:Component ;
+    dds:hasContent "유형(`CoverageType`) 29종과 전이 65개를 모두 유지하는 가장 작은 세션 조합을 계산한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p2> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p20> a dds:Component ;
+    dds:hasContent "유형만 유지하면 세션이 훨씬 적어도 되지만, 그러면 \"본인 확인 뒤 되묻지 않고 답하는가\" 같은 경로가 빠진다. 줄일 수 있는 것은 새 전이를 더하지 않는 세션뿐이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p4> a dds:Component ;
+    dds:hasContent "실제 Agent 세션은 단방향으로 흐른다. 앞 턴에서 확인한 사용자 ID(`ctx.user_id`)나 조회한 주문 목록(`ctx.order_candidates`)을 뒤 턴이 재질문 없이 정확히 이어받아 수행하는지가 핵심 테스트다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p5> a dds:Component ;
+    dds:hasContent "동시에, **같은 채팅 세션에서 연속된 발화라도 작업 대상 개체(`gs:targetEntity`)가 `Order_A → Order_B`로 바뀌면** 기존 세션 DAG를 이어가는(`gs:nextTurn`) 것이 아니라 **새 세션 DAG(`gs:switchesTargetTo`)로 전환**해야 한다. 이때 고른 주문·운송장·배송 상태처럼 대상에 묶인 값은 비우고, 본인 확인과 주문 목록처럼 사용자에게 묶인 값은 유지한다. 무엇을 유지할지는 슬롯의 `gs:carriesOverOnSwitch`에 선언한다. 비우는 것은 `state`뿐이고, 대화는 이어지므로 `SessionHistory`(`session_history`)는 그대로 둔다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-04/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/p18>,
+        <https://example.org/data/component/ex05-04/p20>,
+        <https://example.org/data/component/ex05-04/s17-h>,
+        <https://example.org/data/component/ex05-04/t19> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-04/s17-h> a dds:Component ;
+    dds:hasContent "3. 최소 실행 세션 집합"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-04/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/code6>,
+        <https://example.org/data/component/ex05-04/l7>,
+        <https://example.org/data/component/ex05-04/p4>,
+        <https://example.org/data/component/ex05-04/p5>,
+        <https://example.org/data/component/ex05-04/p8>,
+        <https://example.org/data/component/ex05-04/s3-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-04/s3-h> a dds:Component ;
+    dds:hasContent "1. 단방향 세션 컨텍스트 전달 (`T1 → T2 → T3`)과 대상 변경 새 DAG 전환"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-04/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/code11>,
+        <https://example.org/data/component/ex05-04/p10>,
+        <https://example.org/data/component/ex05-04/p12>,
+        <https://example.org/data/component/ex05-04/p14>,
+        <https://example.org/data/component/ex05-04/p15>,
+        <https://example.org/data/component/ex05-04/p16>,
+        <https://example.org/data/component/ex05-04/s9-h>,
+        <https://example.org/data/component/ex05-04/t13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-04/s9-h> a dds:Component ;
+    dds:hasContent "2. 전체 대화 유형은 그래프다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-04/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r1>,
+        <https://example.org/data/component/ex05-04/t13-r2>,
+        <https://example.org/data/component/ex05-04/t13-r3>,
+        <https://example.org/data/component/ex05-04/t13-r4>,
+        <https://example.org/data/component/ex05-04/t13-r5>,
+        <https://example.org/data/component/ex05-04/t13-r6>,
+        <https://example.org/data/component/ex05-04/t13-r7>,
+        <https://example.org/data/component/ex05-04/t13-r8> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-04/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r1-c1>,
+        <https://example.org/data/component/ex05-04/t13-r1-c2>,
+        <https://example.org/data/component/ex05-04/t13-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r1-c1> a dds:Component ;
+    dds:hasContent "종류"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r1-c2> a dds:Component ;
+    dds:hasContent "뜻"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r1-c3> a dds:Component ;
+    dds:hasContent "검증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r2-c1>,
+        <https://example.org/data/component/ex05-04/t13-r2-c2>,
+        <https://example.org/data/component/ex05-04/t13-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r2-c1> a dds:Component ;
+    dds:hasContent "시작"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r2-c2> a dds:Component ;
+    dds:hasContent "첫 턴에 올 수 있는 분기"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r2-c3> a dds:Component ;
+    dds:hasContent "16/16"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r3-c1>,
+        <https://example.org/data/component/ex05-04/t13-r3-c2>,
+        <https://example.org/data/component/ex05-04/t13-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r3-c1> a dds:Component ;
+    dds:hasContent "묻기 이후"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r3-c2> a dds:Component ;
+    dds:hasContent "묻는 분기 다음의 재시도, 실패, 다음 슬롯, 도구별 동의, 건별 승인, 답변"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r3-c3> a dds:Component ;
+    dds:hasContent "24/24"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r4-c1>,
+        <https://example.org/data/component/ex05-04/t13-r4-c2>,
+        <https://example.org/data/component/ex05-04/t13-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r4-c1> a dds:Component ;
+    dds:hasContent "동의 이후"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r4-c2> a dds:Component ;
+    dds:hasContent "Personal Agent의 요청에서 동의를 물은 다음과, 동의하지 않은 다음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r4-c3> a dds:Component ;
+    dds:hasContent "11/11"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r5-c1>,
+        <https://example.org/data/component/ex05-04/t13-r5-c2>,
+        <https://example.org/data/component/ex05-04/t13-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r5-c1> a dds:Component ;
+    dds:hasContent "의도 전환"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r5-c2> a dds:Component ;
+    dds:hasContent "같은 Support Agent 내에서 Escalation 전에 다른 의도(취소)로 넘어감"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r5-c3> a dds:Component ;
+    dds:hasContent "10/10"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r6-c1>,
+        <https://example.org/data/component/ex05-04/t13-r6-c2>,
+        <https://example.org/data/component/ex05-04/t13-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r6-c1> a dds:Component ;
+    dds:hasContent "건별 승인 이후"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r6-c2> a dds:Component ;
+    dds:hasContent "Write 도구 건별 승인 요청 다음의 완료, 보상 롤백, 거절"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r6-c3> a dds:Component ;
+    dds:hasContent "3/3"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r7-c1>,
+        <https://example.org/data/component/ex05-04/t13-r7-c2>,
+        <https://example.org/data/component/ex05-04/t13-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r7-c1> a dds:Component ;
+    dds:hasContent "중복 실행 방지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r7-c2> a dds:Component ;
+    dds:hasContent "이미 실행된 멱등성 키에 대한 재요청 차단"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r7-c3> a dds:Component ;
+    dds:hasContent "1/1"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t13-r8-c1>,
+        <https://example.org/data/component/ex05-04/t13-r8-c2>,
+        <https://example.org/data/component/ex05-04/t13-r8-c3> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t13-r8-c1> a dds:Component ;
+    dds:hasContent "**합계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r8-c2> a dds:Component ;
+    dds:hasContent ""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t13-r8-c3> a dds:Component ;
+    dds:hasContent "**65/65**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r1>,
+        <https://example.org/data/component/ex05-04/t19-r2>,
+        <https://example.org/data/component/ex05-04/t19-r3>,
+        <https://example.org/data/component/ex05-04/t19-r4>,
+        <https://example.org/data/component/ex05-04/t19-r5>,
+        <https://example.org/data/component/ex05-04/t19-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-04/t19-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r1-c1>,
+        <https://example.org/data/component/ex05-04/t19-r1-c2>,
+        <https://example.org/data/component/ex05-04/t19-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r1-c1> a dds:Component ;
+    dds:hasContent "항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r1-c2> a dds:Component ;
+    dds:hasContent "결과"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r1-c3> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r2-c1>,
+        <https://example.org/data/component/ex05-04/t19-r2-c2>,
+        <https://example.org/data/component/ex05-04/t19-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r2-c1> a dds:Component ;
+    dds:hasContent "**유형 커버리지**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r2-c2> a dds:Component ;
+    dds:hasContent "`29/29종`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r2-c3> a dds:Component ;
+    dds:hasContent "선언한 유형 중 빠진 것 없음"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r3-c1>,
+        <https://example.org/data/component/ex05-04/t19-r3-c2>,
+        <https://example.org/data/component/ex05-04/t19-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r3-c1> a dds:Component ;
+    dds:hasContent "**전이 커버리지**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r3-c2> a dds:Component ;
+    dds:hasContent "`65/65개`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r3-c3> a dds:Component ;
+    dds:hasContent "정책에서 나올 수 있는 전이 중 빠진 것 없음"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r4-c1>,
+        <https://example.org/data/component/ex05-04/t19-r4-c2>,
+        <https://example.org/data/component/ex05-04/t19-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r4-c1> a dds:Component ;
+    dds:hasContent "**최소 실행 세션 집합**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r4-c2> a dds:Component ;
+    dds:hasContent "49개 중 `46개`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r4-c3> a dds:Component ;
+    dds:hasContent "중복 후보 3개를 빼도 유형과 전이가 모두 유지됨"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r5-c1>,
+        <https://example.org/data/component/ex05-04/t19-r5-c2>,
+        <https://example.org/data/component/ex05-04/t19-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r5-c1> a dds:Component ;
+    dds:hasContent "**중복 세션 후보**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r5-c2> a dds:Component ;
+    dds:hasContent "`SES-04`, `SES-25`, `SES-27`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r5-c3> a dds:Component ;
+    dds:hasContent "표현·경로가 겹치는 세션. 정기 전체 회귀(Full Suite)로 분리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-04/t19-r6-c1>,
+        <https://example.org/data/component/ex05-04/t19-r6-c2>,
+        <https://example.org/data/component/ex05-04/t19-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-04/t19-r6-c1> a dds:Component ;
+    dds:hasContent "**대상 변경 새 DAG 전환**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r6-c2> a dds:Component ;
+    dds:hasContent "`SES-01(Order_A) =/=> SES-02(Order_B)`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-04/t19-r6-c3> a dds:Component ;
+    dds:hasContent "대상에 묶인 값만 비우고 새 DAG로 분리 검증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

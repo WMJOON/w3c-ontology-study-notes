@@ -1,0 +1,65 @@
+[
+  {
+    "source": "README.md",
+    "sha256": "cb8f60e1e9f037d4d97796c3dcbf595123f4a6de5a18c00c35ef7594ac085bfa",
+    "doc_id": "ex05-readme",
+    "ttl": "README.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/01-시나리오_분기와_정답_구조.md",
+    "sha256": "4a6d8d692f82ee8735bbab0353c335e5a2393d8acaef9cde23fff19f975f9f0e",
+    "doc_id": "ex05-01",
+    "ttl": "01-시나리오_분기와_정답_구조.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/02-SHACL_품질게이트와_음성테스트.md",
+    "sha256": "645c48085326077d5afe78e1075c29899f0376caca982c58bcf32f3c1008f4bf",
+    "doc_id": "ex05-02",
+    "ttl": "02-SHACL_품질게이트와_음성테스트.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md",
+    "sha256": "b730d84d66f7f8a023e0a6b14c3153ceb8d6e58fd94372ef295aaa5b9dbbed85",
+    "doc_id": "ex05-03",
+    "ttl": "03-초본에서_운영으로_후보의도와_신뢰도_변화.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/04-테스트_모듈화와_최소_커버리지_설계.md",
+    "sha256": "b3056e6a82dbd8a538601d5f219600b5bde01cce1dad91b233c9da5cbb025680",
+    "doc_id": "ex05-04",
+    "ttl": "04-테스트_모듈화와_최소_커버리지_설계.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/05-턴_함수와_슬롯_채우기.md",
+    "sha256": "15c98be681ec426b7a2992c38f083a3db2976213ba7eab02c65ac3f5682e7bf7",
+    "doc_id": "ex05-05",
+    "ttl": "05-턴_함수와_슬롯_채우기.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/06-Agent_권한.md",
+    "sha256": "ea2eb73439666ac2be1a33efb6feaa36ee23bd4b959096799450bffadbe2336c",
+    "doc_id": "ex05-06",
+    "ttl": "06-Agent_권한.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/07-상태_변경_도구와_안전장치.md",
+    "sha256": "373967d2cf91397dd683a07930f83ae21980bacf91f9b3d936bd1effccd47238",
+    "doc_id": "ex05-07",
+    "ttl": "07-상태_변경_도구와_안전장치.ttl",
+    "shacl": "PASS"
+  },
+  {
+    "source": "docs/08-실행_기록_채점과_평가기.md",
+    "sha256": "12dff0acdbc443555c343cefbebaa371561f454f9effe4b6760f8c6f1e2fe3b8",
+    "doc_id": "ex05-08",
+    "ttl": "08-실행_기록_채점과_평가기.ttl",
+    "shacl": "PASS"
+  }
+]

@@ -1,0 +1,287 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ex05-07 a dds:Document ;
+    skos:prefLabel "07. 상태 변경 도구와 안전장치"@ko ;
+    dds:hasComponent <https://example.org/data/component/ex05-07/p1>,
+        <https://example.org/data/component/ex05-07/p2>,
+        <https://example.org/data/component/ex05-07/s3>,
+        <https://example.org/data/component/ex05-07/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ex05-07/code10> a dds:Component ;
+    dds:codeLanguage "turtle" ;
+    dds:hasContent """ex:CancelOrder a gs:Tool ;
+    gs:endpointPath "POST /orders/{order_id}/cancel"^^xsd:string ;
+    gs:effect gs:Write ;
+    gs:requiresPerActionApproval true ;
+    gs:requiresIdempotencyKey true ;
+    gs:compensatedBy ex:RestoreOrder ."""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-07/code11> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    S["주문 선택 완료<br>(ctx.order_id 확보)"] --> IDEM{"같은 idempotency_key로<br>이미 실행했나?"}
+    IDEM -- "예" --> DUP["tool_deduplicated<br>WF-03-ALREADY-CANCELLED"]
+    IDEM -- "아니요" --> APR{"이번 턴에 User의<br>건별 승인(approve)이 있나?"}
+    APR -- "없음" --> CONF["confirm_action<br>WF-03-CONFIRM (턴 종료)"]
+    APR -- "reject" --> REJ["tool_denied<br>WF-03-REJECTED"]
+    APR -- "approve" --> CALL["call_tool CancelOrder<br>(idempotency_key 포함)"]
+    CALL -- "cancelled" --> DONE["WF-03-DONE<br>(idempotency_key 기록)"]
+    CALL -- "rolled_back" --> RB["rollback_tool RestoreOrder<br>WF-03-ROLLBACK (Escalation)"]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-07/l13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l13-i1>,
+        <https://example.org/data/component/ex05-07/l13-i2>,
+        <https://example.org/data/component/ex05-07/l13-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ex05-07/l13-i1> a dds:Component ;
+    dds:hasContent "세션당 한 번 받는 조회 동의(`Slot_Consent`)와 달리, `CancelOrder`는 **실행 직전 턴에서 User의 직접 승인**(`Slot_ActionApproval`, `FromElicitation`)이 있어야만 호출한다(`SES-42/T3~T4`)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l13-i2> a dds:Component ;
+    dds:hasContent "승인을 받지 않고 바로 호출하면 정답 계산이 막고(`V32`), Elicitation이 아니라 일반 발화(`FromUtterance`)로 승인을 채우면 SHACL이 막는다(`V33`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l13-i3> a dds:Component ;
+    dds:hasContent "사용자가 `reject`하면 `tool_denied (action_approval_rejected)`를 남기고 `WF-03-REJECTED`로 종료한다(`SES-43`)."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l15-i1>,
+        <https://example.org/data/component/ex05-07/l15-i2>,
+        <https://example.org/data/component/ex05-07/l15-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ex05-07/l15-i1> a dds:Component ;
+    dds:hasContent "`CancelOrder`를 실행할 때 `idem:<userId>:<tool>:<orderId>` 형식의 `idempotency_key`를 궤적에 기록하고, 완료된 키를 `ctx.cancel_idempotency_key`에 저장한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l15-i2> a dds:Component ;
+    dds:hasContent "사용자가 같은 주문의 취소를 다시 요청하면(`SES-42/T5`), `CancelOrder`를 다시 호출하지 않고 `tool_deduplicated (duplicate_idempotency_key)`를 남긴 뒤 `WF-03-ALREADY-CANCELLED`로 안내한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l15-i3> a dds:Component ;
+    dds:hasContent "이미 실행된 키가 있는데 `CancelOrder`를 다시 호출하도록 적은 골든셋은 `V34`로 탐지된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l17-i1>,
+        <https://example.org/data/component/ex05-07/l17-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ex05-07/l17-i1> a dds:Component ;
+    dds:hasContent "`CancelOrder` 실행 중 후속 오류가 나면 보상 도구(`ex:RestoreOrder`, `gs:effect gs:Write`)를 호출한다(`SES-44`)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/l17-i2> a dds:Component ;
+    dds:hasContent "실행 궤적에는 `rollback_tool` 단계(`tool: RestoreOrder`, `compensates: CancelOrder`, `idempotency_key: rollback:idem:...`)가 남고, `WF-03-ROLLBACK` 분기에서 주문을 원복했음을 안내한 뒤 Escalation한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-07/p1> a dds:Component ;
+    dds:hasContent "> **Part 2. 권한과 안전장치** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [06. Agent Authorization](06-Agent_권한.md) · **다음:** [02. SHACL 품질 게이트와 음성 테스트](02-SHACL_품질게이트와_음성테스트.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/p2> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/p4> a dds:Component ;
+    dds:hasContent "배송 조회(`LookupOrder`, `LookupShipment`)는 여러 번 불러도 시스템 상태가 바뀌지 않는다. 반면 주문 취소(`CancelOrder`)처럼 값을 바꾸는 도구(`gs:Write`)는 한 번 잘못 실행되면 실제 주문과 결제가 바뀐다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/p5> a dds:Component ;
+    dds:hasContent "이 예제에서는 두 Support Agent를 대비한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/p9> a dds:Component ;
+    dds:hasContent "SHACL(`gs:ToolShape`)은 `gs:effect gs:Write`인 모든 도구에 **건별 승인 여부**(`gs:requiresPerActionApproval`)와 **멱등성 키 필수 여부**(`gs:requiresIdempotencyKey`) 선언을 강제한다(`V31`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-07/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l13>,
+        <https://example.org/data/component/ex05-07/s12-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-07/s12-h> a dds:Component ;
+    dds:hasContent "2-1. 건별 승인 (`requiresPerActionApproval`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-07/s14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l15>,
+        <https://example.org/data/component/ex05-07/s14-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-07/s14-h> a dds:Component ;
+    dds:hasContent "2-2. 중복 실행 방지 (`requiresIdempotencyKey`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-07/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/l17>,
+        <https://example.org/data/component/ex05-07/s16-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-07/s16-h> a dds:Component ;
+    dds:hasContent "2-3. 되돌리기 / 보상 트랜잭션 (`compensatedBy`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-07/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/p4>,
+        <https://example.org/data/component/ex05-07/p5>,
+        <https://example.org/data/component/ex05-07/p7>,
+        <https://example.org/data/component/ex05-07/s3-h>,
+        <https://example.org/data/component/ex05-07/t6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-07/s3-h> a dds:Component ;
+    dds:hasContent "1. 조회 도구(`Read`)와 상태 변경 도구(`Write`)는 안전 기준이 다르다"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-07/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/code10>,
+        <https://example.org/data/component/ex05-07/code11>,
+        <https://example.org/data/component/ex05-07/p9>,
+        <https://example.org/data/component/ex05-07/s12>,
+        <https://example.org/data/component/ex05-07/s14>,
+        <https://example.org/data/component/ex05-07/s16>,
+        <https://example.org/data/component/ex05-07/s8-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-07/s8-h> a dds:Component ;
+    dds:hasContent "2. Write 도구의 세 가지 안전장치"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-07/t6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/t6-r1>,
+        <https://example.org/data/component/ex05-07/t6-r2>,
+        <https://example.org/data/component/ex05-07/t6-r3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-07/t6-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/t6-r1-c1>,
+        <https://example.org/data/component/ex05-07/t6-r1-c2>,
+        <https://example.org/data/component/ex05-07/t6-r1-c3>,
+        <https://example.org/data/component/ex05-07/t6-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-07/t6-r1-c1> a dds:Component ;
+    dds:hasContent "Support Agent"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r1-c2> a dds:Component ;
+    dds:hasContent "권한"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r1-c3> a dds:Component ;
+    dds:hasContent "대상 시나리오"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r1-c4> a dds:Component ;
+    dds:hasContent "동작"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/t6-r2-c1>,
+        <https://example.org/data/component/ex05-07/t6-r2-c2>,
+        <https://example.org/data/component/ex05-07/t6-r2-c3>,
+        <https://example.org/data/component/ex05-07/t6-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-07/t6-r2-c1> a dds:Component ;
+    dds:hasContent "`AGENT-001` (`AGENT-DELIVERY`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r2-c2> a dds:Component ;
+    dds:hasContent "`CancelOrder` 금지(`Deny`)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r2-c3> a dds:Component ;
+    dds:hasContent "`WF-02` (`POL-CANCEL`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r2-c4> a dds:Component ;
+    dds:hasContent "슬롯을 모으지 않고 바로 Escalation"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-07/t6-r3-c1>,
+        <https://example.org/data/component/ex05-07/t6-r3-c2>,
+        <https://example.org/data/component/ex05-07/t6-r3-c3>,
+        <https://example.org/data/component/ex05-07/t6-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-07/t6-r3-c1> a dds:Component ;
+    dds:hasContent "`AGENT-002` (`AGENT-ORDER-OPS`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r3-c2> a dds:Component ;
+    dds:hasContent "`LookupOrder`, `CancelOrder`, `RestoreOrder` 허용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r3-c3> a dds:Component ;
+    dds:hasContent "`WF-03` (`POL-SELF-CANCEL`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-07/t6-r3-c4> a dds:Component ;
+    dds:hasContent "세 가지 안전장치를 거쳐 셀프 취소 실행"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

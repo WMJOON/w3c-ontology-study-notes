@@ -86,7 +86,9 @@ flowchart LR
 │   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
 │   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 37종 검증 및 JSON/CSV 추출
 │   └── evaluate_agent_traces.py        # 실제 Agent 실행 기록 6축 채점 평가기
-└── docs/01~08-*.md                     # 상세 해설 문서 8편
+└── docs/
+    ├── 01~08-*.md                      # 상세 해설 문서 8편
+    └── dds/                            # DDS 구조화 TTL 9편(README + 01~08) 및 검증결과.json
 ```
 
 ---

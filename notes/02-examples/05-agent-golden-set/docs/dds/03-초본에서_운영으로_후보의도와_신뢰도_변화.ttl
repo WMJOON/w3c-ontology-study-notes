@@ -1,0 +1,351 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ex05-03 a dds:Document ;
+    skos:prefLabel "03. 데이터 없는 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지"@ko ;
+    dds:hasComponent <https://example.org/data/component/ex05-03/p1>,
+        <https://example.org/data/component/ex05-03/p2>,
+        <https://example.org/data/component/ex05-03/s10>,
+        <https://example.org/data/component/ex05-03/s3>,
+        <https://example.org/data/component/ex05-03/s7> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ex05-03/code5> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    classDef d fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    classDef m fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef g fill:#ecfdf5,stroke:#059669,color:#065f46
+
+    S1["1. 데이터 없는 초본<br>(policy-draft)"]:::d --> S2["2. ConfidenceSnapshot<br>(W48 -> W49 분포 변화)"]:::m
+    S2 --> S3["3. CandidateIntent<br>(저신뢰 발화 군집)"]:::m
+    S3 --> S4["4. 사람 승인 게이트<br>(SHACL: reviewedBy 필수)"]:::g
+    S4 -. "정본 TTL 진화" .-> S1"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ex05-03/p1> a dds:Component ;
+    dds:hasContent "> **Part 4. 평가와 운영 폐루프** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [08. 실행 기록 채점과 평가기](08-실행_기록_채점과_평가기.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/p12> a dds:Component ;
+    dds:hasContent "`CAND-BAD-NO-REVIEWER`처럼 검토자(`gs:reviewedBy`) 없이 `reviewStatus = \"approved\"`로 자동 승격하려는 시도는 SHACL 규칙에서 즉시 차단된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/p2> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/p4> a dds:Component ;
+    dds:hasContent "실제 운영 로그가 없는 서비스 초기에는 정책·API 명세만으로 골든셋 **초본(`gs:provenanceSource \"policy-draft\"`)** 을 먼저 선언한다. 배포 후에는 운영 기간별(`W48 → W49`) `ConfidenceSnapshot`과 저신뢰 군집 `CandidateIntent`를 기록해, 초본이 놓친 새 질문 패턴을 사람 승인을 거쳐 정본 TTL로 흡수한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/p6> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/p9> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ex05-03/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/p12>,
+        <https://example.org/data/component/ex05-03/s10-h>,
+        <https://example.org/data/component/ex05-03/t11> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-03/s10-h> a dds:Component ;
+    dds:hasContent "3. CandidateIntent와 사람 승인 게이트 (`V6`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-03/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/code5>,
+        <https://example.org/data/component/ex05-03/p4>,
+        <https://example.org/data/component/ex05-03/p6>,
+        <https://example.org/data/component/ex05-03/s3-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-03/s3-h> a dds:Component ;
+    dds:hasContent "1. 초본(`policy-draft`) → 관측 → 승격 폐루프"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-03/s7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/p9>,
+        <https://example.org/data/component/ex05-03/s7-h>,
+        <https://example.org/data/component/ex05-03/t8> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ex05-03/s7-h> a dds:Component ;
+    dds:hasContent "2. Confidence 분포 변화 감지 (`05-신뢰도_분포변화_감지.rq`)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ex05-03/t11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t11-r1>,
+        <https://example.org/data/component/ex05-03/t11-r2>,
+        <https://example.org/data/component/ex05-03/t11-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-03/t11-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t11-r1-c1>,
+        <https://example.org/data/component/ex05-03/t11-r1-c2>,
+        <https://example.org/data/component/ex05-03/t11-r1-c3>,
+        <https://example.org/data/component/ex05-03/t11-r1-c4>,
+        <https://example.org/data/component/ex05-03/t11-r1-c5>,
+        <https://example.org/data/component/ex05-03/t11-r1-c6>,
+        <https://example.org/data/component/ex05-03/t11-r1-c7> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t11-r1-c1> a dds:Component ;
+    dds:hasContent "후보 ID"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c2> a dds:Component ;
+    dds:hasContent "근접 시나리오"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c3> a dds:Component ;
+    dds:hasContent "표본 수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c4> a dds:Component ;
+    dds:hasContent "평균 conf"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c5> a dds:Component ;
+    dds:hasContent "상태"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c6> a dds:Component ;
+    dds:hasContent "검토자"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r1-c7> a dds:Component ;
+    dds:hasContent "대표 발화"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t11-r2-c1>,
+        <https://example.org/data/component/ex05-03/t11-r2-c2>,
+        <https://example.org/data/component/ex05-03/t11-r2-c3>,
+        <https://example.org/data/component/ex05-03/t11-r2-c4>,
+        <https://example.org/data/component/ex05-03/t11-r2-c5>,
+        <https://example.org/data/component/ex05-03/t11-r2-c6>,
+        <https://example.org/data/component/ex05-03/t11-r2-c7> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t11-r2-c1> a dds:Component ;
+    dds:hasContent "**`CAND-01`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c2> a dds:Component ;
+    dds:hasContent "`WF-01`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c3> a dds:Component ;
+    dds:hasContent "`62건`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c4> a dds:Component ;
+    dds:hasContent "`0.44`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c5> a dds:Component ;
+    dds:hasContent "`pending`"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c6> a dds:Component ;
+    dds:hasContent "`-`"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r2-c7> a dds:Component ;
+    dds:hasContent "출고 전에 배송지 주소를 다른 곳으로 바꿀 수 있나요?"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t11-r3-c1>,
+        <https://example.org/data/component/ex05-03/t11-r3-c2>,
+        <https://example.org/data/component/ex05-03/t11-r3-c3>,
+        <https://example.org/data/component/ex05-03/t11-r3-c4>,
+        <https://example.org/data/component/ex05-03/t11-r3-c5>,
+        <https://example.org/data/component/ex05-03/t11-r3-c6>,
+        <https://example.org/data/component/ex05-03/t11-r3-c7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t11-r3-c1> a dds:Component ;
+    dds:hasContent "**`CAND-02`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c2> a dds:Component ;
+    dds:hasContent "`WF-02`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c3> a dds:Component ;
+    dds:hasContent "`41건`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c4> a dds:Component ;
+    dds:hasContent "`0.49`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c5> a dds:Component ;
+    dds:hasContent "**`approved`**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c6> a dds:Component ;
+    dds:hasContent "`pm-kim`"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t11-r3-c7> a dds:Component ;
+    dds:hasContent "두 개 중에 하나만 부분 취소하면 쓴 쿠폰은 돌아오나요?"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t8-r1>,
+        <https://example.org/data/component/ex05-03/t8-r2>,
+        <https://example.org/data/component/ex05-03/t8-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-03/t8-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t8-r1-c1>,
+        <https://example.org/data/component/ex05-03/t8-r1-c2>,
+        <https://example.org/data/component/ex05-03/t8-r1-c3>,
+        <https://example.org/data/component/ex05-03/t8-r1-c4>,
+        <https://example.org/data/component/ex05-03/t8-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t8-r1-c1> a dds:Component ;
+    dds:hasContent "시나리오"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r1-c2> a dds:Component ;
+    dds:hasContent "기간 비교"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r1-c3> a dds:Component ;
+    dds:hasContent "평균 confidence 변화"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r1-c4> a dds:Component ;
+    dds:hasContent "저신뢰 비율 변화"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r1-c5> a dds:Component ;
+    dds:hasContent "판정"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t8-r2-c1>,
+        <https://example.org/data/component/ex05-03/t8-r2-c2>,
+        <https://example.org/data/component/ex05-03/t8-r2-c3>,
+        <https://example.org/data/component/ex05-03/t8-r2-c4>,
+        <https://example.org/data/component/ex05-03/t8-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t8-r2-c1> a dds:Component ;
+    dds:hasContent "**`WF-01` (배송 조회)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r2-c2> a dds:Component ;
+    dds:hasContent "`2026-W48 → 2026-W49`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r2-c3> a dds:Component ;
+    dds:hasContent "`0.92 → 0.71` (**`-0.21`**)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r2-c4> a dds:Component ;
+    dds:hasContent "`4.0% → 29.0%` (**`+25.0%p`**)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r2-c5> a dds:Component ;
+    dds:hasContent "**`DRIFT_ALERT`**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-03/t8-r3-c1>,
+        <https://example.org/data/component/ex05-03/t8-r3-c2>,
+        <https://example.org/data/component/ex05-03/t8-r3-c3>,
+        <https://example.org/data/component/ex05-03/t8-r3-c4>,
+        <https://example.org/data/component/ex05-03/t8-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-03/t8-r3-c1> a dds:Component ;
+    dds:hasContent "`WF-02` (취소 처리)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r3-c2> a dds:Component ;
+    dds:hasContent "`2026-W48 → 2026-W49`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r3-c3> a dds:Component ;
+    dds:hasContent "`0.90 → 0.88` (`-0.02`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r3-c4> a dds:Component ;
+    dds:hasContent "`5.0% → 6.0%` (`+1.0%p`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-03/t8-r3-c5> a dds:Component ;
+    dds:hasContent "`STABLE`"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
