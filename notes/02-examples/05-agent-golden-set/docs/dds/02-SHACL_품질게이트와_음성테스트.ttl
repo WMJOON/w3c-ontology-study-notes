@@ -85,7 +85,7 @@ doc:ex05-02 a dds:Document ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ex05-02/s14-h> a dds:Component ;
-    dds:hasContent "3. 위반 40종(`V1~V40`) 계층별 분담"@ko ;
+    dds:hasContent "3. 위반 41종(`V1~V41`) 계층별 분담"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -96,7 +96,7 @@ doc:ex05-02 a dds:Document ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ex05-02/s17-h> a dds:Component ;
-    dds:hasContent "4. 전체 위반 40종 상세 목록 (`violations.ttl`)"@ko ;
+    dds:hasContent "4. 전체 위반 41종 상세 목록 (`violations.ttl`)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -257,12 +257,12 @@ doc:ex05-02 a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-02/t15-r5-c2> a dds:Component ;
-    dds:hasContent "정책으로 계산한 분기·행동과 선언의 일치, 같은 입력에 같은 정답, 답변 분기 공백·중복, 단서·후보 대조, 권한·만료·철회·건별 승인·멱등성"@ko ;
+    dds:hasContent "정책으로 계산한 분기·행동과 선언의 일치, 같은 입력에 같은 정답, 답변 분기 공백·중복, 단서·후보 대조, 권한·만료·철회·건별 승인·멱등성, 모호 의도 명확화(`IntentCandidate`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-02/t15-r5-c3> a dds:Component ;
-    dds:hasContent "`V3`, `V10`, `V13`, `V14`, `V16`, `V18`, `V23`, `V25`, `V29`, `V30`, `V32`, `V34`, `V37`, `V38`"@ko ;
+    dds:hasContent "`V3`, `V10`, `V13`, `V14`, `V16`, `V18`, `V23`, `V25`, `V29`, `V30`, `V32`, `V34`, `V37`, `V38`, `V41`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -303,6 +303,7 @@ doc:ex05-02 a dds:Document ;
         <https://example.org/data/component/ex05-02/t18-r4>,
         <https://example.org/data/component/ex05-02/t18-r40>,
         <https://example.org/data/component/ex05-02/t18-r41>,
+        <https://example.org/data/component/ex05-02/t18-r42>,
         <https://example.org/data/component/ex05-02/t18-r5>,
         <https://example.org/data/component/ex05-02/t18-r6>,
         <https://example.org/data/component/ex05-02/t18-r7>,
@@ -1100,6 +1101,28 @@ doc:ex05-02 a dds:Document ;
 
 <https://example.org/data/component/ex05-02/t18-r41-c3> a dds:Component ;
     dds:hasContent "SHACL-SPARQL (`allowedOrigin`)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r42> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-02/t18-r42-c1>,
+        <https://example.org/data/component/ex05-02/t18-r42-c2>,
+        <https://example.org/data/component/ex05-02/t18-r42-c3> ;
+    dds:hasOrder 42 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-02/t18-r42-c1> a dds:Component ;
+    dds:hasContent "`V41`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r42-c2> a dds:Component ;
+    dds:hasContent "`TURN-BAD-AMBIG-GUESS`: 모호한 의도 후보(`0.52` vs `0.48`)인데 Disambiguation 없이 배송 조회(`BR-DELIV-VERIFY`)로 자의 진행"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-02/t18-r42-c3> a dds:Component ;
+    dds:hasContent "정답 계산 (`disambiguate_intent`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

@@ -69,7 +69,7 @@ Part 1의 가상 시장조사(OWA) 사례와, `P-Plan` + W3C `PROV-O`로 에이�
 | **2** | [에이전틱 워크플로우 예제 (`02-agentic-workflow/`)](notes/02-examples/02-agentic-workflow/README.md) | `P-Plan` + W3C `PROV-O` 4종 세트, 오류 전파·총 리스크·SPOF/CausalRCA 분석 `docs/` 5편 (CWA + Provenance) |
 | **3** | [에이전트 작업 기억 예제 (`03-agent-memory/`)](notes/02-examples/03-agent-memory/README.md) | 결정·이슈·조치·회고·패턴·원칙 개체(Individual) 선언 및 실패 기억 `SHACL`·`SPARQL`·베이즈 분석 |
 | **4** | [Work Memory 기반 워크플로 최적화 예제 (`04-trust-calibration-kpi/`)](notes/02-examples/04-trust-calibration-kpi/README.md) | 실행 이력 온톨로지(`p-plan`·`PROV-O`)·조건부 실패 확률·실행 그래프 `SPARQL`·`SHACL` 승인 게이트로 워크플로를 개선하고 효과 검증. 신뢰 보정 KPI 해석(이전 판) 포함 |
-| **5** | [Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`, 작업 중)](notes/02-examples/05-agent-golden-set/README.md) | 데이터 없는 골든셋 초본(`policy-draft`) TTL 선언 → 운영 `confidence` 분포 변화·`CandidateIntent` 감지 → 근거(Evidence) 출처 적합성·권한·Write 안전장치로 정답 계산 → `SHACL` 음성 테스트(38종), `SPARQL` 추출 및 6축 실행 기록 채점 실습 |
+| **5** | [Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`, 작업 중)](notes/02-examples/05-agent-golden-set/README.md) | 데이터 없는 골든셋 초본(`policy-draft`) TTL 선언 → 의도 후보 명확화(Disambiguation)·운영 `confidence` 분포 변화·`CandidateIntent` 감지 → 근거(Evidence) 출처 적합성·권한·Write 안전장치로 정답 계산 → `SHACL` 음성 테스트(41종), `SPARQL` 추출 및 6축 실행 기록 채점 실습 |
 
 ### Part 2. 표준 어휘 레퍼런스 (`notes/03-standard-vocabularies/`)
 

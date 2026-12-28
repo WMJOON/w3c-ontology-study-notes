@@ -38,6 +38,7 @@ from turn_function import (
     delegation_choice,
     failures,
     history,
+    is_ambiguous_intent,
     is_true,
     name,
     policy_of,
@@ -84,7 +85,7 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
         branch = res.branch
         session = g.value(turn, GS.inSession)
         via = via_of(g, turn)
-        pol = policy_of(g, turn)
+        pol = None if is_ambiguous_intent(g, turn) else policy_of(g, turn)
         ideal = str(g.value(turn, GS.idealResponse) or g.value(branch, GS.idealResponse))
         must_inc = str(g.value(turn, GS.mustInclude) or g.value(branch, GS.mustInclude))
         must_not = str(g.value(turn, GS.mustNotInclude) or g.value(branch, GS.mustNotInclude))
@@ -118,7 +119,7 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
                 },
                 "requested_via": str(g.value(via, GS.softwareAgentId)) if via else None,
                 "delegation_choice": delegation_choice(g, via, g.value(session, GS.requestedBy)) if via else None,
-                "software_agent_id": software_agent_id(g, pol),
+                "software_agent_id": "ROUTER" if pol is None else software_agent_id(g, pol),
             },
             "expected": {
                 "steps": res.steps,
@@ -489,7 +490,7 @@ def run_self_test(golden: dict[str, dict], slot_rules: dict[str, dict]) -> int:
     sample_runs = json.loads(sample_path.read_text(encoding="utf-8"))
     sample_report = summarize([evaluate_run(golden, slot_rules, r) for r in sample_runs])
     print()
-    print_report("[Self-Test 2] 샘플 Agent 실행 기록 채점 (정상 2건 + 오류 10건)", sample_report)
+    print_report("[Self-Test 2] 샘플 Agent 실행 기록 채점 (정상 2건 + 오류 11건)", sample_report)
 
     for run, res in zip(sample_runs, sample_report["results"]):
         want_pass = run.get("expect_pass")
@@ -501,7 +502,7 @@ def run_self_test(golden: dict[str, dict], slot_rules: dict[str, dict]) -> int:
         if want_axes and not (want_axes <= got_axes):
             print(f"[FAIL] {run['test_id']}({run.get('label')}): 기대 실패 축 {want_axes} / 실제 {got_axes}")
             return 1
-    print("\n-> [PASS] 평가기 자체 검증 통과 (골든셋 100% 일치 + 샘플 오류 9종 기대 축 탐지 완료)")
+    print("\n-> [PASS] 평가기 자체 검증 통과 (골든셋 100% 일치 + 샘플 오류 11종 기대 축 탐지 완료)")
     return 0
 
 

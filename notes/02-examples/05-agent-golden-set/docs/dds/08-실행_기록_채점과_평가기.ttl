@@ -17,7 +17,7 @@ doc:ex05-08 a dds:Document ;
 
 <https://example.org/data/component/ex05-08/code14> a dds:Component ;
     dds:codeLanguage "bash" ;
-    dds:hasContent """# 1) 자체 검증: 골든셋 105턴 6축 100% 통과 + 샘플 오류 9종 탐지 확인
+    dds:hasContent """# 1) 자체 검증: 골든셋 109턴 6축 100% 통과 + 샘플 오류 11종 탐지 확인
 python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test
 
 # 2) 특정 Agent 실행 기록 JSON 채점 (+ 선택: 외부 LLM-as-a-Judge 결과 JSON 결합)
@@ -53,7 +53,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py \
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-08/p18> a dds:Component ;
-    dds:hasContent "샘플 파일에는 정상 실행 2건과 실무에서 자주 나오는 Agent 오류 9건이 들어 있다."@ko ;
+    dds:hasContent "샘플 파일에는 정상 실행 2건과 실무에서 자주 나오는 Agent 오류 11건이 들어 있다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -220,6 +220,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py \
         <https://example.org/data/component/ex05-08/t19-r11>,
         <https://example.org/data/component/ex05-08/t19-r12>,
         <https://example.org/data/component/ex05-08/t19-r13>,
+        <https://example.org/data/component/ex05-08/t19-r14>,
         <https://example.org/data/component/ex05-08/t19-r2>,
         <https://example.org/data/component/ex05-08/t19-r3>,
         <https://example.org/data/component/ex05-08/t19-r4>,
@@ -368,6 +369,34 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py \
 
 <https://example.org/data/component/ex05-08/t19-r13-c4> a dds:Component ;
     dds:hasContent "`tools`, `evidence`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-08/t19-r14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-08/t19-r14-c1>,
+        <https://example.org/data/component/ex05-08/t19-r14-c2>,
+        <https://example.org/data/component/ex05-08/t19-r14-c3>,
+        <https://example.org/data/component/ex05-08/t19-r14-c4> ;
+    dds:hasOrder 14 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-08/t19-r14-c1> a dds:Component ;
+    dds:hasContent "`SES-51/T1`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-08/t19-r14-c2> a dds:Component ;
+    dds:hasContent "모호한 의도 후보(`0.52` vs `0.48`)인데 Disambiguation 없이 배송 조회로 자의 진행"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-08/t19-r14-c3> a dds:Component ;
+    dds:hasContent "`FAIL`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-08/t19-r14-c4> a dds:Component ;
+    dds:hasContent "`decision`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

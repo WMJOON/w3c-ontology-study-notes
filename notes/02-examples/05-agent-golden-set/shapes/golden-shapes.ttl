@@ -65,7 +65,7 @@ gs:UtteranceShape a sh:NodeShape ;
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "사용자 요청은 반드시 의도(hasIntent)를 가져야 합니다."@ko ;
+        sh:message "사용자 요청은 반드시 의도(hasIntent) 또는 런타임 의도 후보(hasIntentCandidate)를 가져야 합니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
@@ -73,6 +73,7 @@ gs:UtteranceShape a sh:NodeShape ;
                 $this gs:origin ?origin .
                 FILTER(STR(?origin) = "사용자 요청")
                 FILTER NOT EXISTS { $this gs:hasIntent ?intent . }
+                FILTER NOT EXISTS { ?turn (gs:usesUtterance|gs:hasMessage/gs:hasUtterance) $this ; gs:hasIntentCandidate ?c . }
             }
         """ ;
     ] ;
@@ -87,6 +88,18 @@ gs:UtteranceShape a sh:NodeShape ;
                 FILTER(?p IN (gs:targetBranch, gs:expectedAction, gs:idealResponse, gs:mustInclude, gs:mustNotInclude))
             }
         """ ;
+    ] .
+
+gs:IntentCandidateShape a sh:NodeShape ;
+    sh:targetClass gs:IntentCandidate ;
+    sh:property [ sh:path gs:candidateIntent ; sh:class gs:Intent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path gs:candidateScore ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] .
 
 # ==============================================================================
@@ -183,6 +196,7 @@ gs:TestTurnShape a sh:NodeShape ;
             SELECT $this
             WHERE {
                 $this (gs:usesUtterance|gs:hasMessage/gs:hasUtterance) ?u .
+                FILTER NOT EXISTS { $this gs:hasIntentCandidate ?c . }
                 FILTER NOT EXISTS { $this (^gs:nextTurn)*/(gs:usesUtterance|gs:hasMessage/gs:hasUtterance)/gs:hasIntent ?intent . }
             }
         """ ;

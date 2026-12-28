@@ -426,6 +426,17 @@ ex:TURN-BAD-ATTACH-VERIFY a gs:TestTurn ;
 ex:ITEM-BAD-ATTACH-VERIFY gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ;
     gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromAttachment ; gs:evidenceArtifact ex:ART-RECEIPT-1002 .
 
+# [V41] 모호한 의도 후보(0.52 vs 0.48)인데 Disambiguation하지 않고 자의적으로 배송 조회 분기를 고른 위반
+ex:TURN-BAD-AMBIG-GUESS a gs:TestTurn ;
+    gs:inSession ex:SES-51 ;
+    gs:testId "BAD-26/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-24 ;
+    gs:hasIntentCandidate
+        [ a gs:IntentCandidate ; gs:candidateIntent ex:INT-DELIVERY-LOOKUP ; gs:candidateScore 0.52 ] ,
+        [ a gs:IntentCandidate ; gs:candidateIntent ex:INT-SELF-CANCEL ; gs:candidateScore 0.48 ] ;
+    gs:targetBranch ex:BR-DELIV-VERIFY .
+
 # Workflow -hasExecutionBranch-> ExecutionBranch (MSO wf:hasBranch 정렬)
 ex:WF-CANCEL gs:hasExecutionBranch ex:BR-BAD-RED , ex:BR-BAD-UNAUTHORIZED .
 ex:WF-DELIVERY gs:hasExecutionBranch ex:BR-BAD-MISSING , ex:BR-BAD-OVERLAP .

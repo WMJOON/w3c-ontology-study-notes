@@ -33,6 +33,10 @@ gs:Intent a owl:Class ;
     rdfs:label "사용자 의도"@ko ;
     rdfs:comment "사용자가 하려는 일(예: delivery.status.lookup, order.cancel.request)."@ko .
 
+gs:IntentCandidate a owl:Class ;
+    rdfs:label "런타임 의도 후보 (IntentCandidate)"@ko ;
+    rdfs:comment "하나의 발화/턴에 대해 경합하는 등록 의도(Intent) 후보와 신뢰도 점수. 1·2위 점수 격차가 임계치 미만이면 모호(Ambiguous)로 판정해 자의적 선택 대신 의도 명확화(Disambiguation)를 요청한다."@ko .
+
 gs:Workflow a owl:Class ;
     rdfs:subClassOf p-plan:Plan ;
     rdfs:label "Agent 워크플로 (Workflow)"@ko ;

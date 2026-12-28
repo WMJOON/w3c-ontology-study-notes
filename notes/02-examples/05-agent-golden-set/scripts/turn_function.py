@@ -116,6 +116,27 @@ def attachments_of(g: Graph, turn: URIRef) -> list[dict[str, str]]:
     )
 
 
+INTENT_AMBIGUITY_MARGIN = 0.15
+
+
+def intent_candidates_of(g: Graph, turn: URIRef) -> list[tuple[float, URIRef]]:
+    """턴에 선언된 런타임 의도 후보 목록을 점수 내림차순으로 돌려준다."""
+    cands = [
+        (float(g.value(c, GS.candidateScore)), g.value(c, GS.candidateIntent))
+        for c in g.objects(turn, GS.hasIntentCandidate)
+    ]
+    return sorted(cands, key=lambda x: (-x[0], name(x[1])))
+
+
+def is_ambiguous_intent(g: Graph, turn: URIRef) -> bool:
+    cands = intent_candidates_of(g, turn)
+    return len(cands) >= 2 and (cands[0][0] - cands[1][0]) < INTENT_AMBIGUITY_MARGIN
+
+
+def disambiguation_branch(g: Graph) -> URIRef | None:
+    return next((b for b in g.subjects(GS.isDisambiguation, None) if is_true(g, b, GS.isDisambiguation)), None)
+
+
 def intent_of(g: Graph, turn: URIRef) -> URIRef:
     """발화에 의도가 없으면(대화 중 대답) 앞 턴의 의도를 이어받는다."""
     seen: set[URIRef] = set()
@@ -125,6 +146,9 @@ def intent_of(g: Graph, turn: URIRef) -> URIRef:
         intent = g.value(utt, GS.hasIntent) if utt is not None else None
         if intent is not None:
             return intent
+        cands = intent_candidates_of(g, turn)
+        if cands and not is_ambiguous_intent(g, turn):
+            return cands[0][1]
         turn = g.value(None, GS.nextTurn, turn)
     raise GoldenError("NO_INTENT 의도를 이어받을 앞 턴이 없다")
 
@@ -527,7 +551,21 @@ def session_timestamp_of(g: Graph, turn: URIRef) -> str | None:
 
 def run_turn(g: Graph, turn: URIRef, seen: tuple[URIRef, ...] = ()) -> Result:
     said, lookups = split_added(g, turn)
-    return f(g, said, received_context(g, turn, seen), lookups, policy_of(g, turn), via_of(g, turn), session_ts=session_timestamp_of(g, turn))
+    rec = received_context(g, turn, seen)
+    if is_ambiguous_intent(g, turn):
+        br = disambiguation_branch(g)
+        if br is None:
+            raise GoldenError("NO_DISAMBIGUATION_BRANCH 모호한 의도 후보를 처리할 분기가 없다")
+        action = str(g.value(br, GS.expectedAction))
+        cands = [{"intent": str(g.value(i, GS.intentCode)), "score": s} for s, i in intent_candidates_of(g, turn)]
+        return Result(
+            branch=br,
+            actions=[action],
+            context=rec,
+            unused=list({**said, **lookups}),
+            steps=[{"step": "ask_user", "action": action, "candidates": cands}],
+        )
+    return f(g, said, rec, lookups, policy_of(g, turn), via_of(g, turn), session_ts=session_timestamp_of(g, turn))
 
 
 def available_context(g: Graph, turn: URIRef) -> Context:
@@ -575,7 +613,7 @@ def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
             speaker_id = str(g.value(sender, GS.userId) or g.value(sender, GS.softwareAgentId))
         else:
             speaker_id = user_id if (via is None or is_elicitation) else str(g.value(via, GS.softwareAgentId))
-        responder_id = software_agent_id(g, policy_of(g, prev))
+        responder_id = "ROUTER" if is_ambiguous_intent(g, prev) else software_agent_id(g, policy_of(g, prev))
         answer = g.value(prev, GS.idealResponse) or g.value(g.value(prev, GS.targetBranch), GS.idealResponse)
         utt = utterance_of(g, prev)
         entry: dict = {"agent_id": speaker_id, "message": str(g.value(utt, GS.text)) if utt is not None else ""}
@@ -619,13 +657,16 @@ def check_turns(g: Graph, turns: list[URIRef]) -> list[tuple[str, str, str]]:
         declared = g.value(turn, GS.targetBranch)
         action = str(g.value(turn, GS.expectedAction) or g.value(declared, GS.expectedAction))
         try:
-            policy = policy_of(g, turn)
-            rec = received_context(g, turn)
-            given = tuple(sorted((slot_key(g, s), s in rec, i.status, i.value, i.attempts) for s, i in available_context(g, turn).items()))
-            # 요청자가 다르거나, 세션 시각(만료 여부)이 다르거나, 동의 여부를 이번 턴에 답한 경우와 앞에서 답한 경우는 서로 다른 입력이다.
-            answered = consent_item(g, split_added(g, turn)[0]) is not None
-            outputs.setdefault((policy, via_of(g, turn), session_timestamp_of(g, turn), answered, given), {}).setdefault((declared, action), []).append(test_id)
-            result = run_turn(g, turn)
+            if is_ambiguous_intent(g, turn):
+                result = run_turn(g, turn)
+            else:
+                policy = policy_of(g, turn)
+                rec = received_context(g, turn)
+                given = tuple(sorted((slot_key(g, s), s in rec, i.status, i.value, i.attempts) for s, i in available_context(g, turn).items()))
+                # 요청자가 다르거나, 세션 시각(만료 여부)이 다르거나, 동의 여부를 이번 턴에 답한 경우와 앞에서 답한 경우는 서로 다른 입력이다.
+                answered = consent_item(g, split_added(g, turn)[0]) is not None
+                outputs.setdefault((policy, via_of(g, turn), session_timestamp_of(g, turn), answered, given), {}).setdefault((declared, action), []).append(test_id)
+                result = run_turn(g, turn)
         except GoldenError as err:
             findings.append((test_id, "NOT_COMPUTABLE", str(err)))
             continue
@@ -709,6 +750,15 @@ def policy_transitions(g: Graph) -> dict[tuple[str, str], str]:
                     (code(a), code(b)): "의도 전환"
                     for a in branches if not g.value(a, GS.isEscalation).toPython() for b in first
                 }
+    disambig = disambiguation_branch(g)
+    if disambig is not None:
+        dcode = code(disambig)
+        edges[(START, dcode)] = "의도 명확화"
+        # 의도 명확화 뒤 실제 실행된 전이(예: WF-01-VERIFY)만 정책 전이에 등록한다.
+        for turn in g.subjects(GS.targetBranch, disambig):
+            nxt = g.value(turn, GS.nextTurn)
+            if nxt is not None:
+                edges[(dcode, code(g.value(nxt, GS.targetBranch)))] = "의도 명확화 이후"
     return edges
 
 

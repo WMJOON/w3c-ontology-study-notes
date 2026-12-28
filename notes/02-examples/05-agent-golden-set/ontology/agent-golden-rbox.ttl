@@ -18,6 +18,10 @@
 
 # 1-1. 입력 메시지 · 발화 · 워크플로 · 실행 분기
 gs:hasIntent a owl:ObjectProperty ; rdfs:domain gs:Utterance ; rdfs:range gs:Intent .
+gs:hasIntentCandidate a owl:ObjectProperty ; rdfs:domain gs:TestTurn ; rdfs:range gs:IntentCandidate ;
+    rdfs:comment "런타임에 경합하는 의도 후보 목록. 격차가 임계치 미만이면 Disambiguation 분기로 간다."@ko .
+gs:candidateIntent a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain gs:IntentCandidate ; rdfs:range gs:Intent .
 gs:handledByWorkflow a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:domain gs:Intent ; rdfs:range gs:Workflow .
 gs:hasExecutionBranch a owl:ObjectProperty ;
@@ -181,6 +185,10 @@ gs:artifactName a owl:DatatypeProperty ; rdfs:domain gs:Artifact ; rdfs:range xs
 gs:mediaType a owl:DatatypeProperty ; rdfs:domain gs:Artifact ; rdfs:range xsd:string .
 gs:origin a owl:DatatypeProperty ; rdfs:domain gs:Utterance ; rdfs:range xsd:string .
 gs:intentCode a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
+gs:candidateScore a owl:DatatypeProperty ; rdfs:domain gs:IntentCandidate ; rdfs:range xsd:decimal ;
+    rdfs:comment "런타임 의도 후보의 신뢰도 점수 (0.0~1.0)."@ko .
+gs:isDisambiguation a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:boolean ;
+    rdfs:comment "모호한 의도 후보를 사용자에게 명확화(Disambiguation)하는 분기이면 true."@ko .
 gs:category a owl:DatatypeProperty ; rdfs:domain gs:Intent ; rdfs:range xsd:string .
 gs:workflowCode a owl:DatatypeProperty ; rdfs:domain gs:Workflow ; rdfs:range xsd:string .
 gs:branchCode a owl:DatatypeProperty ; rdfs:domain gs:ExecutionBranch ; rdfs:range xsd:string .

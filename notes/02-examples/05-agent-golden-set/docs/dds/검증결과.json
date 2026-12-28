@@ -1,7 +1,7 @@
 [
   {
     "source": "README.md",
-    "sha256": "fccb351a4947d9236b67f0a14c1570e187c9cc12c15647ad91cfa93479366925",
+    "sha256": "7798398daf6a60f03b6b05754d283f896a30c6f93efa90621101cedce4dc15b2",
     "doc_id": "ex05-readme",
     "ttl": "README.ttl",
     "shacl": "PASS"
@@ -15,7 +15,7 @@
   },
   {
     "source": "docs/02-SHACL_품질게이트와_음성테스트.md",
-    "sha256": "645c48085326077d5afe78e1075c29899f0376caca982c58bcf32f3c1008f4bf",
+    "sha256": "023444e5d777f66d967a0de9b8d315d047d8eae9cbc809b5f523964fd3736b8a",
     "doc_id": "ex05-02",
     "ttl": "02-SHACL_품질게이트와_음성테스트.ttl",
     "shacl": "PASS"
@@ -57,7 +57,7 @@
   },
   {
     "source": "docs/08-실행_기록_채점과_평가기.md",
-    "sha256": "12dff0acdbc443555c343cefbebaa371561f454f9effe4b6760f8c6f1e2fe3b8",
+    "sha256": "b555367304630d238f0cb83725c44367758834e89846cb412b11ce246f825a31",
     "doc_id": "ex05-08",
     "ttl": "08-실행_기록_채점과_평가기.ttl",
     "shacl": "PASS"

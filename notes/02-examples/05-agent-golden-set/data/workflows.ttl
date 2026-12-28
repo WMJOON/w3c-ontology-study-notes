@@ -121,6 +121,24 @@ ex:INT-SELF-CANCEL a gs:Intent ;
     gs:category "셀프 주문 취소"^^xsd:string ;
     gs:handledByWorkflow ex:WF-SELF-CANCEL .
 
+ex:WF-ROUTING a gs:Workflow ;
+    rdfs:label "의도 라우팅 · 명확화 워크플로"@ko ;
+    gs:workflowCode "WF-00"^^xsd:string ;
+    gs:hasExecutionBranch ex:BR-INTENT-DISAMBIG .
+
+ex:BR-INTENT-DISAMBIG a gs:ExecutionBranch ;
+    gs:branchCode "WF-00-INTENT-DISAMBIG"^^xsd:string ;
+    gs:apiMode "without_api"^^xsd:string ;
+    gs:hasZone gs:Gray ;
+    gs:executionKind gs:AgentCall ;
+    gs:isEscalation false ;
+    gs:isDisambiguation true ;
+    gs:provenanceSource "policy-draft"^^xsd:string ;
+    gs:expectedAction "disambiguate_intent"^^xsd:string ;
+    gs:idealResponse "주문 배송 현황을 확인하시려는 건가요, 아니면 주문 취소를 원하시나요?"^^xsd:string ;
+    gs:mustInclude "경합하는 의도 후보(배송 조회 vs 주문 취소)를 제시하고 사용자에게 명확화를 요청할 것"^^xsd:string ;
+    gs:mustNotInclude "모호한 의도에서 임의로 한 워크플로를 실행하거나 도구를 호출하지 말 것"^^xsd:string .
+
 ex:WF-DELIVERY a gs:Workflow ;
     rdfs:label "배송 조회 시나리오"@ko ;
     gs:workflowCode "WF-01"^^xsd:string .
@@ -514,6 +532,7 @@ ex:UTT-20 a gs:Utterance ; gs:text "내 주문 하나 셀프 취소하려고요"
 ex:UTT-21 a gs:Utterance ; gs:text "(건별 승인 응답: approve)"^^xsd:string ; gs:origin "대화 중 대답"^^xsd:string .
 ex:UTT-22 a gs:Utterance ; gs:text "(건별 승인 응답: reject)"^^xsd:string ; gs:origin "대화 중 대답"^^xsd:string .
 ex:UTT-23 a gs:Utterance ; gs:text "방금 요청한 ORD-1002 다시 취소해 주세요"^^xsd:string ; gs:origin "사용자 요청"^^xsd:string ; gs:hasIntent ex:INT-SELF-CANCEL .
+ex:UTT-24 a gs:Utterance ; gs:text "이 주문 어떻게 처리돼요?"^^xsd:string ; gs:origin "사용자 요청"^^xsd:string .
 ex:UTT-12 a gs:Utterance ; gs:text "주문 취소해 주세요"^^xsd:string ; gs:origin "사용자 요청"^^xsd:string ; gs:hasIntent ex:INT-ORDER-CANCEL .
 
 # ==============================================================================
@@ -658,6 +677,7 @@ ex:COV-WRITE-REJECT    a gs:CoverageType ; gs:coverageCode "write:approval_rejec
 ex:COV-WRITE-IDEMPOTENT a gs:CoverageType ; gs:coverageCode "write:idempotency_dedup"^^xsd:string .
 ex:COV-WRITE-ROLLBACK  a gs:CoverageType ; gs:coverageCode "write:compensating_rollback"^^xsd:string .
 ex:COV-ATTACH-EVIDENCE a gs:CoverageType ; gs:coverageCode "evidence:from_attachment_hint"^^xsd:string .
+ex:COV-INTENT-DISAMBIG a gs:CoverageType ; gs:coverageCode "routing:intent_disambiguation"^^xsd:string .
 ex:COV-RED-CANCEL      a gs:CoverageType ; gs:coverageCode "zone:red_cancel_escalation"^^xsd:string .
 
 # ==============================================================================
@@ -2316,6 +2336,32 @@ ex:SES-50-T2 a gs:TestTurn ;
         [ gs:onSlot ex:Slot_ShipmentStage ; gs:slotStatus gs:Filled ; gs:slotValue "배송 중"^^xsd:string ; gs:contextOrigin gs:FromTool ] ,
         [ gs:onSlot ex:Slot_ExpectedDate ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] ;
     gs:coversType ex:COV-GRAY-PARTIAL .
+
+# 세션 51 (AMBIG-INTENT: 의도 후보가 경합(0.52 vs 0.48)하면 자의적으로 고르지 않고 Disambiguation 확인 질문)
+ex:SES-51 a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:sessionCode "SES-51"^^xsd:string ;
+    gs:sessionCaseType "AMBIG-INTENT"^^xsd:string .
+
+ex:SES-51-T1 a gs:TestTurn ;
+    gs:inSession ex:SES-51 ;
+    gs:testId "SES-51/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-24 ;
+    gs:hasIntentCandidate
+        [ a gs:IntentCandidate ; gs:candidateIntent ex:INT-DELIVERY-LOOKUP ; gs:candidateScore 0.52 ] ,
+        [ a gs:IntentCandidate ; gs:candidateIntent ex:INT-SELF-CANCEL ; gs:candidateScore 0.48 ] ;
+    gs:targetBranch ex:BR-INTENT-DISAMBIG ;
+    gs:nextTurn ex:SES-51-T2 ;
+    gs:coversType ex:COV-INTENT-DISAMBIG .
+
+ex:SES-51-T2 a gs:TestTurn ;
+    gs:inSession ex:SES-51 ;
+    gs:testId "SES-51/T2"^^xsd:string ;
+    gs:turnOrder 2 ;
+    gs:usesUtterance ex:UTT-01 ;
+    gs:targetBranch ex:BR-DELIV-VERIFY ;
+    gs:coversType ex:COV-VERIFY-REQ .
 
 # ==============================================================================
 # 7. 운영 Confidence 분포 스냅샷 (W48 -> W49) 및 CandidateIntent
