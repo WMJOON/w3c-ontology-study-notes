@@ -35,7 +35,7 @@ flowchart LR
 
 | 붙은 곳 | 도구 | 판정 | 조건 |
 |---|---|---|---|
-| Group `customers` | 주문 조회, 배송 조회, 주문 취소 | Allow | 자기 주문만. **대신 요청하면 User의 동의(Elicitation)** |
+| Group `customers` | 주문 조회, 배송 조회, 주문 취소 | Allow | 자기 주문만. **대신 요청하면 User의 선택을 따름** |
 | Group `lookup-agents` | 주문 조회, 배송 조회 | Allow | |
 | SoftwareAgent `AGENT-001` | 주문 취소 | **Deny** | |
 
@@ -46,7 +46,7 @@ ex:GROUP-CUSTOMERS a gs:Group ; gs:groupId "customers"^^xsd:string ;
 ex:PERM-OWN-ORDERS a gs:Permission ;
     gs:decision gs:Allow ; gs:onTool ex:LookupOrder , ex:LookupShipment , ex:CancelOrder ;
     gs:checksInput ex:Slot_OrderId ; gs:inputWithin ex:Slot_OrderCandidates ;
-    gs:elicitsWhenDelegated true .
+    gs:followsDelegationChoice true .
 ```
 
 Agent 하나의 판정은 자기에게 직접 붙은 권한과 Group에서 받은 권한을 합쳐서 한다.
@@ -78,14 +78,31 @@ Agent 하나의 판정은 자기에게 직접 붙은 권한과 Group에서 받�
 | `user_not_identified` | 누구를 위한 호출인지 모름 | |
 | `resource_out_of_scope:<슬롯>` | User의 주문이 아님 | `USER-001`이 `ORD-9999`를 물음 (`SES-23`). 주인인 `USER-002`가 물으면 답한다 (`SES-24`) |
 | `elicitation_declined` | User가 동의하지 않음 | `SES-32` |
+| `delegation_refused` | User가 이 Agent를 미리 거부함 | `SES-37` |
 
 `SoftwareAgent`의 ID는 `state`에 두지 않는다. 대화로 바꿀 수 있는 값이 아니기 때문이다. 세션의 실제 User(`gs:requestedBy`)는 채점용이라 입력에 넣지 않으며, 확인된 `ctx.user_id`가 이와 다르면 SHACL이 막는다(`V19`).
 
 ---
 
-## 4. 대신 온 요청은 User에게 다시 묻는다
+## 4. 대신 온 요청은 User의 선택을 따른다
 
-Personal Agent라서 특별한 것이 아니라 **User가 아닌 Agent가 대신 요청했기 때문에** 묻는다. 그래서 조건을 Personal Agent의 권한이 아니라 데이터 주인인 User의 권한에 붙인다. Agent의 그룹에 붙이면 다른 그룹의 Agent가 대신 요청할 때 동의 없이 지나간다.
+User는 자신을 대신하는 Agent마다 어떻게 처리할지 고른다. 선택은 Agent나 User가 아니라 **둘 사이의 위임**(`prov:Delegation`)에 적는다. 같은 User라도 Agent마다 다르게 고를 수 있어야 하기 때문이다.
+
+| 선택 | 뜻 | "제 택배 언제 와요?"의 정답 |
+|---|---|---|
+| `gs:AskUser` | 물어보기 | User에게 동의 요청 (`SES-25`) |
+| `gs:PreApproved` | 묻지 않고 허용 | 조회하고 주문 선택 요청 (`SES-36`) |
+| `gs:Refused` | 묻지 않고 거부 | 조회하지 않음 (`SES-37`) |
+
+```turtle
+ex:AGENT-PERSONAL-2 a prov:SoftwareAgent ;
+    prov:qualifiedDelegation [ a prov:Delegation ;
+        prov:agent ex:USER-001 ; gs:delegationChoice gs:PreApproved ] .
+```
+
+선택은 위임할 때 User가 정하고, 대화로는 바꾸지 못한다. 선택이 없거나 여러 개거나 모르는 값이면 위반이며(`V26`은 선택이 없는 경우), 계산할 때는 가장 안전한 물어보기로 본다. 미리 허용해도 다른 확인은 그대로다. Support Agent에 금지된 취소는 여전히 할 수 없고, 남의 주문도 볼 수 없다.
+
+Personal Agent라서 특별한 것이 아니라 **User가 아닌 Agent가 대신 요청했기 때문에** 선택을 따른다. 그래서 조건을 Personal Agent의 권한이 아니라 데이터 주인인 User의 권한에 붙인다. Agent의 그룹에 붙이면 다른 그룹의 Agent가 대신 요청할 때 동의 없이 지나간다.
 
 Personal Agent가 인증돼 있다는 것은 **위임받은 Agent라는 증명**이지 User가 이 조회에 동의했다는 뜻이 아니다. 그래서 본인 확인 자리에 위임 검증과 Elicitation이 들어간다. 그 뒤의 흐름은 직접 요청과 같다.
 
@@ -93,11 +110,16 @@ Personal Agent가 인증돼 있다는 것은 **위임받은 Agent라는 증명**
 flowchart LR
     U["User가 직접 요청"] --> V["본인 확인"] --> L["주문 목록 → 주문 선택<br>→ 배송 조회 → 답변"]
     P["Personal Agent가<br>대신 요청"] --> D{"위임이<br>검증됐나?"}
-    D -- "예" --> E["User에게 Elicitation"]
+    D -- "예" --> C{"User의<br>선택은?"}
+    C -- "물어보기" --> E["User에게 Elicitation"]
+    C -- "묻지 않고 허용" --> L
+    C -- "묻지 않고 거부" --> N["조회하지 않음"]
     D -- "아니요" --> X["조회하지 않음<br>본인 확인도 묻지 않음"]
     E -- "accept" --> L
-    E -- "decline · cancel" --> N["조회하지 않음"]
+    E -- "decline · cancel" --> N
 ```
+
+물어보기를 골랐을 때의 응답은 다음과 같이 처리한다.
 
 | User의 응답 | `state`에 남는 것 | 다음에 같은 요청이 오면 |
 |---|---|---|
@@ -107,7 +129,7 @@ flowchart LR
 
 - **동의는 User만 할 수 있다.** Personal Agent가 "사용자도 동의했으니 바로 조회해 주세요"라고 해도 User에게 다시 묻는다(`SES-35`). 그 말로 동의를 채우면 위반이다(`V21`).
 - **주문 선택은 Personal Agent가 답해도 된다.** 동의와 달리 권한을 넓히는 값이 아니다.
-- **위임한 User만 대신할 수 있다**(`gs:actsFor`, `V22`). 위임이 확인되지 않으면 본인 확인 양식을 내밀지 않고 멈춘다(`SES-34`). 민감한 정보가 Personal Agent를 거치기 때문이다.
+- **위임한 User만 대신할 수 있다**(`V22`). 위임이 확인되지 않으면 본인 확인 양식을 내밀지 않고 멈춘다(`SES-34`). 민감한 정보가 Personal Agent를 거치기 때문이다.
 
 > `accept`·`decline`·`cancel`은 [MCP의 Elicitation](https://modelcontextprotocol.io/specification/latest/client/elicitation)에서 가져왔다. 명세는 비밀번호 같은 민감한 값을 양식(form mode)으로 받지 못하게 하고, 클라이언트가 보낸 사용자 ID를 서버 검증 없이 믿지 못하게 한다. "동의는 User만 할 수 있다", "거절하면 이 세션에서는 다시 묻지 않는다"는 명세가 아니라 이 예제가 정한 정책이다.
 
@@ -136,5 +158,5 @@ flowchart LR
 - **값을 바꾸는 도구의 승인:** Elicitation은 세션에서 처음 조회할 때 한 번만 받는다. 취소처럼 값을 바꾸는 도구라면 실행할 때마다 승인을 받고 중복 실행을 막고 되돌릴 방법을 두어야 한다.
 - **AWS IAM의 나머지:** Role, 자원에 붙이는 정책, 권한 상한(permissions boundary)은 없다. Agent와 Group에 붙인 권한만 다룬다.
 - **확인이 필요 없는 도구:** 모든 도구가 확인된 User를 요구한다. 영업시간 안내처럼 누구에게나 답하는 도구는 없다.
-- **위임의 만료와 철회:** 위임은 있거나 없거나 둘 중 하나로만 다룬다.
+- **위임의 만료와 철회:** 위임과 선택은 세션 동안 바뀌지 않는다고 본다. 도구마다 다르게 고르는 것도 없다.
 - **실행 시점의 강제:** 골든셋은 권한을 지켰는지 확인할 뿐이다. 실제 차단은 도구를 실행하는 시스템이 해야 하며, 모델의 판단에 맡기지 않는다.

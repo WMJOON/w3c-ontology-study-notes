@@ -33,7 +33,7 @@ f(질문, 컨텍스트, 정책) → (기대 답변, 기대 행동, 갱신된 컨
 - **`state`:** `key: value`. 확인된 `userId`, 고른 주문, **도구 조회 결과**가 모두 여기에 있고, 판단은 이 값으로 한다.
 - **`conversation_history`:** 앞에서 주고받은 말. 의도를 이어받거나 "2번이요"가 무엇을 가리키는지 해석하는 데 쓴다.
 
-행위 주체인 `Agent`는 PROV-O를 따라 사람(`prov:Person`)과 소프트웨어(`prov:SoftwareAgent`)로 나뉜다. User, Support Agent, Personal Agent는 종류가 아니라 세션에서 맡는 역할이다. 권한은 AWS IAM처럼 `Agent`나 `Group`에 붙인다. User가 직접 요청하면 본인 확인을 하고, Personal Agent가 대신 요청하면 위임을 검증한 뒤 **User에게 Elicitation으로 동의를 받는다**.
+행위 주체인 `Agent`는 PROV-O를 따라 사람(`prov:Person`)과 소프트웨어(`prov:SoftwareAgent`)로 나뉜다. User, Support Agent, Personal Agent는 종류가 아니라 세션에서 맡는 역할이다. 권한은 AWS IAM처럼 `Agent`나 `Group`에 붙인다. User가 직접 요청하면 본인 확인을 하고, Personal Agent가 대신 요청하면 위임을 검증한 뒤 **User가 그 Agent에 정해 둔 선택**(Elicitation으로 물어보기, 묻지 않고 허용, 묻지 않고 거부)을 따른다.
 
 도구를 부르기 전에는 두 가지를 확인한다. **부를 값이 있는가(slot filling)**, 그리고 **요청에 관여한 Agent가 모두 허용됐는가(authorization)**. 값이 비어 있으면 출처와 필수 여부에 따라 다르게 채운다.
 
@@ -62,7 +62,7 @@ flowchart LR
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>컨텍스트 전달 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(필수 · 선택 슬롯)"]:::d
     POL -- "빈 슬롯이면 묻기 · 조회<br>다 차면 답변" --> BR
-    BR -. "SHACL + SPARQL<br>음성 테스트 24종" .-> OUT["표준 10개 열<br>JSON · CSV 추출"]:::g
+    BR -. "SHACL + SPARQL<br>음성 테스트 26종" .-> OUT["표준 10개 열<br>JSON · CSV 추출"]:::g
     SC -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
@@ -71,7 +71,7 @@ flowchart LR
 ## 실행 방법
 
 ```bash
-# 1) SHACL 검증 + 정답 계산값 비교 + 위반 24종 음성 테스트 + 표준 10개 열 추출 + 드리프트 + 대화 유형 그래프 · 최소 세션
+# 1) SHACL 검증 + 정답 계산값 비교 + 위반 26종 음성 테스트 + 표준 10개 열 추출 + 드리프트 + 대화 유형 그래프 · 최소 세션
 python3 notes/02-examples/05-scenario-golden-set/scripts/build_and_validate_golden.py
 
 # 2) 표준 10개 열 JSON · CSV와 실행 궤적 JSON 저장
@@ -83,9 +83,9 @@ python3 notes/02-examples/05-scenario-golden-set/scripts/build_and_validate_gold
 ## 실행 결과 요약
 
 ### 1. 정상 검증 (`scenarios.ttl`)
-- **SHACL:** `PASS` (`0건`) · **중복 발화:** `0건` · **선행조회 누락:** `0건` · **세션 컨텍스트 누락/순환:** `0건` · **정답 계산값 불일치:** `0건` (턴 76개) · **답변 분기 공백·중복:** `0건`
+- **SHACL:** `PASS` (`0건`) · **중복 발화:** `0건` · **선행조회 누락:** `0건` · **세션 컨텍스트 누락/순환:** `0건` · **정답 계산값 불일치:** `0건` (턴 78개) · **답변 분기 공백·중복:** `0건`
 
-### 2. 음성 테스트 (`violations.ttl` 24종 위반 탐지)
+### 2. 음성 테스트 (`violations.ttl` 26종 위반 탐지)
 
 | 코드 | 의도적 위반 내용 | 탐지 계층 | 결과 |
 |---|---|---|---|
@@ -113,11 +113,13 @@ python3 notes/02-examples/05-scenario-golden-set/scripts/build_and_validate_gold
 | `V22` | `SES-BAD-DELEGATE`: 위임하지 않은 User를 Personal Agent가 대신함 | **SHACL-SPARQL** | 탐지 완료 |
 | `V23` | `TURN-BAD-NO-ELICIT`: 동의를 받기 전에 Personal Agent에게 조회 결과를 줌 | **정답 계산 (`authorize`)** | 탐지 완료 |
 | `V24` | `LookupOrder`: 권한을 Agent나 Group이 아니라 도구에 붙임 | **SHACL (`sh:or`)** | 탐지 완료 |
+| `V25` | `TURN-BAD-REFUSED`: User가 미리 거부한 Agent의 요청인데 다시 동의를 물음 | **정답 계산 (`authorize`)** | 탐지 완료 |
+| `V26` | `DELEG-BAD-NO-CHOICE`: User의 선택이 없는 위임 | **SHACL Core (`sh:minCount 1`)** | 탐지 완료 |
 
 ### 3. 표준 10개 열 추출 결과 (`01-골든셋_추출.rq`)
 `test_id`, `category`, `difficulty`, `conversation_history`, `user_message`, `mock_context`, `expected_action`, `must_include`, `must_not_include`, `ideal_response` 10개 열로 자동 변환된다. `category`(의도), `mock_context`(앞 턴에서 넘어온 값과 이번 턴의 조회 결과), `conversation_history`는 앞 턴에서 이어지므로 `turn_function.py`가 채운다.
 
-35개 세션에서 76행이 나온다. 아래는 그중 `SES-01`과, 같은 질문인데 컨텍스트나 요청자가 달라 정답이 다른 행이다.
+37개 세션에서 78행이 나온다. 아래는 그중 `SES-01`과, 같은 질문인데 컨텍스트나 요청자가 달라 정답이 다른 행이다.
 
 | `test_id` | 컨텍스트 | 응답 범위 (난이도) | `expected_action` | `user_message` |
 |---|---|---|---|---|
@@ -132,8 +134,8 @@ python3 notes/02-examples/05-scenario-golden-set/scripts/build_and_validate_gold
 
 ### 4. 운영 `Confidence` 드리프트 · `CandidateIntent` · 최소 세션 커버리지
 - **`SC-01` 드리프트 (`DRIFT_ALERT`):** `W48 → W49` 평균 conf `0.92 → 0.71` (`-0.21`), 저신뢰 비율 `4.0% → 29.0%` (`+25.0%p`) → 근접 후보 의도 `CAND-01`("출고 전에 배송지 주소를 다른 곳으로 바꿀 수 있나요?", `pending`, 62건) 포착
-- **대화 유형 그래프:** 정책에서 나올 수 있는 분기 전이 **47개(시작 11 · 묻기 이후 15 · 동의 이후 11 · 의도 전환 10)를 모두 검증**. 하나라도 빠지면 스크립트가 실패한다
-- **최소 실행 세션 집합:** 전체 35개 세션 중 **34개**로 유형 19종과 전이 47개를 모두 유지 (`SES-04(DUP)`는 중복 후보)
+- **대화 유형 그래프:** 정책에서 나올 수 있는 분기 전이 **48개(시작 12 · 묻기 이후 15 · 동의 이후 11 · 의도 전환 10)를 모두 검증**. 하나라도 빠지면 스크립트가 실패한다
+- **최소 실행 세션 집합:** 전체 37개 세션 중 **36개**로 유형 21종과 전이 48개를 모두 유지 (`SES-04(DUP)`는 중복 후보)
 - **대상 변경 새 DAG 전환:** `SES-01(Order_A) =/=> SES-02(Order_B)` (주문에 묶인 값만 초기화, 본인 확인과 주문 목록은 유지)
 
 ---
@@ -141,7 +143,7 @@ python3 notes/02-examples/05-scenario-golden-set/scripts/build_and_validate_gold
 ## 상세 해설 문서
 
 1. [01. 시나리오 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 시나리오 → 분기` 4계층, `White/Gray/Red`, `mock_context` 부재 사실 미발화 원칙, 표준 10개 열 추출
-2. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string` 함정, 본인 확인 통과 전 조회 금지(`V3`), 틀린 예시 24종으로 검증기 검증하기
+2. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string` 함정, 본인 확인 통과 전 조회 금지(`V3`), 틀린 예시 26종으로 검증기 검증하기
 3. [03. 데이터 없는 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·후보 의도 포착·사람 승인 승격으로 이어지는 폐루프 운영
 4. [04. 테스트 모듈화(TestSession/TestTurn)와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달(`T1 → T2 → T3`), 대상 변경 시 새 DAG 전환(`V8`), 대화 유형 그래프와 최소 실행 세션 집합
 5. [05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처와 필수 여부, 정답 계산과 비교

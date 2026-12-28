@@ -5,7 +5,7 @@
 기능:
   1) 정상 그래프(TBox + scenarios.ttl) SHACL 및 SPARQL 품질 게이트 점검
      + 정책·슬롯에서 계산한 정답(turn_function.f)과 골든셋에 적힌 정답 비교
-  2) 위반 그래프(violations.ttl) 음성 테스트 — 24종 위반(V1~V24) 탐지 검증
+  2) 위반 그래프(violations.ttl) 음성 테스트 — 26종 위반(V1~V26) 탐지 검증
   3) queries/01-골든셋_추출.rq 실행 -> 표준 10개 열 JSON/CSV 추출
   4) 운영 Confidence 분포 변화(W48->W49) 및 CandidateIntent 감지
   5) 턴별 갱신된 컨텍스트 · 대상 변경 새 DAG 전환 · 대화 유형 그래프 · 최소 세션 커버리지 분석
@@ -27,7 +27,7 @@ from rdflib import Graph, Namespace
 from turn_function import (
     GS, software_agent_id, available_context, check_turns, failures, history, history_text, intent_of, name, policy_gaps, policy_of, policy_transitions, received_context, render,
     run_turn,
-    session_transitions, state, via_of,
+    delegation_choice, session_transitions, state, via_of,
 )
 
 BASE = Path(__file__).resolve().parent.parent
@@ -107,7 +107,7 @@ def main() -> int:
         return 1
 
     print("\n" + "=" * 76)
-    print("2. 음성 테스트 (violations.ttl 24종 위반 탐지 검증)")
+    print("2. 음성 테스트 (violations.ttl 26종 위반 탐지 검증)")
     print("=" * 76)
     g_bad = load_graph(tbox, scenarios, violations)
     bad_conforms, bad_findings = run_shacl(g_bad, shapes)
@@ -164,6 +164,8 @@ def main() -> int:
         "V21": shacl_hit("ITEM-BAD-CONSENT", "직접 답한 값"),
         "V22": shacl_hit("SES-BAD-DELEGATE", "위임한 User"),
         "V23": {("BAD-12/T1", "BRANCH_MISMATCH"), ("BAD-12/T1", "UNREACHABLE_VALUE")} <= fn_hits,
+        "V25": ("BAD-13/T1", "BRANCH_MISMATCH") in fn_hits,
+        "V26": shacl_hit("DELEG-BAD-NO-CHOICE", "User의 선택"),
         "V24": shacl_hit("LookupOrder", "Agent나 Group에만"),
         "V16": shacl_hit("TURN-BAD-NO-INTENT", "이어받을 앞 턴") and any(r[0] == "BAD-08/T1" and "NO_INTENT" in r[2] for r in fn_bad),
     }
@@ -220,6 +222,7 @@ def main() -> int:
                         "conversation_history": history(g_clean, turn),
                     },
                     "requested_via": str(g_clean.value(via, GS.softwareAgentId)) if (via := via_of(g_clean, turn)) else None,
+                    "delegation_choice": delegation_choice(g_clean, via, g_clean.value(g_clean.value(turn, GS.inSession), GS.requestedBy)) if via else None,
                     "software_agent_id": software_agent_id(g_clean, policy_of(g_clean, turn)),
                     "policy": f"{g_clean.value(policy_of(g_clean, turn), GS.policyCode)}@{g_clean.value(policy_of(g_clean, turn), GS.policyVersion)}",
                 },

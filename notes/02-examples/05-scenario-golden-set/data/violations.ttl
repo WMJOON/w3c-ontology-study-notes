@@ -1,9 +1,10 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix gs:  <https://example.org/ontology/golden-set#> .
 @prefix ex:  <https://example.org/data/golden-set/> .
 
 # ==============================================================================
-# 음성 테스트용 위반 ABox 24종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
+# 음성 테스트용 위반 ABox 26종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
 # ==============================================================================
 
 # [V1] 언어 태그(@ko) 혼재 위반 — gs:text는 xsd:string 통일 필수
@@ -236,3 +237,15 @@ ex:TURN-BAD-NO-ELICIT a gs:TestTurn ;
 
 # [V24] 권한을 Agent나 Group이 아니라 도구에 붙인 위반
 ex:LookupOrder gs:hasPermission ex:PERM-LOOKUP .
+
+# [V25] User가 미리 거부한 Agent의 요청인데 다시 동의를 물은 위반
+ex:TURN-BAD-REFUSED a gs:TestTurn ;
+    gs:inSession ex:SES-37 ;
+    gs:testId "BAD-13/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-ELICIT .
+
+# [V26] User의 선택이 없는 위임
+ex:AGENT-PERSONAL-3 prov:qualifiedDelegation ex:DELEG-BAD-NO-CHOICE .
+ex:DELEG-BAD-NO-CHOICE a prov:Delegation ; prov:agent ex:USER-002 .

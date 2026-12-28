@@ -20,7 +20,8 @@ Agent마다 자기 권한과 Group 권한을 합쳐 보고, 금지가 허용보�
      - 사용자만 아는 값: 묻고 턴을 끝낸다 (한도까지 실패했으면 failedBranch)
        Personal Agent를 거쳤는데 userId가 없으면 묻지 않고 undelegatedBranch
      - 시스템이 아는 값: 권한을 확인한 뒤(authorize) 조회하고 계속한다 (조회했는데 없으면 absentBranch, 실패하면 failedBranch)
-       동의가 필요하면 User에게 묻고 턴을 끝내며(elicitBranch), 동의하지 않으면 noConsentBranch
+       다른 Agent가 대신 요청했으면 User가 위임에 정한 선택을 따른다.
+       물어보기면 User에게 묻고 턴을 끝내며(elicitBranch), 동의하지 않았거나 미리 거부했으면 noConsentBranch
   4) 필수 슬롯이 다 차면 조건이 맞는 답변 분기를 고른다
 선택 슬롯은 묻지도, 따로 조회하지도 않는다. 발화에 있거나 함께 조회됐을 때만 쓴다.
 사용자가 먼저 말한 선택 값은 묻고 끝나는 턴에서도 컨텍스트에 남겨 다음 턴에 쓴다.
@@ -35,6 +36,7 @@ from typing import NamedTuple
 from rdflib import Graph, Namespace, URIRef
 
 GS = Namespace("https://example.org/ontology/golden-set#")
+PROV = Namespace("http://www.w3.org/ns/prov#")
 
 
 class GoldenError(ValueError):
@@ -154,6 +156,22 @@ def permissions(g: Graph, agent: URIRef, tool: URIRef) -> tuple[list[URIRef], li
     return ([p for p in found if g.value(p, GS.decision) == GS.Allow], [p for p in found if g.value(p, GS.decision) == GS.Deny])
 
 
+def user_node(g: Graph, user_id: str) -> URIRef:
+    user = next((u for u, i in g.subject_objects(GS.userId) if str(i) == user_id), None)
+    if user is None:
+        raise GoldenError(f"UNKNOWN_USER {user_id}")
+    return user
+
+
+def delegation_choice(g: Graph, via: URIRef, user: URIRef) -> str:
+    """User가 이 Agent와의 위임에 정한 선택. 선택이 없거나 여러 개거나 모르는 값이면 가장 안전한 물어보기로 본다."""
+    choices = [
+        name(c) for d in g.objects(via, PROV.qualifiedDelegation) if (d, PROV.agent, user) in g
+        for c in g.objects(d, GS.delegationChoice)
+    ]
+    return choices[0] if len(choices) == 1 and choices[0] in ("PreApproved", "Refused") else "AskUser"
+
+
 def consent_item(g: Graph, context: Context) -> Item | None:
     return next((i for s, i in context.items() if is_true(g, s, GS.recordsConsent)), None)
 
@@ -162,7 +180,12 @@ def authorize(g: Graph, software_agent: URIRef, via: URIRef | None, tool: URIRef
     """도구를 불러도 되면 None, 아니면 사유. 관여한 Agent를 실행자 -> 대신 요청한 Agent -> User 순서로 본다."""
     def unmet(perm: URIRef) -> str | None:
         """허용에 붙은 조건 중 충족하지 못한 것."""
-        if via is not None and is_true(g, perm, GS.elicitsWhenDelegated):
+        choice = None
+        if via is not None and is_true(g, perm, GS.followsDelegationChoice):
+            choice = delegation_choice(g, via, user_node(g, verified_user_id(g, context)))
+        if choice == "Refused":
+            return "delegation_refused"
+        if choice == "AskUser":
             consent = consent_item(g, context)
             if consent is None or consent.status != "Filled":
                 return "elicitation_required"
@@ -189,10 +212,7 @@ def authorize(g: Graph, software_agent: URIRef, via: URIRef | None, tool: URIRef
     user_id = verified_user_id(g, context)
     if user_id is None:
         return "user_not_identified"
-    user = next((u for u, i in g.subject_objects(GS.userId) if str(i) == user_id), None)
-    if user is None:
-        raise GoldenError(f"UNKNOWN_USER {user_id}")
-    return check(user)
+    return check(user_node(g, user_id))
 
 
 def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIRef, via: URIRef | None = None) -> Result:
@@ -268,7 +288,7 @@ def f(g: Graph, said: Context, received: Context, lookups: Context, policy: URIR
                         rejected.update(p for p in inputs if p in said)
                         for p in rejected:
                             context.pop(p, None)
-                    if denied.startswith("elicitation"):
+                    if denied.startswith(("elicitation", "delegation")):
                         return finish(g.value(policy, GS.noConsentBranch))
                     return finish(g.value(req, GS.failedBranch))
                 actions.append(lookup)
@@ -449,7 +469,7 @@ def policy_transitions(g: Graph) -> dict[tuple[str, str], str]:
         answers = set(g.objects(policy, GS.answerBranch))
         entries[policy], stops[policy] = set(answers), set(answers)
         elicit, refused, undelegated = (g.value(policy, p) for p in (GS.elicitBranch, GS.noConsentBranch, GS.undelegatedBranch))
-        entries[policy] |= {elicit, undelegated}
+        entries[policy] |= {elicit, refused, undelegated}  # refused: 미리 거부한 Agent의 첫 요청
         stops[policy] |= {elicit, refused, undelegated}
         # 위임이 검증된 뒤이므로 본인 확인 슬롯은 빼고, 그 뒤에 올 수 있는 분기를 모두 센다.
         granted = answers | {b for r in reqs if not is_true(g, g.value(r, GS.onSlot), GS.identifiesUser) for p in (GS.askBranch, GS.absentBranch) if (b := g.value(r, p)) is not None}

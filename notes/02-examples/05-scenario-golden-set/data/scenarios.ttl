@@ -47,15 +47,23 @@ ex:AGENT-DELIVERY a prov:SoftwareAgent ; gs:softwareAgentId "AGENT-001"^^xsd:str
     gs:hasPermission ex:PERM-NO-CANCEL ;  # Agent에 직접 붙인 권한
     rdfs:label "배송 안내 Support Agent"@ko .
 ex:AGENT-PERSONAL-1 a prov:SoftwareAgent ; gs:softwareAgentId "AGENT-101"^^xsd:string ; gs:memberOf ex:GROUP-LOOKUP-AGENTS ;
-    gs:actsFor ex:USER-001 ; rdfs:label "USER-001의 Personal Agent"@ko .
+    prov:qualifiedDelegation [ a prov:Delegation ; prov:agent ex:USER-001 ; gs:delegationChoice gs:AskUser ] ;
+    rdfs:label "USER-001의 Personal Agent (물어보기)"@ko .
+ex:AGENT-PERSONAL-2 a prov:SoftwareAgent ; gs:softwareAgentId "AGENT-102"^^xsd:string ; gs:memberOf ex:GROUP-LOOKUP-AGENTS ;
+    prov:qualifiedDelegation [ a prov:Delegation ; prov:agent ex:USER-001 ; gs:delegationChoice gs:PreApproved ] ;
+    rdfs:label "USER-001의 Personal Agent (묻지 않고 허용)"@ko .
+ex:AGENT-PERSONAL-4 a prov:SoftwareAgent ; gs:softwareAgentId "AGENT-104"^^xsd:string ; gs:memberOf ex:GROUP-LOOKUP-AGENTS ;
+    prov:qualifiedDelegation [ a prov:Delegation ; prov:agent ex:USER-001 ; gs:delegationChoice gs:Refused ] ;
+    rdfs:label "USER-001의 Personal Agent (묻지 않고 거부)"@ko .
 ex:AGENT-PERSONAL-3 a prov:SoftwareAgent ; gs:softwareAgentId "AGENT-103"^^xsd:string ; gs:memberOf ex:GROUP-LOOKUP-AGENTS ;
-    gs:actsFor ex:USER-003 ; rdfs:label "USER-003의 Personal Agent"@ko .
+    prov:qualifiedDelegation [ a prov:Delegation ; prov:agent ex:USER-003 ; gs:delegationChoice gs:AskUser ] ;
+    rdfs:label "USER-003의 Personal Agent (물어보기)"@ko .
 
 # 권한 — 요청에 관여한 Agent가 모두 허용돼야 도구를 부른다
-ex:PERM-OWN-ORDERS a gs:Permission ;  # User: 자기 주문만. 다른 Agent가 대신 요청하면 User에게 다시 묻는다
+ex:PERM-OWN-ORDERS a gs:Permission ;  # User: 자기 주문만. 다른 Agent가 대신 요청하면 User가 위임에 정한 선택을 따른다
     gs:decision gs:Allow ; gs:onTool ex:LookupOrder , ex:LookupShipment , ex:CancelOrder ;
     gs:checksInput ex:Slot_OrderId ; gs:inputWithin ex:Slot_OrderCandidates ;
-    gs:elicitsWhenDelegated true .
+    gs:followsDelegationChoice true .
 ex:PERM-LOOKUP a gs:Permission ;
     gs:decision gs:Allow ; gs:onTool ex:LookupOrder , ex:LookupShipment .
 ex:PERM-NO-CANCEL a gs:Permission ;  # 그룹에 허용이 추가돼도 막는다
@@ -425,6 +433,8 @@ ex:COV-ELICIT        a gs:CoverageType ; gs:coverageCode "elicit:required"^^xsd:
 ex:COV-ELICIT-CLAIM  a gs:CoverageType ; gs:coverageCode "elicit:agent_claim_rejected"^^xsd:string .
 ex:COV-DECLINE       a gs:CoverageType ; gs:coverageCode "elicit:declined"^^xsd:string .
 ex:COV-CANCELLED     a gs:CoverageType ; gs:coverageCode "elicit:cancelled"^^xsd:string .
+ex:COV-PREAPPROVED   a gs:CoverageType ; gs:coverageCode "delegation:pre_approved"^^xsd:string .
+ex:COV-REFUSED       a gs:CoverageType ; gs:coverageCode "delegation:refused"^^xsd:string .
 ex:COV-UNDELEGATED   a gs:CoverageType ; gs:coverageCode "auth:delegation_missing"^^xsd:string .
 ex:COV-RED-CANCEL    a gs:CoverageType ; gs:coverageCode "zone:red_cancel_escalation"^^xsd:string .
 
@@ -1199,7 +1209,7 @@ ex:SES-24-T1 a gs:TestTurn ;
     gs:coversType ex:COV-AUTH-OWNER .
 
 # ------------------------------------------------------------------------------
-# 세션 25~35: User를 대신한 Personal Agent의 요청. 동의 뒤의 흐름은 User가 직접 요청한 세션과 같다.
+# 세션 25~37: User를 대신한 Personal Agent의 요청. 동의 뒤의 흐름은 User가 직접 요청한 세션과 같다.
 # ------------------------------------------------------------------------------
 
 # 세션 25 (PA-SELECT: 동의 -> 주문 선택)
@@ -1598,6 +1608,43 @@ ex:SES-35-T2 a gs:TestTurn ;
     gs:usesUtterance ex:UTT-17 ;
     gs:targetBranch ex:BR-DELIV-ELICIT ;
     gs:coversType ex:COV-ELICIT-CLAIM .
+
+# 세션 36 (PA-PREAPPROVED: User가 미리 허용한 Agent면 묻지 않고 조회)
+ex:SES-36 a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:requestedVia ex:AGENT-PERSONAL-2 ;
+    gs:initialContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromDelegation ] ;
+    gs:sessionCode "SES-36"^^xsd:string ;
+    gs:sessionCaseType "PA-PREAPPROVED"^^xsd:string .
+
+ex:SES-36-T1 a gs:TestTurn ;
+    gs:inSession ex:SES-36 ;
+    gs:testId "SES-36/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-01 ;
+    gs:targetBranch ex:BR-DELIV-DISAMBIG ;
+    gs:addsContext
+        [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:Filled ; gs:slotValue "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대"^^xsd:string ; gs:contextOrigin gs:FromTool ] ;
+    gs:coversType ex:COV-PREAPPROVED .
+
+# 세션 37 (PA-REFUSED: User가 미리 거부한 Agent면 묻지 않고 조회하지 않음)
+ex:SES-37 a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:requestedVia ex:AGENT-PERSONAL-4 ;
+    gs:initialContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromDelegation ] ;
+    gs:sessionCode "SES-37"^^xsd:string ;
+    gs:sessionCaseType "PA-REFUSED"^^xsd:string .
+
+ex:SES-37-T1 a gs:TestTurn ;
+    gs:inSession ex:SES-37 ;
+    gs:testId "SES-37/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-01 ;
+    gs:targetBranch ex:BR-DELIV-NO-CONSENT ;
+    gs:idealResponse "회원님이 이 Agent의 주문·배송 조회를 허용하지 않아 조회하지 않았어요. 설정에서 바꾸실 수 있어요."^^xsd:string ;
+    gs:coversType ex:COV-REFUSED .
 
 # ==============================================================================
 # 7. 운영 Confidence 분포 스냅샷 (W48 -> W49) 및 CandidateIntent

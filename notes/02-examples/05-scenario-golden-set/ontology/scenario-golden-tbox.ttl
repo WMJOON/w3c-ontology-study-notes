@@ -78,9 +78,20 @@ gs:Write a gs:ToolEffect ; rdfs:label "값을 바꿈"@ko .
 # User, Support Agent, Personal Agent는 종류가 아니라 세션에서 맡는 역할이므로 클래스로 만들지 않는다.
 #   - User: 요청의 주인인 Person (requestedBy)
 #   - Support Agent: 도구를 부르는 SoftwareAgent (executedBy)
-#   - Personal Agent: User를 대신해 요청하는 SoftwareAgent (requestedVia, actsFor)
+#   - Personal Agent: User를 대신해 요청하는 SoftwareAgent (requestedVia, prov:qualifiedDelegation)
 prov:Person rdfs:subClassOf prov:Agent ; owl:disjointWith prov:SoftwareAgent .
 prov:SoftwareAgent rdfs:subClassOf prov:Agent .
+
+# 위임: SoftwareAgent -- prov:qualifiedDelegation --> Delegation -- prov:agent --> 위임한 User
+# 대신 온 요청을 어떻게 처리할지는 User가 위임마다 고른다. Agent마다 다르게 고를 수 있다.
+prov:Delegation a owl:Class ; rdfs:label "위임"@ko .
+
+gs:DelegationChoice a owl:Class ;
+    rdfs:label "대신 온 요청에 대한 User의 선택"@ko .
+gs:AskUser a gs:DelegationChoice ; rdfs:label "물어보기"@ko ;
+    rdfs:comment "Elicitation으로 동의를 받은 뒤 허용한다."@ko .
+gs:PreApproved a gs:DelegationChoice ; rdfs:label "묻지 않고 허용"@ko .
+gs:Refused a gs:DelegationChoice ; rdfs:label "묻지 않고 거부"@ko .
 
 gs:Group a owl:Class ;
     owl:disjointWith prov:Agent ;
@@ -89,7 +100,7 @@ gs:Group a owl:Class ;
 
 gs:Permission a owl:Class ;
     rdfs:label "권한"@ko ;
-    rdfs:comment "도구(onTool)를 허용하거나 금지한다(decision). 허용에는 조건(checksInput·inputWithin, elicitsWhenDelegated)을 붙일 수 있다. 금지가 허용보다 우선하고, 선언이 없으면 금지이다."@ko .
+    rdfs:comment "도구(onTool)를 허용하거나 금지한다(decision). 허용에는 조건(checksInput·inputWithin, followsDelegationChoice)을 붙일 수 있다. 금지가 허용보다 우선하고, 선언이 없으면 금지이다."@ko .
 
 gs:PermissionDecision a owl:Class ;
     rdfs:label "권한 판정"@ko .
@@ -218,8 +229,7 @@ gs:effect a owl:ObjectProperty ; rdfs:domain gs:Tool ; rdfs:range gs:ToolEffect 
 gs:memberOf a owl:ObjectProperty ; rdfs:domain prov:Agent ; rdfs:range gs:Group .
 gs:hasPermission a owl:ObjectProperty ; rdfs:range gs:Permission ;
     rdfs:comment "Agent나 Group에 권한을 붙인다."@ko .
-gs:actsFor a owl:ObjectProperty ; rdfs:subPropertyOf prov:actedOnBehalfOf ; rdfs:domain prov:SoftwareAgent ; rdfs:range prov:Person ;
-    rdfs:comment "이 Personal Agent에게 요청을 위임한 User."@ko .
+gs:delegationChoice a owl:ObjectProperty ; rdfs:domain prov:Delegation ; rdfs:range gs:DelegationChoice .
 gs:onTool a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:Tool .
 gs:decision a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:PermissionDecision .
 gs:checksInput a owl:ObjectProperty ; rdfs:domain gs:Permission ; rdfs:range gs:ContextSlot ;
@@ -233,7 +243,7 @@ gs:requestedVia a owl:ObjectProperty ; rdfs:domain gs:TestSession ; rdfs:range p
 gs:elicitBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
     rdfs:comment "User의 동의를 Elicitation으로 받는 분기."@ko .
 gs:noConsentBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
-    rdfs:comment "User가 거절(decline)하거나 답하지 않고 닫았을 때(cancel) 갈 분기."@ko .
+    rdfs:comment "User가 거절(decline)하거나, 답하지 않고 닫거나(cancel), 미리 거부(Refused)해 두었을 때 갈 분기."@ko .
 gs:undelegatedBranch a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:ScenarioBranch ;
     rdfs:comment "Personal Agent의 위임 정보가 확인되지 않았을 때 갈 분기."@ko .
 gs:goalTool a owl:ObjectProperty ; rdfs:domain gs:Policy ; rdfs:range gs:Tool ;
@@ -261,8 +271,8 @@ gs:agentId a owl:DatatypeProperty ; rdfs:domain prov:Agent ; rdfs:range xsd:stri
 gs:userId a owl:DatatypeProperty ; rdfs:subPropertyOf gs:agentId ; rdfs:domain prov:Person ; rdfs:range xsd:string .
 gs:softwareAgentId a owl:DatatypeProperty ; rdfs:subPropertyOf gs:agentId ; rdfs:domain prov:SoftwareAgent ; rdfs:range xsd:string .
 gs:groupId a owl:DatatypeProperty ; rdfs:domain gs:Group ; rdfs:range xsd:string .
-gs:elicitsWhenDelegated a owl:DatatypeProperty ; rdfs:domain gs:Permission ; rdfs:range xsd:boolean ;
-    rdfs:comment "User의 권한에 붙이는 조건. true이면 다른 Agent가 대신 요청했을 때 User가 Elicitation에서 동의(accept)해야 허용된다."@ko .
+gs:followsDelegationChoice a owl:DatatypeProperty ; rdfs:domain gs:Permission ; rdfs:range xsd:boolean ;
+    rdfs:comment "User의 권한에 붙이는 조건. true이면 다른 Agent가 대신 요청했을 때 User가 그 위임에 정한 선택(delegationChoice)을 따른다."@ko .
 gs:elicitAction a owl:DatatypeProperty ; rdfs:domain gs:Policy ; rdfs:range xsd:string .
 gs:recordsConsent a owl:DatatypeProperty ; rdfs:domain gs:ContextSlot ; rdfs:range xsd:boolean ;
     rdfs:comment "User의 동의를 담는 슬롯이면 true. Elicitation 응답으로만 채운다."@ko .
