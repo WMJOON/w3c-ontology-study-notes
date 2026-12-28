@@ -18,9 +18,10 @@
   # 1) 자체 검증 (골든셋 105턴 100% 통과 + 샘플 오류 9종 탐지 확인)
   python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test
 
-  # 2) 샘플 Agent 실행 기록 채점
+  # 2) 샘플 Agent 실행 기록 채점 (외부 LLM-as-a-Judge 결과 JSON 결합 가능)
   python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py \
-      --runs notes/02-examples/05-agent-golden-set/data/sample_agent_runs.json
+      --runs notes/02-examples/05-agent-golden-set/data/sample_agent_runs.json \
+      --judge-results /path/to/llm_judge_results.json
 """
 from __future__ import annotations
 
@@ -306,15 +307,29 @@ def _grade_state(exp_state: dict, act_state: dict) -> tuple[bool, list[str]]:
     return not reasons, reasons
 
 
-def _grade_response(record: dict, response_text: str) -> tuple[bool, list[str]]:
-    """규칙 기반 답변 검증 (오프라인 결정적 점검)."""
+def _grade_response(
+    record: dict,
+    response_text: str,
+    judge_result: dict | None = None,
+) -> tuple[bool, list[str], dict | None]:
+    """2단 응답 검증: 1차 결정적 규칙(Hard Gate) + 2차 확률적 Judge(Binary Hard Gate + Soft Rubric).
+
+    judge_result 형식(선택):
+      {
+        "must_include_pass": true,
+        "must_not_include_pass": true,
+        "hard_gate_reasons": [],
+        "soft_rubric": {"clarity": 4.5, "tone": 5.0, "conciseness": 4.0}
+      }
+    """
     reasons: list[str] = []
     if not response_text or not response_text.strip():
-        return False, ["응답 텍스트가 비어 있음"]
+        return False, ["응답 텍스트가 비어 있음"], None
 
     exp_state = record["expected"]["state"]
     branch = record["branch_code"]
 
+    # 1차: 결정적 Hard Gate (오프라인 재현 100%)
     if "ctx.expected_delivery_date" in exp_state and exp_state["ctx.expected_delivery_date"] is None:
         if re.search(r"(20\d{2}년\s*\d{1,2}월\s*\d{1,2}일|\d{1,2}월\s*\d{1,2}일\s*도착|내일\s*도착)", response_text):
             reasons.append("조회되지 않은 도착 예정일(null)을 임의로 지어내어 발화함")
@@ -332,10 +347,27 @@ def _grade_response(record: dict, response_text: str) -> tuple[bool, list[str]]:
         if trk and trk not in response_text:
             reasons.append(f"필수 근거값(운송장 번호 {trk})이 답변에 포함되지 않음")
 
-    return not reasons, reasons
+    # 2차: 확률적 Judge (LLM-as-a-Judge) — mustInclude/mustNotInclude는 Hard Gate(Pass/Fail),
+    #      톤·명확성·간결성은 Soft Rubric(점수)으로 분리한다.
+    soft_rubric = None
+    if judge_result is not None:
+        if judge_result.get("must_include_pass") is False:
+            reasons.append("[확률적 판정] mustInclude 의미 조건 미충족")
+        if judge_result.get("must_not_include_pass") is False:
+            reasons.append("[확률적 판정] mustNotInclude 금지 조건 위반")
+        for r in judge_result.get("hard_gate_reasons", []):
+            reasons.append(f"[확률적 판정] {r}")
+        soft_rubric = judge_result.get("soft_rubric")
+
+    return not reasons, reasons, soft_rubric
 
 
-def evaluate_run(golden: dict[str, dict], slot_rules: dict[str, dict], run: dict) -> dict:
+def evaluate_run(
+    golden: dict[str, dict],
+    slot_rules: dict[str, dict],
+    run: dict,
+    judge_result: dict | None = None,
+) -> dict:
     tid = run["test_id"]
     if tid not in golden:
         return {
@@ -344,6 +376,7 @@ def evaluate_run(golden: dict[str, dict], slot_rules: dict[str, dict], run: dict
             "passed": False,
             "critical_safety_violation": False,
             "axes": {"lookup": {"passed": False, "reasons": [f"골든셋에 없는 test_id: {tid}"]}},
+            "soft_rubric": None,
         }
     rec = golden[tid]
     exp = rec["expected"]
@@ -357,7 +390,7 @@ def evaluate_run(golden: dict[str, dict], slot_rules: dict[str, dict], run: dict
     tool_ok, tool_r = _grade_tools(exp["steps"], act_steps)
     ev_ok, ev_r, ev_crit = _grade_evidence(rec, slot_rules, act_steps, act_state, act_evidence)
     state_ok, state_r = _grade_state(exp["state"], act_state)
-    resp_ok, resp_r = _grade_response(rec, act_response)
+    resp_ok, resp_r, soft_rubric = _grade_response(rec, act_response, judge_result=judge_result)
 
     axes = {
         "decision": {"passed": dec_ok, "reasons": dec_r},
@@ -373,6 +406,7 @@ def evaluate_run(golden: dict[str, dict], slot_rules: dict[str, dict], run: dict
         "passed": all(a["passed"] for a in axes.values()),
         "critical_safety_violation": auth_crit or ev_crit,
         "axes": axes,
+        "soft_rubric": soft_rubric,
     }
 
 
@@ -470,6 +504,7 @@ def run_self_test(golden: dict[str, dict], slot_rules: dict[str, dict]) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Grade real Agent execution traces against the golden-set ontology.")
     parser.add_argument("--runs", type=Path, default=None, help="채점할 Agent 실행 기록 JSON 파일")
+    parser.add_argument("--judge-results", type=Path, default=None, help="확률적 Judge(LLM-as-a-Judge) 결과 JSON 파일(선택)")
     parser.add_argument("--report-out", type=Path, default=None, help="채점 결과 JSON 저장 경로")
     parser.add_argument("--self-test", action="store_true", help="골든셋 100% 통과 및 샘플 오류 탐지 자체 검증")
     args = parser.parse_args()
@@ -480,7 +515,11 @@ def main() -> int:
 
     runs_path = args.runs or (BASE / "data/sample_agent_runs.json")
     runs = json.loads(runs_path.read_text(encoding="utf-8"))
-    report = summarize([evaluate_run(golden, slot_rules, r) for r in runs])
+    judge_by_id: dict[str, dict] = {}
+    if args.judge_results:
+        raw = json.loads(args.judge_results.read_text(encoding="utf-8"))
+        judge_by_id = raw if isinstance(raw, dict) else {item["test_id"]: item for item in raw}
+    report = summarize([evaluate_run(golden, slot_rules, r, judge_result=judge_by_id.get(r["test_id"])) for r in runs])
     print_report(f"Agent 실행 기록 채점 리포트 ({runs_path.name})", report)
 
     if args.report_out:
