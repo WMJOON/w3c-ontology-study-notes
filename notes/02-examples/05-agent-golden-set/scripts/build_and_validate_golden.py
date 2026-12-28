@@ -68,6 +68,7 @@ def main() -> int:
     args = parser.parse_args()
 
     tbox = BASE / "ontology/agent-golden-tbox.ttl"
+    rbox = BASE / "ontology/agent-golden-rbox.ttl"
     workflows = BASE / "data/workflows.ttl"
     violations = BASE / "data/violations.ttl"
     shapes = load_graph(BASE / "shapes/golden-shapes.ttl")
@@ -84,9 +85,9 @@ def main() -> int:
     q_same = (BASE / "queries/10-같은_발화_다른_정답.rq").read_text(encoding="utf-8")
 
     print("=" * 76)
-    print("1. 정상 골든셋 온톨로지 검증 (TBox + workflows.ttl)")
+    print("1. 정상 골든셋 온톨로지 검증 (TBox + RBox + workflows.ttl)")
     print("=" * 76)
-    g_clean = load_graph(tbox, workflows)
+    g_clean = load_graph(tbox, rbox, workflows)
     conforms, findings = run_shacl(g_clean, shapes)
     dup_clean = list(g_clean.query(q_dup))
     order_clean = list(g_clean.query(q_order))
@@ -109,7 +110,7 @@ def main() -> int:
     print("\n" + "=" * 76)
     print("2. 음성 테스트 (violations.ttl 40종 위반 탐지 검증)")
     print("=" * 76)
-    g_bad = load_graph(tbox, workflows, violations)
+    g_bad = load_graph(tbox, rbox, workflows, violations)
     bad_conforms, bad_findings = run_shacl(g_bad, shapes)
     dup_bad = list(g_bad.query(q_dup))
     ctx_bad = list(g_bad.query(q_ctx))

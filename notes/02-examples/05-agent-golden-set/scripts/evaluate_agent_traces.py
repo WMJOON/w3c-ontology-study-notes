@@ -59,6 +59,7 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
     """정본 TTL(TBox + workflows.ttl)에서 턴별 기대 실행 궤적·근거 기준과 슬롯별 근거 출처 규칙을 읽는다."""
     g = Graph()
     g.parse(BASE / "ontology/agent-golden-tbox.ttl", format="turtle")
+    g.parse(BASE / "ontology/agent-golden-rbox.ttl", format="turtle")
     g.parse(BASE / "data/workflows.ttl", format="turtle")
 
     slot_rules: dict[str, dict] = {}

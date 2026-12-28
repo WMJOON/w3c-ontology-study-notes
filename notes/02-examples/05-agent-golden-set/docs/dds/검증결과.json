@@ -1,7 +1,7 @@
 [
   {
     "source": "README.md",
-    "sha256": "cb8f60e1e9f037d4d97796c3dcbf595123f4a6de5a18c00c35ef7594ac085bfa",
+    "sha256": "fccb351a4947d9236b67f0a14c1570e187c9cc12c15647ad91cfa93479366925",
     "doc_id": "ex05-readme",
     "ttl": "README.ttl",
     "shacl": "PASS"

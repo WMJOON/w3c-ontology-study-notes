@@ -75,16 +75,18 @@ flowchart LR
 
 ```text
 05-agent-golden-set/
-├── ontology/agent-golden-tbox.ttl   # TBox 어휘 (4계층, 권한, 위임, Write 안전장치, 근거 출처)
+├── ontology/
+│   ├── agent-golden-tbox.ttl           # TBox: 클래스 · 계층 · 배타성 · 통제어휘
+│   └── agent-golden-rbox.ttl           # RBox: 프로퍼티 · 역관계 · 전이성 · 프로퍼티 체인
 ├── shapes/golden-shapes.ttl            # SHACL 품질 게이트 (Core + SPARQL 제약)
 ├── data/
-│   ├── workflows.ttl                   # 정상 골든셋 정본 (50세션 · 107턴 · WF-01~WF-03)
+│   ├── workflows.ttl                   # ABox 정본 (50세션 · 107턴 · WF-01~WF-03)
 │   ├── violations.ttl                  # 음성 테스트용 의도적 위반 40종 (V1~V40)
 │   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 10건)
 ├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
 ├── scripts/
 │   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
-│   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 37종 검증 및 JSON/CSV 추출
+│   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 40종 검증 및 JSON/CSV 추출
 │   └── evaluate_agent_traces.py        # 실제 Agent 실행 기록 6축 채점 평가기
 └── docs/
     ├── 01~08-*.md                      # 상세 해설 문서 8편
