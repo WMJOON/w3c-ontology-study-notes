@@ -1,0 +1,23 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 테스트케이스별 후속 전이(i -> j)와 커버하는 유형(CoverageType) 목록 조회
+
+SELECT ?caseId
+       (GROUP_CONCAT(DISTINCT ?nextId; separator=", ") AS ?nextCases)
+       (GROUP_CONCAT(DISTINCT ?covCode; separator=", ") AS ?coveredTypes)
+WHERE {
+    ?tc a gs:TestCase ;
+        gs:caseId ?caseId .
+    OPTIONAL {
+        ?tc gs:nextTestCase ?nextTc .
+        ?nextTc gs:caseId ?nextCaseId .
+    }
+    OPTIONAL {
+        ?tc gs:coversType ?cov .
+        ?cov gs:coverageCode ?covCodeRaw .
+    }
+    BIND(COALESCE(?nextCaseId, "") AS ?nextId)
+    BIND(COALESCE(?covCodeRaw, "") AS ?covCode)
+}
+GROUP BY ?caseId
+ORDER BY ?caseId

@@ -1,0 +1,30 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 단방향 세션(i -> j -> k) 컨텍스트 흐름 완결성 점검:
+# 1) TestCase(?tc)가 gs:requiresContext ?slot 을 요구하는데,
+#    선행 경로(?pred gs:nextTestCase+ ?tc) 상에 ?slot 을 생산(gs:producesContext)하는 턴이 없으면 위반!
+# 2) 단방향 세션에 순환(Cycle: ?tc gs:nextTestCase+ ?tc)이 존재하면 위반!
+
+SELECT ?caseId ?violationKind ?detail
+WHERE {
+    {
+        ?tc a gs:TestCase ;
+            gs:caseId ?caseId ;
+            gs:requiresContext ?slot .
+        ?slot gs:slotKey ?detail .
+        FILTER NOT EXISTS {
+            ?pred gs:nextTestCase+ ?tc ;
+                  gs:producesContext ?slot .
+        }
+        BIND("MISSING_UPSTREAM_CONTEXT" AS ?violationKind)
+    }
+    UNION
+    {
+        ?tc a gs:TestCase ;
+            gs:caseId ?caseId ;
+            gs:nextTestCase+ ?tc .
+        BIND("SESSION_CYCLE" AS ?violationKind)
+        BIND("nextTestCase cycle detected" AS ?detail)
+    }
+}
+ORDER BY ?caseId ?violationKind

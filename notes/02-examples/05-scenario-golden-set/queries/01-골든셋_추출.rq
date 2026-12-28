@@ -1,0 +1,53 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gs:   <https://example.org/ontology/golden-set#>
+
+# 정본 TTL에서 평가용 골든셋(JSON/CSV)을 추출하는 쿼리
+# - 정답 3종은 ScenarioBranch 기본값을 상속하되, TestCase에 값이 있으면 COALESCE로 덮어쓴다.
+# - 난이도(difficulty)는 RiskZone(Green/Yellow/Red)에서 자동 계산한다.
+
+SELECT ?caseId ?scenarioCode ?branchCode ?apiMode ?riskZone ?difficulty ?handoff ?utterance
+       ?idealResponse ?mustInclude ?mustNotInclude ?isOverridden
+       (GROUP_CONCAT(DISTINCT ?ep; separator=" -> ") AS ?lookups)
+       (GROUP_CONCAT(DISTINCT ?jk; separator=", ") AS ?responseFields)
+WHERE {
+    ?tc a gs:TestCase ;
+        gs:caseId ?caseId ;
+        gs:utterance ?utterance ;
+        gs:targetBranch ?br .
+
+    ?br gs:belongsToScenario ?sc ;
+        gs:branchCode ?branchCode ;
+        gs:apiMode ?apiMode ;
+        gs:hasRiskZone ?zone ;
+        gs:handoffToHuman ?handoff ;
+        gs:idealResponse ?brIdeal ;
+        gs:mustInclude ?brInc ;
+        gs:mustNotInclude ?brNotInc .
+
+    ?sc gs:scenarioCode ?scenarioCode .
+    ?zone gs:difficulty ?difficulty .
+    BIND(STRAFTER(STR(?zone), "#") AS ?riskZone)
+
+    OPTIONAL { ?tc gs:idealResponse ?tcIdeal . }
+    OPTIONAL { ?tc gs:mustInclude ?tcInc . }
+    OPTIONAL { ?tc gs:mustNotInclude ?tcNotInc . }
+
+    BIND(COALESCE(?tcIdeal, ?brIdeal) AS ?idealResponse)
+    BIND(COALESCE(?tcInc, ?brInc) AS ?mustInclude)
+    BIND(COALESCE(?tcNotInc, ?brNotInc) AS ?mustNotInclude)
+    BIND(BOUND(?tcIdeal) || BOUND(?tcInc) || BOUND(?tcNotInc) AS ?isOverridden)
+
+    OPTIONAL {
+        ?br gs:callsLookup ?lk .
+        ?lk gs:endpointPath ?endpoint .
+    }
+    OPTIONAL {
+        ?br gs:usesField ?fld .
+        ?fld gs:jsonKey ?jsonKey .
+    }
+    BIND(COALESCE(?endpoint, "") AS ?ep)
+    BIND(COALESCE(?jsonKey, "") AS ?jk)
+}
+GROUP BY ?caseId ?scenarioCode ?branchCode ?apiMode ?riskZone ?difficulty ?handoff
+         ?utterance ?idealResponse ?mustInclude ?mustNotInclude ?isOverridden
+ORDER BY ?caseId

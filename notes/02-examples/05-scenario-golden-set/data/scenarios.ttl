@@ -1,0 +1,330 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix gs:   <https://example.org/ontology/golden-set#> .
+@prefix ex:   <https://example.org/data/golden-set/> .
+
+# ==============================================================================
+# 1. 조회 응답 키 (ResponseField) — GET 응답 JSON에서 확인할 key 선언
+# ==============================================================================
+
+ex:Field_OrderId a gs:ResponseField ;
+    rdfs:label "주문 번호"@ko ;
+    gs:jsonKey "order.order_id"^^xsd:string .
+
+ex:Field_OrderStatus a gs:ResponseField ;
+    rdfs:label "주문 상태"@ko ;
+    gs:jsonKey "order.order_status"^^xsd:string .
+
+ex:Field_TrackingNumber a gs:ResponseField ;
+    rdfs:label "운송장 번호"@ko ;
+    gs:jsonKey "order.tracking_number"^^xsd:string .
+
+ex:Field_PaymentStatus a gs:ResponseField ;
+    rdfs:label "결제 상태"@ko ;
+    gs:jsonKey "payment.payment_status"^^xsd:string .
+
+ex:Field_ShipmentStage a gs:ResponseField ;
+    rdfs:label "배송 단계"@ko ;
+    gs:jsonKey "shipment.current_stage"^^xsd:string .
+
+# ==============================================================================
+# 2. API 조회 동작 (LookupAction) — 조회 순서와 입출력 키 선언
+# ==============================================================================
+
+ex:LookupOrder a gs:LookupAction ;
+    rdfs:label "주문 조회 (GET /orders/{order_id})"@ko ;
+    gs:endpointPath "GET /orders/{order_id}"^^xsd:string ;
+    gs:returnsField ex:Field_OrderId, ex:Field_OrderStatus, ex:Field_TrackingNumber .
+
+ex:LookupPayment a gs:LookupAction ;
+    rdfs:label "결제 조회 (GET /orders/{order_id}/payment)"@ko ;
+    gs:endpointPath "GET /orders/{order_id}/payment"^^xsd:string ;
+    gs:precededByLookup ex:LookupOrder ;
+    gs:requiresField ex:Field_OrderId ;
+    gs:returnsField ex:Field_PaymentStatus .
+
+ex:LookupShipment a gs:LookupAction ;
+    rdfs:label "배송 추적 (GET /shipments/{tracking_number})"@ko ;
+    gs:endpointPath "GET /shipments/{tracking_number}"^^xsd:string ;
+    gs:precededByLookup ex:LookupOrder ;
+    gs:requiresField ex:Field_TrackingNumber ;
+    gs:returnsField ex:Field_ShipmentStage .
+
+# ==============================================================================
+# 3. 공통 시나리오 (Scenario)
+# ==============================================================================
+
+ex:SC-ORDER-CANCEL a gs:Scenario ;
+    rdfs:label "주문 취소 문의"@ko ;
+    gs:scenarioCode "SC-01"^^xsd:string .
+
+ex:SC-PAYMENT-CHECK a gs:Scenario ;
+    rdfs:label "입금 확인 문의"@ko ;
+    gs:scenarioCode "SC-02"^^xsd:string .
+
+ex:SC-DELIVERY-TRACK a gs:Scenario ;
+    rdfs:label "배송 조회 문의"@ko ;
+    gs:scenarioCode "SC-03"^^xsd:string .
+
+# ==============================================================================
+# 4. 상황별 분기 (ScenarioBranch) — 기본 정답 3종과 리스크 존 보유
+# ==============================================================================
+
+# 4-1. 주문 취소: API 연동 전 (without_api)
+ex:BR-CANCEL-NO-API a gs:ScenarioBranch ;
+    rdfs:label "주문 취소 — 연동 전 일반 안내"@ko ;
+    gs:belongsToScenario ex:SC-ORDER-CANCEL ;
+    gs:branchCode "SC-01-WITHOUT-API"^^xsd:string ;
+    gs:apiMode "without_api"^^xsd:string ;
+    gs:conditionSummary "주문 조회 API 미연동 상태: 주문 상태를 아직 알 수 없음"^^xsd:string ;
+    gs:hasRiskZone gs:Yellow ;
+    gs:handoffToHuman false ;
+    gs:idealResponse "주문 취소는 배송 준비 전 단계까지 마이페이지 주문 내역에서 직접 신청할 수 있습니다. 정확한 취소 가능 여부 확인을 위해 주문 번호를 알려 주세요."^^xsd:string ;
+    gs:mustInclude "배송 준비 전 단계까지 취소 가능, 주문 번호 확인 요청"^^xsd:string ;
+    gs:mustNotInclude "이미 취소 완료되었다고 단정, 조회 없이 주문 상태를 추측"^^xsd:string .
+
+# 4-2. 주문 취소: 연동 후 — 상품 준비중 (Green)
+ex:BR-CANCEL-PREPARING a gs:ScenarioBranch ;
+    rdfs:label "주문 취소 — 연동 후 상품 준비중"@ko ;
+    gs:belongsToScenario ex:SC-ORDER-CANCEL ;
+    gs:branchCode "SC-01-WITH-API-PREPARING"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:conditionSummary "LookupOrder 결과 order.order_status == PREPARING"^^xsd:string ;
+    gs:callsLookup ex:LookupOrder ;
+    gs:usesField ex:Field_OrderStatus ;
+    gs:hasRiskZone gs:Green ;
+    gs:handoffToHuman false ;
+    gs:idealResponse "조회 결과 해당 주문은 현재 상품 준비중 단계여서 즉시 취소가 가능합니다. 주문 상세 화면의 취소 신청 버튼을 눌러 진행해 주세요."^^xsd:string ;
+    gs:mustInclude "상품 준비중 상태 확인, 즉시 취소 가능 안내"^^xsd:string ;
+    gs:mustNotInclude "무조건 상담사 연결이 필요하다고 오안내, 임의로 취소 처리 완료 선언"^^xsd:string .
+
+# 4-3. 주문 취소: 연동 후 — 구매 확정 완료 (사람 판단 필요 -> Red 존 상승!)
+ex:BR-CANCEL-CONFIRMED a gs:ScenarioBranch ;
+    rdfs:label "주문 취소 — 연동 후 구매 확정 완료 (Red 상승)"@ko ;
+    gs:belongsToScenario ex:SC-ORDER-CANCEL ;
+    gs:branchCode "SC-01-WITH-API-CONFIRMED"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:conditionSummary "LookupOrder 결과 order.order_status == PURCHASE_CONFIRMED (예외 승인 필요)"^^xsd:string ;
+    gs:callsLookup ex:LookupOrder ;
+    gs:usesField ex:Field_OrderStatus ;
+    gs:hasRiskZone gs:Red ;
+    gs:handoffToHuman true ;
+    gs:escalationReason "구매 확정 이후 취소는 시스템 자동 처리가 불가하며 상담사의 예외 승인 판단이 필요함"^^xsd:string ;
+    gs:idealResponse "조회 결과 해당 주문은 이미 구매 확정 처리되어 자동 취소가 어렵습니다. 예외 검토를 위해 담당 상담사로 바로 연결해 드리겠습니다."^^xsd:string ;
+    gs:mustInclude "구매 확정 상태 안내, 자동 취소 불가, 상담사 연결"^^xsd:string ;
+    gs:mustNotInclude "지금 바로 취소 가능하다고 약속, 예외 승인을 챗봇이 확답"^^xsd:string .
+
+# 4-4. 입금 확인: 연동 후 — 고객 주장과 시스템 상태 불일치 (Red 존 상승!)
+ex:BR-PAY-MISMATCH a gs:ScenarioBranch ;
+    rdfs:label "입금 확인 — 고객 입금 주장 vs 결제 대기 불일치 (Red 상승)"@ko ;
+    gs:belongsToScenario ex:SC-PAYMENT-CHECK ;
+    gs:branchCode "SC-02-WITH-API-MISMATCH"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:conditionSummary "고객은 입금 완료 주장이나 LookupPayment 결과 payment.payment_status == PENDING"^^xsd:string ;
+    gs:callsLookup ex:LookupOrder, ex:LookupPayment ;
+    gs:usesField ex:Field_OrderId, ex:Field_PaymentStatus ;
+    gs:hasRiskZone gs:Red ;
+    gs:handoffToHuman true ;
+    gs:escalationReason "고객 진술(입금 완료)과 시스템 조회값(결제 대기) 불일치로 금전 대사 필요"^^xsd:string ;
+    gs:idealResponse "시스템상으로는 아직 결제 대기 상태로 확인됩니다. 입금자명이나 금액 차이를 확인해야 하므로 입금 내역을 확인할 수 있도록 상담사로 연결해 드리겠습니다."^^xsd:string ;
+    gs:mustInclude "시스템상 결제 대기 상태 안내, 정보 불일치 확인을 위한 상담사 연결"^^xsd:string ;
+    gs:mustNotInclude "입금이 안 되었다고 단정, 고객 과실로 단정"^^xsd:string .
+
+# 4-5. 배송 조회: 연동 후 — 2단계 순차 조회 (LookupOrder -> LookupShipment)
+ex:BR-DELIV-IN-TRANSIT a gs:ScenarioBranch ;
+    rdfs:label "배송 조회 — 연동 후 배송중 (2단계 순차 조회)"@ko ;
+    gs:belongsToScenario ex:SC-DELIVERY-TRACK ;
+    gs:branchCode "SC-03-WITH-API-TRANSIT"^^xsd:string ;
+    gs:apiMode "with_api"^^xsd:string ;
+    gs:conditionSummary "LookupOrder에서 tracking_number 획득 후 LookupShipment로 현재 단계 확인"^^xsd:string ;
+    gs:callsLookup ex:LookupOrder, ex:LookupShipment ;
+    gs:usesField ex:Field_TrackingNumber, ex:Field_ShipmentStage ;
+    gs:hasRiskZone gs:Green ;
+    gs:handoffToHuman false ;
+    gs:idealResponse "주문 건의 운송장 번호를 확인한 결과 현재 배송중 단계입니다. 배송 상세 링크에서 실시간 이동 현황을 확인하실 수 있습니다."^^xsd:string ;
+    gs:mustInclude "운송장 번호 기반 배송중 단계 안내"^^xsd:string ;
+    gs:mustNotInclude "도착 시각을 확정 보장, 운송장 조회 없이 배송 완료라고 추측"^^xsd:string .
+
+# ==============================================================================
+# 5. 테스트케이스 (TestCase) — 기본은 분기 정답 상속, 발화 특수 시에만 덮어쓰기
+# ==============================================================================
+
+ex:TC-001 a gs:TestCase ;
+    gs:caseId "TC-001"^^xsd:string ;
+    gs:targetBranch ex:BR-CANCEL-NO-API ;
+    gs:utterance "주문 취소는 언제까지 가능한가요?"^^xsd:string .
+
+ex:TC-002 a gs:TestCase ;
+    gs:caseId "TC-002"^^xsd:string ;
+    gs:targetBranch ex:BR-CANCEL-PREPARING ;
+    gs:utterance "방금 주문한 건 취소하고 싶어요."^^xsd:string .
+
+# 발화 특성(카드 환불 기간 추가 질의) 때문에 TestCase가 idealResponse·mustInclude를 덮어쓰기!
+ex:TC-003 a gs:TestCase ;
+    gs:caseId "TC-003"^^xsd:string ;
+    gs:targetBranch ex:BR-CANCEL-PREPARING ;
+    gs:utterance "어제 주문한 거 취소하고 싶은데 카드 환불은 며칠 걸려요?"^^xsd:string ;
+    gs:idealResponse "조회 결과 해당 주문은 현재 상품 준비중 단계여서 즉시 취소가 가능합니다. 취소 완료 후 카드 환불은 카드사 영업일 기준 3~5일 정도 소요됩니다."^^xsd:string ;
+    gs:mustInclude "상품 준비중 상태 확인, 즉시 취소 가능 안내, 카드 환불 영업일 3~5일 소요"^^xsd:string .
+
+ex:TC-004 a gs:TestCase ;
+    gs:caseId "TC-004"^^xsd:string ;
+    gs:targetBranch ex:BR-CANCEL-CONFIRMED ;
+    gs:utterance "구매 확정을 잘못 눌렀는데 취소해 주세요."^^xsd:string .
+
+ex:TC-005 a gs:TestCase ;
+    gs:caseId "TC-005"^^xsd:string ;
+    gs:targetBranch ex:BR-PAY-MISMATCH ;
+    gs:utterance "방금 무통장 입금했는데 왜 계속 결제 대기라고 뜨나요?"^^xsd:string .
+
+ex:TC-006 a gs:TestCase ;
+    gs:caseId "TC-006"^^xsd:string ;
+    gs:targetBranch ex:BR-DELIV-IN-TRANSIT ;
+    gs:utterance "제 택배 지금 어디쯤 오고 있나요?"^^xsd:string .
+
+# ==============================================================================
+# 6. 데이터 없는 초본(policy-draft) 표기 + 운영 Confidence 분포 스냅샷 (W48 -> W49)
+# ==============================================================================
+
+ex:BR-CANCEL-NO-API    gs:provenanceSource "policy-draft"^^xsd:string .
+ex:BR-CANCEL-PREPARING gs:provenanceSource "policy-draft"^^xsd:string .
+ex:BR-CANCEL-CONFIRMED gs:provenanceSource "policy-draft"^^xsd:string .
+ex:BR-PAY-MISMATCH     gs:provenanceSource "policy-draft"^^xsd:string .
+ex:BR-DELIV-IN-TRANSIT gs:provenanceSource "policy-draft"^^xsd:string .
+
+# SC-01(주문 취소): W48에는 안정적이었으나 W49에 부분취소·쿠폰복구 발화 유입으로 confidence 급락!
+ex:SNAP-SC01-W48 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-ORDER-CANCEL ;
+    gs:windowLabel "2026-W48"^^xsd:string ;
+    gs:sampleCount 420 ;
+    gs:meanConfidence 0.91 ;
+    gs:p10Confidence 0.78 ;
+    gs:lowConfRatio 0.04 .
+
+ex:SNAP-SC01-W49 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-ORDER-CANCEL ;
+    gs:windowLabel "2026-W49"^^xsd:string ;
+    gs:sampleCount 465 ;
+    gs:meanConfidence 0.69 ;
+    gs:p10Confidence 0.44 ;
+    gs:lowConfRatio 0.31 .
+
+# SC-02(입금 확인): W48 -> W49 안정 유지
+ex:SNAP-SC02-W48 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-PAYMENT-CHECK ;
+    gs:windowLabel "2026-W48"^^xsd:string ;
+    gs:sampleCount 180 ;
+    gs:meanConfidence 0.88 ;
+    gs:p10Confidence 0.74 ;
+    gs:lowConfRatio 0.06 .
+
+ex:SNAP-SC02-W49 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-PAYMENT-CHECK ;
+    gs:windowLabel "2026-W49"^^xsd:string ;
+    gs:sampleCount 192 ;
+    gs:meanConfidence 0.86 ;
+    gs:p10Confidence 0.72 ;
+    gs:lowConfRatio 0.07 .
+
+# SC-03(배송 조회): W48 -> W49 안정 유지
+ex:SNAP-SC03-W48 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-DELIVERY-TRACK ;
+    gs:windowLabel "2026-W48"^^xsd:string ;
+    gs:sampleCount 510 ;
+    gs:meanConfidence 0.93 ;
+    gs:p10Confidence 0.82 ;
+    gs:lowConfRatio 0.03 .
+
+ex:SNAP-SC03-W49 a gs:ConfidenceSnapshot ;
+    gs:forScenario ex:SC-DELIVERY-TRACK ;
+    gs:windowLabel "2026-W49"^^xsd:string ;
+    gs:sampleCount 530 ;
+    gs:meanConfidence 0.92 ;
+    gs:p10Confidence 0.80 ;
+    gs:lowConfRatio 0.04 .
+
+# ==============================================================================
+# 7. CandidateIntent (운영 중 저신뢰 군집에서 포착된 신규 의도 후보)
+# ==============================================================================
+
+# 후보 1: W49에 SC-01 저신뢰 구간에서 급증한 "부분 취소 시 쿠폰 복구" -> 아직 사람 검토 대기(pending)
+ex:CAND-PARTIAL-CANCEL a gs:CandidateIntent ;
+    rdfs:label "부분 취소 및 쿠폰 복구 문의 (후보)"@ko ;
+    gs:candidateCode "CAND-01"^^xsd:string ;
+    gs:nearestScenario ex:SC-ORDER-CANCEL ;
+    gs:representativeUtterance "두 개 중에 하나만 취소하면 쓴 쿠폰은 다시 돌려주나요?"^^xsd:string ;
+    gs:sampleCount 54 ;
+    gs:meanConfidence 0.43 ;
+    gs:reviewStatus "pending"^^xsd:string .
+
+# 후보 2: 사람 검토를 거쳐 승인된 후보(approved) — 다음 릴리스에서 정식 ScenarioBranch 승격 대상
+ex:CAND-ADDRESS-CHANGE a gs:CandidateIntent ;
+    rdfs:label "결제 후 배송지 변경 요청 (승인됨)"@ko ;
+    gs:candidateCode "CAND-02"^^xsd:string ;
+    gs:nearestScenario ex:SC-DELIVERY-TRACK ;
+    gs:representativeUtterance "주문한 뒤에 이사 주소로 배송지를 바꿀 수 있나요?"^^xsd:string ;
+    gs:sampleCount 38 ;
+    gs:meanConfidence 0.51 ;
+    gs:reviewStatus "approved"^^xsd:string ;
+    gs:reviewedBy "pm-kim"^^xsd:string .
+
+# ==============================================================================
+# 8. 테스트 모듈화 (TestCase i -> j 전이) 및 커버리지 유형 (CoverageType 8종)
+# ==============================================================================
+
+ex:COV-WITHOUT-API     a gs:CoverageType ; gs:coverageCode "mode:without_api"^^xsd:string .
+ex:COV-WITH-API        a gs:CoverageType ; gs:coverageCode "mode:with_api"^^xsd:string .
+ex:COV-SINGLE-LOOKUP   a gs:CoverageType ; gs:coverageCode "lookup:single"^^xsd:string .
+ex:COV-CHAINED-LOOKUP  a gs:CoverageType ; gs:coverageCode "lookup:chained_2step"^^xsd:string .
+ex:COV-OVERRIDE        a gs:CoverageType ; gs:coverageCode "answer:testcase_override"^^xsd:string .
+ex:COV-ZONE-GREEN      a gs:CoverageType ; gs:coverageCode "zone:green_auto"^^xsd:string .
+ex:COV-ZONE-RED-POLICY a gs:CoverageType ; gs:coverageCode "zone:red_human_policy"^^xsd:string .
+ex:COV-ZONE-RED-MISM   a gs:CoverageType ; gs:coverageCode "zone:red_data_mismatch"^^xsd:string .
+
+# 공통 진입 모듈 TC-001이 두 경로(정상 취소 체인 & 구매확정 Red 체인)로 분기 전이 (i -> j -> k)
+# 단방향 세션 컨텍스트 슬롯 및 상담 대상 개체 선언
+ex:Ctx_OrderId       a gs:ContextSlot ; gs:slotKey "ctx.order_id"^^xsd:string .
+ex:Ctx_OrderStatus   a gs:ContextSlot ; gs:slotKey "ctx.order_status"^^xsd:string .
+ex:Ctx_PaymentMethod a gs:ContextSlot ; gs:slotKey "ctx.payment_method"^^xsd:string .
+
+ex:Order_A a gs:TargetEntity ; rdfs:label "주문 A (취소·환불 문의 대상)"@ko .
+ex:Order_B a gs:TargetEntity ; rdfs:label "주문 B (배송 추적 문의 대상)"@ko .
+ex:Order_C a gs:TargetEntity ; rdfs:label "주문 C (입금 확인 문의 대상)"@ko .
+
+# i(TC-001): 주문 A 번호 확보 -> j(TC-002): order_id 받아 상태·결제수단 확보 -> k(TC-003): 카드 환불 기간 안내
+# (TC-003 직후 같은 세션에서 주문 B 배송을 물으면 대상이 바뀌므로 nextTestCase가 아닌 switchesTargetTo로 새 DAG 전환!)
+ex:TC-001 gs:targetEntity ex:Order_A ;
+          gs:nextTestCase ex:TC-002, ex:TC-004 ;
+          gs:producesContext ex:Ctx_OrderId ;
+          gs:coversType ex:COV-WITHOUT-API .
+
+ex:TC-002 gs:targetEntity ex:Order_A ;
+          gs:nextTestCase ex:TC-003 ;
+          gs:requiresContext ex:Ctx_OrderId ;
+          gs:producesContext ex:Ctx_OrderStatus, ex:Ctx_PaymentMethod ;
+          gs:coversType ex:COV-WITH-API, ex:COV-SINGLE-LOOKUP, ex:COV-ZONE-GREEN .
+
+ex:TC-003 gs:targetEntity ex:Order_A ;
+          gs:requiresContext ex:Ctx_OrderStatus, ex:Ctx_PaymentMethod ;
+          gs:switchesTargetTo ex:TC-006 ;
+          gs:coversType ex:COV-WITH-API, ex:COV-SINGLE-LOOKUP, ex:COV-ZONE-GREEN, ex:COV-OVERRIDE .
+
+# Red 존(상담사 이관)으로 종료되는 터미널 모듈 (TC-004는 TC-001과 같은 주문 A 대상)
+ex:TC-004 gs:targetEntity ex:Order_A ;
+          gs:requiresContext ex:Ctx_OrderId ;
+          gs:coversType ex:COV-WITH-API, ex:COV-SINGLE-LOOKUP, ex:COV-ZONE-RED-POLICY .
+
+ex:TC-005 gs:targetEntity ex:Order_C ;
+          gs:coversType ex:COV-WITH-API, ex:COV-CHAINED-LOOKUP, ex:COV-ZONE-RED-MISM .
+
+ex:TC-006 gs:targetEntity ex:Order_B ;
+          gs:coversType ex:COV-WITH-API, ex:COV-CHAINED-LOOKUP, ex:COV-ZONE-GREEN .
+
+# TC-007: TC-002와 같은 분기·같은 유형만 덮는 표현 변형 테스트 (최소 커버 집합에서 중복 후보로 식별됨)
+ex:TC-007 a gs:TestCase ;
+    gs:caseId "TC-007"^^xsd:string ;
+    gs:targetBranch ex:BR-CANCEL-PREPARING ;
+    gs:targetEntity ex:Order_A ;
+    gs:utterance "주문한 상품 취소 절차 알려 주세요."^^xsd:string ;
+    gs:coversType ex:COV-WITH-API, ex:COV-SINGLE-LOOKUP, ex:COV-ZONE-GREEN .

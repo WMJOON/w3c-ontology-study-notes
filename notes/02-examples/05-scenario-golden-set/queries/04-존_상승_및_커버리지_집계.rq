@@ -1,0 +1,18 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 시나리오 · 연동 모드 · 리스크 존별 분기 수 및 테스트케이스 커버리지 집계
+
+SELECT ?scenarioCode ?apiMode ?riskZone
+       (COUNT(DISTINCT ?br) AS ?branchCount)
+       (COUNT(DISTINCT ?tc) AS ?testCaseCount)
+WHERE {
+    ?br a gs:ScenarioBranch ;
+        gs:belongsToScenario ?sc ;
+        gs:apiMode ?apiMode ;
+        gs:hasRiskZone ?zone .
+    ?sc gs:scenarioCode ?scenarioCode .
+    BIND(STRAFTER(STR(?zone), "#") AS ?riskZone)
+    OPTIONAL { ?tc a gs:TestCase ; gs:targetBranch ?br . }
+}
+GROUP BY ?scenarioCode ?apiMode ?riskZone
+ORDER BY ?scenarioCode ?apiMode ?riskZone

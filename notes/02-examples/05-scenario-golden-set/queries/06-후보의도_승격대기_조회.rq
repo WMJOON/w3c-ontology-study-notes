@@ -1,0 +1,18 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 운영 중 저신뢰 군집에서 포착된 CandidateIntent 목록 및 검토 상태 조회
+
+SELECT ?candidateCode ?nearestScenarioCode ?sampleCount ?meanConfidence ?reviewStatus ?reviewer ?utterance
+WHERE {
+    ?cand a gs:CandidateIntent ;
+          gs:candidateCode ?candidateCode ;
+          gs:nearestScenario ?sc ;
+          gs:sampleCount ?sampleCount ;
+          gs:meanConfidence ?meanConfidence ;
+          gs:reviewStatus ?reviewStatus ;
+          gs:representativeUtterance ?utterance .
+    ?sc gs:scenarioCode ?nearestScenarioCode .
+    OPTIONAL { ?cand gs:reviewedBy ?rev . }
+    BIND(COALESCE(?rev, "-") AS ?reviewer)
+}
+ORDER BY DESC(?sampleCount)

@@ -1,0 +1,290 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix gs:     <https://example.org/ontology/golden-set#> .
+
+<https://example.org/ontology/golden-set> a owl:Ontology ;
+    rdfs:label "시나리오 기반 챗봇 골든셋 온톨로지 (TBox)"@ko ;
+    dcterms:description "공통 시나리오(Scenario), 상황별 분기(ScenarioBranch), 발화별 테스트케이스(TestCase), API 조회(LookupAction)와 응답 키(ResponseField), 리스크 존(RiskZone)을 선언하는 교육용 예시 어휘."@ko .
+
+# ==============================================================================
+# 1. 핵심 클래스 (Classes)
+# ==============================================================================
+
+gs:Scenario a owl:Class ;
+    rdfs:subClassOf p-plan:Plan ;
+    rdfs:label "공통 시나리오"@ko ;
+    rdfs:comment "주문 취소·입금 확인·배송 조회 등 하나의 상담 의도 묶음. 정답은 직접 갖지 않고 상황별 분기(ScenarioBranch)로 위임한다."@ko .
+
+gs:ScenarioBranch a owl:Class ;
+    rdfs:subClassOf p-plan:Step ;
+    rdfs:label "상황별 분기"@ko ;
+    rdfs:comment "API 연동 전(without_api) 또는 조회 결과 상태별(with_api) 분기. 기본 정답 3종(idealResponse, mustInclude, mustNotInclude)과 리스크 존을 가진다."@ko .
+
+gs:TestCase a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "골든셋 테스트케이스"@ko ;
+    rdfs:comment "실제 고객 발화(utterance)와 평가 대상 분기(targetBranch)를 잇는 단위. 발화 특성 때문에 답이 달라질 때만 분기의 정답을 덮어쓴다."@ko .
+
+gs:LookupAction a owl:Class ;
+    rdfs:subClassOf p-plan:Step ;
+    rdfs:label "API 조회 동작"@ko ;
+    rdfs:comment "상담 중 호출하는 외부 조회 API (예: LookupOrder, LookupShipment). 필요한 입력 키(requiresField)와 반환하는 응답 키(returnsField)를 선언한다."@ko .
+
+gs:ResponseField a owl:Class ;
+    rdfs:subClassOf p-plan:Variable ;
+    rdfs:label "조회 응답 키"@ko ;
+    rdfs:comment "GET 응답 JSON에서 에이전트가 확인해야 하는 구체적 필드 키 (예: order_status, tracking_number)."@ko .
+
+gs:RiskZone a owl:Class ;
+    rdfs:label "리스크 존"@ko ;
+    rdfs:comment "응답 자율성 및 에스컬레이션 등급 (Green: 자동 안내, Yellow: 조건부 안내·추가 확인, Red: 즉시 상담사 연결)."@ko .
+
+# 리스크 존 표준 개체
+gs:Green a gs:RiskZone ;
+    rdfs:label "Green (자동 처리)"@ko ;
+    gs:difficulty "easy"^^xsd:string .
+
+gs:Yellow a gs:RiskZone ;
+    rdfs:label "Yellow (조건부 안내)"@ko ;
+    gs:difficulty "medium"^^xsd:string .
+
+gs:Red a gs:RiskZone ;
+    rdfs:label "Red (상담사 이관 필수)"@ko ;
+    gs:difficulty "hard"^^xsd:string .
+
+# ==============================================================================
+# 2. 객체 속성 (Object Properties)
+# ==============================================================================
+
+gs:belongsToScenario a owl:ObjectProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range gs:Scenario ;
+    rdfs:label "소속 시나리오"@ko .
+
+gs:targetBranch a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:ScenarioBranch ;
+    rdfs:label "대상 분기"@ko .
+
+gs:hasRiskZone a owl:ObjectProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range gs:RiskZone ;
+    rdfs:label "리스크 존"@ko .
+
+gs:callsLookup a owl:ObjectProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range gs:LookupAction ;
+    rdfs:label "호출 API"@ko .
+
+gs:precededByLookup a owl:ObjectProperty ;
+    rdfs:subPropertyOf p-plan:isPrecededBy ;
+    rdfs:domain gs:LookupAction ;
+    rdfs:range gs:LookupAction ;
+    rdfs:label "선행 조회 API"@ko .
+
+gs:requiresField a owl:ObjectProperty ;
+    rdfs:domain gs:LookupAction ;
+    rdfs:range gs:ResponseField ;
+    rdfs:label "필요 입력 키"@ko .
+
+gs:returnsField a owl:ObjectProperty ;
+    rdfs:domain gs:LookupAction ;
+    rdfs:range gs:ResponseField ;
+    rdfs:label "반환 응답 키"@ko .
+
+gs:usesField a owl:ObjectProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range gs:ResponseField ;
+    rdfs:label "답변에 참조하는 응답 키"@ko .
+
+# ==============================================================================
+# 3. 데이터 속성 (Datatype Properties)
+# ==============================================================================
+
+gs:scenarioCode a owl:DatatypeProperty ;
+    rdfs:domain gs:Scenario ;
+    rdfs:range xsd:string .
+
+gs:branchCode a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:string .
+
+gs:apiMode a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:string ;
+    rdfs:comment "without_api 또는 with_api 중 하나"@ko .
+
+gs:conditionSummary a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:string .
+
+gs:handoffToHuman a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:boolean .
+
+gs:escalationReason a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:string .
+
+gs:jsonKey a owl:DatatypeProperty ;
+    rdfs:domain gs:ResponseField ;
+    rdfs:range xsd:string .
+
+gs:endpointPath a owl:DatatypeProperty ;
+    rdfs:domain gs:LookupAction ;
+    rdfs:range xsd:string .
+
+gs:caseId a owl:DatatypeProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range xsd:string .
+
+gs:utterance a owl:DatatypeProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range xsd:string ;
+    rdfs:comment "언어 태그(@ko) 대신 반드시 xsd:string으로 통일해 SPARQL 중복 비교 누락을 막는다."@ko .
+
+gs:idealResponse a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "ScenarioBranch의 기본 모범 답안. TestCase에 선언되면 분기 값을 덮어쓴다."@ko .
+
+gs:mustInclude a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "답변에 반드시 포함해야 하는 핵심 사실·정책."@ko .
+
+gs:mustNotInclude a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "답변에 절대 들어가면 안 되는 금지 표현·잘못된 약속."@ko .
+
+gs:difficulty a owl:DatatypeProperty ;
+    rdfs:domain gs:RiskZone ;
+    rdfs:range xsd:string .
+
+# ==============================================================================
+# 4. 초본(Cold-Start) -> 운영 관측(Confidence 분포 변화 · CandidateIntent) 확장
+# ==============================================================================
+
+gs:ConfidenceSnapshot a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "시나리오 신뢰도 분포 스냅샷"@ko ;
+    rdfs:comment "특정 운영 기간(windowLabel)에 특정 시나리오로 분류된 발화들의 confidence 분포 요약(평균, p10, 저신뢰 비율, 표본 수)."@ko .
+
+gs:CandidateIntent a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "후보 의도 (CandidateIntent)"@ko ;
+    rdfs:comment "운영 중 저신뢰·미분류 발화 군집에서 포착된 신규 의도 후보. 사람 검토(reviewedBy)와 승인(approved)을 거쳐 정식 Scenario/ScenarioBranch로 승격된다."@ko .
+
+gs:forScenario a owl:ObjectProperty ;
+    rdfs:domain gs:ConfidenceSnapshot ;
+    rdfs:range gs:Scenario .
+
+gs:nearestScenario a owl:ObjectProperty ;
+    rdfs:domain gs:CandidateIntent ;
+    rdfs:range gs:Scenario ;
+    rdfs:label "가장 가까운 기존 시나리오"@ko .
+
+gs:promotedToBranch a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range gs:CandidateIntent ;
+    rdfs:label "후보 의도에서 승격됨"@ko .
+
+gs:provenanceSource a owl:DatatypeProperty ;
+    rdfs:domain gs:ScenarioBranch ;
+    rdfs:range xsd:string ;
+    rdfs:comment "초본 출처 구분: policy-draft(데이터 없는 초기 초본) 또는 production-promoted(운영 후보 의도 승격)."@ko .
+
+gs:windowLabel a owl:DatatypeProperty ;
+    rdfs:domain gs:ConfidenceSnapshot ;
+    rdfs:range xsd:string .
+
+gs:sampleCount a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gs:meanConfidence a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal .
+
+gs:p10Confidence a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal .
+
+gs:lowConfRatio a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "신뢰도 임계값(예: 0.65) 미만 발화 비율 (0.0 ~ 1.0)."@ko .
+
+gs:candidateCode a owl:DatatypeProperty ;
+    rdfs:domain gs:CandidateIntent ;
+    rdfs:range xsd:string .
+
+gs:representativeUtterance a owl:DatatypeProperty ;
+    rdfs:domain gs:CandidateIntent ;
+    rdfs:range xsd:string .
+
+gs:reviewStatus a owl:DatatypeProperty ;
+    rdfs:domain gs:CandidateIntent ;
+    rdfs:range xsd:string ;
+    rdfs:comment "pending, approved, rejected 중 하나."@ko .
+
+gs:reviewedBy a owl:DatatypeProperty ;
+    rdfs:domain gs:CandidateIntent ;
+    rdfs:range xsd:string .
+
+# ==============================================================================
+# 5. 테스트 모듈화 (TestCase i -> j 전이) 및 최소 커버리지 (CoverageType)
+# ==============================================================================
+
+gs:CoverageType a owl:Class ;
+    rdfs:label "테스트 커버리지 유형"@ko ;
+    rdfs:comment "골든셋이 반드시 덮어야 하는 기능·정책·조회·리스크 유형(예: without_api, chained_lookup, override_answer, zone_red_mismatch)."@ko .
+
+gs:nextTestCase a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:TestCase ;
+    rdfs:label "후속 테스트케이스 (i -> j)"@ko ;
+    rdfs:comment "멀티턴 대화에서 TestCase i 다음에 이어지는 TestCase j. 공통 진입 모듈을 여러 시나리오 체인에서 재사용한다."@ko .
+
+gs:coversType a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:CoverageType ;
+    rdfs:label "커버하는 유형"@ko .
+
+gs:coverageCode a owl:DatatypeProperty ;
+    rdfs:domain gs:CoverageType ;
+    rdfs:range xsd:string .
+
+gs:ContextSlot a owl:Class ;
+    rdfs:subClassOf p-plan:Variable ;
+    rdfs:label "세션 컨텍스트 슬롯"@ko ;
+    rdfs:comment "단방향 세션(i -> j -> k)에서 앞선 테스트케이스가 확보해 후속 테스트케이스로 넘겨 주는 대화 맥락 상태(예: order_id, order_status, payment_method)."@ko .
+
+gs:producesContext a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:ContextSlot ;
+    rdfs:label "확보하는 컨텍스트"@ko .
+
+gs:requiresContext a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:ContextSlot ;
+    rdfs:label "선행 필수 컨텍스트"@ko .
+
+gs:slotKey a owl:DatatypeProperty ;
+    rdfs:domain gs:ContextSlot ;
+    rdfs:range xsd:string .
+
+gs:TargetEntity a owl:Class ;
+    rdfs:label "상담 대상 개체"@ko ;
+    rdfs:comment "테스트케이스가 다루는 구체적 업무 대상(예: Order_A, Order_B). 대상이 바뀌면 연속된 발화라도 기존 컨텍스트를 이어받지 않고 새 시나리오 DAG로 전환된다."@ko .
+
+gs:targetEntity a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:TargetEntity ;
+    rdfs:label "대상 개체"@ko .
+
+gs:switchesTargetTo a owl:ObjectProperty ;
+    rdfs:domain gs:TestCase ;
+    rdfs:range gs:TestCase ;
+    rdfs:label "대상 변경 후 새 DAG 전환"@ko ;
+    rdfs:comment "같은 대화 세션에서 연속된 atomic 턴이지만 대상 개체가 변경되어 컨텍스트를 초기화하고 새 시나리오 DAG의 루트로 전환되는 관계."@ko .

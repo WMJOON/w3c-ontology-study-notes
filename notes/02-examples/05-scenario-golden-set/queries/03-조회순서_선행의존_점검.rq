@@ -1,0 +1,16 @@
+PREFIX gs: <https://example.org/ontology/golden-set#>
+
+# 조회 순서(선행 API 의존성) 위반 탐지:
+# 분기(?br)가 후행 API(?lk)를 호출하는데, ?lk가 의존하는 선행 API(?prev)가 같은 분기에서 호출되지 않은 경우
+
+SELECT ?branchCode ?lookupPath ?missingPrevPath
+WHERE {
+    ?br a gs:ScenarioBranch ;
+        gs:branchCode ?branchCode ;
+        gs:callsLookup ?lk .
+    ?lk gs:precededByLookup ?prev ;
+        gs:endpointPath ?lookupPath .
+    ?prev gs:endpointPath ?missingPrevPath .
+    FILTER NOT EXISTS { ?br gs:callsLookup ?prev . }
+}
+ORDER BY ?branchCode

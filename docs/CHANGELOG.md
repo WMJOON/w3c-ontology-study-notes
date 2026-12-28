@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+### Added
+- **실습 예제 5. 시나리오 기반 골든셋 온톨로지 (`notes/02-examples/05-scenario-golden-set/`) 신설**
+  - **이유:** 챗봇·에이전트 평가용 골든셋을 평면 JSON/CSV로 관리할 때 생기는 정답 불일치, 조회 전 정보 유출, 중복 발화, 리스크 존 누락 문제를 TTL 정본 + SHACL 품질 게이트 + SPARQL 자동 추출로 해결하는 실무 패턴을 보여 주기 위함입니다.
+  - **구성:** `gs:` 예시 TBox(`Scenario`·`ScenarioBranch`·`TestCase`·`LookupAction`·`ResponseField`·`RiskZone`·`ConfidenceSnapshot`·`CandidateIntent`), 데이터 없는 초본(`policy-draft`) 정상 ABox + `W48→W49` confidence 분포 변화 및 후보 의도 2건, 음성 테스트용 위반 ABox 6종(`@ko` vs `xsd:string` 함정·검토자 없는 무단 승인 포함), SHACL Core+SPARQL shapes, SPARQL 6종, 실행·검증·JSON/CSV 변환 스크립트, 해설 문서 3편
+
 ### Changed
 - **Part 1 개념 노트를 "선언" 관점으로 재서술** ([M2](../notes/01-concepts/02-0-온톨로지의_뼈대.md) · [M3](../notes/01-concepts/03-0-공통_의미와_개별_사실.md) · [M4](../notes/01-concepts/04-0-관계형_추론의_동작.md))
   - **이유:** 트리플·TBox/RBox/ABox·공리를 각각 다른 개념으로 처음 만나면 입문자가 한꺼번에 받아들이기 어렵습니다. "온톨로지에 적는 모든 문장은 선언이고, 선언에는 개별 대상·분류·관계에 대한 것이 있으며, 선언하지 않았지만 따라오는 문장이 함의다"라는 하나의 틀로 묶으면 더 직관적이라고 판단했습니다.
