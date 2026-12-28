@@ -3,86 +3,88 @@
 @prefix ex:  <https://example.org/data/golden-set/> .
 
 # ==============================================================================
-# 음성 테스트용 위반 ABox 5종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
+# 음성 테스트용 위반 ABox 8종 (scenarios.ttl 위에 얹어 SHACL·SPARQL 탐지 검증)
 # ==============================================================================
 
-# [V1] 언어 태그(@ko) 혼재 위반 — xsd:string 통일 규칙 위반 (실제 트러블슈팅 사례 재현)
-ex:TC-BAD-LANG a gs:TestCase ;
-    gs:caseId "TC-BAD-01"^^xsd:string ;
-    gs:targetBranch ex:BR-CANCEL-NO-API ;
-    gs:utterance "주문 취소는 언제까지 가능한가요?"@ko .
+# [V1] 언어 태그(@ko) 혼재 위반 — gs:text는 xsd:string 통일 필수
+ex:UTT-BAD-LANG a gs:Utterance ;
+    gs:text "제 택배 언제 와요?"@ko ;
+    gs:origin "고객 질문"^^xsd:string ;
+    gs:hasIntent ex:INT-DELIVERY-LOOKUP .
 
-# [V2] 중복 발화 위반 — TC-002와 동일한 xsd:string 발화가 다른 TestCase에 중복 등록
-ex:TC-BAD-DUP a gs:TestCase ;
-    gs:caseId "TC-BAD-02"^^xsd:string ;
-    gs:targetBranch ex:BR-CANCEL-CONFIRMED ;
-    gs:utterance "방금 주문한 건 취소하고 싶어요."^^xsd:string .
+# [V2] 중복 발화 위반 — UTT-04와 동일한 xsd:string 발화 중복 등록
+ex:UTT-BAD-DUP a gs:Utterance ;
+    gs:text "어제 시킨 무선 키보드 배송 끝났나요?"^^xsd:string ;
+    gs:origin "고객 질문"^^xsd:string ;
+    gs:hasIntent ex:INT-DELIVERY-LOOKUP .
 
-# [V3] 조회 순서/모드 위반 — without_api 분기인데 조회 후에만 아는 ResponseField를 참조
-ex:BR-BAD-PREAPI a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-DELIVERY-TRACK ;
-    gs:branchCode "SC-03-BAD-WITHOUT-API"^^xsd:string ;
-    gs:apiMode "without_api"^^xsd:string ;
-    gs:conditionSummary "연동 전인데 운송장 번호를 이미 아는 것처럼 답변"^^xsd:string ;
-    gs:usesField ex:Field_TrackingNumber ;
-    gs:hasRiskZone gs:Green ;
-    gs:handoffToHuman false ;
-    gs:idealResponse "운송장 번호를 확인해 보니 배송중입니다."^^xsd:string ;
-    gs:mustInclude "배송중 안내"^^xsd:string ;
-    gs:mustNotInclude "임의 추측"^^xsd:string .
+# [V3] 본인 확인 통과 전 조회값(mockContext) 노출 위반 (09-세션.md 핵심 규칙)
+ex:TURN-BAD-PREVERIFY a gs:TestTurn ;
+    gs:inSession ex:SES-01 ;
+    gs:testId "BAD-01/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:targetEntity ex:Order_A ;
+    gs:usesUtterance ex:UTT-01 ;
+    gs:targetBranch ex:BR-DELIV-PARTIAL ;
+    gs:verificationPassed false ;
+    gs:conversationHistory "없음"^^xsd:string ;
+    gs:mockContext "order_id='ORD-1002', tracking_number='TRK-1002'"^^xsd:string .
 
-# [V4] Red 존 상담사 이관 누락 위반 — hasRiskZone = gs:Red 인데 handoffToHuman = false
+# [V4] Red 존 상담원 연결 누락 위반
 ex:BR-BAD-RED a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-PAYMENT-CHECK ;
+    gs:belongsToScenario ex:SC-CANCEL ;
     gs:branchCode "SC-02-BAD-RED"^^xsd:string ;
-    gs:apiMode "with_api"^^xsd:string ;
-    gs:conditionSummary "입금 불일치 Red 존인데 상담사 연결을 꺼 둔 오류"^^xsd:string ;
-    gs:callsLookup ex:LookupOrder, ex:LookupPayment ;
-    gs:usesField ex:Field_PaymentStatus ;
-    gs:hasRiskZone gs:Red ;
+    gs:apiMode "without_api"^^xsd:string ;
+    gs:hasZone gs:Red ;
     gs:handoffToHuman false ;
-    gs:idealResponse "조금만 더 기다려 주세요."^^xsd:string ;
-    gs:mustInclude "대기 안내"^^xsd:string ;
-    gs:mustNotInclude "상담사 연결"^^xsd:string .
+    gs:expectedAction "ideal_response"^^xsd:string ;
+    gs:idealResponse "취소해 드렸어요."^^xsd:string ;
+    gs:mustInclude "취소 완료 안내할 것"^^xsd:string ;
+    gs:mustNotInclude "상담원 연결"^^xsd:string .
 
-# [V5] 필수 정답 항목 누락 위반 — mustNotInclude 누락
+# [V5] 필수 정답 항목(mustNotInclude) 누락 위반
 ex:BR-BAD-MISSING a gs:ScenarioBranch ;
-    gs:belongsToScenario ex:SC-ORDER-CANCEL ;
+    gs:belongsToScenario ex:SC-DELIVERY ;
     gs:branchCode "SC-01-BAD-MISSING"^^xsd:string ;
     gs:apiMode "without_api"^^xsd:string ;
-    gs:conditionSummary "mustNotInclude가 빠진 불완전 분기"^^xsd:string ;
-    gs:hasRiskZone gs:Yellow ;
+    gs:hasZone gs:Gray ;
     gs:handoffToHuman false ;
-    gs:idealResponse "주문 번호를 알려 주세요."^^xsd:string ;
-    gs:mustInclude "주문 번호 확인 요청"^^xsd:string .
+    gs:expectedAction "request_verification_form"^^xsd:string ;
+    gs:idealResponse "본인 확인을 해 주세요."^^xsd:string ;
+    gs:mustInclude "본인 확인 요청할 것"^^xsd:string .
 
-# [V6] CandidateIntent 무단 승인 위반 — 사람 검토자(reviewedBy) 없이 reviewStatus = "approved"
+# [V6] CandidateIntent 무단 승인 위반 (reviewedBy 누락)
 ex:CAND-BAD-NO-REVIEWER a gs:CandidateIntent ;
     gs:candidateCode "CAND-BAD-01"^^xsd:string ;
-    gs:nearestScenario ex:SC-ORDER-CANCEL ;
-    gs:representativeUtterance "해외 카드로 결제했는데 부분 환불 되나요?"^^xsd:string ;
-    gs:sampleCount 29 ;
-    gs:meanConfidence 0.41 ;
+    gs:nearestScenario ex:SC-DELIVERY ;
+    gs:representativeUtterance "해외 배송도 가능한가요?"^^xsd:string ;
+    gs:sampleCount 25 ;
+    gs:meanConfidence 0.40 ;
     gs:reviewStatus "approved"^^xsd:string .
 
-# [V7] 종료 상태 전이 위반 — Red 존(상담사 이관)인 TC-004 뒤에 또 다른 챗봇 TestCase를 이어 붙임
-ex:TC-BAD-AFTER-RED a gs:TestCase ;
-    gs:caseId "TC-BAD-03"^^xsd:string ;
-    gs:targetBranch ex:BR-CANCEL-CONFIRMED ;
-    gs:utterance "상담사 연결 뒤에도 챗봇이 계속 자동 취소 안내를 이어감"^^xsd:string ;
-    gs:nextTestCase ex:TC-002 .
+# [V7] 상담원 연결(handoffToHuman true) 턴 뒤에 후속 챗봇 턴 연결 위반
+ex:TURN-BAD-AFTER-HANDOFF a gs:TestTurn ;
+    gs:inSession ex:SES-02 ;
+    gs:testId "BAD-02/T2"^^xsd:string ;
+    gs:turnOrder 2 ;
+    gs:targetEntity ex:Order_B ;
+    gs:usesUtterance ex:UTT-05 ;
+    gs:targetBranch ex:BR-CANCEL-RED ;
+    gs:verificationPassed true ;
+    gs:conversationHistory "..."^^xsd:string ;
+    gs:mockContext ""^^xsd:string ;
+    gs:nextTurn ex:SES-02-T1 .
 
-# [V8] 선행 컨텍스트 미확보 위반 — 앞선 턴(i)에서 확보해 주는 경로 없이 ctx.payment_method를 요구
-ex:TC-BAD-MISSING-CTX a gs:TestCase ;
-    gs:caseId "TC-BAD-04"^^xsd:string ;
-    gs:targetBranch ex:BR-CANCEL-PREPARING ;
-    gs:utterance "결제수단 정보 없이 바로 카드 환불 기간을 묻는 고립 테스트"^^xsd:string ;
-    gs:requiresContext ex:Ctx_PaymentMethod .
-
-# [V9] 대상 개체 변경 시 같은 DAG 유지 위반 — Order_A(TC-BAD-TARGET-LEAK)에서 Order_B(TC-006)로 nextTestCase 연결
-ex:TC-BAD-TARGET-LEAK a gs:TestCase ;
-    gs:caseId "TC-BAD-05"^^xsd:string ;
-    gs:targetBranch ex:BR-CANCEL-PREPARING ;
+# [V8] 대상 개체 변경(Order_A -> Order_B)인데 같은 세션 DAG(nextTurn)로 연결 + 선행 컨텍스트 미확보
+ex:TURN-BAD-TARGET-LEAK a gs:TestTurn ;
+    gs:inSession ex:SES-01 ;
+    gs:testId "BAD-03/T2"^^xsd:string ;
+    gs:turnOrder 2 ;
     gs:targetEntity ex:Order_A ;
-    gs:utterance "주문 A 취소하다가 대상이 다른 주문 B 배송을 같은 DAG로 이어 붙인 오류"^^xsd:string ;
-    gs:nextTestCase ex:TC-006 .
+    gs:usesUtterance ex:UTT-02 ;
+    gs:targetBranch ex:BR-DELIV-DISAMBIG ;
+    gs:verificationPassed true ;
+    gs:conversationHistory "..."^^xsd:string ;
+    gs:mockContext "orders=[...]"^^xsd:string ;
+    gs:requiresContext ex:Ctx_OrderId ;
+    gs:nextTurn ex:SES-02-T1 .

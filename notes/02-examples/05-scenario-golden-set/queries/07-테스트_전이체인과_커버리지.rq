@@ -1,23 +1,27 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 테스트케이스별 후속 전이(i -> j)와 커버하는 유형(CoverageType) 목록 조회
+# 세션별 턴 전이(i -> j -> k) 및 커버 유형(CoverageType) 목록 조회
 
-SELECT ?caseId
-       (GROUP_CONCAT(DISTINCT ?nextId; separator=", ") AS ?nextCases)
+SELECT ?sessionCode ?caseType ?testId ?turnOrder
+       (GROUP_CONCAT(DISTINCT ?nextId; separator=", ") AS ?nextTurns)
        (GROUP_CONCAT(DISTINCT ?covCode; separator=", ") AS ?coveredTypes)
 WHERE {
-    ?tc a gs:TestCase ;
-        gs:caseId ?caseId .
+    ?turn a gs:TestTurn ;
+          gs:inSession ?ses ;
+          gs:testId ?testId ;
+          gs:turnOrder ?turnOrder .
+    ?ses gs:sessionCode ?sessionCode ;
+         gs:sessionCaseType ?caseType .
     OPTIONAL {
-        ?tc gs:nextTestCase ?nextTc .
-        ?nextTc gs:caseId ?nextCaseId .
+        ?turn gs:nextTurn ?nextT .
+        ?nextT gs:testId ?nextTestId .
     }
     OPTIONAL {
-        ?tc gs:coversType ?cov .
+        ?turn gs:coversType ?cov .
         ?cov gs:coverageCode ?covCodeRaw .
     }
-    BIND(COALESCE(?nextCaseId, "") AS ?nextId)
+    BIND(COALESCE(?nextTestId, "") AS ?nextId)
     BIND(COALESCE(?covCodeRaw, "") AS ?covCode)
 }
-GROUP BY ?caseId
-ORDER BY ?caseId
+GROUP BY ?sessionCode ?caseType ?testId ?turnOrder
+ORDER BY ?sessionCode ?turnOrder

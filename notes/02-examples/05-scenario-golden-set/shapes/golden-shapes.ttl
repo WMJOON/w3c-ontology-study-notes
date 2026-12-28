@@ -3,64 +3,27 @@
 @prefix gs:  <https://example.org/ontology/golden-set#> .
 
 # ==============================================================================
-# 1. TestCase 품질 게이트 — 발화 자료형(xsd:string) 강제 및 분기 연결 필수
+# 1. Utterance 품질 게이트 — xsd:string 통일 및 Intent 경유 필수
 # ==============================================================================
 
-gs:TestCaseShape a sh:NodeShape ;
-    sh:targetClass gs:TestCase ;
+gs:UtteranceShape a sh:NodeShape ;
+    sh:targetClass gs:Utterance ;
     sh:property [
-        sh:path gs:caseId ;
+        sh:path gs:text ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "TestCase는 정확히 1개의 xsd:string caseId를 가져야 합니다."@ko ;
+        sh:message "Utterance의 text는 @ko 언어 태그가 아닌 xsd:string으로 통일해야 합니다."@ko ;
     ] ;
     sh:property [
-        sh:path gs:targetBranch ;
-        sh:class gs:ScenarioBranch ;
+        sh:path gs:hasIntent ;
+        sh:class gs:Intent ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "TestCase는 정확히 1개의 ScenarioBranch(targetBranch)에 연결되어야 합니다."@ko ;
-    ] ;
-    sh:property [
-        sh:path gs:utterance ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "TestCase의 utterance는 @ko 언어 태그가 아닌 xsd:string으로 통일해야 합니다(SPARQL 중복 비교 누락 방지)."@ko ;
-    ] ;
-    # 규칙 E: 상담사 이관(handoffToHuman true) 분기의 TestCase 뒤에는 챗봇 후속 TestCase(nextTestCase)가 올 수 없음
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "상담사 이관(handoffToHuman true)으로 종료되는 TestCase 뒤에는 후속 챗봇 TestCase(nextTestCase)를 연결할 수 없습니다."@ko ;
-        sh:select """
-            PREFIX gs: <https://example.org/ontology/golden-set#>
-            SELECT $this ?next
-            WHERE {
-                $this gs:targetBranch ?br ;
-                      gs:nextTestCase ?next .
-                ?br gs:handoffToHuman true .
-            }
-        """ ;
-    ] ;
-    # 규칙 F: 같은 DAG 내 전이(nextTestCase)는 대상 개체(targetEntity)가 동일해야 함. 대상이 바뀌면 switchesTargetTo로 새 DAG 전환 필수!
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "대상 개체(targetEntity)가 다르면 같은 DAG(gs:nextTestCase)로 이을 수 없습니다. 새 시나리오 DAG 전환(gs:switchesTargetTo)을 사용하세요."@ko ;
-        sh:select """
-            PREFIX gs: <https://example.org/ontology/golden-set#>
-            SELECT $this ?next
-            WHERE {
-                $this gs:nextTestCase ?next ;
-                      gs:targetEntity ?e1 .
-                ?next gs:targetEntity ?e2 .
-                FILTER(?e1 != ?e2)
-            }
-        """ ;
+        sh:message "질문(Utterance)은 반드시 의도(Intent)를 거쳐 시나리오로 이어야 합니다."@ko ;
     ] .
 
 # ==============================================================================
-# 2. ScenarioBranch 품질 게이트 — 정답 3종 필수, apiMode 열거형, Red 존 이관 강제
+# 2. ScenarioBranch 품질 게이트 — White/Gray/Red, 정답 3종 필수, Red 이관 강제
 # ==============================================================================
 
 gs:ScenarioBranchShape a sh:NodeShape ;
@@ -70,106 +33,117 @@ gs:ScenarioBranchShape a sh:NodeShape ;
         sh:class gs:Scenario ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "ScenarioBranch는 소속 Scenario를 1개 가져야 합니다."@ko ;
     ] ;
     sh:property [
         sh:path gs:apiMode ;
         sh:in ( "without_api"^^xsd:string "with_api"^^xsd:string ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "apiMode는 'without_api' 또는 'with_api' 중 하나여야 합니다."@ko ;
     ] ;
     sh:property [
-        sh:path gs:hasRiskZone ;
-        sh:in ( gs:Green gs:Yellow gs:Red ) ;
+        sh:path gs:hasZone ;
+        sh:in ( gs:White gs:Gray gs:Red ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "ScenarioBranch는 Green/Yellow/Red 중 1개의 RiskZone을 가져야 합니다."@ko ;
+        sh:message "응답 범위(hasZone)는 White, Gray, Red 중 하나여야 합니다."@ko ;
     ] ;
     sh:property [
         sh:path gs:idealResponse ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:message "ScenarioBranch는 기본 모범 답안(idealResponse)을 반드시 가져야 합니다."@ko ;
     ] ;
     sh:property [
         sh:path gs:mustInclude ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:message "ScenarioBranch는 필수 포함 항목(mustInclude)을 반드시 가져야 합니다."@ko ;
     ] ;
     sh:property [
         sh:path gs:mustNotInclude ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:message "ScenarioBranch는 금지 항목(mustNotInclude)을 반드시 가져야 합니다."@ko ;
+        sh:message "ScenarioBranch는 금지 지시문(mustNotInclude)을 반드시 가져야 합니다."@ko ;
     ] ;
-    # 규칙 A: Red 존이면 반드시 handoffToHuman = true
+    # 규칙 A: Red 존이면 반드시 상담원 연결(handoffToHuman true)
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Red 존 분기는 반드시 상담사 이관(gs:handoffToHuman true)이어야 합니다."@ko ;
+        sh:message "Red 존 분기는 반드시 상담원 연결(gs:handoffToHuman true)이어야 합니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
-                $this gs:hasRiskZone gs:Red .
+                $this gs:hasZone gs:Red .
                 FILTER NOT EXISTS { $this gs:handoffToHuman true . }
             }
         """ ;
+    ] .
+
+# ==============================================================================
+# 3. TestTurn 품질 게이트 — 본인 확인 전 조회 금지, 이관 후 턴 금지, 대상 변경 같은 DAG 금지
+# ==============================================================================
+
+gs:TestTurnShape a sh:NodeShape ;
+    sh:targetClass gs:TestTurn ;
+    sh:property [
+        sh:path gs:testId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
-    # 규칙 B: without_api 분기는 API 호출(callsLookup)이나 응답 키 참조(usesField) 금지
+    sh:property [
+        sh:path gs:turnOrder ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 10 ;
+        sh:message "AI 답변 턴 번호는 1~10 사이여야 합니다."@ko ;
+    ] ;
+    # 규칙 B: 본인 확인이 필요한 조회를 쓰는 분기인데 verificationPassed = false 면 위반!
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "without_api 분기에서는 API를 호출하거나 조회 응답 키(ResponseField)를 참조할 수 없습니다."@ko ;
+        sh:message "본인 확인 통과 전(verificationPassed false)에는 본인 확인이 필요한 조회 분기나 조회값을 노출할 수 없습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
             SELECT $this
             WHERE {
-                $this gs:apiMode ?mode .
-                FILTER(STR(?mode) = "without_api")
-                { $this gs:callsLookup ?anyLookup } UNION { $this gs:usesField ?anyField }
+                $this gs:verificationPassed false ;
+                      gs:targetBranch ?br .
+                ?br gs:callsLookup ?lk .
+                ?lk gs:needsVerification true .
             }
         """ ;
     ] ;
-    # 규칙 C: with_api 분기에서 참조하는 ResponseField는 해당 분기가 호출하는 LookupAction이 반환해야 함
+    # 규칙 C: 상담원 연결(handoffToHuman true) 턴 뒤에는 후속 챗봇 턴(nextTurn) 금지
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "with_api 분기가 사용하는 ResponseField는 호출한 LookupAction의 returnsField에 포함되어야 합니다."@ko ;
+        sh:message "상담원 연결(handoffToHuman true)로 끝나는 턴 뒤에는 후속 챗봇 턴(nextTurn)을 둘 수 없습니다."@ko ;
         sh:select """
             PREFIX gs: <https://example.org/ontology/golden-set#>
-            SELECT $this ?field
+            SELECT $this ?next
             WHERE {
-                $this gs:apiMode ?mode ;
-                      gs:usesField ?field .
-                FILTER(STR(?mode) = "with_api")
-                FILTER NOT EXISTS {
-                    $this gs:callsLookup ?lk .
-                    ?lk gs:returnsField ?field .
-                }
+                $this gs:targetBranch ?br ;
+                      gs:nextTurn ?next .
+                ?br gs:handoffToHuman true .
+            }
+        """ ;
+    ] ;
+    # 규칙 D: 같은 세션 DAG 내 전이(nextTurn)는 대상 개체(targetEntity)가 동일해야 함
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "대상 개체(targetEntity)가 다르면 같은 세션 DAG(nextTurn)로 이을 수 없습니다. 새 세션 DAG 전환(switchesTargetTo)을 사용하세요."@ko ;
+        sh:select """
+            PREFIX gs: <https://example.org/ontology/golden-set#>
+            SELECT $this ?next
+            WHERE {
+                $this gs:nextTurn ?next ;
+                      gs:targetEntity ?e1 .
+                ?next gs:targetEntity ?e2 .
+                FILTER(?e1 != ?e2)
             }
         """ ;
     ] .
 
 # ==============================================================================
-# 3. CandidateIntent & ConfidenceSnapshot 품질 게이트
+# 4. CandidateIntent 품질 게이트 — 사람 검토자(reviewedBy) 없는 무단 승인 차단
 # ==============================================================================
-
-gs:ConfidenceSnapshotShape a sh:NodeShape ;
-    sh:targetClass gs:ConfidenceSnapshot ;
-    sh:property [
-        sh:path gs:meanConfidence ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:minCount 1 ;
-        sh:message "meanConfidence는 0.0과 1.0 사이여야 합니다."@ko ;
-    ] ;
-    sh:property [
-        sh:path gs:lowConfRatio ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:minCount 1 ;
-        sh:message "lowConfRatio는 0.0과 1.0 사이여야 합니다."@ko ;
-    ] .
 
 gs:CandidateIntentShape a sh:NodeShape ;
     sh:targetClass gs:CandidateIntent ;
@@ -178,15 +152,7 @@ gs:CandidateIntentShape a sh:NodeShape ;
         sh:in ( "pending"^^xsd:string "approved"^^xsd:string "rejected"^^xsd:string ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "CandidateIntent의 reviewStatus는 pending, approved, rejected 중 하나여야 합니다."@ko ;
     ] ;
-    sh:property [
-        sh:path gs:meanConfidence ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:minCount 1 ;
-    ] ;
-    # 규칙 D: CandidateIntent가 approved 상태라면 반드시 사람 검토자(reviewedBy)가 있어야 함
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "CandidateIntent를 approved로 승격하려면 반드시 검토자(gs:reviewedBy)를 기록해야 합니다."@ko ;

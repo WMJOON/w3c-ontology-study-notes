@@ -1,17 +1,12 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 동일한 고객 발화(gs:utterance)가 서로 다른 TestCase에 중복 등록되었는지 탐지
-# 주의: @ko 언어 태그와 xsd:string이 섞여 있으면 SPARQL은 두 값을 다르다고 본다.
-#       따라서 SHACL로 utterance를 xsd:string으로 강제한 뒤 이 쿼리를 실행해야 누락이 없다.
+# 동일한 고객 발화(gs:text)가 서로 다른 Utterance에 중복 등록되었는지 탐지
+# 주의: @ko 언어 태그와 xsd:string이 섞여 있으면 SPARQL은 두 값을 다르다고 보므로 SHACL xsd:string 강제가 선행되어야 함
 
-SELECT ?caseId1 ?caseId2 ?utterance
+SELECT ?u1 ?u2 ?text
 WHERE {
-    ?tc1 a gs:TestCase ;
-         gs:caseId ?caseId1 ;
-         gs:utterance ?utterance .
-    ?tc2 a gs:TestCase ;
-         gs:caseId ?caseId2 ;
-         gs:utterance ?utterance .
-    FILTER(STR(?tc1) < STR(?tc2))
+    ?u1 a gs:Utterance ; gs:text ?text .
+    ?u2 a gs:Utterance ; gs:text ?text .
+    FILTER(STR(?u1) < STR(?u2))
 }
-ORDER BY ?caseId1 ?caseId2
+ORDER BY ?u1 ?u2

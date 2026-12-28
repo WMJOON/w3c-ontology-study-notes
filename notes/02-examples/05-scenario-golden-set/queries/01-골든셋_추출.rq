@@ -1,53 +1,40 @@
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX gs:   <https://example.org/ontology/golden-set#>
+PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 정본 TTL에서 평가용 골든셋(JSON/CSV)을 추출하는 쿼리
-# - 정답 3종은 ScenarioBranch 기본값을 상속하되, TestCase에 값이 있으면 COALESCE로 덮어쓴다.
-# - 난이도(difficulty)는 RiskZone(Green/Yellow/Red)에서 자동 계산한다.
+# 정본 TTL에서 표준 10개 열(golden-dataset 형식)으로 세션 골든셋을 추출하는 쿼리
+# 열: test_id, category, difficulty, conversation_history, user_message,
+#     mock_context, expected_action, must_include, must_not_include, ideal_response
 
-SELECT ?caseId ?scenarioCode ?branchCode ?apiMode ?riskZone ?difficulty ?handoff ?utterance
-       ?idealResponse ?mustInclude ?mustNotInclude ?isOverridden
-       (GROUP_CONCAT(DISTINCT ?ep; separator=" -> ") AS ?lookups)
-       (GROUP_CONCAT(DISTINCT ?jk; separator=", ") AS ?responseFields)
+SELECT ?testId ?category ?difficulty ?conversationHistory ?userMessage
+       ?mockContext ?expectedAction ?mustInclude ?mustNotInclude ?idealResponse ?zoneName
 WHERE {
-    ?tc a gs:TestCase ;
-        gs:caseId ?caseId ;
-        gs:utterance ?utterance ;
-        gs:targetBranch ?br .
+    ?turn a gs:TestTurn ;
+          gs:testId ?testId ;
+          gs:usesUtterance ?utt ;
+          gs:targetBranch ?br ;
+          gs:conversationHistory ?conversationHistory ;
+          gs:mockContext ?mockContext .
 
-    ?br gs:belongsToScenario ?sc ;
-        gs:branchCode ?branchCode ;
-        gs:apiMode ?apiMode ;
-        gs:hasRiskZone ?zone ;
-        gs:handoffToHuman ?handoff ;
-        gs:idealResponse ?brIdeal ;
+    ?utt gs:text ?userMessage ;
+         gs:hasIntent ?intent .
+    ?intent gs:category ?category .
+
+    ?br gs:hasZone ?zone ;
+        gs:expectedAction ?brAction ;
         gs:mustInclude ?brInc ;
-        gs:mustNotInclude ?brNotInc .
+        gs:mustNotInclude ?brNotInc ;
+        gs:idealResponse ?brIdeal .
 
-    ?sc gs:scenarioCode ?scenarioCode .
     ?zone gs:difficulty ?difficulty .
-    BIND(STRAFTER(STR(?zone), "#") AS ?riskZone)
+    BIND(STRAFTER(STR(?zone), "#") AS ?zoneName)
 
-    OPTIONAL { ?tc gs:idealResponse ?tcIdeal . }
-    OPTIONAL { ?tc gs:mustInclude ?tcInc . }
-    OPTIONAL { ?tc gs:mustNotInclude ?tcNotInc . }
+    OPTIONAL { ?turn gs:expectedAction ?tAction . }
+    OPTIONAL { ?turn gs:mustInclude ?tInc . }
+    OPTIONAL { ?turn gs:mustNotInclude ?tNotInc . }
+    OPTIONAL { ?turn gs:idealResponse ?tIdeal . }
 
-    BIND(COALESCE(?tcIdeal, ?brIdeal) AS ?idealResponse)
-    BIND(COALESCE(?tcInc, ?brInc) AS ?mustInclude)
-    BIND(COALESCE(?tcNotInc, ?brNotInc) AS ?mustNotInclude)
-    BIND(BOUND(?tcIdeal) || BOUND(?tcInc) || BOUND(?tcNotInc) AS ?isOverridden)
-
-    OPTIONAL {
-        ?br gs:callsLookup ?lk .
-        ?lk gs:endpointPath ?endpoint .
-    }
-    OPTIONAL {
-        ?br gs:usesField ?fld .
-        ?fld gs:jsonKey ?jsonKey .
-    }
-    BIND(COALESCE(?endpoint, "") AS ?ep)
-    BIND(COALESCE(?jsonKey, "") AS ?jk)
+    BIND(COALESCE(?tAction, ?brAction) AS ?expectedAction)
+    BIND(COALESCE(?tInc, ?brInc) AS ?mustInclude)
+    BIND(COALESCE(?tNotInc, ?brNotInc) AS ?mustNotInclude)
+    BIND(COALESCE(?tIdeal, ?brIdeal) AS ?idealResponse)
 }
-GROUP BY ?caseId ?scenarioCode ?branchCode ?apiMode ?riskZone ?difficulty ?handoff
-         ?utterance ?idealResponse ?mustInclude ?mustNotInclude ?isOverridden
-ORDER BY ?caseId
+ORDER BY ?testId
