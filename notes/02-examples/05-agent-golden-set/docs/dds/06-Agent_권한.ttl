@@ -285,7 +285,7 @@ ex:PERM-OWN-ORDERS a gs:Permission ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-06/p44> a dds:Component ;
-    dds:hasContent "취소 요청은 필요한 도구(`gs:goalTool`)를 Support Agent가 부를 수 없으므로, 주문 번호나 본인 확인, 동의를 묻지 않고 바로 Escalation한다. 처리하지 못할 일을 위해 값을 모으지 않는다."@ko ;
+    dds:hasContent "취소 요청은 필요한 도구(`gs:goalTool`)를 Support Agent가 부를 수 없으므로, 주문 번호나 본인 확인, 동의를 묻지 않고 바로 Escalation한다. 처리하지 못할 일을 위해 값을 모으지 않는다. 권한이 없을 때 **거부하고 종료**(`Respond`/`Refuse`)할지 **상위 주체로 이관**(`Escalation`: `SoftwareAgent` 또는 `Person`)할지, 그리고 이관 전에 **상대에게 확인을 받을지 즉시 이관할지**(`gs:TransferMode`)는 정책이 분기로 정한다. Multi-turn 세션에서는 이관·거부 사실을 상대에게 고지하되 내부 민감 사유는 드러내지 않는다."@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
 

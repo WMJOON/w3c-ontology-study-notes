@@ -8,7 +8,7 @@
   },
   {
     "source": "docs/01-시나리오_분기와_정답_구조.md",
-    "sha256": "4a6d8d692f82ee8735bbab0353c335e5a2393d8acaef9cde23fff19f975f9f0e",
+    "sha256": "5c150a79f5367b6603669cea42d2fa7d82a5b665faeb3a3fa5eaca0a1415a4e2",
     "doc_id": "ex05-01",
     "ttl": "01-시나리오_분기와_정답_구조.ttl",
     "shacl": "PASS"
@@ -43,7 +43,7 @@
   },
   {
     "source": "docs/06-Agent_권한.md",
-    "sha256": "ea2eb73439666ac2be1a33efb6feaa36ee23bd4b959096799450bffadbe2336c",
+    "sha256": "5e92c7b1de598d24f044613757f62ad8e86cffaee0453ff38fd6b1cd718dc76d",
     "doc_id": "ex05-06",
     "ttl": "06-Agent_권한.ttl",
     "shacl": "PASS"

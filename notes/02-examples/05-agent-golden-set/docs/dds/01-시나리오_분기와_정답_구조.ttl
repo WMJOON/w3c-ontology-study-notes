@@ -15,6 +15,23 @@ doc:ex05-01 a dds:Document ;
         <https://example.org/data/component/ex05-01/s7> ;
     dds:usesDesignSystem design:PlanningSystem .
 
+<https://example.org/data/component/ex05-01/l17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/l17-i1>,
+        <https://example.org/data/component/ex05-01/l17-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ex05-01/l17-i1> a dds:Component ;
+    dds:hasContent "**즉시 이관 vs 확인 후 이관 (`gs:TransferMode`):** 권한 불가·3회 실패·롤백처럼 바로 제어권을 넘기는 **즉시 이관(`ImmediateTransfer`)** 과, 부분 정보 안내 뒤 *\"담당 부서에 확인을 요청해 드릴까요?\"*처럼 상대 의사를 먼저 묻는 **확인 후 이관(`ConfirmBeforeTransfer`)** 은 별도 분기로 구분한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ex05-01/l17-i2> a dds:Component ;
+    dds:hasContent "**Multi-turn 고지 의무 (`gs:requiresTransferNotice`):** `SessionHistory`가 있는 대면 세션에서는 이관·거부 사실을 상대에게 고지(`mustInclude`)하되, 타인 주문 존재 여부 같은 민감한 내부 거부 사유는 노출하지 않는다(`mustNotInclude`)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
 <https://example.org/data/component/ex05-01/l5> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ex05-01/l5-i1>,
         <https://example.org/data/component/ex05-01/l5-i2> ;
@@ -48,13 +65,13 @@ doc:ex05-01 a dds:Document ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-01/p15> a dds:Component ;
-    dds:hasContent "도구의 선후 관계는 도구에, 누가 부를 수 있는지는 Agent나 Group의 권한(`gs:Permission`)에 **한 번만 선언**한다. `LookupShipment`는 `gs:precededByTool ex:LookupOrder`와 `gs:requiresField ex:Field_TrackingNumber`로 \"주문 조회 없이 운송장으로 바로 조회하는 오류\"를 막는다."@ko ;
+    dds:hasContent "도구(`gs:Tool`)는 주체가 아니므로 **사용(`ToolUse`)** 하고, 행위 주체(`prov:Agent` = `Person` ∪ `SoftwareAgent`)와는 제어권 복귀 여부에 따라 **`AgentCall`** 과 **`Transfer`** 로 나눈다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ex05-01/p16> a dds:Component ;
+<https://example.org/data/component/ex05-01/p18> a dds:Component ;
     dds:hasContent "어떤 값이 비었을 때 도구를 부르고 어떤 값은 사용자에게 묻는지는 [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md), 도구를 불러도 되는지는 [06. Agent Authorization](06-Agent_권한.md)에서 다룬다."@ko ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-01/p2> a dds:Component ;
@@ -90,14 +107,16 @@ doc:ex05-01 a dds:Document ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ex05-01/s14> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ex05-01/p15>,
-        <https://example.org/data/component/ex05-01/p16>,
-        <https://example.org/data/component/ex05-01/s14-h> ;
+    dds:hasChild <https://example.org/data/component/ex05-01/l17>,
+        <https://example.org/data/component/ex05-01/p15>,
+        <https://example.org/data/component/ex05-01/p18>,
+        <https://example.org/data/component/ex05-01/s14-h>,
+        <https://example.org/data/component/ex05-01/t16> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ex05-01/s14-h> a dds:Component ;
-    dds:hasContent "4. 도구(`Tool`)와 호출 조건"@ko ;
+    dds:hasContent "4. 실행 유형(`ExecutionKind`): `ToolUse` · `AgentCall` · `Transfer` · `Respond`"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -244,6 +263,155 @@ doc:ex05-01 a dds:Document ;
 
 <https://example.org/data/component/ex05-01/t12-r4-c4> a dds:Component ;
     dds:hasContent "`BR-CANCEL-RED` (`AGENT-001` 취소 권한 금지 → `escalate`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r1>,
+        <https://example.org/data/component/ex05-01/t16-r2>,
+        <https://example.org/data/component/ex05-01/t16-r3>,
+        <https://example.org/data/component/ex05-01/t16-r4>,
+        <https://example.org/data/component/ex05-01/t16-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ex05-01/t16-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r1-c1>,
+        <https://example.org/data/component/ex05-01/t16-r1-c2>,
+        <https://example.org/data/component/ex05-01/t16-r1-c3>,
+        <https://example.org/data/component/ex05-01/t16-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-01/t16-r1-c1> a dds:Component ;
+    dds:hasContent "실행 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r1-c2> a dds:Component ;
+    dds:hasContent "제어권"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r1-c3> a dds:Component ;
+    dds:hasContent "대상"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r1-c4> a dds:Component ;
+    dds:hasContent "설명"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r2-c1>,
+        <https://example.org/data/component/ex05-01/t16-r2-c2>,
+        <https://example.org/data/component/ex05-01/t16-r2-c3>,
+        <https://example.org/data/component/ex05-01/t16-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-01/t16-r2-c1> a dds:Component ;
+    dds:hasContent "**`ToolUse`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r2-c2> a dds:Component ;
+    dds:hasContent "복귀"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r2-c3> a dds:Component ;
+    dds:hasContent "`gs:Tool`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r2-c4> a dds:Component ;
+    dds:hasContent "시스템 도구 사용 (`Read` · `Write` · `Rollback`). `LookupShipment`는 `precededByTool`·`requiresField`로 선행 조회를 강제"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r3-c1>,
+        <https://example.org/data/component/ex05-01/t16-r3-c2>,
+        <https://example.org/data/component/ex05-01/t16-r3-c3>,
+        <https://example.org/data/component/ex05-01/t16-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-01/t16-r3-c1> a dds:Component ;
+    dds:hasContent "**`AgentCall`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r3-c2> a dds:Component ;
+    dds:hasContent "복귀"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r3-c3> a dds:Component ;
+    dds:hasContent "`prov:Agent`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r3-c4> a dds:Component ;
+    dds:hasContent "Advisor 자문, Sub-Agent 일시 위임, 또는 사용자 질문·동의·건별 승인 요청(`AskUser` · `Elicit`/`Confirm`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r4-c1>,
+        <https://example.org/data/component/ex05-01/t16-r4-c2>,
+        <https://example.org/data/component/ex05-01/t16-r4-c3>,
+        <https://example.org/data/component/ex05-01/t16-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-01/t16-r4-c1> a dds:Component ;
+    dds:hasContent "**`Transfer`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r4-c2> a dds:Component ;
+    dds:hasContent "완전 이관 (종료)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r4-c3> a dds:Component ;
+    dds:hasContent "`prov:Agent`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r4-c4> a dds:Component ;
+    dds:hasContent "위계 방향에 따라 **하향(`Delegation`)** · **수평(`PeerTransfer`)** · **상향(`Escalation`, 상위 `SoftwareAgent` 또는 `Person`)** 으로 구분"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ex05-01/t16-r5-c1>,
+        <https://example.org/data/component/ex05-01/t16-r5-c2>,
+        <https://example.org/data/component/ex05-01/t16-r5-c3>,
+        <https://example.org/data/component/ex05-01/t16-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ex05-01/t16-r5-c1> a dds:Component ;
+    dds:hasContent "**`Respond`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r5-c2> a dds:Component ;
+    dds:hasContent "턴 종료"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r5-c3> a dds:Component ;
+    dds:hasContent "`prov:Agent`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ex05-01/t16-r5-c4> a dds:Component ;
+    dds:hasContent "확보된 근거로 답변하거나, 권한·동의 부족으로 실행하지 않고 종료(`Refuse`)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
