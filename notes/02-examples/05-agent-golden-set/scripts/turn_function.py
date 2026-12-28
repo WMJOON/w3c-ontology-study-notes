@@ -530,7 +530,7 @@ def agent_permissions_summary(g: Graph, agent: URIRef) -> list[dict]:
 
 
 def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
-    """SessionHistory (session_history). 앞 턴의 발화와 이상 답변으로 만든다.
+    """SessionHistory (session_history). 앞 턴의 발화와 이상 답변을 {agent_id, message} 목록으로 만든다.
 
     멀티턴 대화의 기준이 되는 선택적 컨텍스트 요소다. 비어 있으면 단일 턴 실행이다.
     대상이 바뀌어 새 세션 DAG로 넘어가도 대화는 이어지므로 이력은 유지한다. 비우는 것은 state뿐이다.
@@ -545,17 +545,23 @@ def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
             prev = next((t for t in g.subjects(GS.inSession, before) if (t, GS.nextTurn, None) not in g), None) if before else None
         if prev is None:
             break
+        session = g.value(prev, GS.inSession)
+        user_id = str(g.value(g.value(session, GS.requestedBy), GS.userId))
+        via = via_of(g, prev)
+        is_elicitation = any(g.value(item, GS.contextOrigin) == GS.FromElicitation for item in g.objects(prev, GS.addsContext))
+        speaker_id = user_id if (via is None or is_elicitation) else str(g.value(via, GS.softwareAgentId))
+        responder_id = software_agent_id(g, policy_of(g, prev))
         answer = g.value(prev, GS.idealResponse) or g.value(g.value(prev, GS.targetBranch), GS.idealResponse)
         messages[:0] = [
-            {"role": "user", "content": str(g.value(g.value(prev, GS.usesUtterance), GS.text))},
-            {"role": "assistant", "content": str(answer)},
+            {"agent_id": speaker_id, "message": str(g.value(g.value(prev, GS.usesUtterance), GS.text))},
+            {"agent_id": responder_id, "message": str(answer)},
         ]
         turn = prev
     return messages
 
 
 def history_text(messages: list[dict[str, str]]) -> str:
-    return " | ".join(f"{'U' if m['role'] == 'user' else 'A'}: {m['content']}" for m in messages) or "없음"
+    return " | ".join(f"{m['agent_id']}: {m['message']}" for m in messages) or "없음"
 
 
 def state(g: Graph, context: Context) -> dict[str, str | None]:
