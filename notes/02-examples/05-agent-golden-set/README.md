@@ -1,6 +1,6 @@
-# 5. Multi-turn Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중
+# 5. Agent System 골든셋 온톨로지 예제 (`05-agent-golden-set/`) — 작업 중
 
-> **상태:** 작업 중(WIP) · **적용 범위:** Multi-turn Agent System · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
+> **상태:** 작업 중(WIP) · **적용 범위:** Single-turn · Multi-turn Agent System (`SessionHistory`가 멀티턴 기준) · **상위 목차:** [실습 예제 목록](../README.md) · **전체 목차:** [README](../../../README.md) · **관련 표준 어휘:** [SHACL](../../03-standard-vocabularies/06-SHACL-데이터_검증.md) · [SPARQL](../../03-standard-vocabularies/05-SPARQL-정보_조회.md) · [XSD](../../03-standard-vocabularies/04-XSD-값의_자료형.md) · [P-Plan](../../04-community-vocabularies/01-P-Plan-워크플로우와_계획_표현.md)
 
 > **핵심 원칙:** **Agent는 자의적으로 판단하지 않는다.** 모든 판단·상태 갱신·도구 호출·답변에는 반드시 **근거(Evidence)** 가 있어야 하며, 그 근거의 출처가 온톨로지에 선언된 허용 출처(`gs:allowedOrigin`, `gs:filledByTool`)에 적합한지 검증해야 한다.
 
@@ -10,7 +10,7 @@ Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정
 
 ## 1. 6개 평가 축: 답변만이 아니라 판단·실행·근거를 평가한다
 
-배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **멀티턴 대화 속에서 도구를 호출하고 상태를 유지하는 Multi-turn Agent System**이다. 단발성 질의응답(Single-turn QA)과 달리 턴을 넘나드는 컨텍스트 전달·의도 상속·본인 확인·동의·건별 승인·중복 실행 방지가 핵심 평가 대상이다. 답변이 그럴듯해도 본인 확인 없이 도구를 불렀거나, 사용자가 말로 적은 ID(`FromUtterance`)를 검증된 본인 확인(`FromVerification`)처럼 믿었거나, 도구 조회 없이 배송 상태를 자의적으로 채웠다면 틀린 실행이다.
+배송 조회(`WF-01`)와 셀프 취소(`WF-03`)는 적용 사례일 뿐이고, 다루는 대상은 **도구를 호출하고 상태를 유지하는 Agent System**이다. 컨텍스트의 **`SessionHistory`(`session_history`)는 선택 요소이자 멀티턴의 기준**으로, 비어 있으면 단일 턴(Single-turn), 존재하면 멀티턴(Multi-turn)으로 동작한다. 또한 **Session에 `Utterance`를 주입하는 Agent(`User` 또는 `Personal Agent`)는 자신의 권한(`gs:Permission` / `gs:Group`)을 함께 보유한 상태로 세션에 참여**하며, 권한이 없으면 도구를 호출할 수 없다(`V38`).
 
 | 평가 축 | 확인하는 것 | 정답·규칙의 위치 |
 |---|---|---|
@@ -26,7 +26,7 @@ Agent System 골든셋을 엑셀이나 평면 JSON으로 직접 관리하면 정
 ## 2. 핵심 아키텍처 한눈에 보기
 
 ```text
-f(질문, 컨텍스트[state + conversation_history], 정책) → (기대 답변, 기대 행동, 갱신된 컨텍스트)
+f(질문, 컨텍스트[state, SessionHistory?], 정책) → (기대 답변, 기대 행동, 갱신된 컨텍스트)
 ```
 
 ```mermaid
@@ -41,7 +41,7 @@ flowchart LR
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>근거 출처 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(슬롯 · 권한 · Write 안전장치)"]:::d
     POL -- "근거 없으면 묻기 · 조회 · 승인<br>다 차면 답변" --> BR
-    BR -. "SHACL + SPARQL<br>음성 테스트 37종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
+    BR -. "SHACL + SPARQL<br>음성 테스트 38종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
     WF -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
@@ -60,7 +60,7 @@ flowchart LR
 4. [07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백
 
 ### Part 3. 품질 게이트와 커버리지 — 정본 검증
-5. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`), 위반 37종(`V1~V37`) 전체 목록
+5. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`), 위반 38종(`V1~V38`) 전체 목록
 6. [04. 테스트 모듈화와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 65개 분기 전이 그래프와 최소 실행 세션 집합
 
 ### Part 4. 평가와 운영 폐루프 — 실행 채점과 진화
@@ -77,7 +77,7 @@ flowchart LR
 ├── shapes/golden-shapes.ttl            # SHACL 품질 게이트 (Core + SPARQL 제약)
 ├── data/
 │   ├── workflows.ttl                   # 정상 골든셋 정본 (49세션 · 105턴 · WF-01~WF-03)
-│   ├── violations.ttl                  # 음성 테스트용 의도적 위반 37종 (V1~V37)
+│   ├── violations.ttl                  # 음성 테스트용 의도적 위반 38종 (V1~V38)
 │   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 9건)
 ├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
 ├── scripts/
@@ -92,7 +92,7 @@ flowchart LR
 ## 5. 실행 방법 및 검증 결과 요약
 
 ```bash
-# 1) SHACL 검증 + 정답 계산값 비교 + 위반 37종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
+# 1) SHACL 검증 + 정답 계산값 비교 + 위반 38종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
 python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir /tmp/golden-out
 
 # 2) 실제 Agent 실행 기록 6축 채점 (자체 검증: 골든셋 105턴 100% 통과 + 샘플 오류 9종 탐지)
@@ -102,7 +102,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 | 검증 항목 | 결과 | 비고 |
 |---|---|---|
 | **정상 정본 (`workflows.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(105턴) · 분기 공백 0건 |
-| **음성 테스트 (`violations.ttl`)** | `37/37종` 탐지 | `V1~V37` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
+| **음성 테스트 (`violations.ttl`)** | `38/38종` 탐지 | `V1~V38` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
 | **전이 · 유형 커버리지** | 전이 `65/65` · 유형 `29/29` | 최소 실행 세션 집합: 전체 49개 중 46개 (중복 후보 3개) |
 | **운영 드리프트 (`W48 → W49`)** | `WF-01 DRIFT_ALERT` | 평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착 |
 | **실행 기록 6축 채점기** | 정본 `105/105 (100%)` | `sample_agent_runs.json` 정상 2건 통과 + 오류 9종(치명 6건) 탐지 |

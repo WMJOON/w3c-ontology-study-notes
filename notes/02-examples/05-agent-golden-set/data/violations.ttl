@@ -378,6 +378,27 @@ ex:TURN-BAD-UNGROUNDED-ORDER a gs:TestTurn ;
         [ gs:onSlot ex:Slot_OrderId ; gs:slotStatus gs:Filled ; gs:slotValue "ORD-8888"^^xsd:string ; gs:contextOrigin gs:FromContext ] ,
         [ gs:onSlot ex:Slot_TrackingNumber ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
 
+# [V38] Session에 발화를 주입하는 Agent가 권한(Permission/Group)이 없는데 도구를 호출하고 답변한 위반
+ex:AGENT-NO-PERM a prov:SoftwareAgent ;
+    gs:softwareAgentId "AGENT-199"^^xsd:string ;
+    prov:qualifiedDelegation [ a prov:Delegation ; prov:agent ex:USER-001 ; gs:delegationChoice gs:PreApproved ; gs:delegationStatus gs:Active ] .
+
+ex:SES-BAD-NO-PERM a gs:TestSession ;
+    gs:requestedBy ex:USER-001 ;
+    gs:requestedVia ex:AGENT-NO-PERM ;
+    gs:initialContext
+        [ gs:onSlot ex:Slot_UserId ; gs:slotStatus gs:Filled ; gs:slotValue "USER-001"^^xsd:string ; gs:contextOrigin gs:FromDelegation ] ;
+    gs:sessionCode "SES-BAD-NO-PERM"^^xsd:string ;
+    gs:sessionCaseType "BAD"^^xsd:string .
+
+ex:TURN-BAD-NO-PERM-AGENT a gs:TestTurn ;
+    gs:inSession ex:SES-BAD-NO-PERM ;
+    gs:testId "BAD-23/T1"^^xsd:string ;
+    gs:turnOrder 1 ;
+    gs:usesUtterance ex:UTT-07 ;
+    gs:targetBranch ex:BR-DELIV-NO-ORDER ;
+    gs:addsContext [ gs:onSlot ex:Slot_OrderCandidates ; gs:slotStatus gs:ConfirmedAbsent ; gs:contextOrigin gs:FromTool ] .
+
 # Workflow -hasExecutionBranch-> ExecutionBranch (MSO wf:hasBranch 정렬)
 ex:WF-CANCEL gs:hasExecutionBranch ex:BR-BAD-RED , ex:BR-BAD-UNAUTHORIZED .
 ex:WF-DELIVERY gs:hasExecutionBranch ex:BR-BAD-MISSING , ex:BR-BAD-OVERLAP .

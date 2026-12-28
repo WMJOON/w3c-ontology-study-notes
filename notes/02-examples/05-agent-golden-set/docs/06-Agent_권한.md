@@ -67,7 +67,7 @@ Agent 하나의 판정은 자기에게 직접 붙은 권한과 Group에서 받�
 | Personal Agent (대신 요청한 `SoftwareAgent`) | 없음 | `AGENT-101` | 연결할 때 인증된 `gs:requestedVia` |
 | User (요청의 주인인 `Person`) | `USER-001` | `USER-001` | 본인 확인, 또는 검증된 위임 정보 |
 
-**User, Support Agent, Personal Agent는 종류가 아니라 이 세션에서 맡은 역할이다.** 그래서 클래스로 만들지 않고 세션과 정책의 관계로 나타낸다. 같은 `SoftwareAgent`가 어떤 세션에서는 도구를 부르고 다른 세션에서는 대신 요청할 수도 있다.
+**User, Support Agent, Personal Agent는 종류가 아니라 이 세션에서 맡은 역할이다.** 그래서 클래스로 만들지 않고 세션과 정책의 관계로 나타낸다. 같은 `SoftwareAgent`가 어떤 세션에서는 도구를 부르고 다른 세션에서는 대신 요청할 수도 있다. 특히 **Session에 `Utterance`를 주입하는 Agent(`User` 또는 `Personal Agent`)는 자신의 권한(`gs:Permission` / `gs:Group`)을 함께 보유한 상태로 세션에 참여**해야 하며, 위임이 있더라도 권한이 선언되지 않은 Agent는 도구를 호출할 수 없다(`V38`).
 
 셋을 차례로 확인하고 하나라도 막히면 부르지 않는다. 그래서 권한은 **관여한 Agent들이 가진 권한의 교집합**이 된다.
 

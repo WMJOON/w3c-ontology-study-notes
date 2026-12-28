@@ -1,9 +1,9 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
 # 정본 TTL에서 표준 10개 열(golden-dataset 형식)으로 세션 골든셋을 추출하는 쿼리
-# 열: test_id, category, difficulty, conversation_history, user_message,
+# 열: test_id, category, difficulty, session_history, user_message,
 #     mock_context, expected_action, must_include, must_not_include, ideal_response
-# category(의도), mock_context, conversation_history는 앞 턴을 이어야 하므로 scripts/turn_function.py가 채운다.
+# category(의도), mock_context, session_history(SessionHistory)는 앞 턴을 이어야 하므로 scripts/turn_function.py가 채운다.
 
 SELECT ?testId ?difficulty ?userMessage
        ?expectedAction ?mustInclude ?mustNotInclude ?idealResponse ?zoneName

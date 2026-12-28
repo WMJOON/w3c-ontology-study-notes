@@ -110,7 +110,7 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
                 "context": {
                     "state": in_state,
                     "failures": failures(g, rec_ctx),
-                    "conversation_history": history(g, turn),
+                    "session_history": history(g, turn),
                 },
                 "requested_via": str(g.value(via, GS.softwareAgentId)) if via else None,
                 "delegation_choice": delegation_choice(g, via, g.value(session, GS.requestedBy)) if via else None,

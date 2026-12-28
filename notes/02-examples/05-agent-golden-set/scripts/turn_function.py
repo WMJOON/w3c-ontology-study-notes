@@ -1,8 +1,9 @@
 """
 f(질문, 컨텍스트, 정책) -> (기대 답변 분기, 기대 행동, 갱신된 컨텍스트)
 
-컨텍스트는 state(key:value)와 conversation_history 두 가지다. 판단은 state로 하고,
-conversation_history는 발화를 해석하는 데(의도 상속, "2번이요"가 가리키는 주문) 쓴다.
+컨텍스트는 state(key:value)와 SessionHistory(session_history, 선택) 두 가지다.
+판단은 state로 하고, SessionHistory는 멀티턴 대화에서 발화를 해석하는 데(의도 상속, "2번이요"가 가리키는 주문) 쓴다.
+SessionHistory가 없거나 비어 있으면 단일 턴(Single-turn) 실행이다.
 정책에는 필요한 슬롯이 있고, 권한은 Agent(Person · SoftwareAgent)나 Group에 붙어 있다.
 
 도구 하나를 부르려면 요청에 관여한 Agent가 모두 허용돼야 한다.
@@ -514,9 +515,24 @@ def available_context(g: Graph, turn: URIRef) -> Context:
     return {**received_context(g, turn), **lookups, **said}
 
 
-def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
-    """conversation_history. 앞 턴의 발화와 이상 답변으로 만든다.
+def agent_permissions_summary(g: Graph, agent: URIRef) -> list[dict]:
+    """Session에 참여하는 Agent가 직접 또는 Group을 통해 보유한 권한 목록."""
+    holders = [agent, *g.objects(agent, GS.memberOf)]
+    perms = sorted({p for h in holders for p in g.objects(h, GS.hasPermission)}, key=name)
+    return [
+        {
+            "permission": name(p),
+            "decision": name(g.value(p, GS.decision)),
+            "tools": sorted(name(t) for t in g.objects(p, GS.onTool)),
+        }
+        for p in perms
+    ]
 
+
+def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
+    """SessionHistory (session_history). 앞 턴의 발화와 이상 답변으로 만든다.
+
+    멀티턴 대화의 기준이 되는 선택적 컨텍스트 요소다. 비어 있으면 단일 턴 실행이다.
     대상이 바뀌어 새 세션 DAG로 넘어가도 대화는 이어지므로 이력은 유지한다. 비우는 것은 state뿐이다.
     """
     messages: list[dict[str, str]] = []
