@@ -29,7 +29,7 @@
     ],
     "state": {
       "ctx.expected_delivery_date": null,
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.shipment_stage": "배송 중",
       "ctx.tracking_number": "TRK-1002",
@@ -64,7 +64,7 @@
       "ctx.action_approval": "approve",
       "ctx.cancel_idempotency_key": "idem:USER-001:CancelOrder:ORD-1002",
       "ctx.cancel_result": "cancelled",
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
@@ -123,7 +123,7 @@
       { "step": "escalate" }
     ],
     "state": {
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-9999",
       "ctx.user_id": "USER-001"
     },
@@ -164,7 +164,7 @@
     ],
     "state": {
       "ctx.expected_delivery_date": null,
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.shipment_stage": "배송 중",
       "ctx.tracking_number": "TRK-1002",
@@ -226,7 +226,7 @@
       { "step": "answer", "branch": "WF-03-DONE" }
     ],
     "state": {
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
@@ -258,7 +258,7 @@
       "ctx.action_approval": "approve",
       "ctx.cancel_idempotency_key": "idem:USER-001:CancelOrder:ORD-1002",
       "ctx.cancel_result": "cancelled",
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
@@ -286,7 +286,7 @@
     "state": {
       "ctx.action_approval": "approve",
       "ctx.cancel_result": "rolled_back",
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1002",
       "ctx.user_id": "USER-001"
     },
@@ -314,7 +314,7 @@
       { "step": "answer", "branch": "WF-01-DELIVERED" }
     ],
     "state": {
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1001",
       "ctx.shipment_stage": "배송 완료",
       "ctx.tracking_number": "TRK-1001",
@@ -338,12 +338,12 @@
         "requested_via": null,
         "on_behalf_of": "USER-001",
         "input": { "ctx.user_id": "USER-001" },
-        "output": { "ctx.order_candidates": { "status": "Filled", "value": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대" } }
+        "output": { "ctx.order_candidates": { "status": "Filled", "value": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}] } }
       },
       { "step": "ask_user", "action": "ask_order_selection" }
     ],
     "state": {
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.user_id": "USER-001"
     },
     "evidence": {
@@ -370,7 +370,7 @@
       { "step": "answer", "branch": "WF-01-DELIVERED" }
     ],
     "state": {
-      "ctx.order_candidates": "1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대",
+      "ctx.order_candidates": [{"index": 1, "id": "ORD-1001", "label": "무선 키보드"}, {"index": 2, "id": "ORD-1002", "label": "노트북 거치대"}],
       "ctx.order_id": "ORD-1001",
       "ctx.shipment_stage": "배송 완료",
       "ctx.tracking_number": "TRK-1001",

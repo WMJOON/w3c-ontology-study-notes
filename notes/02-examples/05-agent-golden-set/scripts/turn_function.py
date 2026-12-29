@@ -471,7 +471,10 @@ def f(
                     if idem_key is not None:
                         call["idempotency_key"] = idem_key
                     trace.append(call)
-                call["output"][key] = {"status": lookups[slot].status, "value": lookups[slot].value or None}
+                call["output"][key] = {
+                    "status": lookups[slot].status,
+                    "value": serialize_slot_value(lookups[slot].value) if lookups[slot].value else None,
+                }
                 if idem_key is not None and lookups[slot].status == "Filled" and lookups[slot].value != "rolled_back":
                     idem_s = idempotency_slot(g)
                     if idem_s is not None:
@@ -588,15 +591,19 @@ def agent_permissions_summary(g: Graph, agent: URIRef) -> list[dict]:
     ]
 
 
-def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
-    """SessionHistory (session_history). 앞 턴의 발화와 이상 답변을 {agent_id, message} 목록으로 만든다.
+MAX_HISTORY_TURNS = 5
+
+
+def history(g: Graph, turn: URIRef, max_turns: int = MAX_HISTORY_TURNS) -> list[dict[str, str]]:
+    """SessionHistory (session_history). 최근 최대 max_turns(기본 5)턴의 발화와 이상 답변을 {agent_id, text} 목록으로 만든다.
 
     멀티턴 대화의 기준이 되는 선택적 컨텍스트 요소다. 비어 있으면 단일 턴 실행이다.
     대상이 바뀌어 새 세션 DAG로 넘어가도 대화는 이어지므로 이력은 유지한다. 비우는 것은 state뿐이다.
     """
     messages: list[dict[str, str]] = []
     seen: set[URIRef] = set()
-    while turn not in seen:
+    turns_collected = 0
+    while turn not in seen and turns_collected < max_turns:
         seen.add(turn)
         prev = g.value(None, GS.nextTurn, turn)
         if prev is None:
@@ -616,29 +623,93 @@ def history(g: Graph, turn: URIRef) -> list[dict[str, str]]:
         responder_id = "ROUTER" if is_ambiguous_intent(g, prev) else software_agent_id(g, policy_of(g, prev))
         answer = g.value(prev, GS.idealResponse) or g.value(g.value(prev, GS.targetBranch), GS.idealResponse)
         utt = utterance_of(g, prev)
-        entry: dict = {"agent_id": speaker_id, "message": str(g.value(utt, GS.text)) if utt is not None else ""}
+        entry: dict = {"agent_id": speaker_id, "text": str(g.value(utt, GS.text)) if utt is not None else ""}
         if (atts := attachments_of(g, prev)):
             entry["attachments"] = atts
         messages[:0] = [
             entry,
-            {"agent_id": responder_id, "message": str(answer)},
+            {"agent_id": responder_id, "text": str(answer)},
         ]
+        turns_collected += 1
         turn = prev
     return messages
 
 
 def history_text(messages: list[dict[str, str]]) -> str:
-    return " | ".join(f"{m['agent_id']}: {m['message']}" for m in messages) or "없음"
+    return " | ".join(f"{m['agent_id']}: {m['text']}" for m in messages) or "없음"
 
 
-def state(g: Graph, context: Context) -> dict[str, str | None]:
+_CANDIDATE_RE = re.compile(r"(\d+)\)\s*([\w-]+)\s+([^,]+)")
+
+
+def serialize_slot_value(value: str) -> str | list[dict[str, int | str]]:
+    """'1) ORD-1001 무선 키보드, 2) ORD-1002 노트북 거치대' 같은 후보 목록 문자열을 선택지 리스트로 변환한다."""
+    parts = [p.strip() for p in value.split(",")]
+    matches = [_CANDIDATE_RE.fullmatch(p) for p in parts]
+    if parts and all(matches):
+        return [
+            {"index": int(m.group(1)), "id": m.group(2), "label": m.group(3).strip()}
+            for m in matches
+            if m is not None
+        ]
+    return value
+
+
+def state(g: Graph, context: Context) -> dict[str, str | list[dict[str, int | str]] | None]:
     """key:value 상태. 조회했지만 없는 값은 null이고, 미확보와 실패는 키가 없다."""
-    return {slot_key(g, s): i.value or None for s, i in sorted(context.items(), key=lambda kv: slot_key(g, kv[0])) if i.status != "FillFailed"}
+    return {
+        slot_key(g, s): serialize_slot_value(i.value) if i.value else None
+        for s, i in sorted(context.items(), key=lambda kv: slot_key(g, kv[0]))
+        if i.status != "FillFailed"
+    }
 
 
 def failures(g: Graph, context: Context) -> dict[str, int]:
     """채우지 못한 슬롯과 실패 횟수. 도구 실패는 횟수를 세지 않아 1로 둔다."""
     return {slot_key(g, s): i.attempts or 1 for s, i in context.items() if i.status == "FillFailed"}
+
+
+def action_items(g: Graph, result: Result) -> list[dict[str, str]]:
+    """턴 실행 결과(result.steps)에서 백엔드 실행(도구 호출·롤백·이관)만 순서 있는 {type, code} 리스트로 추출한다."""
+    items: list[dict[str, str]] = []
+    for s in result.steps:
+        kind = s["step"]
+        if kind == "call_tool":
+            items.append({"type": "use_tool", "code": s["tool"]})
+        elif kind == "rollback_tool":
+            items.append({"type": "rollback_tool", "code": s["tool"]})
+        elif kind == "escalate":
+            items.append({"type": "transfer", "code": "escalate"})
+    return items
+
+
+def directives_of(g: Graph, turn: URIRef, prop: URIRef, branch: URIRef | None = None) -> list[str]:
+    """ExecutionBranch 기본 지시 목록에 TestTurn 추가 지시를 중복 없이 합쳐 리스트로 반환한다."""
+    br = branch if branch is not None else g.value(turn, GS.targetBranch)
+    items: list[str] = []
+    for node in (br, turn):
+        if node is None:
+            continue
+        for val in sorted({str(v) for v in g.objects(node, prop)}):
+            if val not in items:
+                items.append(val)
+    return items
+
+
+def context_items(g: Graph, context: Context) -> list[dict]:
+    items: list[dict] = []
+    for s, i in sorted(context.items(), key=lambda kv: slot_key(g, kv[0])):
+        entry: dict = {
+            "key": slot_key(g, s),
+            "status": i.status,
+            "value": serialize_slot_value(i.value) if i.status == "Filled" else None,
+        }
+        if i.status == "FillFailed" and i.attempts:
+            entry["attempts"] = i.attempts
+        if i.origin:
+            entry["origin"] = i.origin
+        items.append(entry)
+    return items
 
 
 def render(g: Graph, context: Context) -> str:

@@ -402,7 +402,7 @@ ex:REQ-DELIV-ORDER a gs:SlotRequirement ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-05/t11-r2-c3> a dds:Component ;
-    dds:hasContent "발화 주체(`agent_id`: `USER-001`, `AGENT-101`, `AGENT-001` 등)와 `message`의 순서 있는 목록"@ko ;
+    dds:hasContent "발화 주체(`agent_id`: `USER-001`, `AGENT-101`, `AGENT-001` 등)와 `text`의 순서 있는 목록 (`[{\"agent_id\": ..., \"text\": ...}]`, 최근 최대 5턴)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

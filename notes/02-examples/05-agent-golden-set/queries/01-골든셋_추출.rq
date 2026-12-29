@@ -2,11 +2,12 @@ PREFIX gs: <https://example.org/ontology/golden-set#>
 
 # 정본 TTL에서 표준 10개 열(golden-dataset 형식)으로 세션 골든셋을 추출하는 쿼리
 # 열: test_id, category, difficulty, session_history, user_message,
-#     mock_context, expected_action, must_include, must_not_include, ideal_response
-# category(의도), mock_context, session_history(SessionHistory)는 앞 턴을 이어야 하므로 scripts/turn_function.py가 채운다.
+#     context, expected_action, must_include, must_not_include, ideal_response
+# category(의도), context, session_history(SessionHistory)는 앞 턴을 이어야 하므로 scripts/turn_function.py가 채운다.
 
-SELECT ?testId ?difficulty ?userMessage
-       ?expectedAction ?mustInclude ?mustNotInclude ?idealResponse ?zoneName
+SELECT ?testId ?difficulty ?userMessage ?expectedAction ?idealResponse ?zoneName
+       (GROUP_CONCAT(DISTINCT ?inc; SEPARATOR=" | ") AS ?mustInclude)
+       (GROUP_CONCAT(DISTINCT ?notInc; SEPARATOR=" | ") AS ?mustNotInclude)
 WHERE {
     ?turn a gs:TestTurn ;
           gs:testId ?testId ;
@@ -17,21 +18,18 @@ WHERE {
 
     ?br gs:hasZone ?zone ;
         gs:expectedAction ?brAction ;
-        gs:mustInclude ?brInc ;
-        gs:mustNotInclude ?brNotInc ;
         gs:idealResponse ?brIdeal .
 
     ?zone gs:difficulty ?difficulty .
     BIND(STRAFTER(STR(?zone), "#") AS ?zoneName)
 
     OPTIONAL { ?turn gs:expectedAction ?tAction . }
-    OPTIONAL { ?turn gs:mustInclude ?tInc . }
-    OPTIONAL { ?turn gs:mustNotInclude ?tNotInc . }
     OPTIONAL { ?turn gs:idealResponse ?tIdeal . }
+    { ?br gs:mustInclude ?inc . } UNION { ?turn gs:mustInclude ?inc . }
+    { ?br gs:mustNotInclude ?notInc . } UNION { ?turn gs:mustNotInclude ?notInc . }
 
     BIND(COALESCE(?tAction, ?brAction) AS ?expectedAction)
-    BIND(COALESCE(?tInc, ?brInc) AS ?mustInclude)
-    BIND(COALESCE(?tNotInc, ?brNotInc) AS ?mustNotInclude)
     BIND(COALESCE(?tIdeal, ?brIdeal) AS ?idealResponse)
 }
+GROUP BY ?testId ?difficulty ?userMessage ?expectedAction ?idealResponse ?zoneName
 ORDER BY ?testId

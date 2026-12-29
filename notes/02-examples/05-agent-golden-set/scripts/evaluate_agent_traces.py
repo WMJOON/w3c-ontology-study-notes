@@ -36,6 +36,7 @@ from turn_function import (
     GS,
     attachments_of,
     delegation_choice,
+    directives_of,
     failures,
     history,
     is_ambiguous_intent,
@@ -87,8 +88,8 @@ def load_golden_records() -> tuple[dict[str, dict], dict[str, dict]]:
         via = via_of(g, turn)
         pol = None if is_ambiguous_intent(g, turn) else policy_of(g, turn)
         ideal = str(g.value(turn, GS.idealResponse) or g.value(branch, GS.idealResponse))
-        must_inc = str(g.value(turn, GS.mustInclude) or g.value(branch, GS.mustInclude))
-        must_not = str(g.value(turn, GS.mustNotInclude) or g.value(branch, GS.mustNotInclude))
+        must_inc = directives_of(g, turn, GS.mustInclude, branch)
+        must_not = directives_of(g, turn, GS.mustNotInclude, branch)
 
         # 이번 턴에 새로 추가되거나 갱신된 슬롯의 기대 근거(Evidence)
         in_state = state(g, rec_ctx)

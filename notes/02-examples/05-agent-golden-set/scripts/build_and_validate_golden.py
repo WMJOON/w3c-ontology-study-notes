@@ -25,8 +25,8 @@ from pyshacl import validate
 from rdflib import Graph, Namespace
 
 from turn_function import (
-    GS, agent_permissions_summary, attachments_of, is_ambiguous_intent, software_agent_id, available_context, check_turns, failures, history, history_text, intent_of, name, policy_gaps, policy_of, policy_transitions, received_context, render,
-    run_turn,
+    GS, action_items, agent_permissions_summary, attachments_of, is_ambiguous_intent, software_agent_id, available_context, check_turns, context_items, directives_of, failures, history, history_text, intent_of, name, policy_gaps, policy_of, policy_transitions, received_context, render,
+    run_turn, split_added,
     delegation_choice, session_transitions, state, utterance_of, via_of,
 )
 
@@ -201,31 +201,61 @@ def main() -> int:
     for r in g_clean.query(q_extract):
         turn = turn_by_id[str(r.testId)]
         cat = "의도 명확화 (Ambiguous)" if is_ambiguous_intent(g_clean, turn) else str(g_clean.value(intent_of(g_clean, turn), GS.category))
+        rec = received_context(g_clean, turn)
+        said, _ = split_added(g_clean, turn)
+        res = run_turn(g_clean, turn)
         item = {
-            "test_id": str(r.testId),
+            "id": str(r.testId),
             "category": cat,
             "difficulty": str(r.difficulty),
-            "session_history": history_text(history(g_clean, turn)),
-            "user_message": str(r.userMessage),
-            "mock_context": render(g_clean, available_context(g_clean, turn)),
-            "expected_action": str(r.expectedAction),
-            "must_include": str(r.mustInclude),
-            "must_not_include": str(r.mustNotInclude),
-            "ideal_response": str(r.idealResponse),
+            "input": {
+                "text": str(r.userMessage),
+                "attached": attachments_of(g_clean, turn),
+            },
+            "session_history": history(g_clean, turn),
+            "context": context_items(g_clean, rec),
+            "expected_activity": {
+                "extracted_context": context_items(g_clean, said),
+                "action": action_items(g_clean, res),
+                "updated_context": context_items(g_clean, res.context),
+                "answer": str(r.idealResponse),
+            },
+            "guide": {
+                "must_include": directives_of(g_clean, turn, GS.mustInclude),
+                "must_not_include": directives_of(g_clean, turn, GS.mustNotInclude),
+            },
         }
         rows.append(item)
         zn = f"{r.zoneName}({r.difficulty})"
-        print(f"{item['test_id']:<10s} | {zn:<13s} | {item['expected_action']:<26s} | {item['user_message']}")
+        print(f"{item['id']:<10s} | {zn:<13s} | {str(r.expectedAction):<26s} | {item['input']['text']}")
 
     if args.out_dir:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         json_path = args.out_dir / "골든셋-세션.json"
         csv_path = args.out_dir / "골든셋-세션.csv"
         json_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        csv_rows = [
+            {
+                "id": row["id"],
+                "category": row["category"],
+                "difficulty": row["difficulty"],
+                "session_history": history_text(row["session_history"]),
+                "text": row["input"]["text"],
+                "attached": ", ".join(a["name"] for a in row["input"]["attached"]),
+                "context": render(g_clean, received_context(g_clean, turn_by_id[row["id"]])),
+                "extracted_context": render(g_clean, split_added(g_clean, turn_by_id[row["id"]])[0]),
+                "action": " -> ".join(f"{a['type']}:{a['code']}" for a in row["expected_activity"]["action"]),
+                "updated_context": render(g_clean, run_turn(g_clean, turn_by_id[row["id"]]).context),
+                "answer": row["expected_activity"]["answer"],
+                "must_include": " | ".join(row["guide"]["must_include"]),
+                "must_not_include": " | ".join(row["guide"]["must_not_include"]),
+            }
+            for row in rows
+        ]
         with csv_path.open("w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            writer = csv.DictWriter(f, fieldnames=list(csv_rows[0].keys()))
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows(csv_rows)
         trace_path = args.out_dir / "골든셋-실행궤적.json"
         traces = [
             {

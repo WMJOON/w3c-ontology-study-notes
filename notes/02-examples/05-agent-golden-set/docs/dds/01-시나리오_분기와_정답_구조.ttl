@@ -201,7 +201,7 @@ doc:ex05-01 a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-01/t12-r2-c3> a dds:Component ;
-    dds:hasContent "근거(`mock_context`)로 물은 것에 답하거나 상태 변경을 완료할 수 있다"@ko ;
+    dds:hasContent "근거(`context`)로 물은 것에 답하거나 상태 변경을 완료할 수 있다"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

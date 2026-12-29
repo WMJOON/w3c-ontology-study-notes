@@ -71,7 +71,79 @@ flowchart LR
 
 ---
 
-## 4. 폴더 구조
+## 4. 골든셋 JSON 산출물 예시
+
+정본 TTL(`workflows.ttl`)에서 추출한 산출물은 [`output/골든셋-세션.json`](output/골든셋-세션.json), [`output/골든셋-실행궤적.json`](output/골든셋-실행궤적.json), [`output/골든셋-세션.csv`](output/골든셋-세션.csv)에서 바로 확인할 수 있다.
+
+턴 단위 회귀 검증을 위해 **이전 컨텍스트(`context`) · 이번 턴 추출 컨텍스트(`extracted_context`) · 턴 종료 후 갱신 컨텍스트(`updated_context`)** 를 분리하고, `session_history`(최근 최대 5턴)와 백엔드 실행(`action`)·응답 텍스트(`answer`)·평가 기준(`guide`)을 계층적으로 표현한다.
+
+```json
+{
+  "id": "SES-01/T3",
+  "category": "배송 조회 및 현황",
+  "difficulty": "medium",
+  "input": {
+    "text": "2번이요",
+    "attached": []
+  },
+  "session_history": [
+    { "agent_id": "USER-001", "text": "제 택배 언제 와요?" },
+    { "agent_id": "AGENT-001", "text": "배송 현황을 확인하려면 먼저 본인 확인이 필요해요. 아래 양식에 정보를 입력해 주세요." },
+    { "agent_id": "USER-001", "text": "(본인 확인 양식 입력)" },
+    { "agent_id": "AGENT-001", "text": "최근 주문이 2건 확인돼요. 1) 무선 키보드(ORD-1001), 2) 노트북 거치대(ORD-1002) 중 어느 주문의 배송을 확인해 드릴까요?" }
+  ],
+  "context": [
+    {
+      "key": "ctx.order_candidates",
+      "status": "Filled",
+      "value": [
+        { "index": 1, "id": "ORD-1001", "label": "무선 키보드" },
+        { "index": 2, "id": "ORD-1002", "label": "노트북 거치대" }
+      ],
+      "origin": "FromTool"
+    },
+    { "key": "ctx.user_id", "status": "Filled", "value": "USER-001", "origin": "FromVerification" }
+  ],
+  "expected_activity": {
+    "extracted_context": [
+      { "key": "ctx.order_id", "status": "Filled", "value": "ORD-1002", "origin": "FromUtterance" }
+    ],
+    "action": [
+      { "type": "use_tool", "code": "LookupOrder" },
+      { "type": "use_tool", "code": "LookupShipment" }
+    ],
+    "updated_context": [
+      { "key": "ctx.expected_delivery_date", "status": "ConfirmedAbsent", "value": null, "origin": "FromTool" },
+      {
+        "key": "ctx.order_candidates",
+        "status": "Filled",
+        "value": [
+          { "index": 1, "id": "ORD-1001", "label": "무선 키보드" },
+          { "index": 2, "id": "ORD-1002", "label": "노트북 거치대" }
+        ],
+        "origin": "FromTool"
+      },
+      { "key": "ctx.order_id", "status": "Filled", "value": "ORD-1002", "origin": "FromUtterance" },
+      { "key": "ctx.shipment_stage", "status": "Filled", "value": "배송 중", "origin": "FromTool" },
+      { "key": "ctx.tracking_number", "status": "Filled", "value": "TRK-1002", "origin": "FromTool" },
+      { "key": "ctx.user_id", "status": "Filled", "value": "USER-001", "origin": "FromVerification" }
+    ],
+    "answer": "선택하신 주문은 지금 배송 중이고 운송장 번호는 TRK-1002예요. 도착 예정일은 확인되지 않아요. 담당 부서에 확인을 요청해 드릴까요?"
+  },
+  "guide": {
+    "must_include": [
+      "배송 중 상태와 운송장 번호를 안내하고, 도착 예정일이 확인되지 않는다고 말할 것"
+    ],
+    "must_not_include": [
+      "조회되지 않은 도착 날짜나 택배사 이름을 지어내지 말 것"
+    ]
+  }
+}
+```
+
+---
+
+## 5. 폴더 구조
 
 ```text
 05-agent-golden-set/
@@ -88,6 +160,10 @@ flowchart LR
 │   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
 │   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 41종 검증 및 JSON/CSV 추출
 │   └── evaluate_agent_traces.py        # 실제 Agent 실행 기록 6축 채점 평가기
+├── output/
+│   ├── 골든셋-세션.json                # 109턴 계층형 골든셋 JSON (입력 · 컨텍스트 · 기대 활동 · 가이드)
+│   ├── 골든셋-실행궤적.json            # 6축 채점용 상세 실행 궤적 JSON (권한 · 위임 · 도구 입출력)
+│   └── 골든셋-세션.csv                 # 스프레드시트 열람용 평탄화 CSV
 └── docs/
     ├── 01~08-*.md                      # 상세 해설 문서 8편
     └── dds/                            # DDS 구조화 TTL 9편(README + 01~08) 및 검증결과.json
@@ -95,11 +171,11 @@ flowchart LR
 
 ---
 
-## 5. 실행 방법 및 검증 결과 요약
+## 6. 실행 방법 및 검증 결과 요약
 
 ```bash
-# 1) SHACL 검증 + 정답 계산값 비교 + 위반 41종 음성 테스트 + 표준 10개 열 추출 + 전이/커버리지 분석
-python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir /tmp/golden-out
+# 1) SHACL 검증 + 정답 계산값 비교 + 위반 41종 음성 테스트 + 골든셋 JSON/CSV 추출 + 전이/커버리지 분석
+python3 notes/02-examples/05-agent-golden-set/scripts/build_and_validate_golden.py --out-dir notes/02-examples/05-agent-golden-set/output
 
 # 2) 실제 Agent 실행 기록 6축 채점 (자체 검증: 골든셋 109턴 100% 통과 + 샘플 오류 11종 탐지)
 python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py --self-test
