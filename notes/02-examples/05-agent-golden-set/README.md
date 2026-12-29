@@ -43,7 +43,7 @@ flowchart LR
     SES["TestSession / TestTurn<br>(T1 -> T2 -> T3 단방향<br>근거 출처 · 대상 전환)"]:::g --> BR
     I --> POL["Policy<br>(슬롯 · 권한 · Write 안전장치)"]:::d
     POL -- "근거 없으면 묻기 · 조회 · 승인<br>다 차면 답변" --> BR
-    BR -. "SHACL + SPARQL<br>음성 테스트 41종" .-> OUT["표준 10개 열 추출<br>& 6축 실행 기록 채점"]:::g
+    BR -. "SHACL + SPARQL<br>음성 테스트 41종" .-> OUT["계층형 골든셋 JSON 추출<br>& 6축 실행 기록 채점"]:::g
     WF -. "W48 -> W49<br>ConfidenceSnapshot" .-> CAND["CandidateIntent<br>(사람 승인 reviewedBy)"]:::w
 ```
 
@@ -67,7 +67,8 @@ flowchart LR
 
 ### Part 4. 평가와 운영 폐루프 — 실행 채점과 진화
 7. [08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처·모호 의도 자의 진행 차단, 샘플 오류 11종
-8. [03. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프
+8. [09. 실행 근거(Evidence) 보호 계층과 저장 ERD](docs/09-실행_근거_저장_스키마와_ERD.md) — Out-of-Band 인증 주입 · PII 분리 보호 계층 인프라 아키텍처, 근거 검증용 ERD, `SLOT_EVIDENCE` 원천 FK 불변 규칙, 감사 SQL
+9. [03. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프
 
 ---
 
@@ -155,7 +156,7 @@ flowchart LR
 │   ├── workflows.ttl                   # ABox 정본 (51세션 · 109턴 · WF-00~WF-03)
 │   ├── violations.ttl                  # 음성 테스트용 의도적 위반 41종 (V1~V41)
 │   └── sample_agent_runs.json          # 실행 기록 채점기 샘플 (정상 2건 + 오류 11건)
-├── queries/01~10-*.rq                  # 표준 10개 열 추출, 중복·드리프트·전이 그래프 SPARQL
+├── queries/01~10-*.rq                  # 골든셋 추출, 중복 · 드리프트 · 전이 그래프 SPARQL
 ├── scripts/
 │   ├── turn_function.py                # 결정적 턴 함수 f(질문, 컨텍스트, 정책) 및 전이·공백 계산
 │   ├── build_and_validate_golden.py    # SHACL·SPARQL·음성 테스트 41종 검증 및 JSON/CSV 추출
@@ -165,7 +166,7 @@ flowchart LR
 │   ├── 골든셋-실행궤적.json            # 6축 채점용 상세 실행 궤적 JSON (권한 · 위임 · 도구 입출력)
 │   └── 골든셋-세션.csv                 # 스프레드시트 열람용 평탄화 CSV
 └── docs/
-    ├── 01~08-*.md                      # 상세 해설 문서 8편
+    ├── 01~09-*.md                      # 상세 해설 문서 9편 (근거 저장 ERD 포함)
     └── dds/                            # DDS 구조화 TTL 9편(README + 01~08) 및 검증결과.json
 ```
 

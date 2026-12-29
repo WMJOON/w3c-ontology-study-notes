@@ -1,9 +1,7 @@
 PREFIX gs: <https://example.org/ontology/golden-set#>
 
-# 정본 TTL에서 표준 10개 열(golden-dataset 형식)으로 세션 골든셋을 추출하는 쿼리
-# 열: test_id, category, difficulty, session_history, user_message,
-#     context, expected_action, must_include, must_not_include, ideal_response
-# category(의도), context, session_history(SessionHistory)는 앞 턴을 이어야 하므로 scripts/turn_function.py가 채운다.
+# 정본 TTL에서 세션 골든셋 기본 항목을 추출하는 쿼리
+# 계층형 JSON 구조(input, session_history, context, expected_activity, guide)는 scripts/build_and_validate_golden.py가 조립한다.
 
 SELECT ?testId ?difficulty ?userMessage ?expectedAction ?idealResponse ?zoneName
        (GROUP_CONCAT(DISTINCT ?inc; SEPARATOR=" | ") AS ?mustInclude)
