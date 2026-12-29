@@ -55,20 +55,20 @@ flowchart LR
 
 ### Part 1. 핵심 모델 — 선언과 근거(Evidence)
 1. [01. 워크플로 · 실행 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 워크플로 → 실행 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙
-2. [05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산
+2. [02. 턴 함수와 slot filling](docs/02-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산
 
 ### Part 2. 권한과 안전장치 — Read에서 Write까지
-3. [06. Agent Authorization](docs/06-Agent_권한.md) — `Agent`(`prov:Person`·`prov:SoftwareAgent`)·`Group` 권한, 도구별 위임 선택·대화 중 변경·만료/철회
-4. [07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백
+3. [03. Agent Authorization](docs/03-Agent_권한.md) — `Agent`(`prov:Person`·`prov:SoftwareAgent`)·`Group` 권한, 도구별 위임 선택·대화 중 변경·만료/철회
+4. [04. 상태 변경 도구와 안전장치](docs/04-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백
 
 ### Part 3. 품질 게이트와 커버리지 — 정본 검증
-5. [02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 의도 모호성 명확화(`V41`), 위반 41종(`V1~V41`) 전체 목록
-6. [04. 테스트 모듈화와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 67개 분기 전이 그래프와 최소 실행 세션 집합
+5. [05. SHACL 품질 게이트와 음성 테스트](docs/05-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 의도 모호성 명확화(`V41`), 위반 41종(`V1~V41`) 전체 목록
+6. [06. 테스트 모듈화와 최소 커버리지 설계](docs/06-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 67개 분기 전이 그래프와 최소 실행 세션 집합
 
 ### Part 4. 평가와 운영 폐루프 — 실행 채점과 진화
-7. [08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처·모호 의도 자의 진행 차단, 샘플 오류 11종
-8. [09. 실행 근거(Evidence) 보호 계층과 저장 ERD](docs/09-실행_근거_저장_스키마와_ERD.md) — Out-of-Band 인증 주입 · PII 분리 보호 계층 인프라 아키텍처, 근거 검증용 ERD, `SLOT_EVIDENCE` 원천 FK 불변 규칙, 감사 SQL
-9. [03. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프
+7. [07. 실행 기록 채점과 평가기](docs/07-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처·모호 의도 자의 진행 차단, 샘플 오류 11종
+8. [08. 실행 근거(Evidence) 보호 계층과 저장 ERD](docs/08-실행_근거_저장_스키마와_ERD.md) — Out-of-Band 인증 주입 · PII 분리 보호 계층 인프라 아키텍처, 근거 검증용 ERD, `SLOT_EVIDENCE` 원천 FK 불변 규칙, 감사 SQL
+9. [09. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/09-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프
 
 ---
 
@@ -185,7 +185,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
 | 검증 항목 | 결과 | 비고 |
 |---|---|---|
 | **정상 정본 (`workflows.ttl`)** | `PASS` (위반 `0건`) | SHACL · SPARQL 중복/선행/세션 · 정답 계산(109턴) · 분기 공백 0건 |
-| **음성 테스트 (`violations.ttl`)** | `41/41종` 탐지 | `V1~V41` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조 |
+| **음성 테스트 (`violations.ttl`)** | `41/41종` 탐지 | `V1~V41` 전체 상세는 [05번 문서](docs/05-SHACL_품질게이트와_음성테스트.md) 참조 |
 | **전이 · 유형 커버리지** | 전이 `67/67` · 유형 `31/31` | 최소 실행 세션 집합: 전체 51개 중 47개 (중복 후보 4개) |
 | **운영 드리프트 (`W48 → W49`)** | `WF-01 DRIFT_ALERT` | 평균 conf `0.92 → 0.71`, `CAND-01`(pending 62건) 포착 |
 | **실행 기록 6축 채점기** | 정본 `109/109 (100%)` | `sample_agent_runs.json` 정상 2건 통과 + 오류 11종(치명 7건) 탐지 |

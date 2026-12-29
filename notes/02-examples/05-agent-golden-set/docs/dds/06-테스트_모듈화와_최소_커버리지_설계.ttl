@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ex05-04 a dds:Document ;
-    skos:prefLabel "04. 테스트 모듈화(`TestSession`/`TestTurn`)와 최소 커버리지 설계"@ko ;
+    skos:prefLabel "06. 테스트 모듈화(`TestSession`/`TestTurn`)와 최소 커버리지 설계"@ko ;
     dds:hasComponent <https://example.org/data/component/ex05-04/p1>,
         <https://example.org/data/component/ex05-04/p2>,
         <https://example.org/data/component/ex05-04/s17>,
@@ -86,7 +86,7 @@ doc:ex05-04 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-04/p1> a dds:Component ;
-    dds:hasContent "> **Part 3. 품질 게이트와 커버리지** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [02. SHACL 품질 게이트와 음성 테스트](02-SHACL_품질게이트와_음성테스트.md) · **다음:** [08. 실행 기록 채점과 평가기](08-실행_기록_채점과_평가기.md)"@ko ;
+    dds:hasContent "> **Part 3. 품질 게이트와 커버리지** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [05. SHACL 품질 게이트와 음성 테스트](05-SHACL_품질게이트와_음성테스트.md) · **다음:** [07. 실행 기록 채점과 평가기](07-실행_기록_채점과_평가기.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 

@@ -50,7 +50,7 @@ doc:ex05-01 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-01/p1> a dds:Component ;
-    dds:hasContent "> **Part 1. 핵심 모델** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **추천 다음 읽기:** [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md)"@ko ;
+    dds:hasContent "> **Part 1. 핵심 모델** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **추천 다음 읽기:** [02. 턴 함수와 slot filling](02-턴_함수와_슬롯_채우기.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -70,7 +70,7 @@ doc:ex05-01 a dds:Document ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-01/p18> a dds:Component ;
-    dds:hasContent "어떤 값이 비었을 때 도구를 부르고 어떤 값은 사용자에게 묻는지는 [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md), 도구를 불러도 되는지는 [06. Agent Authorization](06-Agent_권한.md)에서 다룬다."@ko ;
+    dds:hasContent "어떤 값이 비었을 때 도구를 부르고 어떤 값은 사용자에게 묻는지는 [02. 턴 함수와 slot filling](02-턴_함수와_슬롯_채우기.md), 도구를 불러도 되는지는 [03. Agent Authorization](03-Agent_권한.md)에서 다룬다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 

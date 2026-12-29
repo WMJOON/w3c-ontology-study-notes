@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ex05-07 a dds:Document ;
-    skos:prefLabel "07. 상태 변경 도구와 안전장치"@ko ;
+    skos:prefLabel "04. 상태 변경 도구와 안전장치"@ko ;
     dds:hasComponent <https://example.org/data/component/ex05-07/p1>,
         <https://example.org/data/component/ex05-07/p2>,
         <https://example.org/data/component/ex05-07/s3>,
@@ -102,7 +102,7 @@ doc:ex05-07 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-07/p1> a dds:Component ;
-    dds:hasContent "> **Part 2. 권한과 안전장치** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [06. Agent Authorization](06-Agent_권한.md) · **다음:** [02. SHACL 품질 게이트와 음성 테스트](02-SHACL_품질게이트와_음성테스트.md)"@ko ;
+    dds:hasContent "> **Part 2. 권한과 안전장치** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [03. Agent Authorization](03-Agent_권한.md) · **다음:** [05. SHACL 품질 게이트와 음성 테스트](05-SHACL_품질게이트와_음성테스트.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 

@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ex05-06 a dds:Document ;
-    skos:prefLabel "06. Agent Authorization"@ko ;
+    skos:prefLabel "03. Agent Authorization"@ko ;
     dds:hasComponent <https://example.org/data/component/ex05-06/p1>,
         <https://example.org/data/component/ex05-06/p2>,
         <https://example.org/data/component/ex05-06/s16>,
@@ -180,7 +180,7 @@ ex:PERM-OWN-ORDERS a gs:Permission ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-06/p1> a dds:Component ;
-    dds:hasContent "> **Part 2. 권한과 안전장치** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [05. 턴 함수와 slot filling](05-턴_함수와_슬롯_채우기.md) · **다음:** [07. 상태 변경 도구와 안전장치](07-상태_변경_도구와_안전장치.md)"@ko ;
+    dds:hasContent "> **Part 2. 권한과 안전장치** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [02. 턴 함수와 slot filling](02-턴_함수와_슬롯_채우기.md) · **다음:** [04. 상태 변경 도구와 안전장치](04-상태_변경_도구와_안전장치.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -295,7 +295,7 @@ ex:PERM-OWN-ORDERS a gs:Permission ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ex05-06/p48> a dds:Component ;
-    dds:hasContent "값을 바꾸는 도구(`gs:Write`)의 건별 승인·중복 실행 방지·되돌리기는 [07. 상태 변경 도구와 안전장치](07-상태_변경_도구와_안전장치.md)에서 다룬다."@ko ;
+    dds:hasContent "값을 바꾸는 도구(`gs:Write`)의 건별 승인·중복 실행 방지·되돌리기는 [04. 상태 변경 도구와 안전장치](04-상태_변경_도구와_안전장치.md)에서 다룬다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 

@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ex05-05 a dds:Document ;
-    skos:prefLabel "05. 턴 함수와 slot filling"@ko ;
+    skos:prefLabel "02. 턴 함수와 slot filling"@ko ;
     dds:hasComponent <https://example.org/data/component/ex05-05/p1>,
         <https://example.org/data/component/ex05-05/p2>,
         <https://example.org/data/component/ex05-05/s16>,
@@ -123,7 +123,7 @@ ex:REQ-DELIV-ORDER a gs:SlotRequirement ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-05/p1> a dds:Component ;
-    dds:hasContent "> **Part 1. 핵심 모델** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [01. 워크플로 · 실행 분기와 정답 구조](01-시나리오_분기와_정답_구조.md) · **다음:** [06. Agent Authorization](06-Agent_권한.md)"@ko ;
+    dds:hasContent "> **Part 1. 핵심 모델** · **상위 문서:** [5. Agent System 골든셋 온톨로지 예제](../README.md) · **이전:** [01. 워크플로 · 실행 분기와 정답 구조](01-시나리오_분기와_정답_구조.md) · **다음:** [03. Agent Authorization](03-Agent_권한.md)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -1035,7 +1035,7 @@ ex:REQ-DELIV-ORDER a gs:SlotRequirement ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-05/t6-r5-c2> a dds:Component ;
-    dds:hasContent "`gs:Policy`와 `gs:policyVersion`, `gs:SlotRequirement`, 실행할 `prov:SoftwareAgent`, 관여한 Agent의 `gs:Permission`([06번 문서](06-Agent_권한.md))"@ko ;
+    dds:hasContent "`gs:Policy`와 `gs:policyVersion`, `gs:SlotRequirement`, 실행할 `prov:SoftwareAgent`, 관여한 Agent의 `gs:Permission`([03번 문서](03-Agent_권한.md))"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

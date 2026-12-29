@@ -89,7 +89,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-readme/l16-i2> a dds:Component ;
-    dds:hasContent "[05. 턴 함수와 slot filling](docs/05-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산"@ko ;
+    dds:hasContent "[02. 턴 함수와 slot filling](docs/02-턴_함수와_슬롯_채우기.md) — `f(질문, 컨텍스트, 정책)`, 값의 출처(`UserKnown`/`SystemKnown`), 근거 기반 정답 계산"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -101,12 +101,12 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:ordered true .
 
 <https://example.org/data/component/ex05-readme/l18-i1> a dds:Component ;
-    dds:hasContent "[06. Agent Authorization](docs/06-Agent_권한.md) — `Agent`(`prov:Person`·`prov:SoftwareAgent`)·`Group` 권한, 도구별 위임 선택·대화 중 변경·만료/철회"@ko ;
+    dds:hasContent "[03. Agent Authorization](docs/03-Agent_권한.md) — `Agent`(`prov:Person`·`prov:SoftwareAgent`)·`Group` 권한, 도구별 위임 선택·대화 중 변경·만료/철회"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-readme/l18-i2> a dds:Component ;
-    dds:hasContent "[07. 상태 변경 도구와 안전장치](docs/07-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백"@ko ;
+    dds:hasContent "[04. 상태 변경 도구와 안전장치](docs/04-상태_변경_도구와_안전장치.md) — `Write` 도구(`CancelOrder`, `RestoreOrder`)의 건별 승인, `idempotency_key` 중복 실행 방지, 보상 트랜잭션 롤백"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -118,12 +118,12 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:ordered true .
 
 <https://example.org/data/component/ex05-readme/l20-i1> a dds:Component ;
-    dds:hasContent "[02. SHACL 품질 게이트와 음성 테스트](docs/02-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 의도 모호성 명확화(`V41`), 위반 41종(`V1~V41`) 전체 목록"@ko ;
+    dds:hasContent "[05. SHACL 품질 게이트와 음성 테스트](docs/05-SHACL_품질게이트와_음성테스트.md) — `@ko` vs `xsd:string`, 본인 확인·근거 출처 적합성(`allowedOrigin`, `evidenceTool`, `FromAttachment`), 의도 모호성 명확화(`V41`), 위반 41종(`V1~V41`) 전체 목록"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-readme/l20-i2> a dds:Component ;
-    dds:hasContent "[04. 테스트 모듈화와 최소 커버리지 설계](docs/04-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 67개 분기 전이 그래프와 최소 실행 세션 집합"@ko ;
+    dds:hasContent "[06. 테스트 모듈화와 최소 커버리지 설계](docs/06-테스트_모듈화와_최소_커버리지_설계.md) — 단방향 세션 컨텍스트 전달, 대상 변경 새 DAG 전환, 67개 분기 전이 그래프와 최소 실행 세션 집합"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -135,12 +135,12 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:ordered true .
 
 <https://example.org/data/component/ex05-readme/l22-i1> a dds:Component ;
-    dds:hasContent "[08. 실행 기록 채점과 평가기](docs/08-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처·모호 의도 자의 진행 차단, 샘플 오류 11종"@ko ;
+    dds:hasContent "[07. 실행 기록 채점과 평가기](docs/07-실행_기록_채점과_평가기.md) — 실제 Agent 실행 기록(trace) 6축 채점, 자의적 판단·부적합 출처·모호 의도 자의 진행 차단, 샘플 오류 11종"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ex05-readme/l22-i2> a dds:Component ;
-    dds:hasContent "[03. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/03-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프"@ko ;
+    dds:hasContent "[09. 초본에서 운영으로 — CandidateIntent와 Confidence 분포 변화 감지](docs/09-초본에서_운영으로_후보의도와_신뢰도_변화.md) — `policy-draft` 초본에서 시작해 드리프트 감지·사람 승인 승격으로 이어지는 폐루프"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -376,7 +376,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ex05-readme/t29-r3-c3> a dds:Component ;
-    dds:hasContent "`V1~V41` 전체 상세는 [02번 문서](docs/02-SHACL_품질게이트와_음성테스트.md) 참조"@ko ;
+    dds:hasContent "`V1~V41` 전체 상세는 [05번 문서](docs/05-SHACL_품질게이트와_음성테스트.md) 참조"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
