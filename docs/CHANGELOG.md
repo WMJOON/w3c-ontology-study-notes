@@ -6,12 +6,13 @@
 
 ---
 
-## [Unreleased]
+## [v0.6.0] - 2026-12-29
 
 ### Added
 - **실습 예제 5. Agent System 골든셋 온톨로지 (`notes/02-examples/05-agent-golden-set/`) 신설**
   - **이유:** 챗봇·에이전트 평가용 골든셋을 평면 JSON/CSV로 관리할 때 생기는 정답 불일치, 조회 전 정보 유출, 중복 발화, 리스크 존 누락 문제를 TTL 정본 + SHACL 품질 게이트 + SPARQL 자동 추출로 해결하는 실무 패턴을 보여 주기 위함입니다.
-  - **구성:** `gs:` 예시 TBox(`Scenario`·`ScenarioBranch`·`TestCase`·`LookupAction`·`ResponseField`·`RiskZone`·`ConfidenceSnapshot`·`CandidateIntent`), 데이터 없는 초본(`policy-draft`) 정상 ABox + `W48→W49` confidence 분포 변화 및 후보 의도 2건, 음성 테스트용 위반 ABox 6종(`@ko` vs `xsd:string` 함정·검토자 없는 무단 승인 포함), SHACL Core+SPARQL shapes, SPARQL 6종, 실행·검증·JSON/CSV 변환 스크립트, 해설 문서 3편
+  - **구성:** `gs:` TBox/RBox 분리(`agent-golden-tbox.ttl`, `agent-golden-rbox.ttl`), 데이터 없는 초본(`policy-draft`) 정상 ABox(51세션 · 109턴) + `W48→W49` confidence 분포 변화 및 후보 의도 2건, 음성 테스트용 위반 ABox 41종(`V1~V41`), SHACL Core+SPARQL shapes, SPARQL 10종, 실행·검증·JSON/CSV 변환 스크립트, 해설 문서 9편(`01`~`09` 읽기 순서 정렬)
+  - **계층형 골든셋 JSON 산출물 및 보호 계층·ERD:** `output/`(`골든셋-세션.json`, `골든셋-실행궤적.json`, `골든셋-세션.csv`)을 추가해 `input{text, attached}`, `session_history`(최대 5턴), `context`/`extracted_context`/`updated_context`(후보 선택지 객체 리스트), `expected_activity`, `guide`를 계층화했습니다. Out-of-Band 인증 주입·PII 분리 보호 계층 인프라와 13엔티티 감사 ERD([08번 문서](../notes/02-examples/05-agent-golden-set/docs/08-실행_근거_저장_스키마와_ERD.md)), 관측층(골든셋 JSON)↔해석층(`Intent`·`DialogueAct` 1:N) 분리 및 버저닝 원칙([01번 문서](../notes/02-examples/05-agent-golden-set/docs/01-워크플로_분기와_정답_구조.md) · [09번 문서](../notes/02-examples/05-agent-golden-set/docs/09-초본에서_운영으로_후보의도와_신뢰도_변화.md))을 정리했습니다.
 - **5번 예제에 턴 함수와 slot filling 추가 ([02번 문서](../notes/02-examples/05-agent-golden-set/docs/02-턴_함수와_슬롯_채우기.md))**
   - **이유:** 골든셋 한 행을 `f(질문, 컨텍스트, 정책) → (기대 답변, 기대 행동, 갱신된 컨텍스트)`로 보면, 정책 개체가 없고 API 조회 결과가 컨텍스트 밖의 문자열로 있으며 본인 확인과 주문 선택이 실제보다 한 턴 먼저 확보되는 것으로 적혀 있었습니다. 같은 입력에 다른 정답을 적어도 검증을 통과했습니다.
   - **구성:** 값의 출처(`UserKnown`·`SystemKnown`)를 가진 슬롯, 의도별 필수 여부를 정하는 `Policy`·`SlotRequirement`, 값·상태·유입 경로를 가진 `ContextItem`, 정답을 계산해 비교하는 `turn_function.py`, 세션 4개 → 37개(턴 78개), 정책에서 계산한 대화 유형 그래프의 전이 48개 전수 검증, 같은 발화의 정답 차이 조회(`10번 쿼리`), 위반 18종(`V9`~`V26`)
