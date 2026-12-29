@@ -7,10 +7,10 @@
     "shacl": "PASS"
   },
   {
-    "source": "docs/01-시나리오_분기와_정답_구조.md",
+    "source": "docs/01-워크플로_분기와_정답_구조.md",
     "sha256": "5c150a79f5367b6603669cea42d2fa7d82a5b665faeb3a3fa5eaca0a1415a4e2",
     "doc_id": "ex05-01",
-    "ttl": "01-시나리오_분기와_정답_구조.ttl",
+    "ttl": "01-워크플로_분기와_정답_구조.ttl",
     "shacl": "PASS"
   },
   {

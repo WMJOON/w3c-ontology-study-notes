@@ -84,7 +84,7 @@ python3 notes/02-examples/05-agent-golden-set/scripts/evaluate_agent_traces.py -
     dds:ordered true .
 
 <https://example.org/data/component/ex05-readme/l16-i1> a dds:Component ;
-    dds:hasContent "[01. 워크플로 · 실행 분기와 정답 구조](docs/01-시나리오_분기와_정답_구조.md) — `질문 → 의도 → 워크플로 → 실행 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙"@ko ;
+    dds:hasContent "[01. 워크플로 · 실행 분기와 정답 구조](docs/01-워크플로_분기와_정답_구조.md) — `질문 → 의도 → 워크플로 → 실행 분기` 4계층, `White/Gray/Red`, 근거 부재 사실 미발화 원칙"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
